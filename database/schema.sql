@@ -1,0 +1,5 @@
+-- Esquema local retirado: describe una estructura anterior y no debe ejecutarse.
+-- prisma_electoral_bd ya está provisionada. La única fuente de verdad es
+-- prisma_electoral_bd_nueva_estructura.sql entregado para este proyecto.
+-- Este archivo se conserva únicamente para evitar que herramientas antiguas
+-- fallen por su ausencia; no contiene DDL ni modifica ninguna base de datos.

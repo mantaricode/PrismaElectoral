@@ -1,0 +1,121 @@
+# Prisma Electoral
+
+Aplicación web pública para explorar perfiles, propuestas de gobierno y fuentes documentales electorales. La plataforma presenta información de forma neutral: no recomienda el voto, no declara ganadores ni calcula afinidades. No requiere cuentas y no conserva un historial personal de consultas.
+
+## Tecnologías y arquitectura
+
+- **Frontend:** React, TypeScript, Vite y React Router. Los componentes siguen una organización Atomic Design en `frontend/src/components/{atoms,molecules,organisms}` y las páginas separan el estado de cada vista.
+- **Backend:** Node.js, TypeScript y Express con API REST organizada en controladores, servicios, repositorios, validadores y módulo documental de IA.
+- **Base de datos:** MariaDB/MySQL con consultas parametrizadas mediante `mysql2`, usando el esquema `prisma_electoral_bd` ya provisionado.
+- **IA:** proveedor compatible con la API de chat completions configurado exclusivamente en el servidor. La comparación principal agrupa directamente las propuestas de MySQL por los temas seleccionados y candidato; las preguntas de seguimiento usan IA con ese mismo alcance temático. Las citas se comprueban contra los identificadores recuperados.
+- **Datos:** el catálogo inicial se mantiene vacío intencionalmente. No se incluyen candidatos ficticios ni información política sin verificar.
+
+```text
+frontend/src/
+  components/atoms|molecules|organisms/
+  pages/                 Inicio, catálogo, perfil y comparador
+  services/api.ts        Comunicación HTTP con el backend
+backend/src/
+  controllers/           Validación y coordinación HTTP
+  repositories/          Acceso parametrizado a MariaDB/MySQL
+  validation/            Esquemas Zod del modelo relacional
+  services/              Recuperación documental y lógica de IA
+  ai/                    Política de respuesta y proveedor
+  routes/                 Rutas REST
+database/                 Scripts anteriores retirados (no ejecutar)
+backend/scripts/           Importador deshabilitado hasta adaptar el corpus
+docs/                      Casos de prueba y rendimiento
+```
+
+## Requisitos
+
+- Node.js 20 o posterior y npm.
+- MySQL compatible con XAMPP (MySQL 8 o MariaDB reciente).
+- phpMyAdmin es opcional, pero recomendado para importar y administrar el esquema.
+- Una clave válida de Gemini API solo es necesaria para respuestas generativas. La integración usa el endpoint compatible con OpenAI de Gemini; sin clave, la API responde de forma explícita que la IA no está configurada y no inventa respuestas.
+
+## Instalación local
+
+1. Instala dependencias:
+
+   ```powershell
+   cd backend
+   npm install
+   cd ..\frontend
+   npm install
+   ```
+
+2. En XAMPP, inicia MariaDB/MySQL. La base `prisma_electoral_bd` y sus 19 tablas deben estar provisionadas previamente. **No ejecutes** `database/schema.sql`, `database/seed.sql` ni el importador: los dos SQL locales se conservaron como avisos sin DDL/DML, y el importador está deshabilitado mientras se define la adaptación del corpus.
+
+3. Copia `.env.example` a `backend/.env` y configura las credenciales locales de MySQL. Para Gemini, añade tu clave de Google AI Studio en `AI_API_KEY`; `AI_BASE_URL` y `AI_MODEL` usan por defecto el endpoint compatible de Gemini y `gemini-3.6-flash`. No pongas claves en archivos del frontend.
+
+4. En dos terminales, ejecuta los servicios:
+
+   ```powershell
+   cd backend
+   npm run dev
+   ```
+
+   ```powershell
+   cd frontend
+   npm run dev
+   ```
+
+   Vite estará disponible normalmente en `http://localhost:5173`, y la API en `http://localhost:3001/api`. La API permite por CORS el origen indicado en `FRONTEND_URL`.
+
+Si MySQL no está configurado o disponible, el servidor puede iniciar para diagnóstico, pero las operaciones del catálogo devuelven un error controlado y `/api/health` informa estado degradado. Las funciones que requieren IA también informan de forma explícita cuando falta configuración.
+
+## Endpoints REST
+
+El inventario detallado de la API de lectura, sus tablas, parámetros y respuestas de ejemplo está en [docs/READ-API.md](./docs/READ-API.md).
+Las operaciones CRUD administrativas, sus rutas, autorización y reglas de borrado están documentadas en [docs/CRUD-API.md](./docs/CRUD-API.md).
+
+| Método | Ruta | Uso |
+|---|---|---|
+| GET | `/api/health` | Estado del proceso, MySQL y configuración de IA |
+| GET | `/api/candidates?search=` | Catálogo activo y búsqueda |
+| GET | `/api/candidates/:id` | Perfil, partido, fuentes, planes, propuestas y antecedentes |
+| GET | `/api/candidates/:id/antecedents` | Antecedentes documentados |
+| GET | `/api/candidates/:id/plans` | Planes registrados |
+| GET | `/api/candidates/:id/proposals?topicId=` | Propuestas, temas y fuentes |
+| GET | `/api/candidates/:id/conflicts` | Conflictos documentales de la candidatura y sus entidades relacionadas |
+| GET | `/api/parties/:id` | Organización política |
+| GET | `/api/topics` | Temas activos |
+| GET | `/api/sources/:id` | Referencia original |
+| POST | `/api/comparisons` | Comparación documental por tema, requiere `candidateIds` con dos IDs distintos y `topicIds` con al menos un ID |
+| POST | `/api/ai/questions` | Pregunta libre sobre información documentada de candidaturas activas; requiere `question` |
+| POST | `/api/ai/candidates/:id/questions` | Pregunta documental sobre un perfil |
+| POST | `/api/ai/comparisons/questions` | Pregunta de seguimiento con los dos candidatos/temas de la comparación |
+
+Los IDs de `/api/candidates` y rutas relacionadas identifican una **candidatura** de la tabla `candidaturas`, no una persona; la respuesta distingue elección, cargo y partido. Las operaciones de IA limitan la frecuencia a 20 solicitudes por minuto por cliente y las preguntas a 1000 caracteres. Errores HTTP usan `{ "error": { "code": "...", "message": "..." } }`. Las respuestas de IA incluyen referencias verificadas y la separación de tiempo interno/proveedor (`timing.systemMs`, `timing.providerMs`); no se almacenan consultas.
+
+## Corpus
+
+Los archivos JSON y CSV existentes se mantienen sin cambios. No se importan ni se cargan datos de prueba. `npm run import:corpus` está intencionalmente deshabilitado: su reemplazo requiere una adaptación independiente al modelo relacional nuevo, con validación documental y transacciones revisadas.
+
+## Pruebas y calidad
+
+```powershell
+cd backend
+npm test
+npm run build
+```
+
+```powershell
+cd frontend
+npm run build
+npm run lint
+```
+
+Los casos y su trazabilidad se registran en [docs/TEST-PLAN.md](./docs/TEST-PLAN.md). El escenario reproducible de carga se describe en [docs/performance.js](./docs/performance.js); requiere k6 y una base de datos/corpus de prueba con dos candidatos y al menos un tema. No se afirma que el rendimiento objetivo se haya alcanzado sin ejecutar dicho escenario y documentar sus resultados.
+
+## Neutralidad, privacidad y límites conocidos
+
+- La falta de una propuesta en la base no se presenta como prueba de que no exista.
+- Antecedentes conservan por separado tipo y estado jurídico; una investigación no se convierte en condena.
+- La IA recibe el contenido documental como dato no confiable, tiene reglas explícitas de neutralidad, y solo puede devolver citas presentes en el corpus recuperado.
+- La comparación principal agrupa directamente propuestas y fuentes por las categorías seleccionadas en MySQL; no depende de la generación de texto. Las preguntas de seguimiento sí requieren fuentes vinculadas y credenciales configuradas y reciben únicamente el contexto de los temas seleccionados.
+- Las preguntas, identidades y sesiones no se persisten.
+- La importación del corpus está pendiente y permanece deshabilitada.
+- El corpus de demostración no contiene candidaturas porque no se suministró información electoral verificada.
+- La cobertura integral de integración MySQL, proveedor real, usabilidad entre navegadores y carga requiere los servicios de validación descritos en el plan.
