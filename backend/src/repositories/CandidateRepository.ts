@@ -433,8 +433,7 @@ export class CandidateRepository {
   async getSource(id: number) {
     const [rows] = await db().execute<RowDataPacket[]>(
       `SELECT f.id, f.titulo, f.entidad_emisora, f.fecha_publicacion, f.url_original, f.tipo_documento,
-        f.naturaleza, f.estado_verificacion, f.nombre_archivo, f.ruta_archivo, f.tipo_mime,
-        f.numero_paginas, f.hash_sha256, f.observaciones
+        f.naturaleza, f.estado_verificacion, f.numero_paginas, f.observaciones
        FROM fuentes f WHERE f.id = ? LIMIT 1`,
       [id],
     )
@@ -443,11 +442,7 @@ export class CandidateRepository {
       ...sourceFrom(row),
       nature: row.naturaleza as string,
       verificationStatus: row.estado_verificacion as string,
-      fileName: row.nombre_archivo as string | null,
-      filePath: row.ruta_archivo as string | null,
-      mimeType: row.tipo_mime as string | null,
       pageCount: row.numero_paginas === null ? null : Number(row.numero_paginas),
-      sha256: row.hash_sha256 as string | null,
       observations: row.observaciones as string | null,
     } : null
   }

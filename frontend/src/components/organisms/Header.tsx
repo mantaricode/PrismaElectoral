@@ -11,6 +11,8 @@ export function Header() {
     <nav aria-label="Navegación principal">
       <NavLink end to="/">Inicio</NavLink>
       <NavLink to="/candidatos">Candidatos</NavLink>
+      <NavLink to="/partidos">Partidos</NavLink>
+      <NavLink to="/admin">Administración</NavLink>
       <NavLink to="/comparar">Comparador</NavLink>
       <NavLink to="/como-funciona">¿Cómo funciona?</NavLink>
       <NavLink to="/fuentes">Fuentes</NavLink>

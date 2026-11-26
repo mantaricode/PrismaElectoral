@@ -8,8 +8,14 @@ import { pool } from './db/pool.js'
 
 export const app = express()
 app.disable('x-powered-by')
+app.set('trust proxy', config.TRUST_PROXY_HOPS ?? 0)
 app.use(helmet())
-app.use(cors({ origin: config.FRONTEND_URL }))
+app.use(cors({
+  origin: (origin, callback) => callback(null, origin === new URL(config.FRONTEND_URL).origin),
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token'],
+}))
 app.use(express.json({ limit: '16kb' }))
 
 app.get('/api/health', async (_request, response) => {

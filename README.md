@@ -48,8 +48,9 @@ docs/                      Casos de prueba y rendimiento
 2. En XAMPP, inicia MariaDB/MySQL. La base `prisma_electoral_bd` y sus 19 tablas deben estar provisionadas previamente. **No ejecutes** `database/schema.sql`, `database/seed.sql` ni el importador: los dos SQL locales se conservaron como avisos sin DDL/DML, y el importador está deshabilitado mientras se define la adaptación del corpus.
 
 3. Copia `.env.example` a `backend/.env` y configura las credenciales locales de MySQL. Para Gemini, añade tu clave de Google AI Studio en `AI_API_KEY`; `AI_BASE_URL` y `AI_MODEL` usan por defecto el endpoint compatible de Gemini y `gemini-3.6-flash`. No pongas claves en archivos del frontend.
+4. Para el frontend, copia `frontend/.env.example` a `frontend/.env` si necesitas cambiar el origen de la API. `VITE_API_BASE_URL` debe contener solo el origen (por ejemplo, `http://localhost:3001`); el cliente agrega `/api`. Esta variable es pública y nunca debe contener tokens ni credenciales.
 
-4. En dos terminales, ejecuta los servicios:
+5. En dos terminales, ejecuta los servicios:
 
    ```powershell
    cd backend
@@ -79,8 +80,10 @@ Las operaciones CRUD administrativas, sus rutas, autorización y reglas de borra
 | GET | `/api/candidates/:id/plans` | Planes registrados |
 | GET | `/api/candidates/:id/proposals?topicId=` | Propuestas, temas y fuentes |
 | GET | `/api/candidates/:id/conflicts` | Conflictos documentales de la candidatura y sus entidades relacionadas |
+| GET | `/api/parties?search=&estado_registro=&activo=&page=&limit=` | Catálogo paginado de partidos políticos |
 | GET | `/api/parties/:id` | Organización política |
 | GET | `/api/topics` | Temas activos |
+| GET | `/api/sources?search=&naturaleza=&tipo_documento=&entidad_emisora=&estado_verificacion=&page=&limit=` | Catálogo paginado de fuentes documentales |
 | GET | `/api/sources/:id` | Referencia original |
 | POST | `/api/comparisons` | Comparación documental por tema, requiere `candidateIds` con dos IDs distintos y `topicIds` con al menos un ID |
 | POST | `/api/ai/questions` | Pregunta libre sobre información documentada de candidaturas activas; requiere `question` |
@@ -91,7 +94,7 @@ Los IDs de `/api/candidates` y rutas relacionadas identifican una **candidatura*
 
 ## Corpus
 
-Los archivos JSON y CSV existentes se mantienen sin cambios. No se importan ni se cargan datos de prueba. `npm run import:corpus` está intencionalmente deshabilitado: su reemplazo requiere una adaptación independiente al modelo relacional nuevo, con validación documental y transacciones revisadas.
+El contrato vacío del corpus se encuentra en [`corpus/README.md`](./corpus/README.md), con colecciones separadas por tabla, referencias mediante identificadores externos y documentos en rutas relativas. El importador admite validación y dry-run; `APPLY` permanece deshabilitado. No se cargan datos de demostración ni se ejecutan importaciones automáticamente.
 
 ## Pruebas y calidad
 

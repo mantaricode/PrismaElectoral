@@ -42,8 +42,32 @@ pnpm-debug.log*
 *.swp
 *.swo
 
-# Local data, backups, and database dumps
-corpus/
+# Corpus source files are versioned; only the declared format is allowed.
+corpus/*
+!corpus/README.md
+!corpus/manifest.json
+!corpus/elections.json
+!corpus/parties.json
+!corpus/candidates.json
+!corpus/candidacies.json
+!corpus/government_plans.json
+!corpus/topics.json
+!corpus/sources.json
+!corpus/proposals.json
+!corpus/proposal_actions.json
+!corpus/proposal_indicators.json
+!corpus/proposal_topics.json
+!corpus/plan_sources.json
+!corpus/proposal_evidence.json
+!corpus/candidate_evidence.json
+!corpus/party_evidence.json
+!corpus/antecedents.json
+!corpus/antecedent_evidence.json
+!corpus/documentary_conflicts.json
+!corpus/conflict_sources.json
+!corpus/documents/
+
+# Backups, local databases, and database dumps
 *.bak
 *.backup
 *.dump

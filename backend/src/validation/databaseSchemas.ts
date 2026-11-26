@@ -286,3 +286,39 @@ export const conflictWithSourcesCreateSchema = z.object({
 export const entityIdParamsSchema = z.object({ id })
 export const candidateQuerySchema = z.object({ search: text(100).optional() }).strict()
 export const proposalQuerySchema = z.object({ topicId: z.coerce.number().int().min(1).max(4_294_967_295).optional() }).strict()
+
+const catalogPage = z.coerce.number().int().min(1).max(4_294_967_295).default(1)
+const catalogLimit = z.coerce.number().int().min(1).max(100).default(20)
+const catalogSortOrder = z.enum(['asc', 'desc']).default('asc')
+const activeFilter = z.enum(['true', 'false', '1', '0']).transform((value) => value === 'true' || value === '1')
+
+export const partyCatalogQuerySchema = z.object({
+  page: catalogPage,
+  limit: catalogLimit,
+  search: text(500).optional(),
+  estado_registro: z.enum(['INSCRITO', 'EN_PROCESO', 'CANCELADO', 'NO_VERIFICADO', 'OTRO']).optional(),
+  activo: activeFilter.optional(),
+  sortBy: z.enum(['id', 'nombre', 'siglas', 'estado_registro']).default('nombre'),
+  sortOrder: catalogSortOrder,
+}).strict()
+
+export const sourceCatalogQuerySchema = z.object({
+  page: catalogPage,
+  limit: catalogLimit,
+  search: text(500).optional(),
+  naturaleza: z.enum(['OFICIAL', 'TERCERO']).optional(),
+  tipo_documento: z.enum([
+    'PLAN_GOBIERNO', 'HOJA_VIDA', 'RESOLUCION', 'DISPOSICION_FISCAL', 'SENTENCIA',
+    'NORMA', 'NOTICIA', 'INFORME', 'DECLARACION', 'OTRO',
+  ]).optional(),
+  entidad_emisora: text(220).min(1).optional(),
+  estado_verificacion: z.enum(['PENDIENTE', 'EN_REVISION', 'VERIFICADA', 'OBSERVADA', 'NO_DISPONIBLE']).optional(),
+  sortBy: z.enum([
+    'id', 'titulo', 'entidad_emisora', 'fecha_publicacion', 'naturaleza',
+    'tipo_documento', 'estado_verificacion',
+  ]).default('titulo'),
+  sortOrder: catalogSortOrder,
+}).strict()
+
+export type PartyCatalogQuery = z.infer<typeof partyCatalogQuerySchema>
+export type SourceCatalogQuery = z.infer<typeof sourceCatalogQuerySchema>

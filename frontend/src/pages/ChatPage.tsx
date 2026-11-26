@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Notice } from '../components/atoms/Notice'
 import { FormattedAnswer } from '../components/molecules/FormattedAnswer'
 import { SourceList } from '../components/molecules/SourceList'
@@ -11,26 +11,36 @@ export function ChatPage() {
   const [answer, setAnswer] = useState<AIAnswer | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const activeController = useRef<AbortController | null>(null)
+
+  useEffect(() => () => activeController.current?.abort(), [])
 
   async function ask() {
     if (!question.trim()) return
     const sentQuestion = question.trim()
+    const controller = new AbortController()
+    activeController.current = controller
     setLoading(true)
     setError('')
     setAnswer(null)
     try {
-      const response = await api.askQuestion(sentQuestion)
+      const response = await api.askQuestion(sentQuestion, { signal: controller.signal })
       setSubmittedQuestion(sentQuestion)
       setAnswer(response)
       setQuestion('')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'No fue posible responder la consulta.')
+      if (!controller.signal.aborted) {
+        setError(cause instanceof Error ? cause.message : 'No fue posible responder la consulta.')
+      }
     } finally {
-      setLoading(false)
+      if (!controller.signal.aborted) setLoading(false)
     }
   }
 
   function reset() {
+    activeController.current?.abort()
+    activeController.current = null
+    setLoading(false)
     setQuestion('')
     setSubmittedQuestion('')
     setAnswer(null)

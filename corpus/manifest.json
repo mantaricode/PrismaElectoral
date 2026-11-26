@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "targetSchema": "prisma_electoral_bd",
+  "identifierField": "externalId",
+  "identifierPolicy": "immutable-case-sensitive",
+  "documentsDirectory": "documents",
+  "collections": {
+    "elections": "elections.json",
+    "parties": "parties.json",
+    "candidates": "candidates.json",
+    "candidacies": "candidacies.json",
+    "governmentPlans": "government_plans.json",
+    "topics": "topics.json",
+    "sources": "sources.json",
+    "proposals": "proposals.json",
+    "proposalActions": "proposal_actions.json",
+    "proposalIndicators": "proposal_indicators.json",
+    "proposalTopics": "proposal_topics.json",
+    "planSources": "plan_sources.json",
+    "proposalEvidence": "proposal_evidence.json",
+    "candidateEvidence": "candidate_evidence.json",
+    "partyEvidence": "party_evidence.json",
+    "antecedents": "antecedents.json",
+    "antecedentEvidence": "antecedent_evidence.json",
+    "documentaryConflicts": "documentary_conflicts.json",
+    "conflictSources": "conflict_sources.json"
+  }
+}

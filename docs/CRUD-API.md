@@ -1,6 +1,16 @@
 # API CRUD administrativa
 
-Las operaciones de escritura requieren `Authorization: Bearer <ADMIN_API_TOKEN>`. Configura `ADMIN_API_TOKEN` en el entorno local con un secreto aleatorio de al menos 32 caracteres. Si no está configurado, las escrituras responden `503`; no se acepta un token en query string ni en el body.
+Las operaciones de escritura pueden autorizarse con una sesión administrativa del navegador o con `Authorization: Bearer <ADMIN_API_TOKEN>` para clientes de confianza como el runner de integración. El token se configura solo en el backend con un secreto aleatorio de al menos 32 caracteres. Si no está configurado, el login y las escrituras responden `503`; no se acepta un token en query string ni en el body.
+
+## Sesiones administrativas
+
+- `POST /api/admin/auth/login` recibe `{ "credential": "<ADMIN_API_TOKEN>" }`. Requiere el `Origin` exacto de `FRONTEND_URL` y aplica un límite de intentos fallidos.
+- `GET /api/admin/auth/me` comprueba la cookie y devuelve `{ "authenticated": true, "csrfToken": "...", "expiresAt": 0 }`.
+- `POST /api/admin/auth/logout` requiere la cookie de sesión y el encabezado `X-CSRF-Token`; responde `204` y revoca la sesión.
+- El login emite una cookie `HttpOnly`, `SameSite=Strict` y `Path=/`; es `Secure` en producción. Su duración se configura con `ADMIN_SESSION_TTL_SECONDS` (60–86400 segundos, predeterminado 1800).
+- Las escrituras autenticadas por cookie requieren el `Origin` permitido y el `X-CSRF-Token` recibido del login o de `/me`. Las escrituras Bearer conservan compatibilidad con el runner.
+- CORS permite credenciales solo desde el origen de `FRONTEND_URL`. En producción, el frontend debe usar HTTPS; configura `TRUST_PROXY_HOPS` únicamente según la topología real del proxy TLS.
+- Las sesiones se guardan en memoria y se invalidan al cerrar sesión, expirar o reiniciar el backend. Un despliegue con varias instancias necesita un almacenamiento compartido antes de escalar.
 
 La API conserva los GET existentes. En particular, `/api/candidates` sigue listando **candidaturas**, no personas; el CRUD de `candidatos` usa `/api/people`. Los planes pertenecen a una elección y un partido; las propuestas pertenecen a un plan. Los identificadores y las tablas asociativas siguen el esquema SQL vigente.
 

@@ -126,6 +126,11 @@
 .result-text{color:#53647d;line-height:1.7}
 .result-label{color:var(--red)}
 .notice--error{border-radius:8px}
+.admin-card{max-width:560px}
+.admin-card form{display:grid;gap:14px}
+.admin-credential{display:grid;gap:7px;color:var(--ink);font-size:12px;font-weight:700}
+.admin-credential input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px var(--sans);color:var(--ink)}
+.admin-card .muted{margin:12px 0 0}
 .page-heading h1{line-height:1.08}
 .info-page .section-heading{margin-top:4px;margin-bottom:17px}
 .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -149,6 +154,18 @@
 .source-card h2{font-size:13px;margin:1px 0 5px;color:var(--ink)}
 .source-card p{font-size:11px;margin:0 0 5px;color:#52637d}
 .source-card small{display:block;color:#7a879a;font-size:10px;margin-bottom:10px}
+.source-card button.text-link{display:block;border:0;background:transparent;padding:0;margin-top:8px;font:inherit;font-weight:700;color:var(--red);cursor:pointer;text-align:left}
+.catalog-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.catalog-filter{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:11px;font-weight:600}
+.catalog-filter input,.catalog-filter select{min-width:0;height:42px;padding:0 11px;border:1px solid #dfe5ec;border-radius:6px;background:#fff;color:var(--ink);font:12px var(--sans)}
+.catalog-count{margin:12px 0;color:var(--muted);font-size:12px}
+.filter-reset{border:0;background:transparent;padding:4px 0;margin:0 0 10px;cursor:pointer}
+.catalog-pagination{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px 0;color:var(--muted);font-size:12px}
+.catalog-pagination .button{padding:9px 13px}
+.party-card .text-link{display:inline-block;margin-top:4px}
+.party-status{color:var(--muted);font-size:11px}
+.source-filters{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+@media(max-width:680px){.catalog-filters,.source-filters{grid-template-columns:1fr 1fr}.catalog-pagination{gap:8px}.catalog-pagination .button{padding:8px 10px;font-size:10px}.site-header nav{gap:14px}}
 .chat-page{max-width:1050px}
 .chat-panel{border:1px solid #edf0f4;border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 8px 28px #12243a0a}
 .chat-header{display:flex;align-items:center;gap:13px;padding:15px 20px;border-bottom:1px solid #edf0f4}

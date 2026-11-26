@@ -96,4 +96,23 @@ describe('CandidateRepository', () => {
     expect(sql).toContain('cd.antecedente_id IN')
     expect(values).toEqual([4])
   })
+
+  it('no devuelve rutas locales ni hashes en el detalle público de una fuente', async () => {
+    execute.mockResolvedValue([[
+      {
+        id: 8, titulo: 'Documento', entidad_emisora: 'Entidad', fecha_publicacion: '2026-03-04',
+        url_original: 'https://example.test/documento', tipo_documento: 'INFORME',
+        naturaleza: 'OFICIAL', estado_verificacion: 'VERIFICADA', numero_paginas: 12,
+        observaciones: null,
+      },
+    ], []])
+
+    const source = await new CandidateRepository().getSource(8)
+    const query = execute.mock.calls[0]?.[0] as string
+
+    expect(source).toMatchObject({ id: 8, title: 'Documento', nature: 'OFICIAL', pageCount: 12 })
+    expect(source).not.toHaveProperty('filePath')
+    expect(source).not.toHaveProperty('sha256')
+    expect(query).not.toMatch(/ruta_archivo|nombre_archivo|tipo_mime|hash_sha256/)
+  })
 })
