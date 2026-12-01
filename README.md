@@ -27,12 +27,21 @@ backend/scripts/           Importador deshabilitado hasta adaptar el corpus
 docs/                      Casos de prueba y rendimiento
 ```
 
+## Principios del producto
+
+- La decisión de voto pertenece siempre al usuario. La aplicación informa y analiza documentos; no recomienda candidatos ni partidos.
+- La información personal —hoja de vida, trayectoria, declaraciones, casos y videos— corresponde únicamente a la fórmula presidencial: presidente y dos vicepresidentes. Cada persona se registra una sola vez y puede aparecer también como tarjeta simple en la organización de su partido.
+- Las listas parlamentarias y las propuestas de gobierno pertenecen al perfil del partido. Senadores, diputados y representantes al Parlamento Andino se muestran solo en tarjetas simples con foto, nombre, cargo, número de lista y enlace externo a su hoja de vida; no tienen perfil propio en la aplicación.
+- El contenido editorial se redacta en tercera persona y sin adjetivos valorativos. No se asignan puntajes ni se elaboran rankings de partidos.
+- Las afirmaciones de IA deben ser verificables: las relativas a planes citan el documento y la página; las relativas a casos citan el medio y la fecha. Si no existe una fuente comprobable para un dato, se conserva como `NULL` y no se sustituye por una afirmación predeterminada.
+- Las claves y los tokens se mantienen exclusivamente en el servidor y fuera del control de versiones; nunca se incluyen en el frontend.
+
 ## Requisitos
 
 - Node.js 20 o posterior y npm.
-- MySQL compatible con XAMPP (MySQL 8 o MariaDB reciente).
+- MariaDB 10.4 y `mysql2`.
 - phpMyAdmin es opcional, pero recomendado para importar y administrar el esquema.
-- Una clave válida de Gemini API solo es necesaria para respuestas generativas. La integración usa el endpoint compatible con OpenAI de Gemini; sin clave, la API responde de forma explícita que la IA no está configurada y no inventa respuestas.
+- La configuración de cualquier proveedor de IA debe permanecer en el servidor. No se deben incluir claves o tokens en el frontend ni en el repositorio.
 
 ## Instalación local
 
