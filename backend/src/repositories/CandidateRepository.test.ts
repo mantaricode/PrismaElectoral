@@ -54,6 +54,7 @@ describe('CandidateRepository', () => {
     expect(sql).toContain('FROM candidaturas ca')
     expect(sql).toContain('pg.eleccion_id = ca.eleccion_id AND pg.partido_id = ca.partido_id')
     expect(sql).toContain('JOIN propuestas pr ON pr.plan_id = pg.id')
+    expect(sql).toContain('pr.verificada = TRUE')
     expect(sql).toContain('pr.poblacion_objetivo')
     expect(sql).toContain('pr.alcance_territorial')
     expect(sql).toContain('pr.plazo_general')

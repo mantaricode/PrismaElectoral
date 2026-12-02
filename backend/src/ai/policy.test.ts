@@ -16,27 +16,27 @@ describe('política de consulta electoral', () => {
 
   it('conserva reglas de neutralidad, fuentes y falta de evidencia en el prompt', () => {
     const prompt = buildSystemPrompt()
-    expect(prompt).toContain('No declares ganadores electorales')
-    expect(prompt).toContain('sí puedes concluir cuál planteamiento es más sólido')
+    expect(prompt).toContain('no asignes puntajes')
+    expect(prompt).toContain('Redacta en tercera persona')
+    expect(prompt).toContain('documento y la página')
     expect(prompt).toContain('exclusivamente con la evidencia')
     expect(prompt).toContain('No inventes hechos')
     expect(prompt).toContain('Una respuesta sin citas válidas no es aceptable')
     expect(prompt).toContain('usa sus nombres completos')
   })
 
-  it('pide diferencias cualitativas por tema y una conclusión basada en criterios', () => {
+  it('pide diferencias y coincidencias documentadas sin jerarquizar propuestas', () => {
     const prompt = buildSystemPrompt(true, ['Economía', 'Educación'])
-    expect(prompt).toContain('Organiza el análisis por tema')
+    expect(prompt).toContain('Organiza la comparación por tema')
     expect(prompt).toContain('Economía, Educación')
     expect(prompt).toContain('No añadas temas ni secciones adicionales')
-    expect(prompt).toContain('Diferencias')
-    expect(prompt).toContain('Criterios y evaluación')
-    expect(prompt).toContain('No bases la conclusión en cuál tiene más propuestas')
-    expect(prompt).toContain('cuál planteamiento es más sólido')
+    expect(prompt).toContain('Diferencias documentadas')
+    expect(prompt).toContain('Coincidencias documentadas')
+    expect(prompt).toContain('No evalúes ni jerarquices los planteamientos')
     expect(prompt).toContain('únicamente cuando el contexto recuperado no contenga ninguna propuesta pertinente')
     expect(prompt).toContain('En los extractos revisados no se identificó una propuesta explícita sobre este punto.')
     expect(prompt).not.toContain('no permite afirmar que esté ausente del plan completo')
-    expect(buildSystemPrompt()).not.toContain('organiza el análisis por tema')
+    expect(buildSystemPrompt()).not.toContain('Organiza la comparación por tema')
   })
 
   it('responde las preguntas de seguimiento sin volver a enumerar toda la comparación', () => {
@@ -93,9 +93,10 @@ describe('política de consulta electoral', () => {
     expect(() => citedSources('La candidatura A tiene una afinidad alta [F8].', sources)).toThrow()
   })
 
-  it('permite una valoración basada en evidencia sin recomendar voto', () => {
+  it('rechaza valoraciones y jerarquías aunque incluyan una cita', () => {
     const sources = [{ id: 8, title: 'Documento verificado', issuingOrganization: null, publishedAt: null, url: null, sourceType: 'otro' }]
-    expect(citedSources('La propuesta A está mejor respaldada por objetivos, acciones e indicadores [F8].', sources)).toEqual(sources)
+    expect(() => citedSources('La propuesta A es mejor que la propuesta B [F8].', sources)).toThrow()
+    expect(() => citedSources('La propuesta A tiene una calidad superior [F8].', sources)).toThrow()
   })
 
   it('reemplaza las etiquetas de comparación por los nombres seleccionados', () => {

@@ -92,12 +92,6 @@ export interface PaginatedResponse<T> {
   pagination: CatalogPagination
 }
 
-export interface AdminSessionResponse {
-  authenticated: true
-  csrfToken: string
-  expiresAt: number
-}
-
 export interface PartyCatalogFilters {
   page?: number
   limit?: number

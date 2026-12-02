@@ -1,5 +1,5 @@
 import type {
-  AdminSessionResponse, AIAnswer, Candidacy, CandidacyProfile, DocumentaryConflict, PaginatedResponse,
+  AIAnswer, Candidacy, CandidacyProfile, DocumentaryConflict, PaginatedResponse,
   PartyCatalogFilters, PartyCatalogItem, PoliticalParty, SourceCatalogFilters,
   SourceCatalogItem, SourceDetail, Topic,
 } from '../types'
@@ -174,18 +174,6 @@ export const api = {
   sources: (filters: SourceCatalogFilters = {}, options?: RequestOptions) =>
     get<PaginatedResponse<SourceCatalogItem>>(`/sources${queryString({ ...filters })}`, options),
   source: (id: number, options?: RequestOptions) => get<SourceDetail>(`/sources/${id}`, options),
-  adminLogin: (credential: string, options?: RequestOptions) =>
-    request<AdminSessionResponse>('/admin/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ credential }),
-    }, options),
-  adminSession: (options?: RequestOptions) => get<AdminSessionResponse>('/admin/auth/me', options),
-  adminLogout: (csrfToken: string, options?: RequestOptions) =>
-    request<void>('/admin/auth/logout', {
-      method: 'POST',
-      headers: { 'X-CSRF-Token': csrfToken },
-      body: JSON.stringify({}),
-    }, options),
   compare: (candidateIds: number[], topicIds: number[], options?: RequestOptions) =>
     post<AIAnswer>('/comparisons', { candidateIds, topicIds }, { timeoutMs: COMPARISON_TIMEOUT_MS, ...options }),
   askCandidate: (id: number, question: string, options?: RequestOptions) =>

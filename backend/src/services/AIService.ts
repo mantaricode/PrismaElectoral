@@ -48,6 +48,7 @@ export function citedSources(answer: string, sources: Source[]) {
     /\b(?:te )?recomiendo (?:votar|elegir)|deber[ií]as? (?:votar|elegir)|vota por|elige a\b/i,
     /\b(?:el|la)\s+(?:ganador|ganadora)(?:\s+de[^.!?]{0,40})?\s+(?:es|será|sera)\b|\b(?:es|será|sera)\s+(?:el|la)\s+(?:ganador|ganadora)\b|\b(?:ganó|gano|ganará|ganara)\s+(?:las|la)\s+(?:elecciones|presidencia)\b/i,
     /\b(?:compatibilidad|afinidad)\b.{0,35}(?:\b\d+(?:[.,]\d+)?\s*%|alta|media|baja)/i,
+    /\b(?:mejor|peor|superior|inferior|más sólido|más sólida|más eficaz|más conveniente)\b/i,
   ]
   if (policyViolations.some((pattern) => pattern.test(answer))) {
     throw new AppError(502, 'AI_POLICY_VIOLATION', 'La respuesta generada no cumplió las reglas de neutralidad. Inténtalo nuevamente o consulta las fuentes directamente.')
@@ -141,7 +142,11 @@ export function buildComparisonAnswer(
       const proposalText = candidateProposals.map((proposal) => {
         const references = (proposal.sources as Source[]).map((source) => {
           sourceMap.set(source.id, source)
-          return `[F${source.id}]`
+          const evidence = proposal.evidence.find((item) => item.source.id === source.id)
+          const page = evidence?.pdfStartPage === null || evidence?.pdfStartPage === undefined
+            ? ''
+            : ` (p. ${evidence.pdfStartPage})`
+          return `[F${source.id}]${page}`
         }).join(' ')
         const title = proposal.title.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim()
         const description = proposal.description.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim()
@@ -213,7 +218,7 @@ export class AIService {
 
     const names = candidateIds.map((id) => candidateNames.get(id)).filter((name): name is string => Boolean(name)).join(' y ')
     const topics = selectedTopics.map((topic) => topic.name).join(', ')
-    const question = `Compara sustantivamente las propuestas de ${names} en los temas ${topics}. Explica las diferencias principales entre sus objetivos, población destinataria, acciones, indicadores/metas, plazos y alcance. Después valora, por cada tema, qué planteamiento resulta más sólido y por qué, usando criterios cualitativos de claridad del problema, coherencia entre objetivo y acciones, especificidad de implementación, metas medibles y pertinencia para la población descrita. No elijas una propuesta por tener más registros, acciones o documentos: evalúa la calidad y contenido de lo que cada una plantea. No afirmes viabilidad, impacto o costo-efectividad si el corpus no aporta datos para evaluarlos. Da una conclusión clara cuando haya elementos suficientes; si no, explica qué falta.`
+    const question = `Compara de forma descriptiva las propuestas de ${names} en los temas ${topics}. Expón solo las diferencias y coincidencias que constan en objetivos, población destinataria, acciones, metas, plazos y alcance. No califiques ni jerarquices propuestas o partidos y no recomiendes el voto. Cada afirmación debe citar el documento y la página indicados en el contexto. Si falta información para comparar un aspecto, indícalo sin inferir resultados.`
 
     const providerStartedAt = Date.now()
     try {

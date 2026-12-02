@@ -126,11 +126,6 @@
 .result-text{color:#53647d;line-height:1.7}
 .result-label{color:var(--red)}
 .notice--error{border-radius:8px}
-.admin-card{max-width:560px}
-.admin-card form{display:grid;gap:14px}
-.admin-credential{display:grid;gap:7px;color:var(--ink);font-size:12px;font-weight:700}
-.admin-credential input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:12px;font:13px var(--sans);color:var(--ink)}
-.admin-card .muted{margin:12px 0 0}
 .page-heading h1{line-height:1.08}
 .info-page .section-heading{margin-top:4px;margin-bottom:17px}
 .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}

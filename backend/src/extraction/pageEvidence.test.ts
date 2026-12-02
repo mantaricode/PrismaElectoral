@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
+import { pageEvidence, isPageEvidenceSupported } from './pageEvidence.js'
+import { citationAppearsOnPage, markPageText, shouldStopForPossibleScans } from './pdfText.js'
+import { groupPages, scanReport, verifyQuoteOnPage } from './extractionSupport.js'
+
+describe('evidencia y texto extraído por página', () => {
+  it('normaliza tildes, mayúsculas, guiones de final de línea y espacios solo al comparar', () => {
+    expect(citationAppearsOnPage(
+      'La REPRESENTACIÓN\n política',
+      'La represen-\ntación    política',
+    )).toBe(true)
+  })
+
+  it('mantiene la cita original y rechaza una cita que no está en la página', () => {
+    const original = 'La Educación se amplía.'
+    expect(citationAppearsOnPage(original, 'la educa-\nción se amplía.')).toBe(true)
+    expect(citationAppearsOnPage('La educación se reduce.', original)).toBe(false)
+    expect(original).toBe('La Educación se amplía.')
+  })
+
+  it('acepta un rubro ausente solo con valor, página y cita en null', () => {
+    const schema = pageEvidence(z.string())
+    const parsed = schema.safeParse({ valor: null, pagina: null, cita: null })
+    expect(parsed.success).toBe(true)
+  })
+
+  it('rechaza un dato sin página o una página sin dato', () => {
+    const schema = pageEvidence(z.string())
+    expect(schema.safeParse({ valor: 'Dato', pagina: null, cita: 'Dato' }).success).toBe(false)
+    expect(schema.safeParse({ valor: null, pagina: 2, cita: 'Dato' }).success).toBe(false)
+  })
+
+  it('no considera demostrable un valor null y valida citas con la página fuente', () => {
+    const pages = [markPageText(`La trayectoria laboral comprende 2010 a 2015.${' contexto'.repeat(15)}`, 1)]
+    expect(isPageEvidenceSupported({ valor: null, pagina: null, cita: null }, pages)).toBe(true)
+    expect(isPageEvidenceSupported({ valor: 'Trayectoria inexistente', pagina: 1, cita: 'Dato no presente' }, pages)).toBe(false)
+    expect(isPageEvidenceSupported({ valor: '2010', pagina: 1, cita: '2010 a 2015' }, pages)).toBe(true)
+  })
+
+  it('marca texto menor a 100 caracteres y detiene solo cuando supera el 20 %', () => {
+    const flagged = markPageText('x'.repeat(99), 1)
+    const readable = markPageText('x'.repeat(100), 2)
+    expect(flagged.possibleScan).toBe(true)
+    expect(readable.possibleScan).toBe(false)
+    expect(shouldStopForPossibleScans([flagged, readable, readable, readable, readable])).toBe(false)
+    expect(shouldStopForPossibleScans([flagged, flagged, readable, readable, readable])).toBe(true)
+    expect(scanReport([flagged], 'scan.pdf').possibleScanPages[0]?.detail).toBe('sin texto extraíble')
+  })
+
+  it('excluye las páginas marcadas de extracción y verificación de citas', () => {
+    const flagged = markPageText('Texto corto', 1)
+    const readable = markPageText('Texto verificable. '.repeat(8), 2)
+
+    expect(groupPages([flagged, readable]).flat().map(({ page }) => page)).toEqual([2])
+    expect(verifyQuoteOnPage('Texto corto', 1, [flagged, readable])).toBe(false)
+  })
+})

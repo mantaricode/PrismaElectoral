@@ -9,14 +9,14 @@ import {
 function fixtureRepository(overrides: Partial<ImportRepository> = {}): ImportRepository {
   return {
     resolveExternalIdentity: vi.fn(async (): Promise<ImportIdentity> => ({
-      collection: 'elections',
-      externalId: 'election:test',
+      collection: 'partidos',
+      externalId: 'partido:test',
       source: 'unknown',
     })),
     resolveForeignKey: vi.fn(async () => undefined),
     insert: vi.fn(async (): Promise<ImportIdentity> => ({
-      collection: 'elections',
-      externalId: 'election:test',
+      collection: 'partidos',
+      externalId: 'partido:test',
       internalId: 10,
       source: 'natural_key',
     })),
@@ -56,8 +56,8 @@ describe('motor transaccional del corpus', () => {
     })
 
     const result = await engine.execute([{
-      collection: 'elections',
-      externalId: 'election:test',
+      collection: 'partidos',
+      externalId: 'partido:test',
       action: 'INSERT',
       table: 'elecciones',
       reason: 'nuevo',
@@ -81,8 +81,8 @@ describe('motor transaccional del corpus', () => {
     } as never)
 
     await expect(engine.execute([{
-      collection: 'elections',
-      externalId: 'election:test',
+      collection: 'partidos',
+      externalId: 'partido:test',
       action: 'ERROR',
       table: 'elecciones',
       reason: 'referencia inválida',
@@ -105,12 +105,12 @@ describe('motor transaccional del corpus', () => {
     } as never)
 
     await expect(engine.execute([{
-      collection: 'candidacies',
-      externalId: 'candidacy:test',
+      collection: 'postulaciones',
+      externalId: 'postulacion:test',
       action: 'INSERT',
       table: 'candidaturas',
       reason: 'nuevo',
-      data: { electionId: 'election:missing' },
+      data: { foreignId: 'partido:missing' },
     }])).rejects.toThrow('Referencia inexistente')
 
     expect(transaction.begin).toHaveBeenCalledOnce()
@@ -134,8 +134,8 @@ describe('motor transaccional del corpus', () => {
     })
 
     await expect(engine.execute([{
-      collection: 'elections',
-      externalId: 'election:test',
+      collection: 'partidos',
+      externalId: 'partido:test',
       action: 'INSERT',
       table: 'elecciones',
       reason: 'nuevo',

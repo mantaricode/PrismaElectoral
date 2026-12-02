@@ -1,126 +1,83 @@
 # Corpus de Prisma Electoral
 
-Este corpus está diseñado para alimentar `prisma_electoral_bd`. Los archivos de entidades contienen arreglos JSON vacíos hasta que se incorporen datos investigados y revisados. No añadas filas de ejemplo ni copies contenido de corpus anteriores.
+Este corpus nuevo corresponde al esquema de `database/schema.sql`. Los identificadores externos (`externalId`) y sus referencias son estables y no dependen de IDs autoincrementales de MariaDB. El importador solo lee los 19 archivos en español enumerados en `collectionFiles`; no consume colecciones ni documentos del corpus anterior.
 
-La información se incorpora manualmente en las 19 colecciones JSON. Para conocer qué registrar, el formato de cada colección y el procedimiento recomendado, consulta la [Guía de carga manual](./GUIA-CARGA-MANUAL.md).
+Los 19 JSON comienzan vacíos. Agrega únicamente datos respaldados por sus documentos o ingresados manualmente por el dueño del corpus. Un dato ausente se representa como `null`; no uses textos que afirmen ausencia de antecedentes o declaraciones.
 
-## Identificadores y referencias
+## Un archivo por tabla
 
-- Cada registro usa `externalId`: cadena estable, inmutable y sensible a mayúsculas/minúsculas.
-- Las relaciones contienen el `externalId` exacto del registro relacionado. No contienen IDs autoincrementales de MariaDB.
-- Cada `externalId` debe ser único dentro de su colección. No reutilices un identificador eliminado.
-- No se fusionan entidades por coincidencias aproximadas de nombres. Un posible duplicado exige revisión humana.
-- `manifest.json` declara el formato y los nombres de las colecciones.
+| Archivo | Tabla |
+|---|---|
+| `fuentes.json` | `fuentes` |
+| `partidos.json` | `partidos` |
+| `partido_ideologia.json` | `partido_ideologia` |
+| `partido_directivos.json` | `partido_directivos` |
+| `partido_fuente.json` | `partido_fuente` |
+| `temas.json` | `temas` |
+| `planes_gobierno.json` | `planes_gobierno` |
+| `propuestas.json` | `propuestas` |
+| `propuesta_tema.json` | `propuesta_tema` |
+| `propuesta_acciones.json` | `propuesta_acciones` |
+| `propuesta_indicadores.json` | `propuesta_indicadores` |
+| `distritos_electorales.json` | `distritos_electorales` |
+| `candidatos.json` | `candidatos` |
+| `postulaciones.json` | `postulaciones` |
+| `candidato_hoja_vida.json` | `candidato_hoja_vida` |
+| `candidato_trayectoria.json` | `candidato_trayectoria` |
+| `candidato_declaraciones.json` | `candidato_declaraciones` |
+| `casos_vinculados.json` | `casos_vinculados` |
+| `videos_cobertura.json` | `videos_cobertura` |
 
-## Archivos y tablas destino
+Cada JSON es un arreglo. Los registros tienen `externalId`, por ejemplo `partido:fuerza-popular`; las relaciones usan campos `*_ref` con el `externalId` del registro relacionado. No uses IDs internos de MariaDB.
 
-| Archivo | Tabla | Relación principal |
-|---|---|---|
-| `elections.json` | `elecciones` | Registro electoral. |
-| `parties.json` | `partidos_politicos` | Organización política; no almacena candidatos. |
-| `candidates.json` | `candidatos` | Persona independiente de su participación. |
-| `candidacies.json` | `candidaturas` | Referencia a elección, persona y partido; contiene el cargo. |
-| `government_plans.json` | `planes_gobierno` | Pertenece a una elección y un partido. No tiene candidato. |
-| `topics.json` | `temas` | Tema y, opcionalmente, referencia al tema padre. |
-| `sources.json` | `fuentes` | Metadatos de fuente y ruta relativa del documento. |
-| `proposals.json` | `propuestas` | Pertenece a un plan por `planId`; no tiene candidato. |
-| `proposal_actions.json` | `propuesta_acciones` | Referencia a una propuesta. |
-| `proposal_indicators.json` | `propuesta_indicadores` | Referencia a una propuesta. |
-| `proposal_topics.json` | `propuesta_tema` | Relación N:M explícita entre propuesta y tema. |
-| `plan_sources.json` | `plan_fuente` | Relación N:M explícita entre plan y fuente. |
-| `proposal_evidence.json` | `propuesta_evidencia` | Propuesta, fuente, cita literal y páginas. |
-| `candidate_evidence.json` | `candidato_evidencia` | Candidato, dato respaldado, fuente, cita y páginas. |
-| `party_evidence.json` | `partido_evidencia` | Partido, dato respaldado, fuente, cita y páginas. |
-| `antecedents.json` | `antecedentes` | Antecedente asociado a una persona candidata. |
-| `antecedent_evidence.json` | `antecedente_evidencia` | Antecedente, fuente, cita literal y páginas. |
-| `documentary_conflicts.json` | `conflictos_documentales` | Un único objeto afectado, descrito por referencia externa. |
-| `conflict_sources.json` | `conflicto_fuente` | Conflicto, fuente y ubicación documental. |
+## Regla de candidatos
 
-## Campos por entidad
+Cada objeto de `candidatos.json` requiere `verificado`. El extractor crea siempre borradores con `verificado: false`. `validate`, `dry-run` y `apply` bloquean el corpus completo si algún candidato está pendiente; la lista de pendientes se imprime en español. Cambia a `true` solo tras revisar el PDF fuente. Esta marca autoriza cargar también su hoja de vida, trayectoria y declaraciones asociadas.
 
-`externalId` es obligatorio en cada registro y asociación; se usa como identidad del corpus, no como columna de MariaDB.
+Los candidatos de la fórmula presidencial usan `distrito_ref: "distrito:nivel-nacional"` y `numero_lista: 0`. Senadores, diputados y Parlamento Andino usan números desde 1 y solo se muestran como tarjetas simples, sin perfil propio. El importador resuelve el distrito nacional al registro obligatorio `distrito_id=1`.
 
-| Archivo | Obligatorios | Opcionales / anulables |
-|---|---|---|
-| `elections.json` | `externalId`, `name` | `type`, `country`, `votingDate`, `governmentPeriod`, `status`, `description` |
-| `parties.json` | `externalId`, `name` | `acronym`, `description`, `website`, `logoUrl`, `registrationStatus`, `active` |
-| `candidates.json` | `externalId`, `fullName` | `biography`, `photoUrl`, `birthDate`, `active` |
-| `candidacies.json` | `externalId`, `electionId`, `candidateId`, `partyId`, `office` | `registrationStatus`, `listNumber`, `notes` |
-| `government_plans.json` | `externalId`, `electionId`, `partyId`, `title` | `description`, `period`, `documentVersion`, `verificationStatus` |
-| `topics.json` | `externalId`, `name`, `slug` | `parentTopicId`, `description`, `active` |
-| `sources.json` | `externalId`, `nature`, `title` | `documentType`, `issuer`, `publishedAt`, `consultedAt`, `url`, `documentPath`, `fileName`, `mimeType`, `pageCount`, `sha256`, `verificationStatus`, `notes` |
-| `proposals.json` | `externalId`, `planId`, `code`, `title`, `summary` | `objective`, `targetPopulation`, `territorialScope`, `generalTimeline`, `documentOrder`, `verificationStatus` |
-| `proposal_actions.json` | `externalId`, `proposalId`, `description` | `order` |
-| `proposal_indicators.json` | `externalId`, `proposalId`, `name` | `description`, `baselineValue`, `targetValue`, `unit`, `baselineYear`, `targetYear`, `textualGoal` |
-| `proposal_topics.json` | `externalId`, `proposalId`, `topicId` | `isPrimary` |
-| `plan_sources.json` | `externalId`, `planId`, `sourceId` | `documentRole`, `isPrimary`, `notes` |
-| `proposal_evidence.json` | `externalId`, `proposalId`, `sourceId`, `literalExcerpt` | `pdfPageStart`, `pdfPageEnd`, `printedPageStart`, `printedPageEnd`, `evidenceRole`, `verificationStatus`, `notes` |
-| `candidate_evidence.json` | `externalId`, `candidateId`, `sourceId`, `supportedData`, `literalExcerpt` | páginas PDF/impresas, `verificationStatus`, `isPrimary`, `notes` |
-| `party_evidence.json` | `externalId`, `partyId`, `sourceId`, `supportedData`, `literalExcerpt` | páginas PDF/impresas, `verificationStatus`, `isPrimary`, `notes` |
-| `antecedents.json` | `externalId`, `candidateId`, `title`, `description` | `type`, `legalStatus`, `caseIdentifier`, `eventDate`, `registeredDate`, `statusAsOfDate`, `verificationStatus` |
-| `antecedent_evidence.json` | `externalId`, `antecedentId`, `sourceId`, `literalExcerpt` | páginas PDF/impresas, `evidenceRole`, `verificationStatus`, `notes` |
-| `documentary_conflicts.json` | `externalId`, `description` y exactamente uno de `proposalId`, `antecedentId`, `candidateId`, `partyId`, `planId` | `type`, `status`, `resolutionCriteria`, `resolvedAt` |
-| `conflict_sources.json` | `externalId`, `conflictId`, `sourceId` | `pdfPage`, `literalExcerpt`, `role`, `notes` |
+## Extracción documental
 
-## Enumeraciones SQL
+Los PDF proporcionados por el dueño van en:
 
-Usa exactamente los valores siguientes, respetando mayúsculas:
+- `documents/planes/`
+- `documents/partidos/`
+- `documents/hojas-de-vida/`
 
-- Elecciones: `GENERAL`, `REGIONAL`, `MUNICIPAL`, `CONGRESAL`, `PARLAMENTO_ANDINO`, `OTRA`; estados `PLANIFICADA`, `EN_CURSO`, `FINALIZADA`, `CANCELADA`.
-- Partidos: `INSCRITO`, `EN_PROCESO`, `CANCELADO`, `NO_VERIFICADO`, `OTRO`.
-- Candidaturas: `INSCRITA`, `EN_TRAMITE`, `EXCLUIDA`, `RETIRADA`, `NO_VERIFICADA`, `OTRO`.
-- Planes: `PENDIENTE`, `EN_REVISION`, `VERIFICADO`, `OBSERVADO`.
-- Fuentes: naturaleza `OFICIAL`, `TERCERO`; tipo `PLAN_GOBIERNO`, `HOJA_VIDA`, `RESOLUCION`, `DISPOSICION_FISCAL`, `SENTENCIA`, `NORMA`, `NOTICIA`, `INFORME`, `DECLARACION`, `OTRO`.
-- Propuestas y evidencias: verificación `PENDIENTE`, `EN_REVISION`, `VERIFICADA`, `OBSERVADA`; evidencias `PRINCIPAL`, `COMPLEMENTARIA`, `CONTRADICTORIA`.
-- Antecedentes: verificación `PENDIENTE`, `EN_REVISION`, `VERIFICADO`, `OBSERVADO`.
-- Acciones, indicadores y temas: sin ENUM en sus columnas de contenido.
-- Relación plan-fuente: `DOCUMENTO_ORIGINAL`, `COPIA`, `REFERENCIA_COMPLEMENTARIA`, `OTRO`.
-- Antecedentes: `DENUNCIA`, `INVESTIGACION`, `PROCESO_FISCAL`, `PROCESO_JUDICIAL`, `SENTENCIA`, `SANCION_ADMINISTRATIVA`, `OTRO`.
-- Conflictos: tipo `CONTENIDO`, `FECHA`, `ESTADO_JURIDICO`, `IDENTIDAD`, `CIFRA`, `OTRO`; estado `PENDIENTE`, `EN_REVISION`, `RESUELTO`, `NO_RESOLUBLE`.
-- Fuentes de conflicto: `RESPALDA_VERSION_A`, `RESPALDA_VERSION_B`, `CONTEXTUAL`, `OTRO`.
+Los extractores guardan texto por página, respuestas crudas de IA, borradores e informes bajo `backend/.work/pdf-extraction/` (ignorado por Git). La API key de IA no se guarda allí ni se imprime. Se envían bloques de cinco páginas, con temperatura 0, timeout por llamada y hasta tres intentos con espera creciente. Gemini recibe `response_format: { "type": "json_object" }`; Zod valida la forma y el código comprueba cada cita contra la página.
 
-Los valores opcionales con DEFAULT SQL pueden omitirse; no se deben inventar. Las columnas generadas `unicidad_principal` no se incluyen en el corpus.
+Una página con menos de 100 caracteres extraídos se marca `POSIBLE ESCANEO` y se informa como “sin texto extraíble”; nunca genera datos. Si las páginas marcadas superan el 20 % del PDF, ese archivo se detiene sin producir JSON. OCR no está implementado.
 
-## Integridad y documentos
+Las citas se comparan uniendo palabras cortadas por guion al final de línea, colapsando espacios, quitando tildes y pasando a minúsculas. Los borradores conservan el texto original de las citas. Si una propuesta no contiene una cita coincidente, se rechaza y aparece en el informe de rechazos.
 
-- Todas las referencias deben resolver por `externalId` dentro de la colección indicada.
-- Una propuesta referencia un plan; un plan referencia elección y partido; una candidatura relaciona elección, candidato, partido y cargo.
-- `proposal_topics.json` es la única fuente de asociaciones propuesta-tema. El tema principal es único por propuesta.
-- Puede existir como máximo una evidencia principal por propuesta, antecedente, candidato+dato respaldado o partido+dato respaldado, conforme a los índices SQL.
-- Se respetan las claves únicas de elecciones, candidaturas, planes por elección/partido/versión, propuestas por plan/código, acciones por propuesta/orden, temas, partidos y relaciones asociativas.
-- Un conflicto debe apuntar exactamente a una entidad afectada.
-- Fechas usan `YYYY-MM-DD`; valores numéricos deben respetar los rangos SQL. Las páginas PDF son posiciones desde 1 del visor; no las confundas con numeración impresa.
-- `literalExcerpt` debe transcribirse de la fuente. No se generan citas ni páginas automáticamente.
-- Los documentos originales se guardan bajo `documents/`; `documentPath` usa una ruta relativa que comienza por `documents/`, sin segmentos `..` ni rutas absolutas. No se guardan credenciales ni datos de conexión aquí.
+Los extractores de partidos y hojas de vida producen informes con dato y página. El DNI puede existir solo en el JSON privado de importación; los informes de revisión lo ocultan. No se extraen direcciones ni placas. Los datos no encontrados permanecen en `null`.
 
 ## Importación
 
-La validación y el dry-run disponibles verifican este contrato sin escribir en MariaDB. El modo `APPLY` permanece bloqueado; ninguna importación persistente debe ejecutarse sin autorización expresa. Ningún importador debe usar relaciones del modelo anterior ni escribir desde React.
-
-## Comprobación Fase 9.1
-
-Los archivos del corpus se validan sin abrir MariaDB:
+Instala dependencias del backend y ejecuta:
 
 ```powershell
 cd backend
 npm run import:corpus -- --mode validate
 npm run import:corpus -- --mode dry-run
+npm run import:corpus -- --mode apply
 ```
 
-Los resultados separan registros válidos e inválidos, referencias resueltas e incorrectas, duplicados, operaciones previstas y ciclos. Los archivos reales deben permanecer con arreglos vacíos hasta una revisión humana y una autorización posterior.
+- `validate` valida estructura, valores, referencias e IDs externos sin conectarse a MariaDB.
+- `dry-run` simula el plan y muestra conteos; no escribe en la base.
+- `apply` verifica candidatos antes de obtener conexión y luego inserta/actualiza todas las tablas en una transacción. Un error revierte el lote. `corpus_import_map` conserva la relación de IDs externos a internos y hace repetibles las ejecuciones.
 
-Flujo recomendado para la carga manual:
+Ejecuta una vez `database/corpus_import_map.sql` después de crear el esquema. `planes_gobierno.periodo`, `postulaciones.distrito_id` y `postulaciones.numero_lista` son obligatorios en el JSON; no se infieren desde defaults.
 
-1. Añadir registros relacionados en sus colecciones.
-2. Ejecutar VALIDATE y resolver errores.
-3. Ejecutar DRY-RUN y revisar el resumen.
+## Datos manuales y cobertura
 
-Los comandos paso a paso y el fixture educativo validado están en la [Guía de carga manual](./GUIA-CARGA-MANUAL.md).
+`fuentes.json`, `partidos.json` (logos), `candidatos.json` (fotos), `postulaciones.json` (URL externa de hoja de vida) y `casos_vinculados.json`/`videos_cobertura.json` son también plantillas para los datos que el dueño cargará manualmente. El mismo validador Zod del importador valida esos registros.
 
-El SQL no conserva `externalId` ni contiene una tabla de correspondencia persistente. Por ello, aún no se garantiza idempotencia entre ejecuciones; no se han añadido columnas, tablas ni archivos de estado persistentes.
+Genera el estado de planes por partido con:
 
-## Fase 9.2
+```powershell
+cd backend
+npm run corpus:coverage
+```
 
-Las claves naturales existentes permiten identificar con garantías variables algunas entidades. Candidatos, fuentes, indicadores, evidencias, antecedentes y conflictos no tienen una clave natural completa y no pueden garantizar idempotencia únicamente con el esquema actual.
-
-Se han diseñado interfaces de transacción y repositorio mediante mocks. El motor simulado puede probar commit, rollback y liberación, pero no está conectado a MariaDB ni a `APPLY`.
+El informe `corpus/informe-cobertura.json` enumera partidos con plan y partidos pendientes, sin añadir partidos de ejemplo.

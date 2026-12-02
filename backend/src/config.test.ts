@@ -1,16 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
-describe('configuración del token administrativo', () => {
-  afterEach(() => {
-    vi.unstubAllEnvs()
-    vi.resetModules()
-  })
-
-  it('permite dejar ADMIN_API_TOKEN vacío para mantener deshabilitadas las escrituras', async () => {
-    vi.stubEnv('ADMIN_API_TOKEN', '')
-    vi.resetModules()
-
+describe('configuración del backend', () => {
+  it('no expone variables de administración en la configuración', async () => {
     const { config } = await import('./config.js')
-    expect(config.ADMIN_API_TOKEN).toBeUndefined()
+
+    expect(config).not.toHaveProperty('ADMIN_API_TOKEN')
+    expect(config).not.toHaveProperty('ADMIN_SESSION_TTL_SECONDS')
   })
 })

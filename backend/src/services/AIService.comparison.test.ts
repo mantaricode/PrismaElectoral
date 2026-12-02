@@ -37,6 +37,7 @@ describe('comparación por temas seleccionados', () => {
     expect(result.answer).not.toContain('## Transporte')
     expect(result.answer).toContain('**Reforma tributaria**')
     expect(result.answer).toContain('**Inversión educativa**')
+    expect(result.answer).toContain('(p. 12)')
     expect(result.sources.map((source) => source.id)).toEqual([501, 502])
   })
 

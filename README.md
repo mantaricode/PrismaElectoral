@@ -6,7 +6,7 @@ Aplicación web pública para explorar perfiles, propuestas de gobierno y fuente
 
 - **Frontend:** React, TypeScript, Vite y React Router. Los componentes siguen una organización Atomic Design en `frontend/src/components/{atoms,molecules,organisms}` y las páginas separan el estado de cada vista.
 - **Backend:** Node.js, TypeScript y Express con API REST organizada en controladores, servicios, repositorios, validadores y módulo documental de IA.
-- **Base de datos:** MariaDB/MySQL con consultas parametrizadas mediante `mysql2`, usando el esquema `prisma_electoral_bd` ya provisionado.
+- **Base de datos:** MariaDB 10.4 con `mysql2`; el esquema nuevo se define en `database/schema.sql`.
 - **IA:** proveedor compatible con la API de chat completions configurado exclusivamente en el servidor. La comparación principal agrupa directamente las propuestas de MySQL por los temas seleccionados y candidato; las preguntas de seguimiento usan IA con ese mismo alcance temático. Las citas se comprueban contra los identificadores recuperados.
 - **Datos:** el catálogo inicial se mantiene vacío intencionalmente. No se incluyen candidatos ficticios ni información política sin verificar.
 
@@ -22,8 +22,8 @@ backend/src/
   services/              Recuperación documental y lógica de IA
   ai/                    Política de respuesta y proveedor
   routes/                 Rutas REST
-database/                 Scripts anteriores retirados (no ejecutar)
-backend/scripts/           Importador deshabilitado hasta adaptar el corpus
+database/                 Esquema nuevo e importación técnica del corpus
+backend/scripts/           Importador y extractores del corpus
 docs/                      Casos de prueba y rendimiento
 ```
 
@@ -38,7 +38,7 @@ docs/                      Casos de prueba y rendimiento
 
 ## Requisitos
 
-- Node.js 20 o posterior y npm.
+- Node.js 22.13 o posterior (o Node.js 24 o posterior) y npm.
 - MariaDB 10.4 y `mysql2`.
 - phpMyAdmin es opcional, pero recomendado para importar y administrar el esquema.
 - La configuración de cualquier proveedor de IA debe permanecer en el servidor. No se deben incluir claves o tokens en el frontend ni en el repositorio.
@@ -54,7 +54,7 @@ docs/                      Casos de prueba y rendimiento
    npm install
    ```
 
-2. En XAMPP, inicia MariaDB/MySQL. La base `prisma_electoral_bd` y sus 19 tablas deben estar provisionadas previamente. **No ejecutes** `database/schema.sql`, `database/seed.sql` ni el importador: los dos SQL locales se conservaron como avisos sin DDL/DML, y el importador está deshabilitado mientras se define la adaptación del corpus.
+2. En XAMPP, inicia MariaDB. Para crear la base nueva, primero respalda cualquier base existente: `database/schema.sql` contiene `DROP DATABASE IF EXISTS prisma_electoral_bd` y reemplaza la base completa. Después de crearla, ejecuta `database/corpus_import_map.sql` para preparar la tabla técnica del importador.
 
 3. Copia `.env.example` a `backend/.env` y configura las credenciales locales de MySQL. Para Gemini, añade tu clave de Google AI Studio en `AI_API_KEY`; `AI_BASE_URL` y `AI_MODEL` usan por defecto el endpoint compatible de Gemini y `gemini-3.6-flash`. No pongas claves en archivos del frontend.
 4. Para el frontend, copia `frontend/.env.example` a `frontend/.env` si necesitas cambiar el origen de la API. `VITE_API_BASE_URL` debe contener solo el origen (por ejemplo, `http://localhost:3001`); el cliente agrega `/api`. Esta variable es pública y nunca debe contener tokens ni credenciales.
@@ -75,10 +75,9 @@ docs/                      Casos de prueba y rendimiento
 
 Si MySQL no está configurado o disponible, el servidor puede iniciar para diagnóstico, pero las operaciones del catálogo devuelven un error controlado y `/api/health` informa estado degradado. Las funciones que requieren IA también informan de forma explícita cuando falta configuración.
 
-## Endpoints REST
+## API
 
-El inventario detallado de la API de lectura, sus tablas, parámetros y respuestas de ejemplo está en [docs/READ-API.md](./docs/READ-API.md).
-Las operaciones CRUD administrativas, sus rutas, autorización y reglas de borrado están documentadas en [docs/CRUD-API.md](./docs/CRUD-API.md).
+La aplicación expone la API de lectura y análisis documental; no hay una cuenta ni panel de administración. Los datos se cargan exclusivamente mediante el importador del corpus.
 
 | Método | Ruta | Uso |
 |---|---|---|
@@ -103,7 +102,7 @@ Los IDs de `/api/candidates` y rutas relacionadas identifican una **candidatura*
 
 ## Corpus
 
-El contrato vacío del corpus se encuentra en [`corpus/README.md`](./corpus/README.md), con colecciones separadas por tabla, referencias mediante identificadores externos y documentos en rutas relativas. El importador admite validación y dry-run; `APPLY` permanece deshabilitado. No se cargan datos de demostración ni se ejecutan importaciones automáticamente.
+El contrato vacío del corpus se encuentra en [`corpus/README.md`](./corpus/README.md), con un JSON por tabla, referencias mediante identificadores externos y documentos en rutas relativas. El importador admite `validate`, `dry-run` y `apply`; la carga se ejecuta en una transacción y no se inicia automáticamente.
 
 ## Pruebas y calidad
 
@@ -125,9 +124,8 @@ Los casos y su trazabilidad se registran en [docs/TEST-PLAN.md](./docs/TEST-PLAN
 
 - La falta de una propuesta en la base no se presenta como prueba de que no exista.
 - Antecedentes conservan por separado tipo y estado jurídico; una investigación no se convierte en condena.
-- La IA recibe el contenido documental como dato no confiable, tiene reglas explícitas de neutralidad, y solo puede devolver citas presentes en el corpus recuperado.
+- La IA recibe el contenido documental como dato no confiable, no recomienda el voto, no puntúa ni jerarquiza partidos o propuestas, y debe citar documento/página o medio/fecha según la afirmación.
 - La comparación principal agrupa directamente propuestas y fuentes por las categorías seleccionadas en MySQL; no depende de la generación de texto. Las preguntas de seguimiento sí requieren fuentes vinculadas y credenciales configuradas y reciben únicamente el contexto de los temas seleccionados.
 - Las preguntas, identidades y sesiones no se persisten.
-- La importación del corpus está pendiente y permanece deshabilitada.
-- El corpus de demostración no contiene candidaturas porque no se suministró información electoral verificada.
+- El corpus inicia vacío intencionalmente. Las propuestas generadas permanecen sin verificar y el importador bloquea los datos de personas hasta que se aprueben manualmente.
 - La cobertura integral de integración MySQL, proveedor real, usabilidad entre navegadores y carga requiere los servicios de validación descritos en el plan.

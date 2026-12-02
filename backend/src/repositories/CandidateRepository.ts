@@ -278,6 +278,7 @@ export class CandidateRepository {
        LEFT JOIN propuesta_evidencia pe ON pe.propuesta_id = pr.id
        LEFT JOIN fuentes f ON f.id = pe.fuente_id
        WHERE ca.id IN (${candidacyPlaceholders})
+         AND pr.verificada = TRUE
        ORDER BY ca.id, pr.id`,
       topicIds?.length ? [...topicIds, ...candidacyIds] : candidacyIds,
     )

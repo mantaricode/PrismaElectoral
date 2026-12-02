@@ -75,7 +75,7 @@ CREATE TABLE temas (
 CREATE TABLE planes_gobierno (
   plan_id        INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   partido_id     INT UNSIGNED NOT NULL,
-  periodo        VARCHAR(20) NOT NULL DEFAULT '2026-2031',
+  periodo        VARCHAR(20) NOT NULL,
   url_pdf        VARCHAR(500) NOT NULL,
   total_paginas  INT UNSIGNED NULL,
   fuente_id      INT UNSIGNED NULL,
@@ -137,7 +137,7 @@ CREATE TABLE distritos_electorales (
   UNIQUE KEY uq_distrito (nombre)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Fila obligatoria: postulaciones.distrito_id apunta a ella por defecto
+-- Fila obligatoria; el importador asigna este distrito explicitamente.
 INSERT INTO distritos_electorales (distrito_id, nombre) VALUES (1, 'Nivel Nacional');
 
 CREATE TABLE candidatos (
@@ -156,8 +156,8 @@ CREATE TABLE postulaciones (
   partido_id         INT UNSIGNED NOT NULL,
   cargo ENUM('PRESIDENTE','VICEPRESIDENTE_1','VICEPRESIDENTE_2',
              'SENADOR','DIPUTADO','PARLAMENTARIO_ANDINO') NOT NULL,
-  distrito_id        INT UNSIGNED NOT NULL DEFAULT 1,  -- 1 = Nivel Nacional (NOT NULL: un UNIQUE no detecta duplicados con NULL)
-  numero_lista       SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  distrito_id        INT UNSIGNED NOT NULL,  -- 1 = Nivel Nacional (NOT NULL: un UNIQUE no detecta duplicados con NULL)
+  numero_lista       SMALLINT UNSIGNED NOT NULL,
   estado_inscripcion ENUM('INSCRITA','EN_TRAMITE','EXCLUIDA','RETIRADA','NO_VERIFICADA')
                      NOT NULL DEFAULT 'NO_VERIFICADA',
   url_hoja_vida      VARCHAR(500) NULL,

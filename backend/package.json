@@ -8,8 +8,11 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "test": "vitest run",
-    "test:integration": "node scripts/run-crud-integration.mjs",
-    "import:corpus": "tsx scripts/import-corpus.ts"
+    "import:corpus": "tsx scripts/import-corpus.ts",
+    "extract:plan": "tsx scripts/extraer-plan.ts",
+    "extract:party": "tsx scripts/extraer-partido.ts",
+    "extract:cv": "tsx scripts/extraer-hoja-vida.ts",
+    "corpus:coverage": "tsx scripts/informe-cobertura.ts"
   },
   "dependencies": {
     "cors": "^2.8.5",

@@ -29,6 +29,7 @@ coverage/
 **/coverage/
 .vite/
 .cache/
+.work/
 .turbo/
 
 # Logs and temporary files
@@ -66,6 +67,26 @@ corpus/*
 !corpus/antecedent_evidence.json
 !corpus/documentary_conflicts.json
 !corpus/conflict_sources.json
+!corpus/fuentes.json
+!corpus/partidos.json
+!corpus/partido_ideologia.json
+!corpus/partido_directivos.json
+!corpus/partido_fuente.json
+!corpus/temas.json
+!corpus/planes_gobierno.json
+!corpus/propuestas.json
+!corpus/propuesta_tema.json
+!corpus/propuesta_acciones.json
+!corpus/propuesta_indicadores.json
+!corpus/distritos_electorales.json
+!corpus/candidatos.json
+!corpus/postulaciones.json
+!corpus/candidato_hoja_vida.json
+!corpus/candidato_trayectoria.json
+!corpus/candidato_declaraciones.json
+!corpus/casos_vinculados.json
+!corpus/videos_cobertura.json
+!corpus/informe-cobertura.json
 !corpus/documents/
 
 # Backups, local databases, and database dumps
