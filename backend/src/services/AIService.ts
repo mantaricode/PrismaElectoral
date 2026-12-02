@@ -19,14 +19,19 @@ function documentContext(
     const candidateName = candidateNames.get(proposal.candidacyId) ?? `candidatura ${proposal.candidacyId}`
     const excerpts = proposal.evidence.map((evidence) => {
       sourceMap.set(evidence.source.id, evidence.source as Source)
-      return `"${evidence.excerpt}" [F${evidence.source.id}]`
+      const pages = evidence.pdfStartPage === null ? '' : ` (p. ${evidence.pdfStartPage})`
+      return `"${evidence.excerpt}"${pages} [F${evidence.source.id}]`
     }).join('; ')
     const actions = proposal.actions.map((action) => action.description).join('; ')
     const indicators = proposal.indicators.map((indicator) => {
       const target = indicator.textualTarget ?? indicator.targetValue
-      return `${indicator.name}${target === null || target === undefined ? '' : `: ${target}`}`
+      const baseline = indicator.baselineValue === null || indicator.baselineValue === undefined
+        ? ''
+        : ` (línea base: ${indicator.baselineValue}${indicator.baselineYear ? `, ${indicator.baselineYear}` : ''})`
+      const targetYear = indicator.targetYear ? `, año objetivo ${indicator.targetYear}` : ''
+      return `${indicator.name}${baseline}${target === null || target === undefined ? '' : `; meta: ${target}${indicator.unit ? ` ${indicator.unit}` : ''}${targetYear}`}`
     }).join('; ')
-    return `Plan de gobierno de ${proposal.partyName} para ${proposal.electionName} | Candidatura relacionada: ${candidateName} (${proposal.cargoPostulado}) | ${proposal.title} | Temas: ${topics}\n${proposal.description}\nAcciones registradas: ${actions || 'No especificadas'}\nIndicadores registrados: ${indicators || 'No especificados'}\nExtractos documentales: ${excerpts || 'No hay extractos vinculados'}\nFuentes: ${sourceRefs}`
+    return `Plan de gobierno de ${proposal.partyName} para ${proposal.electionName} | Candidatura relacionada: ${candidateName} (${proposal.cargoPostulado}) | Temas: ${topics}\nPropuesta: ${proposal.title}\nResumen: ${proposal.description}\nObjetivo: ${proposal.objective ?? 'No especificado'}\nPoblación objetivo: ${proposal.targetPopulation ?? 'No especificada'}\nAlcance territorial: ${proposal.territorialScope ?? 'No especificado'}\nPlazo: ${proposal.generalTimeline ?? 'No especificado'}\nAcciones registradas: ${actions || 'No especificadas'}\nIndicadores registrados: ${indicators || 'No especificados'}\nExtractos documentales: ${excerpts || 'No hay extractos vinculados'}\nFuentes: ${sourceRefs}`
   })
   return { context: blocks.join('\n\n'), sources: Array.from(sourceMap.values()), sourceMap }
 }
@@ -40,11 +45,9 @@ export function replaceCandidateLabels(answer: string, candidateIds: number[], c
 
 export function citedSources(answer: string, sources: Source[]) {
   const policyViolations = [
-    /\b(mejor candidato|(?:te )?recomiendo (?:votar|elegir)|deber[ií]as? (?:votar|elegir)|vota por|elige a)\b/i,
+    /\b(?:te )?recomiendo (?:votar|elegir)|deber[ií]as? (?:votar|elegir)|vota por|elige a\b/i,
     /\b(?:el|la)\s+(?:ganador|ganadora)(?:\s+de[^.!?]{0,40})?\s+(?:es|será|sera)\b|\b(?:es|será|sera)\s+(?:el|la)\s+(?:ganador|ganadora)\b|\b(?:ganó|gano|ganará|ganara)\s+(?:las|la)\s+(?:elecciones|presidencia)\b/i,
-    /\b(?:compatibilidad|afinidad)\b.{0,35}(?:\b\d+(?:[.,]\d+)?\s*%|alta|media|baja|puntaje|puntuación|score)/i,
-    /\b(?:ranking|puntuación|puntaje|score)\s+(?:de|para)\s+(?:los?\s+)?candidatos?\b/i,
-    /\b(?:puntuaci[oó]n|puntaje|score)\b.{0,24}\b\d+/i,
+    /\b(?:compatibilidad|afinidad)\b.{0,35}(?:\b\d+(?:[.,]\d+)?\s*%|alta|media|baja)/i,
   ]
   if (policyViolations.some((pattern) => pattern.test(answer))) {
     throw new AppError(502, 'AI_POLICY_VIOLATION', 'La respuesta generada no cumplió las reglas de neutralidad. Inténtalo nuevamente o consulta las fuentes directamente.')
@@ -85,9 +88,53 @@ export function buildComparisonAnswer(
 ) {
   const sourceMap = new Map<number, Source>()
   const sections: string[] = []
+  const structuredTopics: Array<{
+    id: number
+    name: string
+    candidates: Array<{
+      candidacyId: number
+      name: string
+      partyName: string
+      proposals: Array<{
+        title: string
+        summary: string
+        objective: string | null
+        actions: string[]
+        indicators: string[]
+        sourceIds: number[]
+        evidence: ComparisonProposal['evidence']
+      }>
+    }>
+  }> = []
 
   for (const topic of selectedTopics) {
     const topicProposals = proposals.filter((proposal) => proposal.topics.some((proposalTopic) => proposalTopic.id === topic.id))
+    const structuredCandidates = candidateIds.map((candidateId) => {
+      const candidateName = candidateNames.get(candidateId) ?? 'Candidatura no disponible'
+      const candidateProposals = topicProposals.filter((proposal) => proposal.candidacyId === candidateId)
+      const firstCandidate = candidateProposals[0]
+      return {
+        candidacyId: candidateId,
+        name: candidateName,
+        partyName: firstCandidate?.partyName ?? '',
+        proposals: candidateProposals.slice(0, 4).map((proposal) => ({
+          title: proposal.title.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim(),
+          summary: proposal.description.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim(),
+          objective: proposal.objective,
+          targetPopulation: proposal.targetPopulation,
+          territorialScope: proposal.territorialScope,
+          generalTimeline: proposal.generalTimeline,
+          actions: proposal.actions.slice(0, 3).map((action) => action.description),
+          indicators: proposal.indicators.slice(0, 3).map((indicator) => {
+            const target = indicator.textualTarget ?? indicator.targetValue
+            return `${indicator.name}${target === null || target === undefined ? '' : `: ${target}`}`
+          }),
+          sourceIds: proposal.sources.map((source) => source.id),
+          evidence: proposal.evidence,
+        })),
+      }
+    })
+    structuredTopics.push({ id: topic.id, name: topic.name, candidates: structuredCandidates })
     const candidateBlocks = candidateIds.map((candidateId, index) => {
       const candidateName = candidateNames.get(candidateId) ?? 'Candidatura no disponible'
       const candidateProposals = topicProposals.filter((proposal) => proposal.candidacyId === candidateId)
@@ -120,6 +167,7 @@ export function buildComparisonAnswer(
     evidenceAvailable: proposals.length > 0 && sources.length > 0,
     sources,
     mode: 'documentary' as const,
+    comparison: { topics: structuredTopics },
   }
 }
 
@@ -127,12 +175,12 @@ export class AIService {
   constructor(private readonly repository = new CandidateRepository()) {}
 
   async answerAcrossCandidates(question: string) {
-    const candidates = await this.repository.list()
+    const candidates = await this.repository.listPresidential()
     return this.answer(question, candidates.map((candidate) => candidate.id), undefined, true)
   }
 
   async compare(candidateIds: number[], topicIds: number[]) {
-    const candidates = await Promise.all(candidateIds.map((candidateId) => this.repository.findById(candidateId)))
+    const candidates = await Promise.all(candidateIds.map((candidateId) => this.repository.findPresidentialById(candidateId)))
     const candidateNames = new Map(candidateIds.map((candidateId, index) => [
       candidateId,
       candidates[index]?.fullName ?? `candidatura ${index + 1}`,
@@ -144,16 +192,86 @@ export class AIService {
     const selectedTopics = topicIds
       .map((topicId) => availableTopics.find((topic) => topic.id === topicId))
       .filter((topic): topic is ComparisonTopic => Boolean(topic))
-    return {
-      ...buildComparisonAnswer(candidateIds, candidateNames, selectedTopics, proposals),
-      timing: { systemMs: 0, providerMs: 0 },
+    const documentary = buildComparisonAnswer(candidateIds, candidateNames, selectedTopics, proposals)
+
+    if (!proposals.length) {
+      return {
+        ...documentary,
+        comparison: { ...documentary.comparison, analysis: null, analysisError: 'No hay propuestas registradas en los temas seleccionados para comparar.' },
+        timing: { systemMs: 0, providerMs: 0 },
+      }
+    }
+
+    const { context, sources } = documentContext(proposals, candidateNames)
+    if (sources.length === 0) {
+      return {
+        ...documentary,
+        comparison: { ...documentary.comparison, analysis: null, analysisError: 'Las propuestas recuperadas no tienen fuentes vinculadas; no se puede generar una evaluación verificable.' },
+        timing: { systemMs: 0, providerMs: 0 },
+      }
+    }
+
+    const names = candidateIds.map((id) => candidateNames.get(id)).filter((name): name is string => Boolean(name)).join(' y ')
+    const topics = selectedTopics.map((topic) => topic.name).join(', ')
+    const question = `Compara sustantivamente las propuestas de ${names} en los temas ${topics}. Explica las diferencias principales entre sus objetivos, población destinataria, acciones, indicadores/metas, plazos y alcance. Después valora, por cada tema, qué planteamiento resulta más sólido y por qué, usando criterios cualitativos de claridad del problema, coherencia entre objetivo y acciones, especificidad de implementación, metas medibles y pertinencia para la población descrita. No elijas una propuesta por tener más registros, acciones o documentos: evalúa la calidad y contenido de lo que cada una plantea. No afirmes viabilidad, impacto o costo-efectividad si el corpus no aporta datos para evaluarlos. Da una conclusión clara cuando haya elementos suficientes; si no, explica qué falta.`
+
+    const providerStartedAt = Date.now()
+    try {
+      let totalProviderMs = 0
+      let lastVerificationError = 'La respuesta de IA no incluyó citas verificables.'
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const prompt = attempt === 0
+          ? question
+          : `${question}\n\nREINTENTO: la respuesta anterior no fue verificable. Incluye citas [F{id}] reales del contexto en cada diferencia y en la conclusión. No inventes códigos de fuente.`
+        const generated = await generateAnswer(prompt, context, true, selectedTopics.map((topic) => topic.name), false)
+        totalProviderMs += generated.providerMs
+        const answer = replaceCandidateLabels(generated.answer, candidateIds, candidateNames)
+        try {
+          const verified = buildVerifiedAnswer(answer, sources)
+          if (verified.mode === 'ai') {
+            return {
+              ...documentary,
+              ...verified,
+              comparison: { ...documentary.comparison, analysis: verified.answer, analysisError: null },
+              timing: { systemMs: Math.max(0, Date.now() - providerStartedAt - totalProviderMs), providerMs: totalProviderMs },
+            }
+          }
+        } catch (error) {
+          if (!(error instanceof AppError) || error.code !== 'AI_INVALID_CITATION') throw error
+          lastVerificationError = 'La respuesta incluyó referencias que no corresponden a las fuentes consultadas.'
+          continue
+        }
+      }
+      return {
+        ...documentary,
+        comparison: { ...documentary.comparison, analysis: null, analysisError: `${lastVerificationError} Se intentó regenerar el análisis; revisa las propuestas y fuentes mientras tanto.` },
+        timing: { systemMs: Math.max(0, Date.now() - providerStartedAt - totalProviderMs), providerMs: totalProviderMs },
+      }
+    } catch (error) {
+      if (error instanceof AppError && ['AI_NOT_CONFIGURED', 'AI_PROVIDER_ERROR', 'AI_PROVIDER_RATE_LIMITED', 'AI_TIMEOUT'].includes(error.code)) {
+        const analysisError = error.code === 'AI_NOT_CONFIGURED'
+          ? 'El proveedor de IA no está configurado en el backend.'
+          : error.code === 'AI_PROVIDER_RATE_LIMITED'
+            ? 'El proveedor de IA alcanzó su límite temporal. Intenta de nuevo más tarde.'
+            : error.code === 'AI_TIMEOUT'
+              ? 'La solicitud al proveedor de IA superó el tiempo de espera.'
+              : 'No se pudo contactar al proveedor de IA.'
+        return {
+          ...documentary,
+          comparison: { ...documentary.comparison, analysis: null, analysisError },
+          timing: { systemMs: 0, providerMs: Date.now() - providerStartedAt },
+        }
+      }
+      throw error
     }
   }
 
   async answer(question: string, candidateIds: number[], topicIds?: number[], includeProfile = false, comparisonFollowup = false) {
     const startedAt = Date.now()
     assertInScope(question)
-    const candidates = await Promise.all(candidateIds.map((candidateId) => this.repository.findById(candidateId)))
+    const candidates = await Promise.all(candidateIds.map((candidateId) =>
+      comparisonFollowup ? this.repository.findPresidentialById(candidateId) : this.repository.findById(candidateId),
+    ))
     const candidateNames = new Map(candidateIds.map((candidateId, index) => [
       candidateId,
       candidates[index]?.fullName ?? `candidatura ${index + 1}`,

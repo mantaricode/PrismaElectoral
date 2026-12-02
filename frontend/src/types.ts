@@ -252,4 +252,35 @@ export interface AIAnswer {
   sources: Source[]
   mode: 'ai' | 'evidence-only' | 'documentary'
   timing?: { systemMs: number; providerMs: number }
+  comparison?: {
+    topics: ComparisonTopicResult[]
+    analysis?: string | null
+    analysisError?: string | null
+  }
+}
+
+export interface ComparisonProposalSummary {
+  title: string
+  summary: string
+  objective: string | null
+  targetPopulation: string | null
+  territorialScope: string | null
+  generalTimeline: string | null
+  actions: string[]
+  indicators: string[]
+  sourceIds: number[]
+  evidence: ProposalEvidence[]
+}
+
+export interface ComparisonCandidateResult {
+  candidacyId: number
+  name: string
+  partyName: string
+  proposals: ComparisonProposalSummary[]
+}
+
+export interface ComparisonTopicResult {
+  id: number
+  name: string
+  candidates: ComparisonCandidateResult[]
 }

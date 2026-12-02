@@ -2,33 +2,14 @@ import { access, readFile, realpath } from 'node:fs/promises'
 import { isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { collectionFiles, validateCorpusCollections } from '../src/importer/corpus.js'
+import { CorpusImporter } from '../src/importer/CorpusImporter.js'
+import { closePool, pool } from '../src/db/pool.js'
+import { config } from '../src/config.js'
 
 type Mode = 'validate' | 'dry-run' | 'apply'
 
 const corpusDirectoryUrl = new URL('../../corpus/', import.meta.url)
 const corpusDirectory = fileURLToPath(corpusDirectoryUrl)
-const dependencyOrder = [
-  'elecciones',
-  'partidos_politicos',
-  'candidatos',
-  'temas',
-  'fuentes',
-  'candidaturas',
-  'planes_gobierno',
-  'propuestas',
-  'propuesta_acciones',
-  'propuesta_indicadores',
-  'propuesta_tema',
-  'plan_fuente',
-  'propuesta_evidencia',
-  'candidato_evidencia',
-  'partido_evidencia',
-  'antecedentes',
-  'antecedente_evidencia',
-  'conflictos_documentales',
-  'conflicto_fuente',
-]
-
 function parseMode(args: string[]): Mode {
   if (args.length === 0) return 'validate'
   if (args.length !== 2 || args[0] !== '--mode') {
@@ -95,10 +76,6 @@ async function validateDocumentPaths(collections: Record<string, unknown>, error
 
 async function main() {
   const mode = parseMode(process.argv.slice(2))
-  if (mode === 'apply') {
-    throw new Error('APPLY no está habilitado. No se abrió una conexión ni se realizaron escrituras.')
-  }
-
   const manifestResult = await readJson(resolve(corpusDirectory, 'manifest.json'))
   const collectionEntries = await Promise.all(
     Object.entries(collectionFiles).map(async ([name, file]) => [name, await readJson(resolve(corpusDirectory, file))] as const),
@@ -116,19 +93,80 @@ async function main() {
   errors.push(...validation.errors)
   if (errors.length === 0) await validateDocumentPaths(collections, errors)
 
+  const readyForApply = errors.length === 0 &&
+    validation.errors.length === 0 &&
+    validation.invalidRecords === 0 &&
+    validation.incorrectReferences.length === 0 &&
+    validation.dependencyCycles.length === 0
+
   const report: Record<string, unknown> = {
     mode: mode.toUpperCase(),
     databaseConnection: false,
     writesPerformed: false,
-    applyEnabled: false,
-    readyForApply: false,
+    applyEnabled: mode === 'apply',
+    readyForApply,
     counts: validation.counts,
     tableCounts: validation.tableCounts,
-    dependencyOrder: mode === 'dry-run' ? dependencyOrder : undefined,
+    validRecords: validation.validRecords,
+    invalidRecords: validation.invalidRecords,
+    resolvedReferences: validation.resolvedReferences,
+    incorrectReferences: validation.incorrectReferences,
+    duplicates: validation.duplicates,
+    operations: mode === 'dry-run' ? validation.operations : [],
+    processingOrder: mode === 'dry-run' ? validation.processingOrder : undefined,
+    tableProcessingOrder: mode === 'dry-run' ? validation.tableProcessingOrder : undefined,
+    dependencyCycles: validation.dependencyCycles,
+    warnings: validation.warnings,
+    diagnostics: validation.diagnostics,
     errors,
   }
+
+  if (mode === 'apply') {
+    if (!readyForApply) {
+      report.status = 'FAILED'
+      report.transaction = 'NOT_STARTED'
+      console.log(JSON.stringify(report, null, 2))
+      process.exitCode = 1
+      return
+    }
+    if (!pool) {
+      report.status = 'FAILED'
+      report.databaseConnection = false
+      report.transaction = 'NOT_STARTED'
+      report.errors = [...errors, 'DATABASE_NOT_CONFIGURED: el pool de MariaDB no está disponible.']
+      console.log(JSON.stringify(report, null, 2))
+      process.exitCode = 1
+      return
+    }
+    if (config.DB_NAME !== 'prisma_electoral_bd') {
+      report.status = 'FAILED'
+      report.databaseConnection = false
+      report.transaction = 'NOT_STARTED'
+      report.errors = [...errors, `DB_NAME inválido: se esperaba prisma_electoral_bd y se obtuvo ${config.DB_NAME}.`]
+      console.log(JSON.stringify(report, null, 2))
+      process.exitCode = 1
+      return
+    }
+
+    try {
+      await pool.query('SELECT 1')
+      const validCollections = Object.fromEntries(
+        Object.entries(collections).map(([name, value]) => [name, value]),
+      ) as Record<import('../src/validation/corpusSchemas.js').CorpusCollectionName, Array<Record<string, unknown> & { externalId: string }>>
+      const importReport = await new CorpusImporter(config.DB_NAME).apply(validCollections)
+      Object.assign(report, importReport)
+      if (importReport.status !== 'COMPLETED') process.exitCode = 1
+    } catch (error) {
+      report.status = 'FAILED'
+      report.transaction = 'ROLLED_BACK'
+      report.errors = [...errors, error instanceof Error ? error.message : 'Error desconocido durante apply.']
+      process.exitCode = 1
+    }
+  }
+
   console.log(JSON.stringify(report, null, 2))
   if (errors.length > 0) process.exitCode = 1
+  await closePool()
 }
 
 main().catch((error: unknown) => {

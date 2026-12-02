@@ -1,1 +1,29 @@
-[]
+[
+    {
+        "externalId":  "PLAN-PERU-LIBRE-EG-2026-2031",
+        "electionId":  "ELECCION-GENERAL-2026",
+        "partyId":  "PARTIDO-PERU-LIBRE",
+        "title":  "Plan de Gobierno por la Revancha del Pueblo",
+        "description":  "Plan de Gobierno por la Revancha del Pueblo 2026-2031 del Partido Político Nacional Perú Libre. El paquete integral estructura los objetivos estratégicos de las dimensiones social, institucional, económica y territorial-ambiental, e incluye el apartado de rendición de cuentas. La extracción se organiza por objetivos de las matrices del documento; las citas nuevas se mantienen EN_REVISION hasta su cotejo visual definitivo.",
+        "period":  "2026-2031",
+        "verificationStatus":  "EN_REVISION"
+    },
+    {
+        "externalId":  "PLAN-SICREO-EG-2026-2031",
+        "electionId":  "ELECCION-GENERAL-2026",
+        "partyId":  "PARTIDO-SICREO",
+        "title":  "Plan de Gobierno y Trabajo - SíCreo en un Perú mejor",
+        "description":  "Plan de Gobierno y Trabajo del Partido Político SíCreo para las Elecciones Generales 2026, periodo 2026-2031. La matriz del documento se organiza en dimensiones social, económica, institucional y ambiental e incluye mecanismos de control ciudadano del cumplimiento.",
+        "period":  "2026-2031",
+        "verificationStatus":  "EN_REVISION"
+    },
+    {
+        "externalId":  "PLAN-FUERZA-POPULAR-EG-2026-2031",
+        "electionId":  "ELECCION-GENERAL-2026",
+        "partyId":  "PARTIDO-FUERZA-POPULAR",
+        "title":  "Plan de Gobierno 2026–2031: Perú con Orden",
+        "description":  "Plan de Gobierno 2026–2031 de Fuerza Popular, organizado en tres pilares estratégicos: Orden, Economía y Social. El documento desarrolla 22 temas numerados del 1.1 al 3.9. La extracción se estructura por esos temas; las citas y los datos derivados permanecen EN_REVISION hasta su cotejo documental final.",
+        "period":  "2026-2031",
+        "verificationStatus":  "EN_REVISION"
+    }
+]

@@ -7,6 +7,23 @@ function db() {
   return pool
 }
 
+export function normalizePresidentialOffice(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+export function isPresidentialOffice(value: string): boolean {
+  const normalized = normalizePresidentialOffice(value)
+  return normalized === 'presidente de la republica'
+    || normalized === 'presidencia de la republica'
+    || normalized === 'presidente'
+    || normalized === 'presidencia'
+}
+
 function sourceFrom(row: RowDataPacket, prefix = '') {
   const field = (name: string) => row[`${prefix}${name}`]
   return {
@@ -34,6 +51,60 @@ type ProposalIndicator = {
 }
 
 export class CandidateRepository {
+  private presidentialCandidacyWhere(extra = '') {
+    const where = `
+      c.activo = 1
+      AND ca.estado_inscripcion NOT IN ('EXCLUIDA', 'RETIRADA')
+      AND LOWER(TRIM(ca.cargo_postulado)) = 'presidente de la republica'
+      AND e.tipo_eleccion = 'GENERAL'
+      AND YEAR(e.fecha_votacion) = 2026
+    `
+    return extra ? `${where} AND ${extra}` : where
+  }
+
+  async listPresidential(search?: string) {
+    const values: string[] = []
+    let extra = ''
+    if (search?.trim()) {
+      extra = 'c.nombre_completo LIKE ?'
+      values.push(`%${search.trim()}%`)
+    }
+    const [rows] = await db().execute<RowDataPacket[]>(
+      `SELECT ca.id, c.id AS persona_id, c.nombre_completo, c.biografia, c.fotografia_url,
+        ca.cargo_postulado, ca.estado_inscripcion, e.id AS eleccion_id, e.nombre AS eleccion_nombre,
+        p.id AS partido_id, p.nombre AS partido_nombre, p.descripcion AS partido_descripcion
+       FROM candidaturas ca
+       JOIN candidatos c ON c.id = ca.candidato_id
+       JOIN elecciones e ON e.id = ca.eleccion_id
+       JOIN partidos_politicos p ON p.id = ca.partido_id
+       WHERE ${this.presidentialCandidacyWhere(extra)}
+       ORDER BY c.nombre_completo`,
+      values,
+    )
+    const candidates = new Map<number, ReturnType<CandidateRepository['candidacyFrom']>>()
+    for (const row of rows) {
+      const candidacy = this.candidacyFrom(row)
+      if (!candidates.has(candidacy.personId)) candidates.set(candidacy.personId, candidacy)
+    }
+    return Array.from(candidates.values())
+  }
+
+  async findPresidentialById(id: number) {
+    const [rows] = await db().execute<RowDataPacket[]>(
+      `SELECT ca.id, c.id AS persona_id, c.nombre_completo, c.biografia, c.fotografia_url,
+        ca.cargo_postulado, ca.estado_inscripcion, e.id AS eleccion_id, e.nombre AS eleccion_nombre,
+        p.id AS partido_id, p.nombre AS partido_nombre, p.descripcion AS partido_descripcion
+       FROM candidaturas ca
+       JOIN candidatos c ON c.id = ca.candidato_id
+       JOIN elecciones e ON e.id = ca.eleccion_id
+       JOIN partidos_politicos p ON p.id = ca.partido_id
+       WHERE ${this.presidentialCandidacyWhere('ca.id = ?')}
+       LIMIT 1`,
+      [id],
+    )
+    return rows[0] ? this.candidacyFrom(rows[0]) : null
+  }
+
   async list(search?: string) {
     const values: string[] = []
     let where = "c.activo = 1 AND ca.estado_inscripcion NOT IN ('EXCLUIDA', 'RETIRADA')"
@@ -191,7 +262,8 @@ export class CandidateRepository {
     const [rows] = await db().execute<RowDataPacket[]>(
       `SELECT DISTINCT ca.id AS candidatura_id, c.nombre_completo, ca.cargo_postulado,
         e.nombre AS eleccion_nombre, p.nombre AS partido_nombre, pr.id, pr.codigo, pr.titulo,
-        pr.resumen, pr.objetivo, t.id AS tema_id, t.nombre AS tema_nombre,
+        pr.resumen, pr.objetivo, pr.poblacion_objetivo, pr.alcance_territorial,
+        pr.plazo_general, t.id AS tema_id, t.nombre AS tema_nombre,
         pt.es_principal AS tema_es_principal,
         pe.id AS evidencia_id, pe.extracto_literal AS evidencia_extracto, pe.rol_evidencia,
         pe.pagina_pdf_inicio, pe.pagina_pdf_fin, pe.pagina_impresa_inicio, pe.pagina_impresa_fin,
@@ -212,7 +284,8 @@ export class CandidateRepository {
     const proposals = new Map<string, {
       id: number; candidacyId: number; candidateName: string; partyName: string
       electionName: string; cargoPostulado: string; code: string; title: string; description: string
-      objective: string | null; topics: Map<number, { id: number; name: string; isPrimary: boolean }>
+      objective: string | null; targetPopulation: string | null; territorialScope: string | null
+      generalTimeline: string | null; topics: Map<number, { id: number; name: string; isPrimary: boolean }>
       sources: Map<number, ReturnType<typeof sourceFrom>>
       evidence: Map<number, {
         id: number; excerpt: string; role: string; pdfStartPage: number | null; pdfEndPage: number | null
@@ -229,6 +302,8 @@ export class CandidateRepository {
           id, candidacyId, candidateName: row.nombre_completo, partyName: row.partido_nombre,
           electionName: row.eleccion_nombre, cargoPostulado: row.cargo_postulado,
           code: row.codigo, title: row.titulo, description: row.resumen, objective: row.objetivo,
+          targetPopulation: row.poblacion_objetivo, territorialScope: row.alcance_territorial,
+          generalTimeline: row.plazo_general,
           topics: new Map(), sources: new Map(), evidence: new Map(),
         }
         proposals.set(key, proposal)

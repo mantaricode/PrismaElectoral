@@ -1,1 +1,213 @@
-[]
+[
+  {
+    "externalId": "EVIDENCIA-PARTIDO-AHORA-NACION-ROP",
+    "partyId": "PARTIDO-AHORA-NACION",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "24/07/2024",
+    "printedPageStart": "02",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-FUERZA-POPULAR-ROP",
+    "partyId": "PARTIDO-FUERZA-POPULAR",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "09/03/2010",
+    "printedPageStart": "02",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-JUNTOS-PERU-ROP",
+    "partyId": "PARTIDO-JUNTOS-POR-EL-PERU",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "23/11/2009",
+    "printedPageStart": "02",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-OBRAS-ROP",
+    "partyId": "PARTIDO-CIVICO-OBRAS",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "15/07/2024",
+    "printedPageStart": "03",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-BUEN-GOBIERNO-ROP",
+    "partyId": "PARTIDO-BUEN-GOBIERNO",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "02/08/2024",
+    "printedPageStart": "03",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-MORADO-ROP",
+    "partyId": "PARTIDO-MORADO",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "01/03/2019",
+    "printedPageStart": "03",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-PAIS-PARA-TODOS-ROP",
+    "partyId": "PARTIDO-PAIS-PARA-TODOS",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "02/08/2024",
+    "printedPageStart": "03",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-PERU-LIBRE-ROP",
+    "partyId": "PARTIDO-PERU-LIBRE",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "15/01/2016",
+    "printedPageStart": "03",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-SICREO-ROP",
+    "partyId": "PARTIDO-SICREO",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "18/03/2024",
+    "printedPageStart": "04",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-RENOVACION-POPULAR-ROP",
+    "partyId": "PARTIDO-RENOVACION-POPULAR",
+    "sourceId": "FUENTE-JNE-ROP-43-PARTIDOS-2025",
+    "supportedData": "Fecha de inscripción en el ROP",
+    "literalExcerpt": "07/12/2004",
+    "printedPageStart": "04",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Fecha consignada en el reporte del JNE con corte al 12/04/2025."
+  },
+  {
+    "externalId": "EVIDENCIA-AHORA-NACION-DENOMINACION",
+    "partyId": "PARTIDO-AHORA-NACION",
+    "sourceId": "FUENTE-ESTATUTO-AHORA-NACION",
+    "supportedData": "Denominación según estatuto",
+    "literalExcerpt": "AHORA NACIÓN - AN es un partido político de alcance nacional",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto institucional."
+  },
+  {
+    "externalId": "EVIDENCIA-FUERZA-POPULAR-DENOMINACION",
+    "partyId": "PARTIDO-FUERZA-POPULAR",
+    "sourceId": "FUENTE-ESTATUTO-FUERZA-POPULAR",
+    "supportedData": "Denominación según estatuto",
+    "literalExcerpt": "El partido político se denomina Fuerza Popular.",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto aprobado el 26 de noviembre de 2023."
+  },
+  {
+    "externalId": "EVIDENCIA-JUNTOS-POR-EL-PERU-DENOMINACION",
+    "partyId": "PARTIDO-JUNTOS-POR-EL-PERU",
+    "sourceId": "FUENTE-ESTATUTO-JUNTOS-POR-EL-PERU",
+    "supportedData": "Denominación y siglas según estatuto",
+    "literalExcerpt": "Las siglas del partido serán JP.",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto actualizado en junio de 2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PAIS-PARA-TODOS-DENOMINACION",
+    "partyId": "PARTIDO-PAIS-PARA-TODOS",
+    "sourceId": "FUENTE-JNE-SINTESIS-PAIS-PARA-TODOS",
+    "supportedData": "Denominación oficial registrada",
+    "literalExcerpt": "Denominación: PARTIDO PAÍS PARA TODOS",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Síntesis oficial publicada en el Boletín Oficial El Peruano el 27 de mayo de 2024."
+  },
+  {
+    "externalId": "EVIDENCIA-OBRAS-DENOMINACION",
+    "partyId": "PARTIDO-CIVICO-OBRAS",
+    "sourceId": "FUENTE-ESTATUTO-PARTIDO-CIVICO-OBRAS",
+    "supportedData": "Denominación y abreviatura según estatuto",
+    "literalExcerpt": "El Partido Político que se constituye, tiene como denominación: PARTIDO CÍVICO OBRAS",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto registrado en el SROP del JNE."
+  },
+  {
+    "externalId": "EVIDENCIA-BUEN-GOBIERNO-DENOMINACION",
+    "partyId": "PARTIDO-BUEN-GOBIERNO",
+    "sourceId": "FUENTE-ESTATUTO-BUEN-GOBIERNO",
+    "supportedData": "Denominación y naturaleza institucional",
+    "literalExcerpt": "El Partido del Buen Gobierno es una organización política de alcance nacional",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto institucional."
+  },
+  {
+    "externalId": "EVIDENCIA-PARTIDO-MORADO-DENOMINACION",
+    "partyId": "PARTIDO-MORADO",
+    "sourceId": "FUENTE-ESTATUTO-PARTIDO-MORADO",
+    "supportedData": "Denominación y naturaleza institucional",
+    "literalExcerpt": "El Partido Morado es una persona jurídica de derecho privado",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto disponible en el archivo institucional de 2026."
+  },
+  {
+    "externalId": "EVIDENCIA-SICREO-DENOMINACION",
+    "partyId": "PARTIDO-SICREO",
+    "sourceId": "FUENTE-ESTATUTO-SICREO",
+    "supportedData": "Denominación según estatuto",
+    "literalExcerpt": "La denominación del Partido Político es PARTIDO SICREO",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1. El estatuto escribe SICREO sin tilde; el símbolo utiliza la presentación SíCreo. Pendiente de contrastar con la denominación vigente del ROP."
+  },
+  {
+    "externalId": "EVIDENCIA-RENOVACION-POPULAR-DENOMINACION",
+    "partyId": "PARTIDO-RENOVACION-POPULAR",
+    "sourceId": "FUENTE-ESTATUTO-RENOVACION-POPULAR",
+    "supportedData": "Denominación según estatuto",
+    "literalExcerpt": "Bajo el nombre de RENOVACIÓN POPULAR, se identifica nuestro Partido Político",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto actualizado en 2025."
+  },
+  {
+    "externalId": "EVIDENCIA-PERU-LIBRE-DENOMINACION",
+    "partyId": "PARTIDO-PERU-LIBRE",
+    "sourceId": "FUENTE-ESTATUTO-PERU-LIBRE",
+    "supportedData": "Denominación según estatuto",
+    "literalExcerpt": "La denominación del Partido es: Partido Político Nacional Perú Libre",
+    "verificationStatus": "VERIFICADA",
+    "isPrimary": true,
+    "notes": "Artículo 1 del estatuto aprobado en agosto de 2024."
+  }
+
+]

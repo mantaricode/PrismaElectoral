@@ -7,7 +7,8 @@ import type {
 const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001'
 const API_BASE_URL = `${configuredBaseUrl.replace(/\/+$/, '')}/api`
 const DEFAULT_TIMEOUT_MS = 15_000
-const AI_TIMEOUT_MS = 35_000
+const AI_TIMEOUT_MS = 100_000
+const COMPARISON_TIMEOUT_MS = 190_000
 
 type RequestOptions = {
   signal?: AbortSignal
@@ -157,6 +158,8 @@ export const api = {
     const query = search.trim() ? `?search=${encodeURIComponent(search.trim())}` : ''
     return get<Candidacy[]>(`/candidates${query}`, options)
   },
+  presidentialCandidates: (options?: RequestOptions) =>
+    get<Candidacy[]>('/candidates/presidential', options),
   candidate: async (id: number, options?: RequestOptions): Promise<CandidacyProfile> => {
     const [profile, conflicts] = await Promise.all([
       get<Omit<CandidacyProfile, 'conflicts'>>(`/candidates/${id}`, options),
@@ -184,7 +187,7 @@ export const api = {
       body: JSON.stringify({}),
     }, options),
   compare: (candidateIds: number[], topicIds: number[], options?: RequestOptions) =>
-    post<AIAnswer>('/comparisons', { candidateIds, topicIds }, options),
+    post<AIAnswer>('/comparisons', { candidateIds, topicIds }, { timeoutMs: COMPARISON_TIMEOUT_MS, ...options }),
   askCandidate: (id: number, question: string, options?: RequestOptions) =>
     post<AIAnswer>(`/ai/candidates/${id}/questions`, { question }, options),
   askQuestion: (question: string, options?: RequestOptions) =>

@@ -12,6 +12,13 @@ export const listCandidates = async (request: Request, response: Response, next:
   } catch (error) { next(error) }
 }
 
+export const listPresidentialCandidates = async (request: Request, response: Response, next: NextFunction) => {
+  try {
+    const { search } = candidateQuerySchema.parse(request.query)
+    response.json(await repository.listPresidential(search))
+  } catch (error) { next(error) }
+}
+
 export const getCandidate = async (request: Request, response: Response, next: NextFunction) => {
   try {
     const { id } = entityIdParamsSchema.parse({ id: Number(request.params.id) })

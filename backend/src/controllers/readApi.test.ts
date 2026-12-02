@@ -3,6 +3,8 @@ import request from 'supertest'
 
 const repository = vi.hoisted(() => ({
   list: vi.fn(),
+  listPresidential: vi.fn(),
+  findPresidentialById: vi.fn(),
   findById: vi.fn(),
   getPlans: vi.fn(),
   getCandidateEvidence: vi.fn(),
@@ -39,6 +41,7 @@ describe('endpoints GET de lectura', () => {
   beforeEach(() => {
     for (const mock of Object.values(repository)) mock.mockReset()
     repository.list.mockResolvedValue([])
+    repository.listPresidential.mockResolvedValue([])
     repository.findById.mockResolvedValue(null)
     repository.getPlans.mockResolvedValue([])
     repository.getCandidateEvidence.mockResolvedValue([])

@@ -7,8 +7,9 @@ export async function generateAnswer(question: string, context: string, comparis
   const startedAt = Date.now()
   const abort = new AbortController()
   const timeout = setTimeout(() => abort.abort(), config.AI_REQUEST_TIMEOUT)
+  const providerUrl = `${config.AI_BASE_URL.replace(/\/$/, '')}/chat/completions`
   try {
-    const response = await fetch(`${config.AI_BASE_URL.replace(/\/$/, '')}/chat/completions`, {
+    const response = await fetch(providerUrl, {
       method: 'POST',
       headers: { Authorization: `Bearer ${config.AI_API_KEY}`, 'Content-Type': 'application/json' },
       signal: abort.signal,
@@ -45,6 +46,12 @@ export async function generateAnswer(question: string, context: string, comparis
   } catch (error) {
     if (error instanceof AppError) throw error
     if (error instanceof Error && error.name === 'AbortError') {
+      console.error('AI provider request timed out:', {
+        host: new URL(providerUrl).host,
+        model: config.AI_MODEL,
+        timeoutMs: config.AI_REQUEST_TIMEOUT,
+        elapsedMs: Date.now() - startedAt,
+      })
       throw new AppError(504, 'AI_TIMEOUT', 'La consulta superó el tiempo de espera. Inténtalo nuevamente.')
     }
     throw new AppError(502, 'AI_PROVIDER_ERROR', 'No fue posible contactar al servicio de respuestas. Inténtalo más tarde.')

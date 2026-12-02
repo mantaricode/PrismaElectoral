@@ -1,1 +1,80 @@
-[]
+[
+  {
+    "externalId": "PARTIDO-AHORA-NACION",
+    "name": "AHORA NACIÓN - AN",
+    "acronym": "AN",
+    "description": "Partido político de alcance nacional que promueve la participación democrática en los asuntos públicos, la formación política ciudadana, el desarrollo regional y un Estado de Derecho inclusivo y descentralizado.",
+    "website": "https://ahoranacion.pe/",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-FUERZA-POPULAR",
+    "name": "FUERZA POPULAR",
+    "description": "Organización política que declara como objetivos la defensa de la Constitución, el fortalecimiento del sistema democrático, la participación política, la igualdad de oportunidades y la promoción de la inversión privada y el empleo.",
+    "website": "https://fuerzapopular.com.pe/",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-JUNTOS-POR-EL-PERU",
+    "name": "JUNTOS POR EL PERÚ",
+    "acronym": "JP",
+    "description": "Organización democrática de unidad de fuerzas políticas de izquierda, centroizquierda, patrióticas y progresistas, según su estatuto partidario.",
+    "website": "https://jp.org.pe/",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-PAIS-PARA-TODOS",
+    "name": "PARTIDO PAÍS PARA TODOS",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-CIVICO-OBRAS",
+    "name": "PARTIDO CÍVICO OBRAS",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-BUEN-GOBIERNO",
+    "name": "PARTIDO DEL BUEN GOBIERNO",
+    "acronym": "PBG",
+    "description": "Organización política de alcance nacional cuya misión declarada es desarrollar propuestas de gobierno, promover el diálogo intergeneracional y movilizar las capacidades del país para su transformación.",
+    "website": "https://partidodelbuengobierno.pe/",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-MORADO",
+    "name": "PARTIDO MORADO",
+    "description": "Partido político peruano que se define de centro republicano y plantea defender la democracia, los derechos humanos, la igualdad de oportunidades y la construcción de una República del siglo XXI.",
+    "website": "https://partidomorado.pe/",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-SICREO",
+    "name": "PARTIDO SÍCREO",
+    "description": "Organización política democrática que busca participar en los asuntos públicos dentro del Estado de Derecho y promover la dignidad humana, la igualdad ante la ley, la unión y la prosperidad.",
+    "website": "https://sicreo.org.pe/",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-RENOVACION-POPULAR",
+    "name": "RENOVACIÓN POPULAR",
+    "description": "Organización política que se define como humanista y cristiana, orientada al desarrollo integral de la persona y la familia, el bien común y una visión democrática y descentralista.",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  },
+  {
+    "externalId": "PARTIDO-PERU-LIBRE",
+    "name": "PARTIDO POLÍTICO NACIONAL PERÚ LIBRE",
+    "description": "Organización que se define como una propuesta de izquierda socialista, antiimperialista y revolucionaria, inspirada en postulados marxistas, leninistas y mariateguistas.",
+    "website": "https://perulibre.pe/",
+    "registrationStatus": "INSCRITO",
+    "active": true
+  }
+]

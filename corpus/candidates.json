@@ -1,1 +1,3018 @@
-[]
+[
+  {
+    "externalId": "CANDIDATO-PABLO-ALFONSO-LOPEZ-CHAU",
+    "fullName": "Pablo Alfonso López Chau Nava"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ALBERTO-VILLANUEVA-CARBAJAL",
+    "fullName": "Luis Alberto Villanueva Carbajal"
+  },
+  {
+    "externalId": "CANDIDATO-RUTH-ZENAIDA-BUENDIA-MESTOQUIARI",
+    "fullName": "Ruth Zenaida Buendía Mestoquiari"
+  },
+  {
+    "externalId": "CANDIDATO-KEIKO-SOFIA-FUJIMORI",
+    "fullName": "Keiko Sofía Fujimori Higuchi"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-FERNANDO-GALARRETA-VELARDE",
+    "fullName": "Luis Fernando Galarreta Velarde"
+  },
+  {
+    "externalId": "CANDIDATO-MIGUEL-ANGEL-TORRES-MORALES",
+    "fullName": "Miguel Ángel Torres Morales"
+  },
+  {
+    "externalId": "CANDIDATO-ROBERTO-HELBERT-SANCHEZ",
+    "fullName": "Roberto Helbert Sánchez Palomino"
+  },
+  {
+    "externalId": "CANDIDATO-ANALI-MARQUEZ-HUANCA",
+    "fullName": "Anali Marquez Huanca"
+  },
+  {
+    "externalId": "CANDIDATO-BRIGIDA-CURO-BUSTINCIO",
+    "fullName": "Brigida Curo Bustincio"
+  },
+  {
+    "externalId": "CANDIDATO-RICARDO-PABLO-BELMONT",
+    "fullName": "Ricardo Pablo Belmont Cassinelli"
+  },
+  {
+    "externalId": "CANDIDATO-DANIEL-HUGO-BARRAGAN-COLOMA",
+    "fullName": "Daniel Hugo Barragan Coloma"
+  },
+  {
+    "externalId": "CANDIDATO-DINA-IRENE-HANCCO-HANCCO",
+    "fullName": "Dina Irene Hancco Hancco"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-NIETO-MONTESINOS",
+    "fullName": "Jorge Nieto Montesinos"
+  },
+  {
+    "externalId": "CANDIDATO-SUSANA-FLOR-MATUTE-CHARUN",
+    "fullName": "Susana Flor de María Matute Charun"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-DAVID-CABALLERO-LEON",
+    "fullName": "Carlos David Caballero Leon"
+  },
+  {
+    "externalId": "CANDIDATO-MESIAS-ANTONIO-GUEVARA",
+    "fullName": "Mesias Antonio Guevara Amasifuen"
+  },
+  {
+    "externalId": "CANDIDATO-HEBER-DIOMEDES-CUEVA-ESCOBEDO",
+    "fullName": "Heber Diomedes Cueva Escobedo"
+  },
+  {
+    "externalId": "CANDIDATO-MARISOL-YOLANDA-LINAN-SOLIS",
+    "fullName": "Marisol Yolanda Liñan Solis"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-GONSALO-ALVAREZ",
+    "fullName": "Carlos Gonsalo Álvarez Loayza"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-CRISTINA-CHAMBIZE-REYES",
+    "fullName": "Maria Cristina Chambize Reyes"
+  },
+  {
+    "externalId": "CANDIDATO-DIEGO-EDGAR-GUEVARA-VIVANCO",
+    "fullName": "Diego Edgar Guevara Vivanco"
+  },
+  {
+    "externalId": "CANDIDATO-VLADIMIR-ROY-CERRON",
+    "fullName": "Vladimir Roy Cerrón Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-FLAVIO-CRUZ-MAMANI",
+    "fullName": "Flavio Cruz Mamani"
+  },
+  {
+    "externalId": "CANDIDATO-BERTHA-ROJAS-LOPEZ",
+    "fullName": "Bertha Rojas Lopez"
+  },
+  {
+    "externalId": "CANDIDATO-ALFONSO-CARLOS-ESPA",
+    "fullName": "Alfonso Carlos Espá y Garcés-Alvear"
+  },
+  {
+    "externalId": "CANDIDATO-ALEJANDRO-AGUSTIN-SANTA-MARIA-SILVA",
+    "fullName": "Alejandro Agustin Santa Maria Silva"
+  },
+  {
+    "externalId": "CANDIDATO-MELITZA-MELANIA-YANZICH-VILLAGARCIA",
+    "fullName": "Melitza Melania Yanzich Villagarcia"
+  },
+  {
+    "externalId": "CANDIDATO-RAFAEL-BERNARDO-LOPEZ-ALIAGA",
+    "fullName": "Rafael Bernardo López Aliaga Cazorla"
+  },
+  {
+    "externalId": "CANDIDATO-NORMA-MARTINA-YARROW-LUMBRERAS",
+    "fullName": "Norma Martina Yarrow Lumbreras"
+  },
+  {
+    "externalId": "CANDIDATO-JHON-IVAN-RAMOS-MALPICA",
+    "fullName": "Jhon Ivan Ramos Malpica"
+  },
+  {
+    "externalId": "CANDIDATO-ABEL-AUGUSTO-REYES-CAM",
+    "fullName": "Abel Augusto Reyes Cam"
+  },
+  {
+    "externalId": "CANDIDATO-ABEL-MAXIMO-SALAZAR-CHINCHILLA",
+    "fullName": "Abel Maximo Salazar Chinchilla"
+  },
+  {
+    "externalId": "CANDIDATO-ABRAHAM-SANTIAGO-SILES-VALLEJOS",
+    "fullName": "Abraham Santiago Siles Vallejos"
+  },
+  {
+    "externalId": "CANDIDATO-ABSALON-VASQUEZ-VILLANUEVA",
+    "fullName": "Absalon Vasquez Villanueva"
+  },
+  {
+    "externalId": "CANDIDATO-ADRIAN-ABEL-ENCALADA-PALACIOS",
+    "fullName": "Adrian Abel Encalada Palacios"
+  },
+  {
+    "externalId": "CANDIDATO-AGRIPINA-MARIA-DEL-PILAR-FLORES-CORDOVA",
+    "fullName": "Agripina Maria del Pilar Flores Cordova"
+  },
+  {
+    "externalId": "CANDIDATO-AHURA-HIRES-ROCHA-SALAZAR-DE-TRUJILLO",
+    "fullName": "Ahura Hires Rocha Salazar de Trujillo"
+  },
+  {
+    "externalId": "CANDIDATO-ALBERTO-GABRIEL-CRUZ-FLORES",
+    "fullName": "Alberto Gabriel Cruz Flores"
+  },
+  {
+    "externalId": "CANDIDATO-ALEJANDRO-MUNANTE-BARRIOS",
+    "fullName": "Alejandro Muñante Barrios"
+  },
+  {
+    "externalId": "CANDIDATO-ALEX-JOSE-COSME-HUERTA",
+    "fullName": "Alex Jose Cosme Huerta"
+  },
+  {
+    "externalId": "CANDIDATO-ALEXANDER-GALLARDO-SANDOVAL",
+    "fullName": "Alexander Gallardo Sandoval"
+  },
+  {
+    "externalId": "CANDIDATO-ALEXANDRA-LIZINCA-CUGLER-DYRSSEN",
+    "fullName": "Alexandra Lizinca Cugler Dyrssen"
+  },
+  {
+    "externalId": "CANDIDATO-ALFONSO-CERNA-VASQUEZ",
+    "fullName": "Alfonso Cerna Vasquez"
+  },
+  {
+    "externalId": "CANDIDATO-ALVARO-ARTURO-VICENTE-QUISPE",
+    "fullName": "Alvaro Arturo Vicente Quispe"
+  },
+  {
+    "externalId": "CANDIDATO-ALVARO-CORZO-PIAGET",
+    "fullName": "Alvaro Corzo Piaget"
+  },
+  {
+    "externalId": "CANDIDATO-AMELIA-JULIA-PRINCIPE-TRUJILLO",
+    "fullName": "Amelia Julia Principe Trujillo"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-ISABEL-LEON-POMA-DE-ACOSTA",
+    "fullName": "Ana Isabel Leon Poma de Acosta"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-MARIA-CORDOVA-CAPUCHO",
+    "fullName": "Ana Maria Cordova Capucho"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-MARIA-DE-LA-CRUZ-ORTEGA",
+    "fullName": "Ana Maria de la Cruz Ortega"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-MARIA-PENA-GARCIA",
+    "fullName": "Ana Maria Peña Garcia"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-MARIA-YENNY-CUETO-DE-LA-CALLE",
+    "fullName": "Ana Maria Yenny Cueto de la Calle"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-PAULA-BUENDIA-FIGUEROA",
+    "fullName": "Ana Paula Buendia Figueroa"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-YSABEL-NARVAEZ-LLANCACHAHUA",
+    "fullName": "Ana Ysabel Narvaez Llancachahua"
+  },
+  {
+    "externalId": "CANDIDATO-ANAHI-DURAND-GUEVARA",
+    "fullName": "Anahi Durand Guevara"
+  },
+  {
+    "externalId": "CANDIDATO-ANDERSON-DUBERLI-OLIVOS-CAICEDO",
+    "fullName": "Anderson Duberli Olivos Caicedo"
+  },
+  {
+    "externalId": "CANDIDATO-ANDRES-MARTIN-CULQUICONDOR-CHIRINOS",
+    "fullName": "Andres Martin Culquicondor Chirinos"
+  },
+  {
+    "externalId": "CANDIDATO-ANGEL-ATUNCAR-GONZALES",
+    "fullName": "Angel Atuncar Gonzales"
+  },
+  {
+    "externalId": "CANDIDATO-ANGEL-EDWIN-ESPINOZA-QUISPE",
+    "fullName": "Angel Edwin Espinoza Quispe"
+  },
+  {
+    "externalId": "CANDIDATO-ANGEL-VICTOR-TORRES-ROMERO",
+    "fullName": "Angel Victor Torres Romero"
+  },
+  {
+    "externalId": "CANDIDATO-ANGELICA-CAPUNAY-RIOS",
+    "fullName": "Angelica Capuñay Rios"
+  },
+  {
+    "externalId": "CANDIDATO-ANGELICA-PRICILA-VALLE-ASENCIOS",
+    "fullName": "Angelica Pricila Valle Asencios"
+  },
+  {
+    "externalId": "CANDIDATO-ANGELICA-ROSARIO-ESPINOZA-MORALES",
+    "fullName": "Angelica Rosario Espinoza Morales"
+  },
+  {
+    "externalId": "CANDIDATO-ANGHELA-EMPERATRIZ-GARCIA-SALAS",
+    "fullName": "Anghela Emperatriz Garcia Salas"
+  },
+  {
+    "externalId": "CANDIDATO-ANNIE-SHIRLEY-CACERES-SAMANIEGO",
+    "fullName": "Annie Shirley Caceres Samaniego"
+  },
+  {
+    "externalId": "CANDIDATO-ANNIE-STEPHANIE-CHACON-LARICO-DE-PINAYA",
+    "fullName": "Annie Stephanie Chacon Larico de Pinaya"
+  },
+  {
+    "externalId": "CANDIDATO-ANTUANET-FATHI-VALENCIA-ZAMBRANO",
+    "fullName": "Antuanet Fathi Valencia Zambrano"
+  },
+  {
+    "externalId": "CANDIDATO-APOLONIA-FLORENTINA-ANGELES-PONTE",
+    "fullName": "Apolonia Florentina Angeles Ponte"
+  },
+  {
+    "externalId": "CANDIDATO-ATILIO-MANUEL-OLANO-CALDERON",
+    "fullName": "Atilio Manuel Olano Calderon"
+  },
+  {
+    "externalId": "CANDIDATO-AUGUSTA-GAMARRA-SALDIVAR",
+    "fullName": "Augusta Gamarra Saldivar"
+  },
+  {
+    "externalId": "CANDIDATO-AUGUSTO-EDUARDO-THORNBERRY-NAGGY",
+    "fullName": "Augusto Eduardo Thornberry Naggy"
+  },
+  {
+    "externalId": "CANDIDATO-BEATRIZ-CAROLINA-ZAVALA-LOAYZA",
+    "fullName": "Beatriz Carolina Zavala Loayza"
+  },
+  {
+    "externalId": "CANDIDATO-BERNARDO-JAIME-QUITO-SARMIENTO",
+    "fullName": "Bernardo Jaime Quito Sarmiento"
+  },
+  {
+    "externalId": "CANDIDATO-BETA-ROSARIO-VARA-UZURIAGA",
+    "fullName": "Beta Rosario Vara Uzuriaga"
+  },
+  {
+    "externalId": "CANDIDATO-BETTY-GLADYS-ANANCULI-GOMEZ",
+    "fullName": "Betty Gladys Ananculi Gomez"
+  },
+  {
+    "externalId": "CANDIDATO-BLAS-ABRAHAM-EROS-FELIX-ROJAS",
+    "fullName": "Blas Abraham Eros Felix Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-BRAULIO-JUAN-DE-DIOS-GRAJEDA-BELLIDO",
+    "fullName": "Braulio Juan de Dios Grajeda Bellido"
+  },
+  {
+    "externalId": "CANDIDATO-CARINA-RUTH-PALACIOS-QUINCHO",
+    "fullName": "Carina Ruth Palacios Quincho"
+  },
+  {
+    "externalId": "CANDIDATO-CARLA-DANIELA-ARANDA-RAMIREZ",
+    "fullName": "Carla Daniela Aranda Ramirez"
+  },
+  {
+    "externalId": "CANDIDATO-CARLA-ELENA-MARES-RUIZ",
+    "fullName": "Carla Elena Mares Ruiz"
+  },
+  {
+    "externalId": "CANDIDATO-CARLA-GABRIELA-BUENO-FREIRE",
+    "fullName": "Carla Gabriela Bueno Freire"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-CORONADO-MOLINA-ROMERO",
+    "fullName": "Carlos Coronado Molina Romero"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-ENRIQUE-HEREDIA-LUNA",
+    "fullName": "Carlos Enrique Heredia Luna"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-FERNANDO-MESIA-RAMIREZ",
+    "fullName": "Carlos Fernando Mesia Ramirez"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-MANUEL-AQUINO-GOMERO",
+    "fullName": "Carlos Manuel Aquiño Gomero"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-MARIO-DEL-CARMEN-TUBINO-ARIAS-SCHREIBER",
+    "fullName": "Carlos Mario del Carmen Tubino Arias Schreiber"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-MIJAIL-VILLANTOY-BARREDA",
+    "fullName": "Carlos Mijail Villantoy Barreda"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-RODRIGO-SHIRAISHI-ORNA",
+    "fullName": "Carlos Rodrigo Shiraishi Orna"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-SANCHEZ-EURIBE",
+    "fullName": "Carlos Sanchez Euribe"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-WALTER-MEJIA-ESCAJADILLO",
+    "fullName": "Carlos Walter Mejia Escajadillo"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-CELINDA-YALICO-MONCADA",
+    "fullName": "Carmen Celinda Yalico Moncada"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-ESTHER-BENITEZ-GAMBIRAZIO",
+    "fullName": "Carmen Esther Benitez Gambirazio"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-IRENE-TAIPE-YAURI",
+    "fullName": "Carmen Irene Taipe Yauri"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-MARIA-SALCEDO-PONCE-DE-LEON",
+    "fullName": "Carmen Maria Salcedo Ponce de Leon"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-PATRICIA-CORREA-ARANGOITIA",
+    "fullName": "Carmen Patricia Correa Arangoitia"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-PATRICIA-JUAREZ-GALLEGOS",
+    "fullName": "Carmen Patricia Juarez Gallegos"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-PRYSCILA-RODRIGUEZ-BAZAN",
+    "fullName": "Carmen Pryscila Rodriguez Bazan"
+  },
+  {
+    "externalId": "CANDIDATO-CAROL-OLGA-SANGUINETTI-GUZMAN",
+    "fullName": "Carol Olga Sanguinetti Guzman"
+  },
+  {
+    "externalId": "CANDIDATO-CAROL-YBETH-RUBINOS-VIVANCO",
+    "fullName": "Carol Ybeth Rubiños Vivanco"
+  },
+  {
+    "externalId": "CANDIDATO-CECILIA-ANTONIETA-CASTRO-TORRES",
+    "fullName": "Cecilia Antonieta Castro Torres"
+  },
+  {
+    "externalId": "CANDIDATO-CECILIA-DEL-CARMEN-PRADO-VILCA",
+    "fullName": "Cecilia del Carmen Prado Vilca"
+  },
+  {
+    "externalId": "CANDIDATO-CECILIA-EDDA-FERNANDEZ-VILLENA",
+    "fullName": "Cecilia Edda Fernandez Villena"
+  },
+  {
+    "externalId": "CANDIDATO-CECILIA-ROSARIO-VILLANUEVA-OSHIRO",
+    "fullName": "Cecilia Rosario Villanueva Oshiro"
+  },
+  {
+    "externalId": "CANDIDATO-CELMIRA-ZALDANA-SEVALLOS",
+    "fullName": "Celmira Zaldaña Sevallos"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-ALBERTO-JORDAN-BRIGNOLE",
+    "fullName": "Cesar Alberto Jordan Brignole"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-ALFREDO-VIGNOLO-GONZALES-DEL-VALLE",
+    "fullName": "Cesar Alfredo Vignolo Gonzales del Valle"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-AUGUSTO-ASTUDILLO-SALCEDO",
+    "fullName": "Cesar Augusto Astudillo Salcedo"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-AUGUSTO-CALDERON-GUZMAN",
+    "fullName": "Cesar Augusto Calderon Guzman"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-COPA-TIJUTANI",
+    "fullName": "Cesar Copa Tijutani"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-LEONCIO-FUENTES-PARDO",
+    "fullName": "Cesar Leoncio Fuentes Pardo"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-MILTON-CAMPOS-RAMIREZ",
+    "fullName": "Cesar Milton Campos Ramirez"
+  },
+  {
+    "externalId": "CANDIDATO-CILA-VERONICA-RETAMOZO-ORE",
+    "fullName": "Cila Veronica Retamozo Ore"
+  },
+  {
+    "externalId": "CANDIDATO-CIRO-LUIS-SILVA-PAREDES",
+    "fullName": "Ciro Luis Silva Paredes"
+  },
+  {
+    "externalId": "CANDIDATO-CIRO-SAMANIEGO-ROJAS",
+    "fullName": "Ciro Samaniego Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-CLAIRE-MARINELLA-PINEDO-OCHOA",
+    "fullName": "Claire Marinella Pinedo Ochoa"
+  },
+  {
+    "externalId": "CANDIDATO-CLARA-CLEDI-PENA-AHUANARI",
+    "fullName": "Clara Cledi Peña Ahuanari"
+  },
+  {
+    "externalId": "CANDIDATO-CLAUDIA-CONSUELO-CISNEROS-MENDEZ",
+    "fullName": "Claudia Consuelo Cisneros Mendez"
+  },
+  {
+    "externalId": "CANDIDATO-CONSTANTINO-LOA-ORTIZ",
+    "fullName": "Constantino Loa Ortiz"
+  },
+  {
+    "externalId": "CANDIDATO-CONSUELO-VIVIANA-CHAVEZ-ZAPATA",
+    "fullName": "Consuelo Viviana Chavez Zapata"
+  },
+  {
+    "externalId": "CANDIDATO-CRAYLA-VALLEJO-AIQUIPA",
+    "fullName": "Crayla Vallejo Aiquipa"
+  },
+  {
+    "externalId": "CANDIDATO-CRUZ-HAYDEE-IRENO-AYALA",
+    "fullName": "Cruz Haydee Ireno Ayala"
+  },
+  {
+    "externalId": "CANDIDATO-DALILA-CUSTODIO-CACHAY",
+    "fullName": "Dalila Custodio Cachay"
+  },
+  {
+    "externalId": "CANDIDATO-DANIELLA-MEZA-FERNANDEZ",
+    "fullName": "Daniella Meza Fernandez"
+  },
+  {
+    "externalId": "CANDIDATO-DANNY-KEVIN-MENDOZA-LOZANO",
+    "fullName": "Danny Kevin Mendoza Lozano"
+  },
+  {
+    "externalId": "CANDIDATO-DANTE-ALFONSO-CASTRO-ARRASCO",
+    "fullName": "Dante Alfonso Castro Arrasco"
+  },
+  {
+    "externalId": "CANDIDATO-DAVID-RUBEN-MAYTA-SALLUCA",
+    "fullName": "David Ruben Mayta Salluca"
+  },
+  {
+    "externalId": "CANDIDATO-DIANA-SILVIA-MORALES-GUILLEN",
+    "fullName": "Diana Silvia Morales Guillen"
+  },
+  {
+    "externalId": "CANDIDATO-DIANA-SILVIA-RIOS-ARDILES-DE-VALENCIA",
+    "fullName": "Diana Silvia Rios Ardiles de Valencia"
+  },
+  {
+    "externalId": "CANDIDATO-DIEGO-MARTIN-COELLO-RODRIGUEZ",
+    "fullName": "Diego Martin Coello Rodriguez"
+  },
+  {
+    "externalId": "CANDIDATO-DORIS-SOLEDAD-NARVA-INFANTE-DE-ACUNA",
+    "fullName": "Doris Soledad Narva Infante de Acuña"
+  },
+  {
+    "externalId": "CANDIDATO-EDELMIRA-CRISTINA-ROCILLO-TELLO",
+    "fullName": "Edelmira Cristina Rocillo Tello"
+  },
+  {
+    "externalId": "CANDIDATO-EDUARDO-ALEJANDRO-ATAO-ESPINOZA",
+    "fullName": "Eduardo Alejandro Atao Espinoza"
+  },
+  {
+    "externalId": "CANDIDATO-EDWARD-RODOLFO-YABAR-GUTIERREZ",
+    "fullName": "Edward Rodolfo Yabar Gutierrez"
+  },
+  {
+    "externalId": "CANDIDATO-ELA-RUBILA-ACOSTA-MALPICA",
+    "fullName": "Ela Rubila Acosta Malpica"
+  },
+  {
+    "externalId": "CANDIDATO-ELENA-DEL-ROSARIO-FIESTAS-BUSTOS",
+    "fullName": "Elena del Rosario Fiestas Bustos"
+  },
+  {
+    "externalId": "CANDIDATO-ELENA-ELIZABETH-LON-KAN-PRADO",
+    "fullName": "Elena Elizabeth Lon Kan Prado"
+  },
+  {
+    "externalId": "CANDIDATO-ELIN-ISAIAS-CAHUANA-ALIAGA",
+    "fullName": "Elin Isaias Cahuana Aliaga"
+  },
+  {
+    "externalId": "CANDIDATO-ELIZABETH-MARCELINA-PERLECHE-UIPAN",
+    "fullName": "Elizabeth Marcelina Perleche Uipan"
+  },
+  {
+    "externalId": "CANDIDATO-ELMER-ELISEO-ALFARO-QUIPUSCOA",
+    "fullName": "Elmer Eliseo Alfaro Quipuscoa"
+  },
+  {
+    "externalId": "CANDIDATO-ELSA-MARIA-FERNANDA-FLORES-BALAREZO",
+    "fullName": "Elsa Maria Fernanda Flores Balarezo"
+  },
+  {
+    "externalId": "CANDIDATO-ELSA-NORA-TUESTA-DE-NOGUEIRA",
+    "fullName": "Elsa Nora Tuesta de Nogueira"
+  },
+  {
+    "externalId": "CANDIDATO-EMILIO-ARCE-DE-LA-TORRE-BUENO",
+    "fullName": "Emilio Arce de la Torre Bueno"
+  },
+  {
+    "externalId": "CANDIDATO-EMILIO-JOSE-SALCEDO-RUBIO",
+    "fullName": "Emilio Jose Salcedo Rubio"
+  },
+  {
+    "externalId": "CANDIDATO-ENRIQUE-BARTUREN-ALARCON",
+    "fullName": "Enrique Barturen Alarcon"
+  },
+  {
+    "externalId": "CANDIDATO-ENZO-ANTONIO-COSTA-GONZALEZ",
+    "fullName": "Enzo Antonio Costa Gonzalez"
+  },
+  {
+    "externalId": "CANDIDATO-EPIFANIA-BORDA-DIAZ",
+    "fullName": "Epifania Borda Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-ERNESTO-RAUL-LEON-DIAZ",
+    "fullName": "Ernesto Raul Leon Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-ERWIN-TITO-ORTEGA",
+    "fullName": "Erwin Tito Ortega"
+  },
+  {
+    "externalId": "CANDIDATO-ESTANISLAO-EDGAR-MANCHA-PINEDA",
+    "fullName": "Estanislao Edgar Mancha Pineda"
+  },
+  {
+    "externalId": "CANDIDATO-ESTANISLAO-HURTADO-HUAMAN",
+    "fullName": "Estanislao Hurtado Huaman"
+  },
+  {
+    "externalId": "CANDIDATO-ESTELA-MARTHA-LEON-REQUENA",
+    "fullName": "Estela Martha Leon Requena"
+  },
+  {
+    "externalId": "CANDIDATO-ESTHER-YSABEL-LOPEZ-RODRIGUEZ",
+    "fullName": "Esther Ysabel Lopez Rodriguez"
+  },
+  {
+    "externalId": "CANDIDATO-EVERLENY-ELCI-BELLO-SOLORZANO",
+    "fullName": "Everleny Elci Bello Solorzano"
+  },
+  {
+    "externalId": "CANDIDATO-EVILA-SANGAMA-TUANAMA-DE-SALDANA",
+    "fullName": "Evila Sangama Tuanama de Saldaña"
+  },
+  {
+    "externalId": "CANDIDATO-FANY-IDELBA-CHAHUARES-ARPASI",
+    "fullName": "Fany Idelba Chahuares Arpasi"
+  },
+  {
+    "externalId": "CANDIDATO-FAUSTO-MANUEL-GUERRA-WATSON",
+    "fullName": "Fausto Manuel Guerra Watson"
+  },
+  {
+    "externalId": "CANDIDATO-FELIPE-ANGEL-VARELA-TRAVESI",
+    "fullName": "Felipe Angel Varela Travesi"
+  },
+  {
+    "externalId": "CANDIDATO-FENSOL-NIEL-MORON-AHUANARI",
+    "fullName": "Fensol Niel Moron Ahuanari"
+  },
+  {
+    "externalId": "CANDIDATO-FERNANDO-MIGUEL-ROSPIGLIOSI-CAPURRO",
+    "fullName": "Fernando Miguel Rospigliosi Capurro"
+  },
+  {
+    "externalId": "CANDIDATO-FLAVIO-FELIPE-FIGALLO-RIVADENEYRA",
+    "fullName": "Flavio Felipe Figallo Rivadeneyra"
+  },
+  {
+    "externalId": "CANDIDATO-FLOR-DE-MARIA-GARRIDO-OLIVA",
+    "fullName": "Flor de Maria Garrido Oliva"
+  },
+  {
+    "externalId": "CANDIDATO-FORTUNATO-ALVA-DAVILA",
+    "fullName": "Fortunato Alva Davila"
+  },
+  {
+    "externalId": "CANDIDATO-FRANCISCA-PEREZ-PEREZ",
+    "fullName": "Francisca Perez Perez"
+  },
+  {
+    "externalId": "CANDIDATO-FRANCISCO-CHANG-KEY-HINOJOSA",
+    "fullName": "Francisco Chang Key Hinojosa"
+  },
+  {
+    "externalId": "CANDIDATO-FRANCISCO-ERNESTO-ARCE-ALCOCER",
+    "fullName": "Francisco Ernesto Arce Alcocer"
+  },
+  {
+    "externalId": "CANDIDATO-FRIDA-RIOS-NORIEGA",
+    "fullName": "Frida Rios Noriega"
+  },
+  {
+    "externalId": "CANDIDATO-GARDENIA-RUTH-JIMENEZ-VILLAVICENCIO",
+    "fullName": "Gardenia Ruth Jimenez Villavicencio"
+  },
+  {
+    "externalId": "CANDIDATO-GASTON-BERNARDO-ROTALDE-NAVARRO",
+    "fullName": "Gaston Bernardo Rotalde Navarro"
+  },
+  {
+    "externalId": "CANDIDATO-GELQUI-GER-GOMEZ-GUERRERO",
+    "fullName": "Gelqui Ger Gomez Guerrero"
+  },
+  {
+    "externalId": "CANDIDATO-GENNY-SOLEDAD-CUICAPUSA-SILVA",
+    "fullName": "Genny Soledad Cuicapusa Silva"
+  },
+  {
+    "externalId": "CANDIDATO-GEORGE-EDWARD-MALAGA-TRILLO",
+    "fullName": "George Edward Malaga Trillo"
+  },
+  {
+    "externalId": "CANDIDATO-GIANFRANCO-CABRERA-LUNA",
+    "fullName": "Gianfranco Cabrera Luna"
+  },
+  {
+    "externalId": "CANDIDATO-GIOVANA-ISABEL-CANTORIN-CURTY",
+    "fullName": "Giovana Isabel Cantorin Curty"
+  },
+  {
+    "externalId": "CANDIDATO-GIOVANA-YATACO-MAGALLANES",
+    "fullName": "Giovana Yataco Magallanes"
+  },
+  {
+    "externalId": "CANDIDATO-GIOVANNA-MARITZA-REATEGUI-CANTONI",
+    "fullName": "Giovanna Maritza Reategui Cantoni"
+  },
+  {
+    "externalId": "CANDIDATO-GISELA-ROCIO-RAVINA-LUQUE",
+    "fullName": "Gisela Rocio Ravina Luque"
+  },
+  {
+    "externalId": "CANDIDATO-GLADYS-BARRENECHEA-VALDIVIA",
+    "fullName": "Gladys Barrenechea Valdivia"
+  },
+  {
+    "externalId": "CANDIDATO-GLADYS-KARINA-CUBA-VARA",
+    "fullName": "Gladys Karina Cuba Vara"
+  },
+  {
+    "externalId": "CANDIDATO-GLADYS-MARGOT-ECHAIZ-RAMOS-VDA-DE-NUNEZ",
+    "fullName": "Gladys Margot Echaiz Ramos Vda de Nuñez"
+  },
+  {
+    "externalId": "CANDIDATO-GRACIELA-ALVARADO-AVALOS",
+    "fullName": "Graciela Alvarado Avalos"
+  },
+  {
+    "externalId": "CANDIDATO-GREIY-JULIANA-PEREA-RIOS",
+    "fullName": "Greiy Juliana Perea Rios"
+  },
+  {
+    "externalId": "CANDIDATO-GUILLERMO-HUMBERTO-VALDIVIESO-MENDEZ",
+    "fullName": "Guillermo Humberto Valdivieso Mendez"
+  },
+  {
+    "externalId": "CANDIDATO-GUILLERMO-MANUEL-RAMIREZ-CAMPODONICO",
+    "fullName": "Guillermo Manuel Ramirez Campodonico"
+  },
+  {
+    "externalId": "CANDIDATO-GUSTAVO-JUSTO-JOVE-CHOQUE",
+    "fullName": "Gustavo Justo Jove Choque"
+  },
+  {
+    "externalId": "CANDIDATO-GUSTAVO-PUMA-CACERES",
+    "fullName": "Gustavo Puma Caceres"
+  },
+  {
+    "externalId": "CANDIDATO-HAIDEE-FLORMILA-MATEO-OSORIO",
+    "fullName": "Haideé Flormila Mateo Osorio"
+  },
+  {
+    "externalId": "CANDIDATO-HAROLDO-FERNANDO-PACO-CASTILLO",
+    "fullName": "Haroldo Fernando Paco Castillo"
+  },
+  {
+    "externalId": "CANDIDATO-HARRISON-ROOSWELT-MENDOZA-PADILLA",
+    "fullName": "Harrison Rooswelt Mendoza Padilla"
+  },
+  {
+    "externalId": "CANDIDATO-HARRY-ANDRES-ALMONACID-REITERER",
+    "fullName": "Harry Andres Almonacid Reiterer"
+  },
+  {
+    "externalId": "CANDIDATO-HEBE-ISABEL-ECHE-PALACIOS-DE-SAAVEDRA",
+    "fullName": "Hebe Isabel Eche Palacios de Saavedra"
+  },
+  {
+    "externalId": "CANDIDATO-HECTOR-DAVID-SILVA-SERROT",
+    "fullName": "Hector David Silva Serrot"
+  },
+  {
+    "externalId": "CANDIDATO-HELE-MARIA-EUGENIA-SACO-VERTIZ-ENDE",
+    "fullName": "Hele Maria Eugenia Saco Vertiz Ende"
+  },
+  {
+    "externalId": "CANDIDATO-HERMES-RAMON-VELASQUEZ-CHAMOCHUMBI",
+    "fullName": "Hermes Ramon Velasquez Chamochumbi"
+  },
+  {
+    "externalId": "CANDIDATO-HERNANDO-ISMAEL-CEVALLOS-FLORES",
+    "fullName": "Hernando Ismael Cevallos Flores"
+  },
+  {
+    "externalId": "CANDIDATO-HILDA-HUAMAN-ROMAN",
+    "fullName": "Hilda Huaman Roman"
+  },
+  {
+    "externalId": "CANDIDATO-HIPOLITO-MARCIAL-UCEDA-PEREDA",
+    "fullName": "Hipolito Marcial Uceda Pereda"
+  },
+  {
+    "externalId": "CANDIDATO-HORTENCIA-SAAVEDRA-GUEVARA",
+    "fullName": "Hortencia Saavedra Guevara"
+  },
+  {
+    "externalId": "CANDIDATO-IBER-ANTENOR-MARAVI-OLARTE",
+    "fullName": "Iber Antenor Maravi Olarte"
+  },
+  {
+    "externalId": "CANDIDATO-IDA-MARIELLA-RAMIREZ-LLAMOCA",
+    "fullName": "Ida Mariella Ramirez Llamoca"
+  },
+  {
+    "externalId": "CANDIDATO-INDHIRA-MILAGROS-HUAMANI-CASTELO",
+    "fullName": "Indhira Milagros Huamani Castelo"
+  },
+  {
+    "externalId": "CANDIDATO-IRIS-JUDITH-DIAZ-ATENCIA",
+    "fullName": "Iris Judith Diaz Atencia"
+  },
+  {
+    "externalId": "CANDIDATO-IRMA-LINA-LURQUIN-DAZA",
+    "fullName": "Irma Lina Lurquin Daza"
+  },
+  {
+    "externalId": "CANDIDATO-ISAAC-HUMALA-NUNEZ",
+    "fullName": "Isaac Humala Nuñez"
+  },
+  {
+    "externalId": "CANDIDATO-ISABEL-FRANCISCA-LOZANO-SOVERO",
+    "fullName": "Isabel Francisca Lozano Sovero"
+  },
+  {
+    "externalId": "CANDIDATO-ISAC-JOEL-PAUCARCAJA-ROJAS",
+    "fullName": "Isac Joel Paucarcaja Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-JAHN-CLERK-NICANOR-TOLEDO-PALOMINO",
+    "fullName": "Jahn Clerk Nicanor Toledo Palomino"
+  },
+  {
+    "externalId": "CANDIDATO-JAIME-AGUSTIN-SOBERO-TAIRA",
+    "fullName": "Jaime Agustin Sobero Taira"
+  },
+  {
+    "externalId": "CANDIDATO-JAIME-RICARDO-DELGADO-ZEGARRA",
+    "fullName": "Jaime Ricardo Delgado Zegarra"
+  },
+  {
+    "externalId": "CANDIDATO-JANET-PATRICIA-MARIN-RIVERA",
+    "fullName": "Janet Patricia Marin Rivera"
+  },
+  {
+    "externalId": "CANDIDATO-JAVIER-ANTONIO-BOBADILLA-LEIVA",
+    "fullName": "Javier Antonio Bobadilla Leiva"
+  },
+  {
+    "externalId": "CANDIDATO-JAVIER-AUGUSTO-DONAYRE-ROJAS",
+    "fullName": "Javier Augusto Donayre Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-JAVIER-CORRALES-VALENCIA",
+    "fullName": "Javier Corrales Valencia"
+  },
+  {
+    "externalId": "CANDIDATO-JAVIER-ROMMEL-PADILLA-ROMERO",
+    "fullName": "Javier Rommel Padilla Romero"
+  },
+  {
+    "externalId": "CANDIDATO-JAZMIN-SILVIA-LEONOR-CHIPAYO-RAMOS",
+    "fullName": "Jazmin Silvia Leonor Chipayo Ramos"
+  },
+  {
+    "externalId": "CANDIDATO-JEAN-ALBERTO-TENORIO-VALENZUELA",
+    "fullName": "Jean Alberto Tenorio Valenzuela"
+  },
+  {
+    "externalId": "CANDIDATO-JENY-LUZ-LOPEZ-MORALES",
+    "fullName": "Jeny Luz Lopez Morales"
+  },
+  {
+    "externalId": "CANDIDATO-JERMAYIN-YAMPIER-GUZMAN-VASQUEZ",
+    "fullName": "Jermayin Yampier Guzman Vasquez"
+  },
+  {
+    "externalId": "CANDIDATO-JESSICA-MARLENE-GALVEZ-OBISPO",
+    "fullName": "Jessica Marlene Galvez Obispo"
+  },
+  {
+    "externalId": "CANDIDATO-JESSICA-MIRELLA-URQUIZA-ALVAREZ",
+    "fullName": "Jessica Mirella Urquiza Alvarez"
+  },
+  {
+    "externalId": "CANDIDATO-JESUS-ALEXANDER-ALCALA-MATEO",
+    "fullName": "Jesus Alexander Alcala Mateo"
+  },
+  {
+    "externalId": "CANDIDATO-JHON-IRVING-GUEVARA-FEIJOO",
+    "fullName": "Jhon Irving Guevara Feijoo"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-ALFREDO-FERNANDEZ-MEZA",
+    "fullName": "Jorge Alfredo Fernandez Meza"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-ANDRES-BLONDET-SAAVEDRA",
+    "fullName": "Jorge Andres Blondet Saavedra"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-ANTONIO-LU-ANTARA",
+    "fullName": "Jorge Antonio Lu Antara"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-ARTURO-ZEBALLOS-APONTE",
+    "fullName": "Jorge Arturo Zeballos Aponte"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-CARLOS-MONTOYA-MANRIQUE",
+    "fullName": "Jorge Carlos Montoya Manrique"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-DEMETRIO-ZUNIGA-HUAITA",
+    "fullName": "Jorge Demetrio Zuñiga Huaita"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-EUSEBIO-MANCO-ZACONETTI",
+    "fullName": "Jorge Eusebio Manco Zaconetti"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-GUILLERMO-SOLIS-ESPINOZA",
+    "fullName": "Jorge Guillermo Solis Espinoza"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-LUIS-CARDENAS-SOTO",
+    "fullName": "Jorge Luis Cardenas Soto"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-LUIS-GUILLEN-SIVIRICHI",
+    "fullName": "Jorge Luis Guillen Sivirichi"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-LUIS-LI-WONG",
+    "fullName": "Jorge Luis Li Wong"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-OCTAVIO-GAVIDIA-RODRIGUEZ",
+    "fullName": "Jorge Octavio Gavidia Rodriguez"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-ANTONIO-DE-LA-VEGA-BOCANEGRA",
+    "fullName": "Jose Antonio de la Vega Bocanegra"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-ARMANDO-GALVEZ-ALTAMIRANO",
+    "fullName": "Jose Armando Galvez Altamirano"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-ARTURO-TORRES-VENTOCILLA",
+    "fullName": "Jose Arturo Torres Ventocilla"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-CARLOS-ABARCA-CALLO",
+    "fullName": "Jose Carlos Abarca Callo"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-CARLOS-MONTEVERDE-PRECIADO",
+    "fullName": "Jose Carlos Monteverde Preciado"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-CARLOS-VASQUEZ-CRISTOBAL",
+    "fullName": "Jose Carlos Vasquez Cristobal"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-EMILIO-SALCEDO-PONCE-DE-LEON",
+    "fullName": "Jose Emilio Salcedo Ponce de Leon"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-GUILLERMO-NUGENT-HERRERA",
+    "fullName": "Jose Guillermo Nugent Herrera"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-GUILLERMO-RAMOS-ANAHUE",
+    "fullName": "Jose Guillermo Ramos Anahue"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-LUIS-ARRIAGA-DIAZ",
+    "fullName": "Jose Luis Arriaga Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-LUIS-MELO-ROBLES",
+    "fullName": "Jose Luis Melo Robles"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-MARTIN-RODRIGUEZ-SANCHEZ",
+    "fullName": "Jose Martin Rodriguez Sanchez"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-MERCEDES-CASTILLO-TERRONES",
+    "fullName": "Jose Mercedes Castillo Terrones"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-PRAXEDES-FERIA-MADRID",
+    "fullName": "Jose Praxedes Feria Madrid"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-YVAN-CHAMACHE-CHIONG",
+    "fullName": "Jose Yvan Chamache Chiong"
+  },
+  {
+    "externalId": "CANDIDATO-JOSEPH-ANGELO-PACHERRES-SEDANO",
+    "fullName": "Joseph Angelo Pacherres Sedano"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-CARLOS-CALDERON-CORDOVA",
+    "fullName": "Juan Carlos Calderon Cordova"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-CARLOS-GUERRERO-BRAVO",
+    "fullName": "Juan Carlos Guerrero Bravo"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-FRANCISCO-ROJAS-LEO",
+    "fullName": "Juan Francisco Rojas Leo"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-GUSTAVO-MINAYA-GONY",
+    "fullName": "Juan Gustavo Minaya Goñy"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-MANUEL-ALARCON-ATO",
+    "fullName": "Juan Manuel Alarcon Ato"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-MANUEL-KOSME-SHEPUT-MOORE",
+    "fullName": "Juan Manuel Kosme Sheput Moore"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-PABLO-FERNANDEZ-CHAVEZ",
+    "fullName": "Juan Pablo Fernandez Chavez"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-RENE-YABAR-DAVILA-CUGLIEVAN",
+    "fullName": "Juan Rene Yabar Davila Cuglievan"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-RICALDES-LOAYZA",
+    "fullName": "Juan Ricaldes Loayza"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-ROJAS-VARGAS",
+    "fullName": "Juan Rojas Vargas"
+  },
+  {
+    "externalId": "CANDIDATO-JUANA-ALEXANDRA-CHIPANA-MORAZZANI",
+    "fullName": "Juana Alexandra Chipana Morazzani"
+  },
+  {
+    "externalId": "CANDIDATO-JUDITH-ESPERANZA-CABELLOS-LUYO",
+    "fullName": "Judith Esperanza Cabellos Luyo"
+  },
+  {
+    "externalId": "CANDIDATO-JULIAN-FERNANDO-PALACIN-GUTIERREZ",
+    "fullName": "Julian Fernando Palacin Gutierrez"
+  },
+  {
+    "externalId": "CANDIDATO-JULIAN-PAOLO-DE-LA-TORRE-AGUILAR",
+    "fullName": "Julian Paolo de la Torre Aguilar"
+  },
+  {
+    "externalId": "CANDIDATO-JULIANA-YESENIA-MARTELL-ORTIZ",
+    "fullName": "Juliana Yesenia Martell Ortiz"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-CARLOS-MANUEL-ZUNIGA-RAMOS",
+    "fullName": "Julio Carlos Manuel Zuñiga Ramos"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-CESAR-CANALES-CHILQUILLO",
+    "fullName": "Julio Cesar Canales Chilquillo"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-CESAR-GIL-SILVA",
+    "fullName": "Julio Cesar Gil Silva"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-ROBERTO-PEREZ-YANEZ",
+    "fullName": "Julio Roberto Perez Yañez"
+  },
+  {
+    "externalId": "CANDIDATO-JULISSA-ELMIRA-ALBERCA-CRUZ",
+    "fullName": "Julissa Elmira Alberca Cruz"
+  },
+  {
+    "externalId": "CANDIDATO-KATHERINE-MILAGROS-AMPUERO-MEZA",
+    "fullName": "Katherine Milagros Ampuero Meza"
+  },
+  {
+    "externalId": "CANDIDATO-KELLY-ROXANA-PORTALATINO-AVALOS",
+    "fullName": "Kelly Roxana Portalatino Avalos"
+  },
+  {
+    "externalId": "CANDIDATO-KLIJNE-MARGIT-GAINZA-EKONEN-DE-GUZMAN-BARRON",
+    "fullName": "Klijne Margit Gainza Ekonen de Guzman-Barron"
+  },
+  {
+    "externalId": "CANDIDATO-LAURA-MICAELA-RIVAS-QUIROZ",
+    "fullName": "Laura Micaela Rivas Quiroz"
+  },
+  {
+    "externalId": "CANDIDATO-LAZARO-EFRAIN-BAYONA-JIMENEZ",
+    "fullName": "Lazaro Efrain Bayona Jimenez"
+  },
+  {
+    "externalId": "CANDIDATO-LELIS-CHOQUE-NUNEZ",
+    "fullName": "Lelis Choque Nuñez"
+  },
+  {
+    "externalId": "CANDIDATO-LEONCIO-CARLOS-MERINO-DURAN",
+    "fullName": "Leoncio Carlos Merino Duran"
+  },
+  {
+    "externalId": "CANDIDATO-LEYLA-AUGUSTA-HUERTA-CASTILLO",
+    "fullName": "Leyla Augusta Huerta Castillo"
+  },
+  {
+    "externalId": "CANDIDATO-LIDIA-LOURDES-GUERRA-LINARES",
+    "fullName": "Lidia Lourdes Guerra Linares"
+  },
+  {
+    "externalId": "CANDIDATO-LILIA-MARIANELA-SALCEDO-MATOS",
+    "fullName": "Lilia Marianela Salcedo Matos"
+  },
+  {
+    "externalId": "CANDIDATO-LILIANA-ANGELICA-PINEDO-ACHACA",
+    "fullName": "Liliana Angelica Pinedo Achaca"
+  },
+  {
+    "externalId": "CANDIDATO-LINDER-POOL-CASTRO-SAMANIEGO",
+    "fullName": "Linder Pool Castro Samaniego"
+  },
+  {
+    "externalId": "CANDIDATO-LIONEL-BARDALES-DEL-AGUILA",
+    "fullName": "Lionel Bardales del Aguila"
+  },
+  {
+    "externalId": "CANDIDATO-LIZ-HULI-MENDOZA-BERNEDO",
+    "fullName": "Liz Huli Mendoza Bernedo"
+  },
+  {
+    "externalId": "CANDIDATO-LOURDES-CRISTINA-ASPAJO-TAFUR",
+    "fullName": "Lourdes Cristina Aspajo Tafur"
+  },
+  {
+    "externalId": "CANDIDATO-LOURDES-NILDA-SEBASTIANA-ESPINOZA-RIVERA",
+    "fullName": "Lourdes Nilda Sebastiana Espinoza Rivera"
+  },
+  {
+    "externalId": "CANDIDATO-LUCIA-MARGOT-MACHUCA-SAL-Y-ROSAS-DE-SUNI",
+    "fullName": "Lucia Margot Machuca Sal y Rosas de Suni"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ALBERTO-DURAN-ROJO",
+    "fullName": "Luis Alberto Duran Rojo"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ALBERTO-PAREDES-ROJAS",
+    "fullName": "Luis Alberto Paredes Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ALFREDO-ARCINIEGA-MALAGA",
+    "fullName": "Luis Alfredo Arciniega Malaga"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ANGEL-VICTOR-CAYCHO-ARENAS",
+    "fullName": "Luis Angel Victor Caycho Arenas"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-LLACTAHUAMAN-ORE",
+    "fullName": "Luis Llactahuaman Ore"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-MAMANI-MAMANI",
+    "fullName": "Luis Mamani Mamani"
+  },
+  {
+    "externalId": "CANDIDATO-LUISA-IGNACIA-SANTUR-ALBERCA",
+    "fullName": "Luisa Ignacia Santur Alberca"
+  },
+  {
+    "externalId": "CANDIDATO-LUZ-AURELIA-ALVARADO-CACERES",
+    "fullName": "Luz Aurelia Alvarado Caceres"
+  },
+  {
+    "externalId": "CANDIDATO-LUZ-ELENA-FORONDA-MERINO",
+    "fullName": "Luz Elena Foronda Merino"
+  },
+  {
+    "externalId": "CANDIDATO-LUZ-HERLINDA-CARBAJAL-VERA",
+    "fullName": "Luz Herlinda Carbajal Vera"
+  },
+  {
+    "externalId": "CANDIDATO-LUZ-KARINA-REGALADO-CHAVEZ",
+    "fullName": "Luz Karina Regalado Chavez"
+  },
+  {
+    "externalId": "CANDIDATO-LUZ-MARINA-RODRIGUEZ-CHAVEZ",
+    "fullName": "Luz Marina Rodriguez Chavez"
+  },
+  {
+    "externalId": "CANDIDATO-LUZMILA-ORFA-HUAPALLA-QUINONEZ",
+    "fullName": "Luzmila Orfa Huapalla Quiñonez"
+  },
+  {
+    "externalId": "CANDIDATO-MAALI-OLGA-BETTY-DEL-POMAR-SAETTONE",
+    "fullName": "Maali Olga Betty del Pomar Saettone"
+  },
+  {
+    "externalId": "CANDIDATO-MACEDONIA-CASTRO-CORDOVA",
+    "fullName": "Macedonia Castro Cordova"
+  },
+  {
+    "externalId": "CANDIDATO-MADAI-MAGNOLIA-MERCADO-JIMENEZ",
+    "fullName": "Madai Magnolia Mercado Jimenez"
+  },
+  {
+    "externalId": "CANDIDATO-MAGALLY-VASQUEZ-URIARTE",
+    "fullName": "Magally Vasquez Uriarte"
+  },
+  {
+    "externalId": "CANDIDATO-MAGDA-LILI-MANCO-PADILLA",
+    "fullName": "Magda Lili Manco Padilla"
+  },
+  {
+    "externalId": "CANDIDATO-MAGNOLIA-RAMOS-CCASA",
+    "fullName": "Magnolia Ramos Ccasa"
+  },
+  {
+    "externalId": "CANDIDATO-MANUEL-ANDRES-QUIROZ-DIAZ",
+    "fullName": "Manuel Andres Quiroz Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-MANUEL-EUGENIO-TORBISCO-JUAREZ",
+    "fullName": "Manuel Eugenio Torbisco Juarez"
+  },
+  {
+    "externalId": "CANDIDATO-MANUEL-MARIA-LOPEZ-ASALDE",
+    "fullName": "Manuel Maria Lopez Asalde"
+  },
+  {
+    "externalId": "CANDIDATO-MANUELA-KARINE-BASTIDAS-ROMERO",
+    "fullName": "Manuela Karine Bastidas Romero"
+  },
+  {
+    "externalId": "CANDIDATO-MANUELA-ROSA-LILIBETH-GARCIA-MONCADA",
+    "fullName": "Manuela Rosa Lilibeth Garcia Moncada"
+  },
+  {
+    "externalId": "CANDIDATO-MARCIAL-BERARDO-MAYDANA-VILCA",
+    "fullName": "Marcial Berardo Maydana Vilca"
+  },
+  {
+    "externalId": "CANDIDATO-MARCIO-MARINO-BENDEZU-ECHEVARRIA",
+    "fullName": "Marcio Marino Bendezu Echevarria"
+  },
+  {
+    "externalId": "CANDIDATO-MARCO-TULIO-FALCONI-PICARDO",
+    "fullName": "Marco Tulio Falconi Picardo"
+  },
+  {
+    "externalId": "CANDIDATO-MARCOS-RAUL-BEZADA-ZAMBRANO",
+    "fullName": "Marcos Raul Bezada Zambrano"
+  },
+  {
+    "externalId": "CANDIDATO-MARGARITA-LILIAN-VEGA-CABIESES",
+    "fullName": "Margarita Lilian Vega Cabieses"
+  },
+  {
+    "externalId": "CANDIDATO-MARGOT-PALACIOS-HUAMAN",
+    "fullName": "Margot Palacios Huaman"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ANTONIETA-AGUERO-GUTIERREZ",
+    "fullName": "Maria Antonieta Agüero Gutierrez"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-DEL-PILAR-AYQUIPA-GUZMAN",
+    "fullName": "Maria del Pilar Ayquipa Guzman"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-DEL-ROSARIO-RAMOS-GUTIERREZ",
+    "fullName": "Maria del Rosario Ramos Gutierrez"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ELENA-CHUMPITAZI-HERNANDEZ",
+    "fullName": "Maria Elena Chumpitazi Hernandez"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ELENA-GAMARRA-CRUZ",
+    "fullName": "Maria Elena Gamarra Cruz"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ELIZABETH-TAIPE-CORONADO",
+    "fullName": "Maria Elizabeth Taipe Coronado"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ISABEL-MENDOZA-SILVA",
+    "fullName": "Maria Isabel Mendoza Silva"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-JESUS-FUNG-LOH",
+    "fullName": "Maria Jesus Fung Loh"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-LOURDES-PIA-LUISA-ALCORTA-SUERO",
+    "fullName": "Maria Lourdes Pia Luisa Alcorta Suero"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-LUISA-NANEZ-MILLONES",
+    "fullName": "Maria Luisa Ñañez Millones"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-LUISA-VALDEZ-DIAZ-DE-PIAGGIO",
+    "fullName": "Maria Luisa Valdez Diaz de Piaggio"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-MAGDALENA-PAIRAZAMAN-GUILLERMO-DE-AQUINO",
+    "fullName": "Maria Magdalena Pairazaman Guillermo de Aquiño"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-PACHECO-TERREROS",
+    "fullName": "Maria Pacheco Terreros"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-PILAR-PEREZ-VILLASANTE",
+    "fullName": "Maria Pilar Perez Villasante"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-PRISCYLA-ALLISON-LANDERS-BEDOYA",
+    "fullName": "Maria Priscyla Allison Landers Bedoya"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-RITA-GUEVARA-BERMUDEZ",
+    "fullName": "Maria Rita Guevara Bermudez"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-TERESA-DEL-CARMEN-MENDEZ-LANDA",
+    "fullName": "Maria Teresa del Carmen Mendez Landa"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-TERESA-PRINCIPE-TABOADA",
+    "fullName": "Maria Teresa Principe Taboada"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-VICTORIA-ZAMORA-VERCELLI",
+    "fullName": "Maria Victoria Zamora Vercelli"
+  },
+  {
+    "externalId": "CANDIDATO-MARILUZ-MARCELINA-AGUILAR-CONDOR",
+    "fullName": "Mariluz Marcelina Aguilar Condor"
+  },
+  {
+    "externalId": "CANDIDATO-MARIO-ENRICO-CAROZZI-FERNANDEZ-MALDONADO",
+    "fullName": "Mario Enrico Carozzi Fernandez Maldonado"
+  },
+  {
+    "externalId": "CANDIDATO-MARIO-OCTAVIO-SALOMON-MANZUR-MERINO",
+    "fullName": "Mario Octavio Salomon Manzur Merino"
+  },
+  {
+    "externalId": "CANDIDATO-MARIO-VALENTIN-VELASQUEZ-OBREGON",
+    "fullName": "Mario Valentin Velasquez Obregon"
+  },
+  {
+    "externalId": "CANDIDATO-MARIO-WILLY-ANDRADE-RIOS",
+    "fullName": "Mario Willy Andrade Rios"
+  },
+  {
+    "externalId": "CANDIDATO-MARISA-SOFIA-SANCHEZ-GONZALES",
+    "fullName": "Marisa Sofia Sanchez Gonzales"
+  },
+  {
+    "externalId": "CANDIDATO-MARTHA-GLADYS-CHAVEZ-COSSIO",
+    "fullName": "Martha Gladys Chavez Cossio"
+  },
+  {
+    "externalId": "CANDIDATO-MARTHA-LILIA-RAMIREZ-CRUZ-DE-HUERTAS",
+    "fullName": "Martha Lilia Ramirez Cruz de Huertas"
+  },
+  {
+    "externalId": "CANDIDATO-MARTHA-LUPE-MOYANO-DELGADO",
+    "fullName": "Martha Lupe Moyano Delgado"
+  },
+  {
+    "externalId": "CANDIDATO-MARTHA-ROSA-PEBE-DIAZ",
+    "fullName": "Martha Rosa Pebe Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-MARTIN-ALFONSO-LOPEZ-CHAVEZ",
+    "fullName": "Martin Alfonso Lopez Chavez"
+  },
+  {
+    "externalId": "CANDIDATO-MARTIN-COLAN-TORRES",
+    "fullName": "Martin Colan Torres"
+  },
+  {
+    "externalId": "CANDIDATO-MARTIN-GUEVARA-CHUQUIPUL",
+    "fullName": "Martin Guevara Chuquipul"
+  },
+  {
+    "externalId": "CANDIDATO-MELISSA-CAPCHA-TUCTO",
+    "fullName": "Melissa Capcha Tucto"
+  },
+  {
+    "externalId": "CANDIDATO-MERCEDES-MARIA-BOYER-BARRIENTOS",
+    "fullName": "Mercedes Maria Boyer Barrientos"
+  },
+  {
+    "externalId": "CANDIDATO-MERCEDES-OLGA-SUYON-JUAREZ",
+    "fullName": "Mercedes Olga Suyon Juarez"
+  },
+  {
+    "externalId": "CANDIDATO-MICAELA-LUJAN-CABRERA",
+    "fullName": "Micaela Lujan Cabrera"
+  },
+  {
+    "externalId": "CANDIDATO-MICHAEL-TAYLOR-GREENFIELD-ESPA",
+    "fullName": "Michael Taylor Greenfield Espa"
+  },
+  {
+    "externalId": "CANDIDATO-MIGUEL-ALBERTO-HERRERA-CESPEDES",
+    "fullName": "Miguel Alberto Herrera Cespedes"
+  },
+  {
+    "externalId": "CANDIDATO-MIGUEL-ANGEL-GALINDO-LOAYZA",
+    "fullName": "Miguel Angel Galindo Loayza"
+  },
+  {
+    "externalId": "CANDIDATO-MIGUEL-ANGEL-LLANOS-CUCHO",
+    "fullName": "Miguel Angel Llanos Cucho"
+  },
+  {
+    "externalId": "CANDIDATO-MIGUEL-ANGEL-VELASQUEZ-GARCIA",
+    "fullName": "Miguel Angel Velasquez Garcia"
+  },
+  {
+    "externalId": "CANDIDATO-MILLY-AZUCENA-PAREDES-ESLAVA",
+    "fullName": "Milly Azucena Paredes Eslava"
+  },
+  {
+    "externalId": "CANDIDATO-MIRTHA-ESTHER-VASQUEZ-CHUQUILIN",
+    "fullName": "Mirtha Esther Vasquez Chuquilin"
+  },
+  {
+    "externalId": "CANDIDATO-MIRYAM-JUDITH-PONCE-LAVALLE",
+    "fullName": "Miryam Judith Ponce Lavalle"
+  },
+  {
+    "externalId": "CANDIDATO-MODESTO-PEREZ-ORBEGOSO",
+    "fullName": "Modesto Perez Orbegoso"
+  },
+  {
+    "externalId": "CANDIDATO-NANCY-MERCEDES-GUZMAN-HERRERA-DE-RITMAN",
+    "fullName": "Nancy Mercedes Guzman Herrera de Ritman"
+  },
+  {
+    "externalId": "CANDIDATO-NELIDA-GLORIA-INIGOS-BALCON",
+    "fullName": "Nelida Gloria Iñigos Balcon"
+  },
+  {
+    "externalId": "CANDIDATO-NELLY-AYSANOA-HUALLPA",
+    "fullName": "Nelly Aysanoa Huallpa"
+  },
+  {
+    "externalId": "CANDIDATO-NERY-FELICITA-YAURI-SAMANIEGO",
+    "fullName": "Nery Felicita Yauri Samaniego"
+  },
+  {
+    "externalId": "CANDIDATO-NESTOR-AXEL-HUAMANI-CASTELO",
+    "fullName": "Nestor Axel Huamani Castelo"
+  },
+  {
+    "externalId": "CANDIDATO-NESTOR-PALIAN-RIOS",
+    "fullName": "Nestor Palian Rios"
+  },
+  {
+    "externalId": "CANDIDATO-NILTON-VALVERDE-SANCHEZ",
+    "fullName": "Nilton Valverde Sanchez"
+  },
+  {
+    "externalId": "CANDIDATO-NORMA-ELENA-VARGAS-CACERES",
+    "fullName": "Norma Elena Vargas Caceres"
+  },
+  {
+    "externalId": "CANDIDATO-NORMA-GISELLA-CABREJOS-FERNANDEZ",
+    "fullName": "Norma Gisella Cabrejos Fernandez"
+  },
+  {
+    "externalId": "CANDIDATO-NORMA-PATRICIA-VALDIVIA-CARRION",
+    "fullName": "Norma Patricia Valdivia Carrion"
+  },
+  {
+    "externalId": "CANDIDATO-NORMA-RAQUEL-PENA-BRICENO",
+    "fullName": "Norma Raquel Peña Briceño"
+  },
+  {
+    "externalId": "CANDIDATO-OLINDA-ESTHER-PACHON-CABRERA",
+    "fullName": "Olinda Esther Pachon Cabrera"
+  },
+  {
+    "externalId": "CANDIDATO-OSCAR-ALFREDO-TORRES-GARCIA",
+    "fullName": "Oscar Alfredo Torres Garcia"
+  },
+  {
+    "externalId": "CANDIDATO-OSCAR-CIPIRIANO-ESPINOZA-BARRUETA",
+    "fullName": "Oscar Cipiriano Espinoza Barrueta"
+  },
+  {
+    "externalId": "CANDIDATO-OSCAR-FERNANDEZ-ANAYA",
+    "fullName": "Oscar Fernandez Anaya"
+  },
+  {
+    "externalId": "CANDIDATO-PABLO-BERNILLA-ROQUE",
+    "fullName": "Pablo Bernilla Roque"
+  },
+  {
+    "externalId": "CANDIDATO-PAMELA-ERIKA-OSORIO-ESPINOZA",
+    "fullName": "Pamela Erika Osorio Espinoza"
+  },
+  {
+    "externalId": "CANDIDATO-PAOLA-BERTHA-CERRON-ANGULO",
+    "fullName": "Paola Bertha Cerron Angulo"
+  },
+  {
+    "externalId": "CANDIDATO-PAOOLO-FREDDY-MALDONADO-FARJE",
+    "fullName": "Paoolo Freddy Maldonado Farje"
+  },
+  {
+    "externalId": "CANDIDATO-PASCUAL-SOTOMAYOR-ORIHUELA",
+    "fullName": "Pascual Sotomayor Orihuela"
+  },
+  {
+    "externalId": "CANDIDATO-PASION-NEOMIAS-DAVILA-ATANACIO",
+    "fullName": "Pasion Neomias Davila Atanacio"
+  },
+  {
+    "externalId": "CANDIDATO-PATRICIA-BERTA-MARIA-VELASCO-MOSTO-DE-VALERA",
+    "fullName": "Patricia Berta Maria Velasco Mosto de Valera"
+  },
+  {
+    "externalId": "CANDIDATO-PATRICIA-MILAGROS-ITURREGUI-BYRNE",
+    "fullName": "Patricia Milagros Iturregui Byrne"
+  },
+  {
+    "externalId": "CANDIDATO-PAUL-PERCY-FERNANDEZ-BRAVO",
+    "fullName": "Paul Percy Fernandez Bravo"
+  },
+  {
+    "externalId": "CANDIDATO-PAULA-HONORIA-O-HIGGINS-LUYO",
+    "fullName": "Paula Honoria O'higgins Luyo"
+  },
+  {
+    "externalId": "CANDIDATO-PEDRO-CARLOS-CASANOVA-SAAVEDRA",
+    "fullName": "Pedro Carlos Casanova Saavedra"
+  },
+  {
+    "externalId": "CANDIDATO-PEDRO-JAVIER-LOPEZ-TORRES-TUBBS",
+    "fullName": "Pedro Javier Lopez Torres Tubbs"
+  },
+  {
+    "externalId": "CANDIDATO-PEDRO-MARBELL-CASTRO-ALVARADO",
+    "fullName": "Pedro Marbell Castro Alvarado"
+  },
+  {
+    "externalId": "CANDIDATO-PEDRO-PAREDES-CALDERON",
+    "fullName": "Pedro Paredes Calderon"
+  },
+  {
+    "externalId": "CANDIDATO-PERCY-ELIAS-CHAUPIS-LLAGAS",
+    "fullName": "Percy Elias Chaupis Llagas"
+  },
+  {
+    "externalId": "CANDIDATO-PERCY-SAUL-GARCIA-ROMERO",
+    "fullName": "Percy Saul Garcia Romero"
+  },
+  {
+    "externalId": "CANDIDATO-PLACIDA-VARGAS-GUTIERREZ",
+    "fullName": "Placida Vargas Gutierrez"
+  },
+  {
+    "externalId": "CANDIDATO-PRUDENCIA-PAULA-CAYETANO-SUAREZ",
+    "fullName": "Prudencia Paula Cayetano Suarez"
+  },
+  {
+    "externalId": "CANDIDATO-RAFAEL-ERNESTO-ZEVALLOS-GAMARRA",
+    "fullName": "Rafael Ernesto Zevallos Gamarra"
+  },
+  {
+    "externalId": "CANDIDATO-RAMIRO-ZUZUNAGA-MORALES",
+    "fullName": "Ramiro Zuzunaga Morales"
+  },
+  {
+    "externalId": "CANDIDATO-RAMON-LUCIANETI-PAIRAZAMAN-LEON",
+    "fullName": "Ramon Lucianeti Pairazaman Leon"
+  },
+  {
+    "externalId": "CANDIDATO-RAUL-ALFREDO-LIMAS-ALIAGA",
+    "fullName": "Raul Alfredo Limas Aliaga"
+  },
+  {
+    "externalId": "CANDIDATO-RAUL-EFRAIN-AMES-ANDAHUA",
+    "fullName": "Raul Efrain Ames Andahua"
+  },
+  {
+    "externalId": "CANDIDATO-RAUL-HUAMAN-CORONADO",
+    "fullName": "Raul Huaman Coronado"
+  },
+  {
+    "externalId": "CANDIDATO-RAY-VIGIL-ROMERO",
+    "fullName": "Ray Vigil Romero"
+  },
+  {
+    "externalId": "CANDIDATO-RICARDO-ANTONIO-TORRES-RAMIREZ",
+    "fullName": "Ricardo Antonio Torres Ramirez"
+  },
+  {
+    "externalId": "CANDIDATO-RICARDO-RIVERA-ROMERO",
+    "fullName": "Ricardo Rivera Romero"
+  },
+  {
+    "externalId": "CANDIDATO-RICHAR-CHAVEZ-VARGAS",
+    "fullName": "Richar Chavez Vargas"
+  },
+  {
+    "externalId": "CANDIDATO-RICHARD-MICHAEL-HIDALGO-MORENO",
+    "fullName": "Richard Michael Hidalgo Moreno"
+  },
+  {
+    "externalId": "CANDIDATO-RINA-SILVANA-HUACRE-MEZA",
+    "fullName": "Rina Silvana Huacre Meza"
+  },
+  {
+    "externalId": "CANDIDATO-RITA-ELENA-AYASTA-DE-DIAZ",
+    "fullName": "Rita Elena Ayasta de Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-ROBERT-MARCELIANO-CASTRO-GUERRA-ALTAMIRANO",
+    "fullName": "Robert Marceliano Castro Guerra Altamirano"
+  },
+  {
+    "externalId": "CANDIDATO-ROBERTO-MARTIN-LUNA-ENCISO",
+    "fullName": "Roberto Martin Luna Enciso"
+  },
+  {
+    "externalId": "CANDIDATO-ROCIO-MARLENE-SANTIVANEZ-ACOSTA",
+    "fullName": "Rocio Marlene Santivañez Acosta"
+  },
+  {
+    "externalId": "CANDIDATO-ROCIO-ROCXANA-SALINAS-GOMEZ",
+    "fullName": "Rocio Rocxana Salinas Gomez"
+  },
+  {
+    "externalId": "CANDIDATO-ROGER-ALEJANDRO-RUMRRILL-GARCIA",
+    "fullName": "Roger Alejandro Rumrrill Garcia"
+  },
+  {
+    "externalId": "CANDIDATO-ROGER-MIGUEL-ASTUCURI-LAURA",
+    "fullName": "Roger Miguel Astucuri Laura"
+  },
+  {
+    "externalId": "CANDIDATO-ROLANDO-AUGUSTO-CALDERON-LIZARRAGA",
+    "fullName": "Rolando Augusto Calderon Lizarraga"
+  },
+  {
+    "externalId": "CANDIDATO-ROSA-ZEGARRA-FARFAN",
+    "fullName": "Rosa Zegarra Farfan"
+  },
+  {
+    "externalId": "CANDIDATO-ROSANA-TERESA-DE-JESUS-REMIGIO-BLAS",
+    "fullName": "Rosana Teresa de Jesus Remigio Blas"
+  },
+  {
+    "externalId": "CANDIDATO-ROSANNA-TERESA-DE-FINA-DE-PIRRO",
+    "fullName": "Rosanna Teresa de Fina de Pirro"
+  },
+  {
+    "externalId": "CANDIDATO-ROSARIO-DE-LAS-NIEVES-GUEVARA-BADILLO",
+    "fullName": "Rosario de las Nieves Guevara Badillo"
+  },
+  {
+    "externalId": "CANDIDATO-ROSARIO-DEL-CARMEN-MORI-ISUISA",
+    "fullName": "Rosario del Carmen Mori Isuisa"
+  },
+  {
+    "externalId": "CANDIDATO-ROSIO-EULALIA-ZEVALLOS-URDAY",
+    "fullName": "Rosio Eulalia Zevallos Urday"
+  },
+  {
+    "externalId": "CANDIDATO-ROSSANA-MAGALLY-CRIBILLERO-VELASQUEZ",
+    "fullName": "Rossana Magally Cribillero Velasquez"
+  },
+  {
+    "externalId": "CANDIDATO-RUBEN-JOSE-RAMIREZ-MATEO",
+    "fullName": "Ruben Jose Ramirez Mateo"
+  },
+  {
+    "externalId": "CANDIDATO-RUTH-LUQUE-IBARRA",
+    "fullName": "Ruth Luque Ibarra"
+  },
+  {
+    "externalId": "CANDIDATO-RUTH-MARIA-GUERRA-VELASQUEZ",
+    "fullName": "Ruth Maria Guerra Velasquez"
+  },
+  {
+    "externalId": "CANDIDATO-RUTH-PERPETUA-VALENCIA-MEZA",
+    "fullName": "Ruth Perpetua Valencia Meza"
+  },
+  {
+    "externalId": "CANDIDATO-SABINA-GLORIA-NUNEZ-ALTAMIRANO",
+    "fullName": "Sabina Gloria Nuñez Altamirano"
+  },
+  {
+    "externalId": "CANDIDATO-SANDRA-CABRERA-CONDORI",
+    "fullName": "Sandra Cabrera Condori"
+  },
+  {
+    "externalId": "CANDIDATO-SANDRO-ESPOSITO-SHAPIAMA",
+    "fullName": "Sandro Esposito Shapiama"
+  },
+  {
+    "externalId": "CANDIDATO-SANDY-JEANNINE-ZAPATERO-SANCHEZ",
+    "fullName": "Sandy Jeannine Zapatero Sanchez"
+  },
+  {
+    "externalId": "CANDIDATO-SANTIAGO-DAVID-TAVARA-MAZA",
+    "fullName": "Santiago David Tavara Maza"
+  },
+  {
+    "externalId": "CANDIDATO-SANTUSA-ANSIA-MAMANI-VILCA",
+    "fullName": "Santusa Ansia Mamani Vilca"
+  },
+  {
+    "externalId": "CANDIDATO-SAUL-ANDRES-ARMACANQUI-MORALES",
+    "fullName": "Saul Andres Armacanqui Morales"
+  },
+  {
+    "externalId": "CANDIDATO-SEGUNDO-GONZALO-RAMIREZ-DAVILA",
+    "fullName": "Segundo Gonzalo Ramirez Davila"
+  },
+  {
+    "externalId": "CANDIDATO-SEGUNDO-TORIBIO-MONTALVO-CUBAS",
+    "fullName": "Segundo Toribio Montalvo Cubas"
+  },
+  {
+    "externalId": "CANDIDATO-SERAFIN-PARIONA-AUCCASI",
+    "fullName": "Serafin Pariona Auccasi"
+  },
+  {
+    "externalId": "CANDIDATO-SHEILA-CAMILA-ROSILLO-HERRERA",
+    "fullName": "Sheila Camila Rosillo Herrera"
+  },
+  {
+    "externalId": "CANDIDATO-SHEREZADE-LEE-MENDEZ-ZANABRIA",
+    "fullName": "Sherezade Lee Mendez Zanabria"
+  },
+  {
+    "externalId": "CANDIDATO-SILVANA-EMPERATRIZ-ROBLES-ARAUJO",
+    "fullName": "Silvana Emperatriz Robles Araujo"
+  },
+  {
+    "externalId": "CANDIDATO-SILVIA-YANET-PINAS-COLONIO",
+    "fullName": "Silvia Yanet Piñas Colonio"
+  },
+  {
+    "externalId": "CANDIDATO-SISSI-KARINA-RODRIGUEZ-CHAVEZ",
+    "fullName": "Sissi Karina Rodriguez Chavez"
+  },
+  {
+    "externalId": "CANDIDATO-SITZA-LITA-ROMERO-PERALTA",
+    "fullName": "Sitza Lita Romero Peralta"
+  },
+  {
+    "externalId": "CANDIDATO-SONIA-SEVERINA-GAMARRA-MIZARINES",
+    "fullName": "Sonia Severina Gamarra Mizarines"
+  },
+  {
+    "externalId": "CANDIDATO-SUSAN-MARIA-TORRES-QUISPE",
+    "fullName": "Susan Maria Torres Quispe"
+  },
+  {
+    "externalId": "CANDIDATO-SUSANA-AYQUIPA-SOTO",
+    "fullName": "Susana Ayquipa Soto"
+  },
+  {
+    "externalId": "CANDIDATO-SUSANA-MARIBEL-REVILLA-TELLO",
+    "fullName": "Susana Maribel Revilla Tello"
+  },
+  {
+    "externalId": "CANDIDATO-SUSANA-VARGAS-AVALOS",
+    "fullName": "Susana Vargas Avalos"
+  },
+  {
+    "externalId": "CANDIDATO-SUSANA-YNES-CASTANEDA-OTSU",
+    "fullName": "Susana Ynes Castañeda Otsu"
+  },
+  {
+    "externalId": "CANDIDATO-TANIA-CAROLINE-CANTA-HILARIO",
+    "fullName": "Tania Caroline Canta Hilario"
+  },
+  {
+    "externalId": "CANDIDATO-TANIA-ROCIO-MELLADO-BERNUY-DE-ILLES",
+    "fullName": "Tania Rocio Mellado Bernuy de Illes"
+  },
+  {
+    "externalId": "CANDIDATO-TEMISTOCLES-DEIVER-IBARRA-SERNA",
+    "fullName": "Temistocles Deiver Ibarra Serna"
+  },
+  {
+    "externalId": "CANDIDATO-TEODORA-ROXANA-VICUNA-CARPIO",
+    "fullName": "Teodora Roxana Vicuña Carpio"
+  },
+  {
+    "externalId": "CANDIDATO-TERESA-EGLE-MOGROVEJO-VALERA",
+    "fullName": "Teresa Egle Mogrovejo Valera"
+  },
+  {
+    "externalId": "CANDIDATO-TITO-ROBERTO-VILCHEZ-VILCHEZ",
+    "fullName": "Tito Roberto Vilchez Vilchez"
+  },
+  {
+    "externalId": "CANDIDATO-VERONICA-CEIL-BARDALES-NORIEGA",
+    "fullName": "Veronica Ceil Bardales Noriega"
+  },
+  {
+    "externalId": "CANDIDATO-VICTOR-HUGO-TURIN-LIMO",
+    "fullName": "Victor Hugo Turin Limo"
+  },
+  {
+    "externalId": "CANDIDATO-VICTORIA-BRAULIA-HOLGUIN-DURAND",
+    "fullName": "Victoria Braulia Holguin Durand"
+  },
+  {
+    "externalId": "CANDIDATO-VICTORIA-JANAKO-HIGA-PERALTA-VDA-DE-MEZA",
+    "fullName": "Victoria Janako Higa Peralta Vda de Meza"
+  },
+  {
+    "externalId": "CANDIDATO-VILMA-MARUJA-VERGARA-ZAMATA-DE-SAINIO",
+    "fullName": "Vilma Maruja Vergara Zamata de Sainio"
+  },
+  {
+    "externalId": "CANDIDATO-VILMA-OLGA-JAMANCA-MENACHO",
+    "fullName": "Vilma Olga Jamanca Menacho"
+  },
+  {
+    "externalId": "CANDIDATO-VILMA-ROSA-VEGA-FLORES",
+    "fullName": "Vilma Rosa Vega Flores"
+  },
+  {
+    "externalId": "CANDIDATO-VIRGINIA-CASAS-BRAVO",
+    "fullName": "Virginia Casas Bravo"
+  },
+  {
+    "externalId": "CANDIDATO-VLADIMIR-ANTONIO-MEZA-VILLARREAL",
+    "fullName": "Vladimir Antonio Meza Villarreal"
+  },
+  {
+    "externalId": "CANDIDATO-WALDEMAR-CHANZAPA-FRANCO",
+    "fullName": "Waldemar Chanzapa Franco"
+  },
+  {
+    "externalId": "CANDIDATO-WALTER-FRANCISCO-GAGO-RODRIGUEZ",
+    "fullName": "Walter Francisco Gago Rodriguez"
+  },
+  {
+    "externalId": "CANDIDATO-WILDER-AUGUSTO-RUIZ-SILVA",
+    "fullName": "Wilder Augusto Ruiz Silva"
+  },
+  {
+    "externalId": "CANDIDATO-WILDER-EDGAR-MAMANI-LLICA",
+    "fullName": "Wilder Edgar Mamani Llica"
+  },
+  {
+    "externalId": "CANDIDATO-WILLIAM-CORDOVA-PARDO",
+    "fullName": "William Cordova Pardo"
+  },
+  {
+    "externalId": "CANDIDATO-WILLIAM-LIBERATO-LORENZO",
+    "fullName": "William Liberato Lorenzo"
+  },
+  {
+    "externalId": "CANDIDATO-WILLIAMS-MIJAIL-SOSA-GONZALO",
+    "fullName": "Williams Mijail Sosa Gonzalo"
+  },
+  {
+    "externalId": "CANDIDATO-WILSON-GARCIA-ASTO",
+    "fullName": "Wilson Garcia Asto"
+  },
+  {
+    "externalId": "CANDIDATO-YESENIA-ANGELITA-MAMANI-ZAPATA",
+    "fullName": "Yesenia Angelita Mamani Zapata"
+  },
+  {
+    "externalId": "CANDIDATO-YESSICA-SUSANA-MERE-RAMIREZ",
+    "fullName": "Yessica Susana Mere Ramirez"
+  },
+  {
+    "externalId": "CANDIDATO-YULISA-YOVANA-PUERTAS-GORDILLO",
+    "fullName": "Yulisa Yovana Puertas Gordillo"
+  },
+  {
+    "externalId": "CANDIDATO-YUNE-WILMER-QUILCA-TORRES",
+    "fullName": "Yune Wilmer Quilca Torres"
+  },
+  {
+    "externalId": "CANDIDATO-YURFRE-BARBOZA-ORE",
+    "fullName": "Yurfre Barboza Ore"
+  },
+  {
+    "externalId": "CANDIDATO-ZARA-ZANABRIA-POMA",
+    "fullName": "Zara Zanabria Poma"
+  },
+  {
+    "externalId": "CANDIDATO-HARVEY-JULIO-COLCHADO-HUAMANI",
+    "fullName": "Harvey Julio Colchado Huamani"
+  },
+  {
+    "externalId": "CANDIDATO-INDIRA-ISABEL-HUILCA-FLORES",
+    "fullName": "Indira Isabel Huilca Flores"
+  },
+  {
+    "externalId": "CANDIDATO-CARLO-MAGNO-SALCEDO-CUADROS",
+    "fullName": "Carlo Magno Salcedo Cuadros"
+  },
+  {
+    "externalId": "CANDIDATO-NICOLY-SOLEDAD-ARAUJO-GAMBOA",
+    "fullName": "Nicoly Soledad Araujo Gamboa"
+  },
+  {
+    "externalId": "CANDIDATO-ANGEL-RENATO-MENESES-CRISPIN",
+    "fullName": "Angel Renato Meneses Crispin"
+  },
+  {
+    "externalId": "CANDIDATO-JENNIFFER-MELISSA-PONTE-GUERRERO",
+    "fullName": "Jenniffer Melissa Ponte Guerrero"
+  },
+  {
+    "externalId": "CANDIDATO-BRAYAN-AURELIO-VALENTIN-DELGADO",
+    "fullName": "Brayan Aurelio Valentin Delgado"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-NIMIA-MUNOZ-DIAZ",
+    "fullName": "Maria Nimia Muñoz Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-SALVADOR-AREVALO-LA-ROSA",
+    "fullName": "Salvador Arevalo La Rosa"
+  },
+  {
+    "externalId": "CANDIDATO-DELIA-GARCIA-ASTURIMA",
+    "fullName": "Delia Garcia Asturima"
+  },
+  {
+    "externalId": "CANDIDATO-ROBERTO-ALEJANDRO-DIAZ-ASTO",
+    "fullName": "Roberto Alejandro Diaz Asto"
+  },
+  {
+    "externalId": "CANDIDATO-NILDA-ESPERANZA-CARRANZA-RODRIGUEZ",
+    "fullName": "Nilda Esperanza Carranza Rodriguez"
+  },
+  {
+    "externalId": "CANDIDATO-LUCIO-HERNAN-CABELLO-MORALES",
+    "fullName": "Lucio Hernan Cabello Morales"
+  },
+  {
+    "externalId": "CANDIDATO-CAROL-VANESSA-HUARI-HUAMAN",
+    "fullName": "Carol Vanessa Huari Huaman"
+  },
+  {
+    "externalId": "CANDIDATO-OSWARD-LUIS-HIDALGO-TORRES",
+    "fullName": "Osward Luis Hidalgo Torres"
+  },
+  {
+    "externalId": "CANDIDATO-TALIA-MERCEDES-MAYTA-RODRIGUEZ",
+    "fullName": "Talia Mercedes Mayta Rodriguez"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ALBERTO-CHAMBI-PAUCAR",
+    "fullName": "Luis Alberto Chambi Paucar"
+  },
+  {
+    "externalId": "CANDIDATO-ANITA-MILEDI-ABANTO-VILLEGAS",
+    "fullName": "Anita Miledi Abanto Villegas"
+  },
+  {
+    "externalId": "CANDIDATO-DAVID-RAFAEL-SANCHEZ-ARANA",
+    "fullName": "David Rafael Sanchez Arana"
+  },
+  {
+    "externalId": "CANDIDATO-GLORIA-DAYANA-ALEJANDRO-YANEZ",
+    "fullName": "Gloria Dayana Alejandro Yañez"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-VALDERRAMA-CONTRERAS",
+    "fullName": "Julio Valderrama Contreras"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ISABEL-DURAND-PARAGUAY",
+    "fullName": "Maria Isabel Durand Paraguay"
+  },
+  {
+    "externalId": "CANDIDATO-JOSEPH-ELIAS-DAGER-ALVA",
+    "fullName": "Joseph Elias Dager Alva"
+  },
+  {
+    "externalId": "CANDIDATO-GLORIA-MARIA-MACHUCA-CHINCHAY",
+    "fullName": "Gloria Maria Machuca Chinchay"
+  },
+  {
+    "externalId": "CANDIDATO-RAFAEL-JIMMY-CAPARO-CORONADO",
+    "fullName": "Rafael Jimmy Caparo Coronado"
+  },
+  {
+    "externalId": "CANDIDATO-ISABEL-FLORCITA-TAMARA-MARQUEZ",
+    "fullName": "Isabel Florcita Tamara Marquez"
+  },
+  {
+    "externalId": "CANDIDATO-BERNARDINO-JAIR-MANRIQUE-OLIVERA",
+    "fullName": "Bernardino Jair Manrique Olivera"
+  },
+  {
+    "externalId": "CANDIDATO-EVA-LORENZA-BONIFACIO-PORRAS",
+    "fullName": "Eva Lorenza Bonifacio Porras"
+  },
+  {
+    "externalId": "CANDIDATO-CHRISTIAN-BENJAMIN-ZEGARRA-CARRILLO",
+    "fullName": "Christian Benjamin Zegarra Carrillo"
+  },
+  {
+    "externalId": "CANDIDATO-YESENIA-JUDITH-LEIVA-BRAVO",
+    "fullName": "Yesenia Judith Leiva Bravo"
+  },
+  {
+    "externalId": "CANDIDATO-GUILLERMO-ANDRADE-JULIANES",
+    "fullName": "Guillermo Andrade Julianes"
+  },
+  {
+    "externalId": "CANDIDATO-MADAI-ARELLANO-OLAECHEA",
+    "fullName": "Madai Arellano Olaechea"
+  },
+  {
+    "externalId": "CANDIDATO-CECILIA-ISABEL-CHACON-DE-VETTORI",
+    "fullName": "Cecilia Isabel Chacon De Vettori"
+  },
+  {
+    "externalId": "CANDIDATO-DIETHELL-COLUMBUS-MURATA",
+    "fullName": "Diethell Columbus Murata"
+  },
+  {
+    "externalId": "CANDIDATO-ROSANGELLA-ANDREA-BARBARAN-REYES",
+    "fullName": "Rosangella Andrea Barbaran Reyes"
+  },
+  {
+    "externalId": "CANDIDATO-PIER-PAOLO-FIGARI-MENDOZA",
+    "fullName": "Pier Paolo Figari Mendoza"
+  },
+  {
+    "externalId": "CANDIDATO-PIERANGELI-DANIELA-DODERO-JOVICH",
+    "fullName": "Pierangeli Daniela Dodero Jovich"
+  },
+  {
+    "externalId": "CANDIDATO-MARCO-ANTONIO-PACHECO-QUISPE",
+    "fullName": "Marco Antonio Pacheco Quispe"
+  },
+  {
+    "externalId": "CANDIDATO-FLOR-DE-JESUS-MEZA-RIVERA",
+    "fullName": "Flor De Jesus Meza Rivera"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-ASDRUBAL-RABASA-LAVARELLO",
+    "fullName": "Juan Asdrubal Rabasa Lavarello"
+  },
+  {
+    "externalId": "CANDIDATO-KONNIE-MICHELLE-VIDAURRE-TORRES",
+    "fullName": "Konnie Michelle Vidaurre Torres"
+  },
+  {
+    "externalId": "CANDIDATO-ANTONIO-DONGO-FRASSON",
+    "fullName": "Antonio Dongo Frasson"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-HELENA-MENDOZA-DEL-SOLAR",
+    "fullName": "Maria Helena Mendoza Del Solar"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ENRIQUE-OTOYA-TRELLES",
+    "fullName": "Luis Enrique Otoya Trelles"
+  },
+  {
+    "externalId": "CANDIDATO-LOURDES-CAROLINA-CARMELO-ANCAYA",
+    "fullName": "Lourdes Carolina Carmelo Ancaya"
+  },
+  {
+    "externalId": "CANDIDATO-ABRAHAM-DIONICIO-PACHECO-CAJALEON",
+    "fullName": "Abraham Dionicio Pacheco Cajaleon"
+  },
+  {
+    "externalId": "CANDIDATO-LILIANA-ROJAS-ESPINOZA",
+    "fullName": "Liliana Rojas Espinoza"
+  },
+  {
+    "externalId": "CANDIDATO-MARCO-ANTONIO-URBINA-RAMOS",
+    "fullName": "Marco Antonio Urbina Ramos"
+  },
+  {
+    "externalId": "CANDIDATO-VILMA-GRACIELA-PACHECO-CRIBILLERO",
+    "fullName": "Vilma Graciela Pacheco Cribillero"
+  },
+  {
+    "externalId": "CANDIDATO-BRATZO-WHITTEMBURY-BIANCHI",
+    "fullName": "Bratzo Whittembury Bianchi"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-BALABARCA-FLORES",
+    "fullName": "Carmen Balabarca Flores"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-ALFONSO-CABALLERO-MALDONADO",
+    "fullName": "Julio Alfonso Caballero Maldonado"
+  },
+  {
+    "externalId": "CANDIDATO-ANGELINE-PAOLA-BIONDI-ROJAS",
+    "fullName": "Angeline Paola Biondi Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-OBED-BERNUY-ATACHAGUA",
+    "fullName": "Obed Bernuy Atachagua"
+  },
+  {
+    "externalId": "CANDIDATO-AMELIA-ELENA-GARCIA-NORIEGA",
+    "fullName": "Amelia Elena Garcia Noriega"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-PEDRO-SANCHEZ-CARRILLO",
+    "fullName": "Juan Pedro Sanchez Carrillo"
+  },
+  {
+    "externalId": "CANDIDATO-TERESA-DE-JESUS-PARIONA-REYNOSO",
+    "fullName": "Teresa De Jesus Pariona Reynoso"
+  },
+  {
+    "externalId": "CANDIDATO-CLAUDIO-ROBERTO-MENDOZA-NAVARRO",
+    "fullName": "Claudio Roberto Mendoza Navarro"
+  },
+  {
+    "externalId": "CANDIDATO-MIRTHA-ANA-BALDEON-LOSTAUNAU",
+    "fullName": "Mirtha Ana Baldeon Lostaunau"
+  },
+  {
+    "externalId": "CANDIDATO-JULIAN-RAMOS-MENDEZ",
+    "fullName": "Julian Ramos Mendez"
+  },
+  {
+    "externalId": "CANDIDATO-LESLIE-NICOL-CUBILLAS-FLORES",
+    "fullName": "Leslie Nicol Cubillas Flores"
+  },
+  {
+    "externalId": "CANDIDATO-MIGUEL-ANGEL-ARCAYA-SALDANA",
+    "fullName": "Miguel Angel Arcaya Saldaña"
+  },
+  {
+    "externalId": "CANDIDATO-BELICA-JULIA-BRAVO-ALCANTARA",
+    "fullName": "Belica Julia Bravo Alcantara"
+  },
+  {
+    "externalId": "CANDIDATO-HUGO-DANIEL-GARAY-MATOS",
+    "fullName": "Hugo Daniel Garay Matos"
+  },
+  {
+    "externalId": "CANDIDATO-GIANNINA-IRIS-AVENDANO-VILCA",
+    "fullName": "Giannina Iris Avendaño Vilca"
+  },
+  {
+    "externalId": "CANDIDATO-HILSO-CLADIO-RAMOS-COSME",
+    "fullName": "Hilso Cladio Ramos Cosme"
+  },
+  {
+    "externalId": "CANDIDATO-IRMA-CASTILLO-TERRONES",
+    "fullName": "Irma Castillo Terrones"
+  },
+  {
+    "externalId": "CANDIDATO-WILLIAM-DWIGHT-VARGAS-MATOS",
+    "fullName": "William Dwight Vargas Matos"
+  },
+  {
+    "externalId": "CANDIDATO-ZOILA-SOLEDAD-YAURI-AQUINO",
+    "fullName": "Zoila Soledad Yauri Aquino"
+  },
+  {
+    "externalId": "CANDIDATO-ROGER-GOMEZ-SARMIENTO",
+    "fullName": "Roger Gomez Sarmiento"
+  },
+  {
+    "externalId": "CANDIDATO-ZAIRA-PAULA-ARIAS-BERROCAL",
+    "fullName": "Zaira Paula Arias Berrocal"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-ANTONIO-SANCHEZ-GUTIERREZ",
+    "fullName": "Juan Antonio Sanchez Gutierrez"
+  },
+  {
+    "externalId": "CANDIDATO-JUANA-JULIA-PACHECO-LOPEZ",
+    "fullName": "Juana Julia Pacheco Lopez"
+  },
+  {
+    "externalId": "CANDIDATO-VICENTE-RUFINO-BRICENO-JIMENEZ",
+    "fullName": "Vicente Rufino Briceño Jimenez"
+  },
+  {
+    "externalId": "CANDIDATO-NADIA-BELEN-MONTALVAN-NONUNCA",
+    "fullName": "Nadia Belen Montalvan Noñunca"
+  },
+  {
+    "externalId": "CANDIDATO-KARL-LENIN-HERNANDEZ-MEDINA",
+    "fullName": "Karl Lenin Hernandez Medina"
+  },
+  {
+    "externalId": "CANDIDATO-DILMA-TINEO-TINEO",
+    "fullName": "Dilma Tineo Tineo"
+  },
+  {
+    "externalId": "CANDIDATO-FREDY-CESAR-OSORIO-LANDA",
+    "fullName": "Fredy Cesar Osorio Landa"
+  },
+  {
+    "externalId": "CANDIDATO-JHULIANA-ANGELICA-CARBONEL-CARBONEL",
+    "fullName": "Jhuliana Angelica Carbonel Carbonel"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-CARLOS-QUISPE-MARCA",
+    "fullName": "Juan Carlos Quispe Marca"
+  },
+  {
+    "externalId": "CANDIDATO-PAMELA-NAHOMI-REYES-RODRIGUEZ",
+    "fullName": "Pamela Nahomi Reyes Rodriguez"
+  },
+  {
+    "externalId": "CANDIDATO-VICTOR-MANUEL-GUEVARA-OSCCO",
+    "fullName": "Victor Manuel Guevara Oscco"
+  },
+  {
+    "externalId": "CANDIDATO-BEATRIZ-MUNISACA-CACERES",
+    "fullName": "Beatriz Munisaca Caceres"
+  },
+  {
+    "externalId": "CANDIDATO-LEONEL-JAVIER-BAUTISTA-CAMPO",
+    "fullName": "Leonel Javier Bautista Campo"
+  },
+  {
+    "externalId": "CANDIDATO-SOFIA-YOVANA-MARTINEZ-GUERRERO",
+    "fullName": "Sofia Yovana Martinez Guerrero"
+  },
+  {
+    "externalId": "CANDIDATO-JHON-ANDERSON-SANTA-CRUZ-LEYVA",
+    "fullName": "Jhon Anderson Santa Cruz Leyva"
+  },
+  {
+    "externalId": "CANDIDATO-TERESA-CASTRO-TORRES",
+    "fullName": "Teresa Castro Torres"
+  },
+  {
+    "externalId": "CANDIDATO-EDGAR-MARIO-RIVADENEYRA-MACEDO",
+    "fullName": "Edgar Mario Rivadeneyra Macedo"
+  },
+  {
+    "externalId": "CANDIDATO-LUZ-MARINA-CHIRA-SENCIO",
+    "fullName": "Luz Marina Chira Sencio"
+  },
+  {
+    "externalId": "CANDIDATO-APARICIO-DIONICIO-QUINTANA-ZEVALLOS",
+    "fullName": "Aparicio Dionicio Quintana Zevallos"
+  },
+  {
+    "externalId": "CANDIDATO-MARIZOL-CHIRA-SANTISTEBAN",
+    "fullName": "Marizol Chira Santisteban"
+  },
+  {
+    "externalId": "CANDIDATO-MARIO-GUZMAN-ALFARO",
+    "fullName": "Mario Guzman Alfaro"
+  },
+  {
+    "externalId": "CANDIDATO-RUFINA-SABINA-GUERRA-LAYME",
+    "fullName": "Rufina Sabina Guerra Layme"
+  },
+  {
+    "externalId": "CANDIDATO-WALTER-CHIPANA-ARHUATA",
+    "fullName": "Walter Chipana Arhuata"
+  },
+  {
+    "externalId": "CANDIDATO-GABINA-INES-GARCIA-RAMIREZ",
+    "fullName": "Gabina Ines Garcia Ramirez"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-POMPEYO-CAMPOS-CARDENAS",
+    "fullName": "Julio Pompeyo Campos Cardenas"
+  },
+  {
+    "externalId": "CANDIDATO-JEENNY-CRISTINA-SAMANEZ-GONZALES-VIGIL",
+    "fullName": "Jeenny Cristina Samanez Gonzales Vigil"
+  },
+  {
+    "externalId": "CANDIDATO-VICTOR-EDUARDO-PINAN-MAMANI",
+    "fullName": "Victor Eduardo Piñan Mamani"
+  },
+  {
+    "externalId": "CANDIDATO-ANDREA-DAYNA-MEDINA-STEIN",
+    "fullName": "Andrea Dayna Medina Stein"
+  },
+  {
+    "externalId": "CANDIDATO-RAUL-JESUS-CAMARGO-PORTA",
+    "fullName": "Raul Jesus Camargo Porta"
+  },
+  {
+    "externalId": "CANDIDATO-MARGARITA-ISABEL-PAJARES-FLORES",
+    "fullName": "Margarita Isabel Pajares Flores"
+  },
+  {
+    "externalId": "CANDIDATO-RAFAEL-ROMERO-VASQUEZ",
+    "fullName": "Rafael Romero Vasquez"
+  },
+  {
+    "externalId": "CANDIDATO-SONIA-MARIA-ROSADIO-ANGELES",
+    "fullName": "Sonia Maria Rosadio Angeles"
+  },
+  {
+    "externalId": "CANDIDATO-HERNAN-EDUARDO-NAVARRO-CAYCHO",
+    "fullName": "Hernan Eduardo Navarro Caycho"
+  },
+  {
+    "externalId": "CANDIDATO-SISSI-DEL-PILAR-ANGULO-RIVAS",
+    "fullName": "Sissi Del Pilar Angulo Rivas"
+  },
+  {
+    "externalId": "CANDIDATO-EDUARDO-TULLUME-GAMARRA",
+    "fullName": "Eduardo Túllume Gamarra"
+  },
+  {
+    "externalId": "CANDIDATO-NICOLLE-BRIGITT-HUAMANI-PUPUCHE",
+    "fullName": "Nicolle Brigitt Huamani Pupuche"
+  },
+  {
+    "externalId": "CANDIDATO-RAUL-ADOLFO-ARIAS-RAMOS",
+    "fullName": "Raul Adolfo Arias Ramos"
+  },
+  {
+    "externalId": "CANDIDATO-ALISON-MADELEY-GUEVARA-BERMUDEZ",
+    "fullName": "Alison Madeley Guevara Bermudez"
+  },
+  {
+    "externalId": "CANDIDATO-JOHNNY-ALBERTO-VILLON-MACEDO",
+    "fullName": "Johnny Alberto Villon Macedo"
+  },
+  {
+    "externalId": "CANDIDATO-FELICITA-VILLALOBOS-CORTES",
+    "fullName": "Felicita Villalobos Cortes"
+  },
+  {
+    "externalId": "CANDIDATO-NOE-VARA-UZURIAGA",
+    "fullName": "Noe Vara Uzuriaga"
+  },
+  {
+    "externalId": "CANDIDATO-ROSMERY-HUAMANI-ACOSTA",
+    "fullName": "Rosmery Huamani Acosta"
+  },
+  {
+    "externalId": "CANDIDATO-MARIANO-DIAZ-CHAVEZ",
+    "fullName": "Mariano Diaz Chavez"
+  },
+  {
+    "externalId": "CANDIDATO-ROSSANA-LUZ-ARNAO-LINARES",
+    "fullName": "Rossana Luz Arnao Linares"
+  },
+  {
+    "externalId": "CANDIDATO-ALEJANDRO-HIPOLITO-RAMOS-RIVERA",
+    "fullName": "Alejandro Hipolito Ramos Rivera"
+  },
+  {
+    "externalId": "CANDIDATO-NELIDA-KCALLA-RIOS",
+    "fullName": "Nelida Kcalla Rios"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOS-ENRIQUE-CASTILLA-SALAS",
+    "fullName": "Carlos Enrique Castilla Salas"
+  },
+  {
+    "externalId": "CANDIDATO-ALBERTINA-TAPIA-CORONEL",
+    "fullName": "Albertina Tapia Coronel"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-LUIS-SOCSO-HUAMAN",
+    "fullName": "Jorge Luis Socso Huaman"
+  },
+  {
+    "externalId": "CANDIDATO-CRISBELL-KIMBERLEY-MENDEZ-FAJARDO",
+    "fullName": "Crisbell Kimberley Mendez Fajardo"
+  },
+  {
+    "externalId": "CANDIDATO-RONALD-ROMAN-ZARAVIA-ALDAVE",
+    "fullName": "Ronald Roman Zaravia Aldave"
+  },
+  {
+    "externalId": "CANDIDATO-EMPERATRIZ-HUAMAN-TUMI",
+    "fullName": "Emperatriz Huaman Tumi"
+  },
+  {
+    "externalId": "CANDIDATO-JAIME-JAVIER-FRIAS-REYMUNDO",
+    "fullName": "Jaime Javier Frias Reymundo"
+  },
+  {
+    "externalId": "CANDIDATO-MARISOL-VERONICA-GIORDANO-SILVA",
+    "fullName": "Marisol Veronica Giordano Silva"
+  },
+  {
+    "externalId": "CANDIDATO-RAMON-BUENDIA-POCCO",
+    "fullName": "Ramon Buendia Pocco"
+  },
+  {
+    "externalId": "CANDIDATO-INGRI-FIORELLA-VARA-AYRE",
+    "fullName": "Ingri Fiorella Vara Ayre"
+  },
+  {
+    "externalId": "CANDIDATO-OSCAR-DE-JESUS-RETO-OTERO",
+    "fullName": "Oscar De Jesus Reto Otero"
+  },
+  {
+    "externalId": "CANDIDATO-HILDA-JUDIT-FERNANDEZ-DE-LA-TORRE",
+    "fullName": "Hilda Judit Fernandez De La Torre"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-GIOVANNY-AVILA-CARDENAS",
+    "fullName": "Luis Giovanny Avila Cardenas"
+  },
+  {
+    "externalId": "CANDIDATO-MARTHA-DORIS-PARI-PARIAPAZA",
+    "fullName": "Martha Doris Pari Pariapaza"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-ELISEO-QUISPE-CANDIA",
+    "fullName": "Luis Eliseo Quispe Candia"
+  },
+  {
+    "externalId": "CANDIDATO-JESSICA-BENITEZ-BARRIONUEVO",
+    "fullName": "Jessica Benitez Barrionuevo"
+  },
+  {
+    "externalId": "CANDIDATO-JESUS-TUPAC-YUPANQUI-CHUMIOQUE",
+    "fullName": "Jesus Tupac Yupanqui Chumioque"
+  },
+  {
+    "externalId": "CANDIDATO-ROSSANA-HERMINIA-ALAYZA-MACCERA",
+    "fullName": "Rossana Herminia Alayza Maccera"
+  },
+  {
+    "externalId": "CANDIDATO-ERNESTO-ALONSO-NIETO-VEGA",
+    "fullName": "Ernesto Alonso Nieto Vega"
+  },
+  {
+    "externalId": "CANDIDATO-MARINA-CAROLINA-BENDEZU-YZAGUIRRE",
+    "fullName": "Marina Carolina Bendezu Yzaguirre"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-FREDY-GARCIA-QUISPE",
+    "fullName": "Juan Fredy Garcia Quispe"
+  },
+  {
+    "externalId": "CANDIDATO-JIMENA-LUCERO-GUEVARA-DELGADO",
+    "fullName": "Jimena Lucero Guevara Delgado"
+  },
+  {
+    "externalId": "CANDIDATO-SIXTO-ESCARCENA-LERMA",
+    "fullName": "Sixto Escarcena Lerma"
+  },
+  {
+    "externalId": "CANDIDATO-LESLI-LISBETH-MOLINA-SOTO",
+    "fullName": "Lesli Lisbeth Molina Soto"
+  },
+  {
+    "externalId": "CANDIDATO-JAVIER-AUGUSTO-VEGA-CABIESES",
+    "fullName": "Javier Augusto Vega Cabieses"
+  },
+  {
+    "externalId": "CANDIDATO-BEATRIZ-SOLEDAD-VALVERDE-MANRIQUE",
+    "fullName": "Beatriz Soledad Valverde Manrique"
+  },
+  {
+    "externalId": "CANDIDATO-ALAN-DARYN-STEVEN-CENTENO-BELLO",
+    "fullName": "Alan Daryn Steven Centeno Bello"
+  },
+  {
+    "externalId": "CANDIDATO-ROMINA-ALEJANDRA-URIBE-SAENZ",
+    "fullName": "Romina Alejandra Uribe Saenz"
+  },
+  {
+    "externalId": "CANDIDATO-CHRISTIAN-CCONAYA-BERMEJO",
+    "fullName": "Christian Cconaya Bermejo"
+  },
+  {
+    "externalId": "CANDIDATO-ORFA-SOLEDAD-TURIN-NARVAEZ",
+    "fullName": "Orfa Soledad Turin Narvaez"
+  },
+  {
+    "externalId": "CANDIDATO-ROLANDO-CUEVA-GARCIA",
+    "fullName": "Rolando Cueva Garcia"
+  },
+  {
+    "externalId": "CANDIDATO-NATHALY-MILAGROS-MOLINA-SOTO",
+    "fullName": "Nathaly Milagros Molina Soto"
+  },
+  {
+    "externalId": "CANDIDATO-MARTIN-JOSE-PALOMINO-CORDOVA",
+    "fullName": "Martin Jose Palomino Cordova"
+  },
+  {
+    "externalId": "CANDIDATO-ELVI-MAYLEE-CALDERON-TORRES",
+    "fullName": "Elvi Maylee Calderon Torres"
+  },
+  {
+    "externalId": "CANDIDATO-LEONARDO-SEGUNDO-PORTAL-ANAYA",
+    "fullName": "Leonardo Segundo Portal Anaya"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-DEL-CARMEN-ZELAYA-ARMIJO",
+    "fullName": "Maria Del Carmen Zelaya Armijo"
+  },
+  {
+    "externalId": "CANDIDATO-DIEGO-WALTER-GONZALES-SANCHEZ",
+    "fullName": "Diego Walter Gonzales Sanchez"
+  },
+  {
+    "externalId": "CANDIDATO-MAGDA-ROXANA-PASCUAL-BALVIN",
+    "fullName": "Magda Roxana Pascual Balvin"
+  },
+  {
+    "externalId": "CANDIDATO-EDUARDO-DANIEL-CASTRO-MENDOZA",
+    "fullName": "Eduardo Daniel Castro Mendoza"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-NOELIA-YURIVILCA-DEL-VILLAR",
+    "fullName": "Carmen Noelia Yurivilca Del Villar"
+  },
+  {
+    "externalId": "CANDIDATO-DERICK-CALEB-NOA-LINO",
+    "fullName": "Derick Caleb Noa Lino"
+  },
+  {
+    "externalId": "CANDIDATO-VIVIAN-LISSETH-RIVERA-AYQUIPA",
+    "fullName": "Vivian Lisseth Rivera Ayquipa"
+  },
+  {
+    "externalId": "CANDIDATO-GUILLERMO-EDINSON-FLORES-BORDA",
+    "fullName": "Guillermo Edinson Flores Borda"
+  },
+  {
+    "externalId": "CANDIDATO-OLGA-ESPERANZA-TEJADA-HUAMAN",
+    "fullName": "Olga Esperanza Tejada Huaman"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-ALONSO-CORNEJO-SOLOGUREN",
+    "fullName": "Jose Alonso Cornejo Sologuren"
+  },
+  {
+    "externalId": "CANDIDATO-DANNA-BETZABE-DEL-ROSARIO-TREJO-HERNANDEZ",
+    "fullName": "Danna Betzabe Del Rosario Trejo Hernandez"
+  },
+  {
+    "externalId": "CANDIDATO-MIGUEL-ANTONIO-SOLANO-RAMOS",
+    "fullName": "Miguel Antonio Solano Ramos"
+  },
+  {
+    "externalId": "CANDIDATO-CARLOTA-DEL-PILAR-PEREYRA-REY",
+    "fullName": "Carlota Del Pilar Pereyra Rey"
+  },
+  {
+    "externalId": "CANDIDATO-AGUSTIN-ROMAN-REYNA",
+    "fullName": "Agustin Roman Reyna"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-TERESA-SILVA-FLORES",
+    "fullName": "Maria Teresa Silva Flores"
+  },
+  {
+    "externalId": "CANDIDATO-JOHAN-JUVER-OBISPO-ESTEBAN",
+    "fullName": "Johan Juver Obispo Esteban"
+  },
+  {
+    "externalId": "CANDIDATO-RENZO-MANUEL-NUNEZ-ORTIZ",
+    "fullName": "Renzo Manuel Nuñez Ortiz"
+  },
+  {
+    "externalId": "CANDIDATO-EVA-LILIANA-VALDERRAMA-LLERENA",
+    "fullName": "Eva Liliana Valderrama Llerena"
+  },
+  {
+    "externalId": "CANDIDATO-LUIS-LAYZA-PEREZ",
+    "fullName": "Luis Layza Perez"
+  },
+  {
+    "externalId": "CANDIDATO-JULIA-ISABEL-CARDENAS-VELASQUEZ",
+    "fullName": "Julia Isabel Cardenas Velasquez"
+  },
+  {
+    "externalId": "CANDIDATO-GUIDO-ALFONSO-MEZA-URBANO",
+    "fullName": "Guido Alfonso Meza Urbano"
+  },
+  {
+    "externalId": "CANDIDATO-VALERY-RETUERTO-OSTOS",
+    "fullName": "Valery Retuerto Ostos"
+  },
+  {
+    "externalId": "CANDIDATO-GIANNI-EDDYANGELO-ILLANES-LA-TORRE",
+    "fullName": "Gianni Eddyangelo Illanes La Torre"
+  },
+  {
+    "externalId": "CANDIDATO-LIVIA-JAKELINE-ESCOBAR-FERREL",
+    "fullName": "Livia Jakeline Escobar Ferrel"
+  },
+  {
+    "externalId": "CANDIDATO-ISRAEL-HERNAN-ROCCA-CREVOSIER",
+    "fullName": "Israel Hernan Rocca Crevosier"
+  },
+  {
+    "externalId": "CANDIDATO-VICTORIA-ELIZABETH-ROSADO-ARTICA",
+    "fullName": "Victoria Elizabeth Rosado Artica"
+  },
+  {
+    "externalId": "CANDIDATO-ARNALDO-MARTIN-GONZALEZ-ESCOBAR",
+    "fullName": "Arnaldo Martin Gonzalez Escobar"
+  },
+  {
+    "externalId": "CANDIDATO-ANA-LUCIA-DE-COL-OROZCO",
+    "fullName": "Ana Lucia De Col Orozco"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-ANTONIO-SALAZAR-VELASQUEZ",
+    "fullName": "Jorge Antonio Salazar Velasquez"
+  },
+  {
+    "externalId": "CANDIDATO-CARMELA-ROMERO-AGUILAR",
+    "fullName": "Carmela Romero Aguilar"
+  },
+  {
+    "externalId": "CANDIDATO-NICANOR-SERGIO-SUNI-PAIRA",
+    "fullName": "Nicanor Sergio Suni Paira"
+  },
+  {
+    "externalId": "CANDIDATO-ROSSLESLY-MARIA-FLORES-ROBLES",
+    "fullName": "Rosslesly Maria Flores Robles"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-AMILCAR-OTAZU-TORO",
+    "fullName": "Juan Amilcar Otazu Toro"
+  },
+  {
+    "externalId": "CANDIDATO-JESSICA-ELIZABETH-PEVE-PENA",
+    "fullName": "Jessica Elizabeth Peve Peña"
+  },
+  {
+    "externalId": "CANDIDATO-HUMBERTO-PERCY-NAVARRO-MESARES",
+    "fullName": "Humberto Percy Navarro Mesares"
+  },
+  {
+    "externalId": "CANDIDATO-DELIA-LUCIANO-HUAPAYA",
+    "fullName": "Delia Luciano Huapaya"
+  },
+  {
+    "externalId": "CANDIDATO-JOZSEF-JAUREGUI-CASTRO-DE-CAVALCANTI",
+    "fullName": "Jozsef Jauregui Castro De Cavalcanti"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-LUISA-BORDA-DIAZ",
+    "fullName": "Maria Luisa Borda Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-DELSY-YESELY-ROMERO-ALVAREZ",
+    "fullName": "Delsy Yesely Romero Alvarez"
+  },
+  {
+    "externalId": "CANDIDATO-GLORIA-PATRICIA-LENGUA-LAFOSSE",
+    "fullName": "Gloria Patricia Lengua Lafosse"
+  },
+  {
+    "externalId": "CANDIDATO-EMILIO-RICARDO-ROSSI-FERREYROS",
+    "fullName": "Emilio Ricardo Rossi Ferreyros"
+  },
+  {
+    "externalId": "CANDIDATO-CRISTINA-URUETA-MUNOZ",
+    "fullName": "Cristina Urueta Muñoz"
+  },
+  {
+    "externalId": "CANDIDATO-DANIEL-PONCE-SILVA",
+    "fullName": "Daniel Ponce Silva"
+  },
+  {
+    "externalId": "CANDIDATO-SARITA-DEL-ROSARIO-MANRIQUE-DIAZ",
+    "fullName": "Sarita Del Rosario Manrique Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-GRIMALDO-ROJAS-ANTARA",
+    "fullName": "Julio Grimaldo Rojas Antara"
+  },
+  {
+    "externalId": "CANDIDATO-CAROLINA-LISA-MARTINEZ",
+    "fullName": "Carolina Lisa Martinez"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-RONALD-MARTIN-SOTO-FLORIAN",
+    "fullName": "Jose Ronald Martin Soto Florian"
+  },
+  {
+    "externalId": "CANDIDATO-ATSARA-LINDA-PEROCHENA-ALE-DE-OLIVA",
+    "fullName": "Atsara Linda Perochena Ale De Oliva"
+  },
+  {
+    "externalId": "CANDIDATO-NATHAN-ZAIDMAN-ACKERMAN",
+    "fullName": "Nathan Zaidman Ackerman"
+  },
+  {
+    "externalId": "CANDIDATO-RICHARD-FREDY-ROJAS-GARCIA",
+    "fullName": "Richard Fredy Rojas Garcia"
+  },
+  {
+    "externalId": "CANDIDATO-NILDA-JUDITH-RAFAEL-CARO",
+    "fullName": "Nilda Judith Rafael Caro"
+  },
+  {
+    "externalId": "CANDIDATO-YURI-CESAR-CASTRO-ROMERO",
+    "fullName": "Yuri Cesar Castro Romero"
+  },
+  {
+    "externalId": "CANDIDATO-UBERLINDA-ZEVALLOS-FLORES",
+    "fullName": "Uberlinda Zevallos Flores"
+  },
+  {
+    "externalId": "CANDIDATO-EMERSON-LOPEZ-DELGADO",
+    "fullName": "Emerson Lopez Delgado"
+  },
+  {
+    "externalId": "CANDIDATO-AMELIA-PATRICIA-CARRILLO-RISCO",
+    "fullName": "Amelia Patricia Carrillo Risco"
+  },
+  {
+    "externalId": "CANDIDATO-GINO-ALEJANDRO-ROMAN-TORRES",
+    "fullName": "Gino Alejandro Roman Torres"
+  },
+  {
+    "externalId": "CANDIDATO-CINTHIA-CARINA-SANTOS-CLEMENTE",
+    "fullName": "Cinthia Carina Santos Clemente"
+  },
+  {
+    "externalId": "CANDIDATO-WILBER-DUX-SUPO-QUISOCALA",
+    "fullName": "Wilber Dux Supo Quisocala"
+  },
+  {
+    "externalId": "CANDIDATO-LISETTE-JULIA-ROJAS-MEZA",
+    "fullName": "Lisette Julia Rojas Meza"
+  },
+  {
+    "externalId": "CANDIDATO-SEBASTIAN-MARTIN-REYES-CHOCHOCA",
+    "fullName": "Sebastian Martin Reyes Chochoca"
+  },
+  {
+    "externalId": "CANDIDATO-MARTHA-QUINTANILLA-PICHARDO",
+    "fullName": "Martha Quintanilla Pichardo"
+  },
+  {
+    "externalId": "CANDIDATO-JUBER-ALBERTO-CASTILLO-GRADOS",
+    "fullName": "Juber Alberto Castillo Grados"
+  },
+  {
+    "externalId": "CANDIDATO-CARMEN-AMPARO-GARCIA-TAPIA",
+    "fullName": "Carmen Amparo Garcia Tapia"
+  },
+  {
+    "externalId": "CANDIDATO-ADRIAN-SANTOS-CHURAIRA",
+    "fullName": "Adrian Santos Churaira"
+  },
+  {
+    "externalId": "CANDIDATO-PATRICIA-PRADO-FLORES",
+    "fullName": "Patricia Prado Flores"
+  },
+  {
+    "externalId": "CANDIDATO-JONY-OLIVER-LAZO-RAMOS",
+    "fullName": "Jony Oliver Lazo Ramos"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ELENA-ROMERO-CERRON",
+    "fullName": "Maria Elena Romero Cerron"
+  },
+  {
+    "externalId": "CANDIDATO-BENIGNO-DE-LA-CRUZ-CURASMA",
+    "fullName": "Benigno De La Cruz Curasma"
+  },
+  {
+    "externalId": "CANDIDATO-DELIA-ELIZABETH-CUYA-BARREDA",
+    "fullName": "Delia Elizabeth Cuya Barreda"
+  },
+  {
+    "externalId": "CANDIDATO-WILMER-ORLANDO-CRUZ-ORBEGOSO",
+    "fullName": "Wilmer Orlando Cruz Orbegoso"
+  },
+  {
+    "externalId": "CANDIDATO-ZULEMA-REYNA-VENTURA",
+    "fullName": "Zulema Reyna Ventura"
+  },
+  {
+    "externalId": "CANDIDATO-CESAR-DANILO-ROMERO-LICAPA",
+    "fullName": "Cesar Danilo Romero Licapa"
+  },
+  {
+    "externalId": "CANDIDATO-MARISOL-MAGDALENA-TORRES-YAIPEN",
+    "fullName": "Marisol Magdalena Torres Yaipen"
+  },
+  {
+    "externalId": "CANDIDATO-JORGE-LEON-YUCRA-CORNEJO",
+    "fullName": "Jorge Leon Yucra Cornejo"
+  },
+  {
+    "externalId": "CANDIDATO-ROSMERI-HAYDEE-MEZA-MALDONADO",
+    "fullName": "Rosmeri Haydee Meza Maldonado"
+  },
+  {
+    "externalId": "CANDIDATO-JUAN-MIGUEL-VERASTEGUI-VASQUEZ",
+    "fullName": "Juan Miguel Verastegui Vasquez"
+  },
+  {
+    "externalId": "CANDIDATO-YOICY-PILAR-HUAMANLAZO-VILA",
+    "fullName": "Yoicy Pilar Huamanlazo Vila"
+  },
+  {
+    "externalId": "CANDIDATO-YURI-ANITO-MONTES-ROJAS",
+    "fullName": "Yuri Anito Montes Rojas"
+  },
+  {
+    "externalId": "CANDIDATO-MAVEL-ANDREA-RODRIGUEZ-COSME",
+    "fullName": "Mavel Andrea Rodriguez Cosme"
+  },
+  {
+    "externalId": "CANDIDATO-GAVINO-PATINO-ALATA",
+    "fullName": "Gavino Patiño Alata"
+  },
+  {
+    "externalId": "CANDIDATO-LILIA-DORIS-ORIA-ERAZO",
+    "fullName": "Lilia Doris Oria Erazo"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-ISIDRO-BAELLA-MALCA",
+    "fullName": "Jose Isidro Baella Malca"
+  },
+  {
+    "externalId": "CANDIDATO-ROXANA-MARIA-ROCHA-GALLEGOS",
+    "fullName": "Roxana Maria Rocha Gallegos"
+  },
+  {
+    "externalId": "CANDIDATO-GUSTAVO-ALEXANDER-SEGURA-FIGUEROA",
+    "fullName": "Gustavo Alexander Segura Figueroa"
+  },
+  {
+    "externalId": "CANDIDATO-LIZZI-DEL-ROCIO-SUELDO-MATOS",
+    "fullName": "Lizzi Del Rocio Sueldo Matos"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-ANTONIO-CACHO-SOUSA-DE-CARDENAS",
+    "fullName": "Jose Antonio Cacho Sousa De Cardenas"
+  },
+  {
+    "externalId": "CANDIDATO-DEBORAH-CARMEN-INGA-ZAPATA",
+    "fullName": "Deborah Carmen Inga Zapata"
+  },
+  {
+    "externalId": "CANDIDATO-JHONY-BENITO-BACON-TERRONES",
+    "fullName": "Jhony Benito Bacon Terrones"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-TERESA-DULANTO-GUINEA",
+    "fullName": "Maria Teresa Dulanto Guinea"
+  },
+  {
+    "externalId": "CANDIDATO-JAVIER-JOSE-MARIA-CIPRIANI-THORNE",
+    "fullName": "Javier Jose Maria Cipriani Thorne"
+  },
+  {
+    "externalId": "CANDIDATO-GIULIANA-CALAMBROGIO-CORREA-DE-BALMACEDA",
+    "fullName": "Giuliana Calambrogio Correa De Balmaceda"
+  },
+  {
+    "externalId": "CANDIDATO-ALFONSO-FELIPE-VELASQUEZ-TUESTA",
+    "fullName": "Alfonso Felipe Velasquez Tuesta"
+  },
+  {
+    "externalId": "CANDIDATO-OLINDA-SALCEDO-ARELLANO-VDA-DE-INGA",
+    "fullName": "Olinda Salcedo Arellano Vda De Inga"
+  },
+  {
+    "externalId": "CANDIDATO-FRANK-KRKLEC-TORRES",
+    "fullName": "Frank Krklec Torres"
+  },
+  {
+    "externalId": "CANDIDATO-PATRICIA-YSABEL-MEJIA-HIDALGO",
+    "fullName": "Patricia Ysabel Mejia Hidalgo"
+  },
+  {
+    "externalId": "CANDIDATO-BRIGGITTE-FRANCESCA-VARGAS-PLASENCIA",
+    "fullName": "Briggitte Francesca Vargas Plasencia"
+  },
+  {
+    "externalId": "CANDIDATO-IGNACIO-FRANKLIN-ARANA-BULLON",
+    "fullName": "Ignacio Franklin Arana Bullon"
+  },
+  {
+    "externalId": "CANDIDATO-ELIZABETH-ADRIANZEN-SALVATIERRA",
+    "fullName": "Elizabeth Adrianzen Salvatierra"
+  },
+  {
+    "externalId": "CANDIDATO-DIEGO-EDUARDO-MARTIN-SHOOBRIDGE-BORGO",
+    "fullName": "Diego Eduardo Martin Shoobridge Borgo"
+  },
+  {
+    "externalId": "CANDIDATO-MARINA-YSABEL-VELEZ-VELEZ",
+    "fullName": "Marina Ysabel Vélez Vélez"
+  },
+  {
+    "externalId": "CANDIDATO-PAOLO-GUSTAVO-MADUENO-DE-FINA",
+    "fullName": "Paolo Gustavo Madueño De Fina"
+  },
+  {
+    "externalId": "CANDIDATO-GISELA-NINOSKA-ALIAGA-LLANTOY",
+    "fullName": "Gisela Ninoska Aliaga Llantoy"
+  },
+  {
+    "externalId": "CANDIDATO-YANN-VERHEYE-ASALDE",
+    "fullName": "Yann Verheye Asalde"
+  },
+  {
+    "externalId": "CANDIDATO-FLOR-DE-MARIA-CRISTINA-QUITO-ANGELES",
+    "fullName": "Flor De Maria Cristina Quito Angeles"
+  },
+  {
+    "externalId": "CANDIDATO-PAUL-MICHAEL-ESPINOZA-MEDINA",
+    "fullName": "Paul Michael Espinoza Medina"
+  },
+  {
+    "externalId": "CANDIDATO-LLULIANA-HIDALGO-LOJA",
+    "fullName": "Lluliana Hidalgo Loja"
+  },
+  {
+    "externalId": "CANDIDATO-ALEJANDRO-CHAHUARES-GOMEZ",
+    "fullName": "Alejandro Chahuares Gomez"
+  },
+  {
+    "externalId": "CANDIDATO-MARIA-ROCIO-LARRANAGA-LEONHARDT",
+    "fullName": "Maria Rocio Larrañaga Leonhardt"
+  },
+  {
+    "externalId": "CANDIDATO-MARIANO-AUGUSTO-SACO-PUNTRIANO",
+    "fullName": "Mariano Augusto Saco Puntriano"
+  },
+  {
+    "externalId": "CANDIDATO-SUSANA-MARIA-GRILLO-DELGADO",
+    "fullName": "Susana Maria Grillo Delgado"
+  },
+  {
+    "externalId": "CANDIDATO-ALONSO-AGUSTIN-JARA-MOLFINO",
+    "fullName": "Alonso Agustin Jara Molfino"
+  },
+  {
+    "externalId": "CANDIDATO-KATHERINE-CAROL-LAZO-PACHECO",
+    "fullName": "Katherine Carol Lazo Pacheco"
+  },
+  {
+    "externalId": "CANDIDATO-JESUS-RODOLFO-MIRANDA-JUSCAMAYTA",
+    "fullName": "Jesus Rodolfo Miranda Juscamayta"
+  },
+  {
+    "externalId": "CANDIDATO-VERONICA-AIDE-PICON-IGLESIAS",
+    "fullName": "Veronica Aide Picon Iglesias"
+  },
+  {
+    "externalId": "CANDIDATO-FRANK-NECK-LAZO-PACHECO",
+    "fullName": "Frank Neck Lazo Pacheco"
+  },
+  {
+    "externalId": "CANDIDATO-PALOMA-VITTORINA-MADUENO-DE-FINA",
+    "fullName": "Paloma Vittorina Madueño De Fina"
+  },
+  {
+    "externalId": "CANDIDATO-HUGO-JESUS-SANES-SANES",
+    "fullName": "Hugo Jesus Sanes Sanes"
+  },
+  {
+    "externalId": "CANDIDATO-ROSE-MARIE-PRINCIPE-TABOADA",
+    "fullName": "Rose Marie Principe Taboada"
+  },
+  {
+    "externalId": "CANDIDATO-JOHNNY-CESAR-ESQUERRA-FLORES",
+    "fullName": "Johnny Cesar Esquerra Flores"
+  },
+  {
+    "externalId": "CANDIDATO-LILY-EDITH-GOMEZ-AUCEBIAS",
+    "fullName": "Lily Edith Gomez Aucebias"
+  },
+  {
+    "externalId": "CANDIDATO-ALFONSO-EMILIO-BOCANEGRA-GAMBOA",
+    "fullName": "Alfonso Emilio Bocanegra Gamboa"
+  },
+  {
+    "externalId": "CANDIDATO-ANGELA-PAOLA-PACAYA-VENTURA",
+    "fullName": "Angela Paola Pacaya Ventura"
+  },
+  {
+    "externalId": "CANDIDATO-GIOVANNI-ROY-ORELLANA-OCHOA",
+    "fullName": "Giovanni Roy Orellana Ochoa"
+  },
+  {
+    "externalId": "CANDIDATO-OFELIA-CHUQUIHUANGA-LEON",
+    "fullName": "Ofelia Chuquihuanga Leon"
+  },
+  {
+    "externalId": "CANDIDATO-JULIO-ERNESTO-ROJAS-HURTADO",
+    "fullName": "Julio Ernesto Rojas Hurtado"
+  },
+  {
+    "externalId": "CANDIDATO-GRACIELA-ESTHER-TRUJILLO-DIAZ",
+    "fullName": "Graciela Esther Trujillo Diaz"
+  },
+  {
+    "externalId": "CANDIDATO-JOSE-VICTOR-VERA-SOTELO",
+    "fullName": "Jose Victor Vera Sotelo"
+  }
+]

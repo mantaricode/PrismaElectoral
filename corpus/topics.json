@@ -1,1 +1,464 @@
-[]
+[
+    {
+        "externalId":  "TEMA-SERVICIOS-BASICOS",
+        "name":  "Servicios básicos",
+        "slug":  "servicios-basicos",
+        "description":  "Acceso a agua potable, saneamiento y servicios básicos esenciales.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-EDUCACION",
+        "name":  "Educación",
+        "slug":  "educacion",
+        "description":  "Educación básica, calidad, inclusión y oportunidades educativas.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-INFRAESTRUCTURA-EDUCATIVA",
+        "name":  "Infraestructura educativa y conectividad",
+        "slug":  "infraestructura-educativa-conectividad",
+        "description":  "Infraestructura escolar, conectividad y servicios básicos en instituciones educativas.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-SALUD",
+        "name":  "Salud",
+        "slug":  "salud",
+        "description":  "Acceso, organización y capacidad del sistema público de salud.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-SALUD-PREVENTIVA",
+        "name":  "Salud preventiva y atención primaria",
+        "slug":  "salud-preventiva-atencion-primaria",
+        "description":  "Prevención, atención primaria, salud familiar y comunitaria.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-NUTRICION-MATERNO-INFANTIL",
+        "name":  "Nutrición y salud materno-infantil",
+        "slug":  "nutricion-salud-materno-infantil",
+        "description":  "Anemia, desnutrición infantil, controles prenatales y salud materno-infantil.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-EDUCACION-SUPERIOR-TECNICA",
+        "name":  "Educación superior y técnico-productiva",
+        "slug":  "educacion-superior-tecnico-productiva",
+        "description":  "Acceso descentralizado a universidades e institutos públicos y formación técnico-productiva.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-POBREZA-DESIGUALDAD",
+        "name":  "Pobreza y desigualdad",
+        "slug":  "pobreza-desigualdad",
+        "description":  "Reducción de pobreza y pobreza extrema, desigualdad de ingresos y condiciones materiales para una vida digna.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-EMPLEO-DERECHOS-LABORALES",
+        "name":  "Empleo y derechos laborales",
+        "slug":  "empleo-derechos-laborales",
+        "description":  "Trabajo digno, formalización laboral, inspección, protección de trabajadores y negociación colectiva.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-PENSIONES-SEGURIDAD-SOCIAL",
+        "name":  "Pensiones y seguridad social",
+        "slug":  "pensiones-seguridad-social",
+        "description":  "Cobertura previsional, pensiones, ingresos en la vejez y financiación pública del sistema previsional.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-VIVIENDA-DESARROLLO-URBANO",
+        "name":  "Vivienda y desarrollo urbano",
+        "slug":  "vivienda-desarrollo-urbano",
+        "description":  "Regularización de propiedad urbana, barrios populares, seguridad jurídica, servicios e infraestructura urbana.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-PROTECCION-SOCIAL",
+        "name":  "Protección social",
+        "slug":  "proteccion-social",
+        "description":  "Cobertura y articulación de programas sociales con enfoque de derechos y reducción de pobreza.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-IGUALDAD-INCLUSION",
+        "name":  "Igualdad, interculturalidad e inclusión",
+        "slug":  "igualdad-interculturalidad-inclusion",
+        "description":  "Igualdad de género, participación de pueblos indígenas, inclusión de personas con discapacidad y no discriminación.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-DESCENTRALIZACION-ESTADO",
+        "name":  "Descentralización y Estado",
+        "slug":  "descentralizacion-estado",
+        "description":  "Transferencia de competencias, recursos y capacidad de decisión a gobiernos regionales y locales.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-REFORMA-CONSTITUCIONAL",
+        "name":  "Reforma constitucional y soberanía estatal",
+        "slug":  "reforma-constitucional-soberania",
+        "description":  "Revisión del marco constitucional y recuperación de capacidad estatal de planificación y regulación.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-ANTICORRUPCION",
+        "name":  "Integridad y lucha contra la corrupción",
+        "slug":  "integridad-lucha-corrupcion",
+        "description":  "Prevención, investigación, sanción y recuperación de activos vinculados a corrupción.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-ESTADO-PLURINACIONAL",
+        "name":  "Estado plurinacional e interculturalidad",
+        "slug":  "estado-plurinacional-interculturalidad",
+        "description":  "Reconocimiento y participación de pueblos originarios andinos y amazónicos, derechos culturales y justicia comunal.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-REFORMA-ADMINISTRACION-PUBLICA",
+        "name":  "Reforma de la administración pública",
+        "slug":  "reforma-administracion-publica",
+        "description":  "Mérito, evaluación, digitalización, integridad y capacidad de servicio del Estado.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-SEGURIDAD-CIUDADANA",
+        "name":  "Seguridad ciudadana",
+        "slug":  "seguridad-ciudadana",
+        "description":  "Prevención, persecución del delito, confianza pública, presencia estatal y reinserción social.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-CRIMEN-ORGANIZADO",
+        "name":  "Crimen organizado y economías ilegales",
+        "slug":  "crimen-organizado-economias-ilegales",
+        "description":  "Desarticulación de organizaciones criminales y recuperación del control territorial.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-POLICIA-NACIONAL",
+        "name":  "Policía Nacional",
+        "slug":  "policia-nacional",
+        "description":  "Profesionalización, dotación, integridad y presencia territorial de la Policía Nacional.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-GESTION-INTEGRADA-SEGURIDAD",
+        "name":  "Gestión integrada de la seguridad",
+        "slug":  "gestion-integrada-seguridad",
+        "description":  "Articulación nacional, regional y local de policía, gobiernos subnacionales y justicia.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-PARTICIPACION-COMUNITARIA-SEGURIDAD",
+        "name":  "Participación comunitaria en seguridad",
+        "slug":  "participacion-comunitaria-seguridad",
+        "description":  "Organización vecinal y confianza ciudadana para la prevención del delito.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-VIOLENCIA-GENERO",
+        "name":  "Prevención de violencia de género",
+        "slug":  "prevencion-violencia-genero",
+        "description":  "Prevención, protección, sanción y reparación frente a violencia de género y feminicidio.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-PREVENCION-DELINCUENCIA-JUVENIL",
+        "name":  "Prevención de delincuencia juvenil",
+        "slug":  "prevencion-delincuencia-juvenil",
+        "description":  "Inclusión social de jóvenes mediante educación, cultura, deporte y empleo.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-ESPACIOS-PUBLICOS",
+        "name":  "Barrios y espacios públicos",
+        "slug":  "barrios-espacios-publicos",
+        "description":  "Recuperación de espacios públicos para convivencia, organización y prevención social.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-TECNOLOGIA-SEGURIDAD",
+        "name":  "Tecnología para la seguridad",
+        "slug":  "tecnologia-seguridad",
+        "description":  "Infraestructura tecnológica pública, vigilancia, respuesta e inteligencia preventiva.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-REINSERCION-SOCIAL",
+        "name":  "Resocialización y reinserción social",
+        "slug":  "resocializacion-reinsercion-social",
+        "description":  "Programas educativos, productivos y de reinserción para población penitenciaria.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-POLITICA-EXTERIOR-SOBERANA",
+        "name":  "Política exterior soberana",
+        "slug":  "politica-exterior-soberana",
+        "description":  "Autodeterminación, no alineamiento, soberanía, multilateralismo y defensa del interés nacional.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-INTEGRACION-REGIONAL",
+        "name":  "Integración regional latinoamericana",
+        "slug":  "integracion-regional-latinoamericana",
+        "description":  "Concertación política, integración y cooperación regional.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-RELACIONES-MULTIPOLARES",
+        "name":  "Relaciones internacionales multipolares",
+        "slug":  "relaciones-internacionales-multipolares",
+        "description":  "Diversificación de vínculos y socios estratégicos en un escenario multipolar.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-SOBERANIA-NACIONAL",
+        "name":  "Soberanía nacional",
+        "slug":  "soberania-nacional",
+        "description":  "Autonomía estatal en defensa, economía y recursos estratégicos.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-DIPLOMACIA-PLURINACIONAL",
+        "name":  "Diplomacia plurinacional e intercultural",
+        "slug":  "diplomacia-plurinacional-intercultural",
+        "description":  "Participación de pueblos indígenas y servicios consulares interculturales.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-DIPLOMACIA-CULTURAL-CIENTIFICA",
+        "name":  "Diplomacia cultural, educativa y científica",
+        "slug":  "diplomacia-cultural-educativa-cientifica",
+        "description":  "Intercambio cultural, académico y científico como instrumento de proyección internacional.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-COOPERACION-SUR-SUR",
+        "name":  "Cooperación internacional Sur-Sur",
+        "slug":  "cooperacion-internacional-sur-sur",
+        "description":  "Cooperación solidaria, técnica y productiva con países del Sur Global.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-MODELO-ECONOMICO-INDUSTRIALIZACION",
+        "name":  "Modelo económico e industrialización",
+        "slug":  "modelo-economico-industrializacion",
+        "description":  "Transformación productiva, valor agregado, industria nacional y diversificación.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-SOBERANIA-ALIMENTARIA",
+        "name":  "Soberanía y seguridad alimentaria",
+        "slug":  "soberania-seguridad-alimentaria",
+        "description":  "Abastecimiento interno, mercados, acopio, comercialización y logística agroalimentaria.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-AGRICULTURA-TECNIFICACION",
+        "name":  "Agricultura y tecnificación",
+        "slug":  "agricultura-tecnificacion",
+        "description":  "Asistencia técnica, investigación, tecnología y crédito para productividad agraria.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-TURISMO-DESARROLLO-REGIONAL",
+        "name":  "Turismo y desarrollo regional",
+        "slug":  "turismo-desarrollo-regional",
+        "description":  "Circuitos turísticos descentralizados, sostenibilidad, empleo e identidad cultural.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-PRODUCCION-GANADERA",
+        "name":  "Producción ganadera nacional",
+        "slug":  "produccion-ganadera",
+        "description":  "Crianza tecnificada, criaderos comunitarios, producción nacional y reducción de importaciones.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-FORMALIZACION-EMPLEO-PRODUCCION",
+        "name":  "Formalización del empleo y producción",
+        "slug":  "formalizacion-empleo-produccion",
+        "description":  "Formalidad laboral y productiva con garantías de derechos y sin precarización.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-JUSTICIA-FISCAL",
+        "name":  "Justicia fiscal y sistema tributario",
+        "slug":  "justicia-fiscal-sistema-tributario",
+        "description":  "Progresividad tributaria, ampliación de recaudación y eliminación de privilegios injustificados.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-INFRAESTRUCTURA-HIDRICA",
+        "name":  "Infraestructura hídrica",
+        "slug":  "infraestructura-hidrica",
+        "description":  "Infraestructura multipropósito para riego, energía y control de inundaciones.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-SOBERANIA-ENERGETICA",
+        "name":  "Soberanía energética",
+        "slug":  "soberania-energetica",
+        "description":  "Abastecimiento interno, control estatal de recursos y acceso asequible a energía.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-TRANSICION-ENERGETICA",
+        "name":  "Transición energética",
+        "slug":  "transicion-energetica",
+        "description":  "Diversificación de la matriz mediante fuentes renovables y planificación estatal.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-INDUSTRIALIZACION-DESCENTRALIZADA",
+        "name":  "Industrialización descentralizada",
+        "slug":  "industrializacion-descentralizada",
+        "description":  "Polos industriales regionales, innovación tecnológica y empleo industrial.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-INDUSTRIAS-ESTRATEGICAS",
+        "name":  "Industrias estratégicas nacionales",
+        "slug":  "industrias-estrategicas-nacionales",
+        "description":  "Producción nacional de insumos estratégicos y sustitución de importaciones.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-INTEGRACION-TERRITORIAL-PRODUCTIVA",
+        "name":  "Integración territorial productiva",
+        "slug":  "integracion-territorial-productiva",
+        "description":  "Infraestructura productiva y energética para reducir costos y conectar macrorregiones.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-CIENCIA-TECNOLOGIA-INNOVACION",
+        "name":  "Ciencia, tecnología e innovación",
+        "slug":  "ciencia-tecnologia-innovacion",
+        "description":  "Inversión en I+D, centros de innovación y articulación entre Estado, academia y producción.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-CAMBIO-CLIMATICO",
+        "name":  "Cambio climático y resiliencia",
+        "slug":  "cambio-climatico-resiliencia",
+        "description":  "Adaptación, mitigación, resiliencia climática y transición ecológica justa.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-BOSQUES-AMAZONIA",
+        "name":  "Bosques y Amazonía",
+        "slug":  "bosques-amazonia",
+        "description":  "Detención de la deforestación, restauración de ecosistemas y protección de pueblos amazónicos.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-DELITOS-AMBIENTALES",
+        "name":  "Delitos ambientales",
+        "slug":  "delitos-ambientales",
+        "description":  "Combate a minería y tala ilegal, fiscalización y recuperación de territorios degradados.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-BIODIVERSIDAD-AREAS-PROTEGIDAS",
+        "name":  "Biodiversidad y áreas naturales protegidas",
+        "slug":  "biodiversidad-areas-naturales-protegidas",
+        "description":  "Conservación de ecosistemas y especies, y expansión de áreas naturales protegidas.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-SEGURIDAD-HIDRICA",
+        "name":  "Seguridad hídrica",
+        "slug":  "seguridad-hidrica",
+        "description":  "Protección de glaciares, lagunas, cuencas y acceso sostenible al agua.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-AGUAS-RESIDUALES",
+        "name":  "Tratamiento de aguas residuales",
+        "slug":  "tratamiento-aguas-residuales",
+        "description":  "Tratamiento de aguas residuales urbanas e industriales y protección de ecosistemas acuáticos.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-CALIDAD-AIRE",
+        "name":  "Calidad del aire",
+        "slug":  "calidad-aire",
+        "description":  "Regulación de emisiones, monitoreo y transporte urbano sostenible.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-ECONOMIA-CIRCULAR-RESIDUOS",
+        "name":  "Economía circular y residuos sólidos",
+        "slug":  "economia-circular-residuos",
+        "description":  "Valorización de residuos, erradicación de botaderos y gestión pública integral.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-ORDENAMIENTO-TERRITORIAL-ECOLOGICO",
+        "name":  "Ordenamiento territorial ecológico y económico",
+        "slug":  "ordenamiento-territorial-ecologico",
+        "description":  "Planificación territorial vinculante, zonas económicas ecológicas y prevención de conflictos.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-CIUDADANIA-AMBIENTAL",
+        "name":  "Ciudadanía y educación ambiental",
+        "slug":  "ciudadania-educacion-ambiental",
+        "description":  "Educación ambiental, vigilancia y participación ciudadana en la protección del patrimonio natural.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-MIGRACION-CONTROL-FRONTERIZO",
+        "name":  "Migración y control fronterizo",
+        "slug":  "migracion-control-fronterizo",
+        "description":  "Políticas de gestión migratoria, vigilancia fronteriza, control de ingresos, expulsiones y cooperación para la protección de fronteras.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-DEPORTE-DESARROLLO-SOCIAL",
+        "name":  "Deporte y desarrollo social",
+        "slug":  "deporte-desarrollo-social",
+        "description":  "Promoción del deporte, actividad física, competencias, recreación y su contribución al desarrollo social.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-GOBIERNO-DIGITAL",
+        "name":  "Gobierno digital y transformación digital",
+        "slug":  "gobierno-digital-transformacion",
+        "description":  "Digitalización de servicios y procedimientos públicos, interoperabilidad, datos, plataformas ciudadanas y transformación digital del Estado.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-DEMOCRACIA-GOBERNABILIDAD",
+        "name":  "Democracia, ciudadanía y gobernabilidad",
+        "slug":  "democracia-ciudadania-gobernabilidad",
+        "description":  "Cultura democrática, participación ciudadana, rendición de cuentas, gobernabilidad e instituciones representativas.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-PESCA-ACUICULTURA",
+        "name":  "Pesca y acuicultura",
+        "slug":  "pesca-acuicultura",
+        "description":  "Actividad pesquera y acuícola, infraestructura, sostenibilidad, formalización y desarrollo de cadenas productivas. Clasificación editorial del proyecto.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-MINERIA",
+        "name":  "Minería y desarrollo minero",
+        "slug":  "mineria-desarrollo-minero",
+        "description":  "Actividad minera, competitividad, infraestructura, formalización, innovación, sostenibilidad y desarrollo territorial. Clasificación editorial del proyecto.",
+        "active":  true
+    },
+    {
+        "externalId":  "TEMA-NINEZ-ADOLESCENCIA-JUVENTUD",
+        "name":  "Niñez, adolescencia y juventud",
+        "slug":  "ninez-adolescencia-juventud",
+        "description":  "Políticas integrales para niñas, niños, adolescentes y jóvenes: protección, salud, educación, participación, empleo y desarrollo. Clasificación editorial del proyecto.",
+        "active":  true
+    }
+]

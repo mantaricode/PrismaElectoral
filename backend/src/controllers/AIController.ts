@@ -18,11 +18,23 @@ const questionSchema = z.object({
 async function validateSelection(candidateIds: number[], topicIds: number[]) {
   if (candidateIds[0] === candidateIds[1]) throw new AppError(400, 'DUPLICATE_CANDIDATES', 'Selecciona dos candidaturas diferentes.')
   if (new Set(topicIds).size !== topicIds.length) throw new AppError(400, 'DUPLICATE_TOPICS', 'No repitas los temas seleccionados.')
-  const [candidates, topics] = await Promise.all([repository.list(), repository.getTopics()])
+  const [candidates, topics] = await Promise.all([repository.listPresidential(), repository.getTopics()])
   const candidateSet = new Set(candidates.map((candidate) => candidate.id))
   const topicSet = new Set(topics.map((topic) => topic.id))
   if (candidateIds.some((id) => !candidateSet.has(id))) throw new AppError(400, 'INVALID_CANDIDATE', 'Una de las candidaturas seleccionadas no está disponible.')
   if (topicIds.some((id) => !topicSet.has(id))) throw new AppError(400, 'INVALID_TOPIC', 'Uno de los temas seleccionados no está disponible.')
+  const selected = await Promise.all(candidateIds.map((id) => repository.findPresidentialById(id)))
+  if (selected.some((candidate) => candidate === null)) {
+    throw new AppError(400, 'INVALID_CANDIDATE', 'Una candidatura seleccionada no es presidencial o no pertenece a las Elecciones Generales de 2026.')
+  }
+  const plans = await Promise.all(candidateIds.map((id) => repository.getPlans(id)))
+  if (plans.some((candidatePlans) => candidatePlans.length === 0)) {
+    throw new AppError(409, 'GOVERNMENT_PLAN_NOT_FOUND', 'Uno de los candidatos presidenciales no tiene un plan de gobierno asociado.')
+  }
+  const electionIds = new Set(selected.map((candidate) => candidate?.election.id))
+  if (electionIds.size !== 1) {
+    throw new AppError(400, 'DIFFERENT_ELECTION', 'Los candidatos deben pertenecer a la misma elección.')
+  }
 }
 
 export const compareCandidates = async (request: Request, response: Response, next: NextFunction) => {

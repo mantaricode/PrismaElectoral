@@ -1,5 +1,9 @@
+import { readFile } from 'node:fs/promises'
 import { describe, expect, it } from 'vitest'
-import { validateCorpusCollections } from './corpus.js'
+import {
+  calculateProcessingOrder,
+  validateCorpusCollections,
+} from './corpus.js'
 import { corpusCollectionSchemas } from '../validation/corpusSchemas.js'
 
 const manifest = {
@@ -158,4 +162,94 @@ describe('esquema e integridad del corpus relacional', () => {
     expect(plan.success).toBe(true)
     expect(proposal.success).toBe(true)
   })
+
+  it('rechaza colecciones faltantes y manifiestos inconsistentes', () => {
+    const collections = emptyCollections()
+    delete collections.parties
+    const missing = validateCorpusCollections(manifest, collections)
+    expect(missing.errors.some((error) => error.includes('parties.json: archivo inexistente'))).toBe(true)
+
+    const inconsistentManifest = {
+      ...manifest,
+      collections: { ...manifest.collections, parties: 'organizations.json' },
+    }
+    const inconsistent = validateCorpusCollections(inconsistentManifest, emptyCollections())
+    expect(inconsistent.errors.some((error) =>
+      error.includes('manifest.json') && error.includes('parties'))).toBe(true)
+  })
+
+  it('marca referencias ambiguas y inexistentes por externalId', () => {
+    const collections = emptyCollections()
+    collections.candidates = [
+      { externalId: 'candidate:one', fullName: 'Persona Uno' },
+      { externalId: 'candidate:one', fullName: 'Persona Dos' },
+    ]
+    collections.elections = [{ externalId: 'election:one', name: 'Elección' }]
+    collections.parties = [{ externalId: 'party:one', name: 'Partido' }]
+    collections.candidacies = [{
+      externalId: 'candidacy:one',
+      electionId: 'election:one',
+      candidateId: 'candidate:one',
+      partyId: 'party:missing',
+      office: 'Presidencia',
+    }]
+    const result = validateCorpusCollections(manifest, collections)
+
+    expect(result.incorrectReferences.some((reference) =>
+      reference.field === 'candidateId' && reference.status === 'ambiguous')).toBe(true)
+    expect(result.incorrectReferences.some((reference) =>
+      reference.field === 'partyId' && reference.status === 'missing')).toBe(true)
+  })
+
+  it('calcula un orden determinista y permite detectar ciclos internos', () => {
+    const first = calculateProcessingOrder()
+    const second = calculateProcessingOrder()
+    expect(first.order).toEqual(second.order)
+    expect(first.order.indexOf('elections')).toBeLessThan(first.order.indexOf('candidacies'))
+    expect(first.order.indexOf('government_plans')).toBeLessThan(first.order.indexOf('proposals'))
+
+    const collections = emptyCollections()
+    collections.topics = [
+      { externalId: 'topic:a', parentTopicId: 'topic:b', name: 'A', slug: 'a' },
+      { externalId: 'topic:b', parentTopicId: 'topic:a', name: 'B', slug: 'b' },
+    ]
+    const result = validateCorpusCollections(manifest, collections)
+    expect(result.errors.some((error) => error.includes('ciclo de tema padre'))).toBe(true)
+  })
+
+  it('genera una simulación reproducible sin habilitar escrituras', () => {
+    const collections = emptyCollections()
+    collections.elections = [{ externalId: 'election:one', name: 'Elección sintética' }]
+    collections.parties = [{ externalId: 'party:one', name: 'Partido sintético' }]
+    collections.candidates = [{ externalId: 'candidate:one', fullName: 'Persona sintética' }]
+    collections.candidacies = [{
+      externalId: 'candidacy:one',
+      electionId: 'election:one',
+      candidateId: 'candidate:one',
+      partyId: 'party:one',
+      office: 'Presidencia',
+    }]
+
+    const first = validateCorpusCollections(manifest, collections)
+    const second = validateCorpusCollections(manifest, collections)
+    expect(first.errors).toEqual([])
+    expect(first.validRecords).toBe(4)
+    expect(first.invalidRecords).toBe(0)
+    expect(first.operations).toEqual(second.operations)
+    expect(first.resolvedReferences).toHaveLength(3)
+  })
+
+  it('valida el fixture sintético publicado en la guía de carga manual', async () => {
+    const guide = await readFile(new URL('../../../corpus/GUIA-CARGA-MANUAL.md', import.meta.url), 'utf8')
+    const fixture = guide.match(
+      /## Ejemplo de flujo completo \(fixture ficticio\)[\s\S]*?```json\r?\n([\s\S]*?)\r?\n```/,
+    )?.[1]
+    expect(fixture).toBeDefined()
+
+    const result = validateCorpusCollections(manifest, JSON.parse(fixture!) as Record<string, unknown>)
+    expect(result.errors).toEqual([])
+    expect(result.invalidRecords).toBe(0)
+    expect(result.resolvedReferences.length).toBeGreaterThan(0)
+  })
+
 })

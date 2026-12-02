@@ -3,10 +3,38 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const { execute } = vi.hoisted(() => ({ execute: vi.fn() }))
 vi.mock('../db/pool.js', () => ({ pool: { execute } }))
 
-import { CandidateRepository } from './CandidateRepository.js'
+import { CandidateRepository, isPresidentialOffice, normalizePresidentialOffice } from './CandidateRepository.js'
 
 describe('CandidateRepository', () => {
   beforeEach(() => execute.mockReset())
+
+  it('normaliza denominaciones presidenciales y excluye otros cargos', () => {
+    expect(normalizePresidentialOffice('Presidente de la República')).toBe('presidente de la republica')
+    expect(isPresidentialOffice('Presidente de la República')).toBe(true)
+    expect(isPresidentialOffice('Presidencia')).toBe(true)
+    expect(isPresidentialOffice('Senador - nivel nacional')).toBe(false)
+    expect(isPresidentialOffice('Diputado - Lima')).toBe(false)
+  })
+
+  it('consulta solo candidaturas presidenciales de las Elecciones Generales 2026', async () => {
+    execute.mockResolvedValue([[
+      {
+        id: 27, persona_id: 8, nombre_completo: 'Persona presidencial',
+        cargo_postulado: 'Presidente de la República', eleccion_id: 19,
+        eleccion_nombre: 'Elecciones Generales de Perú 2026', partido_id: 3,
+        partido_nombre: 'Partido', partido_descripcion: null,
+      },
+    ], []])
+
+    const candidates = await new CandidateRepository().listPresidential()
+    const [sql, values] = execute.mock.calls[0] as [string, unknown[]]
+
+    expect(sql).toContain("LOWER(TRIM(ca.cargo_postulado)) = 'presidente de la republica'")
+    expect(sql).toContain("e.tipo_eleccion = 'GENERAL'")
+    expect(sql).toContain('YEAR(e.fecha_votacion) = 2026')
+    expect(values).toEqual([])
+    expect(candidates).toHaveLength(1)
+  })
 
   it('filtra propuestas por candidaturas, planes de elección-partido y el tema seleccionado', async () => {
     execute.mockResolvedValue([[
@@ -26,6 +54,9 @@ describe('CandidateRepository', () => {
     expect(sql).toContain('FROM candidaturas ca')
     expect(sql).toContain('pg.eleccion_id = ca.eleccion_id AND pg.partido_id = ca.partido_id')
     expect(sql).toContain('JOIN propuestas pr ON pr.plan_id = pg.id')
+    expect(sql).toContain('pr.poblacion_objetivo')
+    expect(sql).toContain('pr.alcance_territorial')
+    expect(sql).toContain('pr.plazo_general')
     expect(sql).not.toContain('pr.candidato_id')
     expect(sql).toContain('INNER JOIN propuesta_tema pt')
     expect(sql).toContain('pt.tema_id IN (?)')

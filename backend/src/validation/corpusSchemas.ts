@@ -295,6 +295,28 @@ export const corpusCollectionSchemas = {
   conflict_sources: z.array(conflictSourceSchema),
 } satisfies Record<string, z.ZodType>
 
+export const corpusRecordSchemas = {
+  elections: electionSchema,
+  parties: partySchema,
+  candidates: candidateSchema,
+  candidacies: candidacySchema,
+  government_plans: governmentPlanSchema,
+  topics: topicSchema,
+  sources: sourceSchema,
+  proposals: proposalSchema,
+  proposal_actions: proposalActionSchema,
+  proposal_indicators: proposalIndicatorSchema,
+  proposal_topics: proposalTopicSchema,
+  plan_sources: planSourceSchema,
+  proposal_evidence: proposalEvidenceSchema,
+  candidate_evidence: candidateEvidenceSchema,
+  party_evidence: partyEvidenceSchema,
+  antecedents: antecedentSchema,
+  antecedent_evidence: antecedentEvidenceSchema,
+  documentary_conflicts: documentaryConflictSchema,
+  conflict_sources: conflictSourceSchema,
+} satisfies Record<CorpusCollectionName, z.ZodType>
+
 export const corpusManifestSchema = z.object({
   formatVersion: z.literal(1),
   targetSchema: z.literal('prisma_electoral_bd'),

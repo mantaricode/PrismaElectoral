@@ -8,7 +8,6 @@ import { HowItWorksPage } from './pages/HowItWorksPage'
 import { SourcesPage } from './pages/SourcesPage'
 import { ChatPage } from './pages/ChatPage'
 import { PartiesPage, PartyDetailPage } from './pages/PartiesPage'
-import { AdminPage } from './pages/AdminPage'
 import './App.css'
 
 function App() {
@@ -20,7 +19,6 @@ function App() {
     <Route path="/como-funciona" element={<HowItWorksPage />} />
     <Route path="/partidos" element={<PartiesPage />} />
     <Route path="/partidos/:id" element={<PartyDetailPage />} />
-    <Route path="/admin" element={<AdminPage />} />
     <Route path="/fuentes" element={<SourcesPage />} />
     <Route path="/consultas" element={<ChatPage />} />
     <Route path="*" element={<Navigate to="/" replace />} />

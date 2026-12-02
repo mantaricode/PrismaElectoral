@@ -2,6 +2,8 @@
 
 Este corpus está diseñado para alimentar `prisma_electoral_bd`. Los archivos de entidades contienen arreglos JSON vacíos hasta que se incorporen datos investigados y revisados. No añadas filas de ejemplo ni copies contenido de corpus anteriores.
 
+La información se incorpora manualmente en las 19 colecciones JSON. Para conocer qué registrar, el formato de cada colección y el procedimiento recomendado, consulta la [Guía de carga manual](./GUIA-CARGA-MANUAL.md).
+
 ## Identificadores y referencias
 
 - Cada registro usa `externalId`: cadena estable, inmutable y sensible a mayúsculas/minúsculas.
@@ -93,4 +95,32 @@ Los valores opcionales con DEFAULT SQL pueden omitirse; no se deben inventar. La
 
 ## Importación
 
-La validación y el dry-run se adaptarán a este contrato. El modo `APPLY` permanece deshabilitado hasta aprobar las reglas de resolución de IDs externos a claves internas, persistencia del mapeo para reejecuciones y transacciones. Ningún importador debe usar relaciones del modelo anterior ni escribir desde React.
+La validación y el dry-run disponibles verifican este contrato sin escribir en MariaDB. El modo `APPLY` permanece bloqueado; ninguna importación persistente debe ejecutarse sin autorización expresa. Ningún importador debe usar relaciones del modelo anterior ni escribir desde React.
+
+## Comprobación Fase 9.1
+
+Los archivos del corpus se validan sin abrir MariaDB:
+
+```powershell
+cd backend
+npm run import:corpus -- --mode validate
+npm run import:corpus -- --mode dry-run
+```
+
+Los resultados separan registros válidos e inválidos, referencias resueltas e incorrectas, duplicados, operaciones previstas y ciclos. Los archivos reales deben permanecer con arreglos vacíos hasta una revisión humana y una autorización posterior.
+
+Flujo recomendado para la carga manual:
+
+1. Añadir registros relacionados en sus colecciones.
+2. Ejecutar VALIDATE y resolver errores.
+3. Ejecutar DRY-RUN y revisar el resumen.
+
+Los comandos paso a paso y el fixture educativo validado están en la [Guía de carga manual](./GUIA-CARGA-MANUAL.md).
+
+El SQL no conserva `externalId` ni contiene una tabla de correspondencia persistente. Por ello, aún no se garantiza idempotencia entre ejecuciones; no se han añadido columnas, tablas ni archivos de estado persistentes.
+
+## Fase 9.2
+
+Las claves naturales existentes permiten identificar con garantías variables algunas entidades. Candidatos, fuentes, indicadores, evidencias, antecedentes y conflictos no tienen una clave natural completa y no pueden garantizar idempotencia únicamente con el esquema actual.
+
+Se han diseñado interfaces de transacción y repositorio mediante mocks. El motor simulado puede probar commit, rollback y liberación, pero no está conectado a MariaDB ni a `APPLY`.

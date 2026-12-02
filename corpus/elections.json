@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "externalId": "ELECCION-GENERAL-2026",
+    "name": "Elecciones Generales de Perú 2026",
+    "type": "GENERAL",
+    "country": "Perú",
+    "votingDate": "2026-04-12",
+    "governmentPeriod": "2026-2031",
+    "status": "FINALIZADA",
+    "description": "Proceso electoral para elegir al presidente y vicepresidentes de la República, senadores, diputados y representantes peruanos ante el Parlamento Andino. La segunda elección presidencial fue prevista para el 7 de junio de 2026. El JNE declaró concluido oficialmente el proceso el 1 de agosto de 2026."
+  }
+]

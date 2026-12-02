@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import { askCandidate, askComparison, askQuestion, compareCandidates } from '../controllers/AIController.js'
-import { getAntecedents, getCandidate, getConflicts, getParty, getPlans, getProposals, getSource, getTopics, listCandidates } from '../controllers/CandidateController.js'
+import { getAntecedents, getCandidate, getConflicts, getParty, getPlans, getProposals, getSource, getTopics, listCandidates, listPresidentialCandidates } from '../controllers/CandidateController.js'
 import { listParties, listSources } from '../controllers/CatalogController.js'
 import { adminAuthRouter } from './adminAuth.js'
 import { createCrudRouter } from './crud.js'
@@ -17,6 +17,7 @@ const aiLimit = rateLimit({
 
 apiRouter.use('/admin/auth', adminAuthRouter)
 apiRouter.get('/candidates', listCandidates)
+apiRouter.get('/candidates/presidential', listPresidentialCandidates)
 apiRouter.get('/candidates/:id', getCandidate)
 apiRouter.get('/candidates/:id/antecedents', getAntecedents)
 apiRouter.get('/candidates/:id/plans', getPlans)
