@@ -1,2 +1,0 @@
--- No hay datos semilla para el esquema nuevo.
--- No ejecutar inserciones: el corpus se adaptará e importará en una fase futura.
