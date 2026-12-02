@@ -1,5 +1,11 @@
+import { AppError } from '../errors.js'
 import { CatalogRepository } from '../repositories/CatalogRepository.js'
-import type { PartyCatalogQuery, SourceCatalogQuery } from '../validation/databaseSchemas.js'
+import type {
+  OrganizationQuery,
+  PartyCatalogQuery,
+  PartyPlanQuery,
+  SourceCatalogQuery,
+} from '../validation/databaseSchemas.js'
 
 export class CatalogService {
   constructor(private readonly repository = new CatalogRepository()) {}
@@ -30,5 +36,31 @@ export class CatalogService {
         totalPages: result.total === 0 ? 0 : Math.ceil(result.total / filters.limit),
       },
     }
+  }
+
+  getParty(id: number) {
+    return this.repository.getParty(id)
+  }
+
+  async getPartyPlan(id: number, filters: PartyPlanQuery) {
+    if (!await this.repository.partyExists(id)) {
+      throw new AppError(404, 'PARTY_NOT_FOUND', 'No se encontró la organización política solicitada.')
+    }
+    return { plans: await this.repository.getPartyPlan(id, filters) }
+  }
+
+  async getOrganization(id: number, filters: OrganizationQuery) {
+    if (!await this.repository.partyExists(id)) {
+      throw new AppError(404, 'PARTY_NOT_FOUND', 'No se encontró la organización política solicitada.')
+    }
+    return this.repository.getOrganization(id, filters)
+  }
+
+  listTopics() {
+    return this.repository.listTopics()
+  }
+
+  getSource(id: number) {
+    return this.repository.getSource(id)
   }
 }

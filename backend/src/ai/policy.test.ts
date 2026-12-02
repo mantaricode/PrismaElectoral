@@ -51,11 +51,22 @@ describe('política de consulta electoral', () => {
 
   it('solo acepta referencias que existen en los documentos recuperados', () => {
     const sources = [{ id: 8, title: 'Documento verificado', issuingOrganization: null, publishedAt: null, url: null, sourceType: 'otro' }]
-    expect(citedSources('Hecho documentado [F8].', sources)).toEqual(sources)
+    expect(citedSources('Hecho documentado (p. 2) [F8].', sources)).toEqual(sources)
     expect(() => citedSources('Hecho no respaldado [F999].', sources)).toThrow()
     expect(() => citedSources('Afirmación sin referencia.', sources)).toThrow()
+    expect(() => citedSources('Hecho documentado [F8].', sources)).toThrow()
     expect(() => citedSources('La compatibilidad es del 82% [F8].', sources)).toThrow()
     expect(() => citedSources('El ganador de la elección es [F8].', sources)).toThrow()
+  })
+
+  it('exige página para planes y medio con fecha para casos', () => {
+    const plan = [{ id: 8, title: 'Plan', issuingOrganization: null, publishedAt: null, url: null, sourceType: 'PLAN_GOBIERNO' }]
+    const caseSource = [{ id: 9, title: 'Medio', issuingOrganization: null, publishedAt: null, url: null, sourceType: 'CASO_VINCULADO' }]
+
+    expect(citedSources('Propuesta citada (página PDF 4) [F8].', plan)).toEqual(plan)
+    expect(() => citedSources('Propuesta citada (2026-03-01) [F8].', plan)).toThrow()
+    expect(citedSources('Caso publicado el 2026-03-01 [F9].', caseSource)).toEqual(caseSource)
+    expect(() => citedSources('Caso citado (p. 4) [F9].', caseSource)).toThrow()
   })
 
   it('responde con una limitación clara si la IA no cita una fuente y no muestra su afirmación', () => {
@@ -72,8 +83,8 @@ describe('política de consulta electoral', () => {
 
   it('conserva la respuesta cuando sus citas existen en las fuentes recuperadas', () => {
     const sources = [{ id: 8, title: 'Documento verificado', issuingOrganization: null, publishedAt: null, url: null, sourceType: 'otro' }]
-    expect(buildVerifiedAnswer('Hecho documentado [F8].', sources)).toMatchObject({
-      answer: 'Hecho documentado [F8].',
+    expect(buildVerifiedAnswer('Hecho documentado (p. 2) [F8].', sources)).toMatchObject({
+      answer: 'Hecho documentado (p. 2) [F8].',
       evidenceAvailable: true,
       sources,
       mode: 'ai',
@@ -82,8 +93,8 @@ describe('política de consulta electoral', () => {
 
   it('permite mencionar conceptos electorales de forma descriptiva y neutral', () => {
     const sources = [{ id: 8, title: 'Documento verificado', issuingOrganization: null, publishedAt: null, url: null, sourceType: 'otro' }]
-    expect(citedSources('Las propuestas incluyen un porcentaje de inversión y abordan la compatibilidad de las medidas con la normativa [F8].', sources)).toEqual(sources)
-    expect(citedSources('El plan describe las funciones de las autoridades electorales, incluido el ganador de cada proceso [F8].', sources)).toEqual(sources)
+    expect(citedSources('Las propuestas incluyen un porcentaje de inversión y abordan la compatibilidad de las medidas con la normativa (p. 2) [F8].', sources)).toEqual(sources)
+    expect(citedSources('El plan describe las funciones de las autoridades electorales, incluido el ganador de cada proceso (p. 2) [F8].', sources)).toEqual(sources)
   })
 
   it('sigue rechazando recomendaciones de voto y declaraciones de ganadores', () => {

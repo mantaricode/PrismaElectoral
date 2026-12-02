@@ -1,70 +1,51 @@
 import { describe, expect, it } from 'vitest'
 import {
-  candidateCreateSchema,
-  candidacyCreateSchema,
-  documentaryConflictCreateSchema,
-  proposalCreateSchema,
-  proposalEvidenceCreateSchema,
-  sourceCreateSchema,
+  candidateQuerySchema,
+  comparisonRequestSchema,
+  entityIdParamsSchema,
+  organizationQuerySchema,
+  partyPlanQuerySchema,
+  sourceCatalogQuerySchema,
 } from './databaseSchemas.js'
 
-describe('esquemas de validación del modelo relacional', () => {
-  it('valida una persona sin relación directa con el partido', () => {
-    expect(candidateCreateSchema.safeParse({
-      nombre_completo: 'Persona candidata',
-      activo: true,
-    }).success).toBe(true)
-    expect(candidateCreateSchema.safeParse({
-      nombre_completo: 'Persona candidata',
-      partido_id: 4,
-    }).success).toBe(false)
+describe('esquemas de validación de la API de lectura', () => {
+  it('valida consultas de candidatos y rechaza parámetros desconocidos o repetidos', () => {
+    expect(candidateQuerySchema.parse({ search: 'Persona' })).toEqual({ search: 'Persona' })
+    expect(candidateQuerySchema.safeParse({ search: ' ' }).success).toBe(false)
+    expect(candidateQuerySchema.safeParse({ page: 2 }).success).toBe(false)
   })
 
-  it('exige las tres relaciones de una candidatura y limita sus ENUMs al DDL', () => {
-    expect(candidacyCreateSchema.safeParse({
-      eleccion_id: 1,
-      candidato_id: 2,
-      partido_id: 3,
-      cargo_postulado: 'Presidencia',
-      estado_inscripcion: 'INSCRITA',
-    }).success).toBe(true)
-    expect(candidacyCreateSchema.safeParse({
-      eleccion_id: 1,
-      candidato_id: 2,
-      partido_id: 3,
-      cargo_postulado: 'Presidencia',
-      estado_inscripcion: 'APROBADA',
-    }).success).toBe(false)
+  it('valida ids positivos y rechaza valores no numéricos', () => {
+    expect(entityIdParamsSchema.parse({ id: '12' })).toEqual({ id: 12 })
+    expect(entityIdParamsSchema.safeParse({ id: '0' }).success).toBe(false)
+    expect(entityIdParamsSchema.safeParse({ id: 'x' }).success).toBe(false)
   })
 
-  it('no admite relaciones antiguas en propuesta ni campos generados en evidencias', () => {
-    expect(proposalCreateSchema.safeParse({
-      plan_id: 1,
-      codigo: 'SEG-1',
-      titulo: 'Seguridad ciudadana',
-      resumen: 'Descripción',
-      candidato_id: 2,
-    }).success).toBe(false)
-    expect(proposalEvidenceCreateSchema.safeParse({
-      propuesta_id: 1,
-      fuente_id: 2,
-      extracto_literal: 'Extracto',
-      unicidad_principal: 1,
-    }).success).toBe(false)
+  it('limita filtros de planes y organización a dimensiones y cargos del esquema', () => {
+    expect(partyPlanQuerySchema.parse({ dimension: 'SOCIAL', topicId: '4' })).toEqual({
+      dimension: 'SOCIAL',
+      topicId: 4,
+    })
+    expect(partyPlanQuerySchema.safeParse({ dimension: 'POLITICA' }).success).toBe(false)
+    expect(organizationQuerySchema.safeParse({ cargo: 'SENADOR', distritoId: '2' }).success).toBe(true)
+    expect(organizationQuerySchema.safeParse({ cargo: 'ALCALDE' }).success).toBe(false)
   })
 
-  it('exige exactamente una entidad afectada por conflicto', () => {
-    const base = { descripcion_conflicto: 'Dos documentos discrepan.' }
-    expect(documentaryConflictCreateSchema.safeParse({ ...base, plan_id: 1 }).success).toBe(true)
-    expect(documentaryConflictCreateSchema.safeParse(base).success).toBe(false)
-    expect(documentaryConflictCreateSchema.safeParse({ ...base, plan_id: 1, candidato_id: 2 }).success).toBe(false)
+  it('admite categorías de fuentes oficiales y terciarias', () => {
+    expect(sourceCatalogQuerySchema.parse({ category: 'TERCIARIA' })).toMatchObject({
+      category: 'TERCIARIA',
+      page: 1,
+      limit: 20,
+    })
+    expect(sourceCatalogQuerySchema.safeParse({ category: 'INTERNA' }).success).toBe(false)
   })
 
-  it('no inventa una validación de URL que no existe en el DDL de fuentes', () => {
-    expect(sourceCreateSchema.safeParse({
-      naturaleza: 'TERCERO',
-      titulo: 'Referencia',
-      url_original: 'urn:registro:referencia',
-    }).success).toBe(true)
+  it('exige entre dos y tres partidos, temas únicos y al menos un tema', () => {
+    expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2], topicIds: [3] }).success).toBe(true)
+    expect(comparisonRequestSchema.safeParse({ partyIds: [1], topicIds: [3] }).success).toBe(false)
+    expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2, 3, 4], topicIds: [3] }).success).toBe(false)
+    expect(comparisonRequestSchema.safeParse({ partyIds: [1, 1], topicIds: [3] }).success).toBe(false)
+    expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2], topicIds: [] }).success).toBe(false)
+    expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2], topicIds: [3, 3] }).success).toBe(false)
   })
 })

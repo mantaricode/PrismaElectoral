@@ -2,40 +2,39 @@ import { describe, expect, it } from 'vitest'
 import request from 'supertest'
 import { app } from '../app.js'
 
-describe('validación de solicitudes de comparación', () => {
-  it('rechaza consultas generales sin pregunta', async () => {
-    const response = await request(app).post('/api/ai/questions').send({ question: '' })
-    expect(response.status).toBe(400)
-    expect(response.body.error.code).toBe('VALIDATION_ERROR')
+describe('validación de entradas públicas', () => {
+  it('rechaza comparaciones sin partidos suficientes o sin temas', async () => {
+    const oneParty = await request(app).post('/api/comparisons').send({ partyIds: [1], topicIds: [1] })
+    expect(oneParty.status).toBe(400)
+    expect(oneParty.body.error.code).toBe('VALIDATION_ERROR')
+
+    const noTopics = await request(app).post('/api/comparisons').send({ partyIds: [1, 2], topicIds: [] })
+    expect(noTopics.status).toBe(400)
+    expect(noTopics.body.error.code).toBe('VALIDATION_ERROR')
   })
 
-  it('rechaza una comparación con menos de dos candidatos', async () => {
-    const response = await request(app).post('/api/comparisons').send({ candidateIds: [1], topicIds: [1] })
-    expect(response.status).toBe(400)
-    expect(response.body.error.code).toBe('VALIDATION_ERROR')
-  })
+  it('rechaza organizaciones o temas repetidos en el comparador', async () => {
+    const duplicateParties = await request(app).post('/api/comparisons').send({ partyIds: [1, 1], topicIds: [1] })
+    expect(duplicateParties.status).toBe(400)
+    expect(duplicateParties.body.error.code).toBe('VALIDATION_ERROR')
 
-  it('rechaza una comparación sin temas', async () => {
-    const response = await request(app).post('/api/comparisons').send({ candidateIds: [1, 2], topicIds: [] })
-    expect(response.status).toBe(400)
-    expect(response.body.error.code).toBe('VALIDATION_ERROR')
-  })
-
-  it('rechaza seleccionar dos veces la misma candidatura', async () => {
-    const response = await request(app).post('/api/comparisons').send({ candidateIds: [1, 1], topicIds: [1] })
-    expect(response.status).toBe(400)
-    expect(response.body.error.code).toBe('DUPLICATE_CANDIDATES')
+    const duplicateTopics = await request(app).post('/api/comparisons').send({ partyIds: [1, 2], topicIds: [1, 1] })
+    expect(duplicateTopics.status).toBe(400)
+    expect(duplicateTopics.body.error.code).toBe('VALIDATION_ERROR')
   })
 
   it('devuelve un error 400 controlado para JSON malformado', async () => {
-    const response = await request(app).post('/api/comparisons').set('Content-Type', 'application/json').send('{')
+    const response = await request(app)
+      .post('/api/comparisons')
+      .set('Content-Type', 'application/json')
+      .send('{')
     expect(response.status).toBe(400)
     expect(response.body.error.code).toBe('INVALID_JSON')
   })
 
-  it('valida el ID de candidatura antes de consultar conflictos', async () => {
-    const response = await request(app).get('/api/candidates/not-an-id/conflicts')
-    expect(response.status).toBe(400)
-    expect(response.body.error.code).toBe('VALIDATION_ERROR')
+  it('rechaza rutas que quedaron fuera del contrato de lectura nuevo', async () => {
+    expect((await request(app).get('/api/candidates/1/conflicts')).status).toBe(404)
+    expect((await request(app).get('/api/candidates/presidential')).status).toBe(400)
+    expect((await request(app).get('/api/health?unknown=value')).status).toBe(400)
   })
 })

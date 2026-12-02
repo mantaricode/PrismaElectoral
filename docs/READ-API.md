@@ -1,29 +1,41 @@
-# Auditoría funcional de la API de lectura
+# API pública de lectura
 
-Base URL local: `http://localhost:3001` (puerto efectivo confirmado desde la configuración del backend).
+Base URL local: `http://localhost:3001`. La API no expone operaciones CRUD ni autenticación de administrador. Los datos se incorporan mediante el importador del corpus. Las rutas públicas de negocio son de lectura; las rutas POST de IA y comparación solo consultan información y no escriben en la base.
 
-Los listados históricos conservan sus respuestas actuales como arrays JSON directos. Los nuevos catálogos generales de partidos y fuentes devuelven `{ "data": ..., "pagination": ... }`. Los filtros desconocidos se rechazan con `400` en lugar de ignorarse.
+Todos los ejemplos de nombres y registros de esta documentación son marcadores ilustrativos, no datos electorales.
 
-## Endpoints GET
+## Endpoints
 
-| Método | Endpoint | Controlador | Servicio | Repositorio y tablas consultadas | Parámetros | Respuesta | Códigos HTTP |
-|---|---|---|---|---|---|---|---|
-| GET | `/api/health` | Manejador en [`app.ts`](../backend/src/app.ts) | — | Pool; `SELECT 1`, sin tablas | Ninguno | Objeto de estado | `200`, `503` |
-| GET | `/api/candidates` | [`listCandidates`](../backend/src/controllers/CandidateController.ts) | — | [`CandidateRepository.list`](../backend/src/repositories/CandidateRepository.ts): `candidaturas`, `candidatos`, `elecciones`, `partidos_politicos` | `search` opcional, máximo 100 caracteres | Array de candidaturas; `[]` sin registros | `200`, `400`, `500`, `503` |
-| GET | `/api/candidates/:id` | [`getCandidate`](../backend/src/controllers/CandidateController.ts) | — | [`findById`, `getPlans`, `getProposals`, `getAntecedents`, `getCandidateSources`, `getPartySources`](../backend/src/repositories/CandidateRepository.ts). Incluye `candidaturas`, `candidatos`, `elecciones`, `partidos_politicos`, `planes_gobierno`, `plan_fuente`, `fuentes`, `propuestas`, `propuesta_tema`, `temas`, `propuesta_acciones`, `propuesta_indicadores`, `propuesta_evidencia`, `candidato_evidencia`, `partido_evidencia`, `antecedentes`, `antecedente_evidencia` | `id` positivo de **candidatura** | Objeto con persona, partido, elección, cargo y arrays relacionados | `200`, `400`, `404`, `500`, `503` |
-| GET | `/api/candidates/:id/antecedents` | [`getAntecedents`](../backend/src/controllers/CandidateController.ts) | — | `candidaturas`, `candidatos`, `elecciones`, `partidos_politicos`, `antecedentes`, `antecedente_evidencia`, `fuentes` | `id` de candidatura | Array; `[]` si existe sin antecedentes | `200`, `400`, `404`, `500`, `503` |
-| GET | `/api/candidates/:id/plans` | [`getPlans`](../backend/src/controllers/CandidateController.ts) | — | `candidaturas`, `candidatos`, `elecciones`, `partidos_politicos`, `planes_gobierno`, `plan_fuente`, `fuentes` | `id` de candidatura | Array de planes y fuentes; `[]` si existe sin planes | `200`, `400`, `404`, `500`, `503` |
-| GET | `/api/candidates/:id/proposals` | [`getProposals`](../backend/src/controllers/CandidateController.ts) | — | `candidaturas`, `candidatos`, `elecciones`, `partidos_politicos`, `planes_gobierno`, `propuestas`, `propuesta_tema`, `temas`, `propuesta_evidencia`, `fuentes`, `propuesta_acciones`, `propuesta_indicadores` | `id` de candidatura; `topicId` opcional, entero positivo | Array de propuestas del plan; `[]` si existe sin propuestas | `200`, `400`, `404`, `500`, `503` |
-| GET | `/api/candidates/:id/conflicts` | [`getConflicts`](../backend/src/controllers/CandidateController.ts) | — | `candidaturas`, `conflictos_documentales`, `planes_gobierno`, `propuestas`, `antecedentes`, `conflicto_fuente`, `fuentes` | `id` de candidatura | Array; `[]` si existe sin conflictos | `200`, `400`, `404`, `500`, `503` |
-| GET | `/api/parties` | [`listParties`](../backend/src/controllers/CatalogController.ts) | [`CatalogService`](../backend/src/services/CatalogService.ts) | [`CatalogRepository`](../backend/src/repositories/CatalogRepository.ts): `partidos_politicos` | Filtros, paginación y orden indicados abajo | `{ data, pagination }`; `data: []` sin registros | `200`, `400`, `500`, `503` |
-| GET | `/api/parties/:id` | [`getParty`](../backend/src/controllers/CandidateController.ts) | — | `partidos_politicos`, `partido_evidencia`, `fuentes` | `id` de partido | Partido con fuentes | `200`, `400`, `404`, `500`, `503` |
-| GET | `/api/topics` | [`getTopics`](../backend/src/controllers/CandidateController.ts) | — | `temas` | Ninguno | Array de temas activos; `[]` sin registros | `200`, `500`, `503` |
-| GET | `/api/sources` | [`listSources`](../backend/src/controllers/CatalogController.ts) | [`CatalogService`](../backend/src/services/CatalogService.ts) | [`CatalogRepository`](../backend/src/repositories/CatalogRepository.ts): `fuentes` | Filtros, paginación y orden indicados abajo | `{ data, pagination }`; `data: []` sin registros | `200`, `400`, `500`, `503` |
-| GET | `/api/sources/:id` | [`getSource`](../backend/src/controllers/CandidateController.ts) | — | `fuentes` | `id` de fuente | Metadatos documentales públicos; sin rutas internas ni hashes | `200`, `400`, `404`, `500`, `503` |
+| Método | Endpoint | Uso |
+|---|---|---|
+| GET | `/api/health` | Estado del backend y conexión con MariaDB |
+| GET | `/api/candidates?search=` | Fórmulas presidenciales: presidente y dos vicepresidencias |
+| GET | `/api/candidates/:id` | Perfil completo de una persona de fórmula |
+| GET | `/api/parties?search=&page=&limit=` | Catálogo de partidos |
+| GET | `/api/parties/:id` | Ficha con historia, ideología, directivos y fuentes |
+| GET | `/api/parties/:id/plan?dimension=&topicId=` | Planes y propuestas del partido |
+| GET | `/api/parties/:id/organization?cargo=&distritoId=` | Tarjetas de postulantes, sin perfiles parlamentarios |
+| GET | `/api/topics` | Temas y dimensiones |
+| GET | `/api/sources?category=&search=&page=&limit=` | Directorio de fuentes, con categorías `OFICIAL` y `TERCIARIA` |
+| GET | `/api/sources/:id` | Metadatos de una fuente del directorio |
+| POST | `/api/comparisons` | Propuestas verificadas y conteos de concreción por tema y partido |
+| POST | `/api/ai/questions` | Consulta informativa general |
+| POST | `/api/ai/candidates/:id/questions` | Consulta informativa sobre una persona de fórmula |
+| POST | `/api/ai/comparisons/questions` | Consulta de IA sobre candidaturas y temas elegidos |
 
-## Catálogos generales
+Las rutas POST de comparación y de IA tienen límite de 20 solicitudes por minuto. La comparación estructurada no llama al proveedor de IA.
 
-Ambos listados responden con HTTP `200` y un objeto paginado, incluso cuando no hay registros:
+## Filtros y validación
+
+- `candidates`: admite `search` (máximo 100 caracteres). Devuelve exclusivamente los cargos `PRESIDENTE`, `VICEPRESIDENTE_1` y `VICEPRESIDENTE_2`; ordena por partido y nombre, sin priorizar el cargo.
+- `parties`: `search`, `page` (predeterminado 1) y `limit` (predeterminado 20, máximo 100).
+- `parties/:id/plan`: `dimension` (`SOCIAL`, `ECONOMICA`, `INSTITUCIONAL`, `AMBIENTAL`) y `topicId`, ambos opcionales.
+- `parties/:id/organization`: `cargo` acepta los seis cargos del esquema y `distritoId` debe ser positivo. Las tarjetas contienen únicamente foto, nombre, cargo, número de lista, distrito y URL externa de hoja de vida.
+- `sources`: filtra por `category` (`OFICIAL` o `TERCIARIA`), `search`, `page` y `limit`. Solo aparecen fuentes marcadas `en_directorio`.
+- `comparisons`: el cuerpo contiene 2 o 3 `partyIds` distintos y al menos un `topicId`, sin IDs repetidos.
+- Las entradas desconocidas, IDs no positivos, filtros no admitidos y cuerpos inválidos responden `400` (`VALIDATION_ERROR`). Una entidad inexistente responde `404`.
+
+Los catálogos paginados usan esta forma:
 
 ```json
 {
@@ -32,138 +44,228 @@ Ambos listados responden con HTTP `200` y un objeto paginado, incluso cuando no 
 }
 ```
 
-Parámetros comunes: `page` (entero desde 1, predeterminado `1`), `limit` (entero de 1 a 100, predeterminado `20`), `sortBy` (columna permitida por catálogo) y `sortOrder` (`asc` o `desc`, predeterminado `asc`). Los filtros y parámetros desconocidos se rechazan con `400`.
-
-### Partidos
-
-`GET /api/parties` filtra `search` por coincidencia parcial en nombre o siglas; `estado_registro` acepta `INSCRITO`, `EN_PROCESO`, `CANCELADO`, `NO_VERIFICADO` u `OTRO`; `activo` acepta `true` o `false`. Si se omite `activo`, no se excluye ninguno de los dos estados de actividad.
-
-`sortBy` permite `id`, `nombre`, `siglas` o `estado_registro`. La respuesta contiene `id`, `name`, `acronym`, `description`, `website`, `logoUrl`, `registrationStatus` y `active`.
-
-```http
-GET http://localhost:3001/api/parties?search=Partido&estado_registro=INSCRITO&activo=true&page=1&limit=20&sortBy=nombre&sortOrder=asc
-```
-
-### Fuentes
-
-`GET /api/sources` filtra `search` por coincidencia parcial en título o entidad emisora; `naturaleza` acepta `OFICIAL` o `TERCERO`; `tipo_documento` acepta `PLAN_GOBIERNO`, `HOJA_VIDA`, `RESOLUCION`, `DISPOSICION_FISCAL`, `SENTENCIA`, `NORMA`, `NOTICIA`, `INFORME`, `DECLARACION` u `OTRO`; `entidad_emisora` es una coincidencia exacta; `estado_verificacion` acepta `PENDIENTE`, `EN_REVISION`, `VERIFICADA`, `OBSERVADA` o `NO_DISPONIBLE`.
-
-`sortBy` permite `id`, `titulo`, `entidad_emisora`, `fecha_publicacion`, `naturaleza`, `tipo_documento` o `estado_verificacion`. La respuesta contiene únicamente metadatos de catálogo (`id`, `title`, `issuingOrganization`, `publishedAt`, `url`, `sourceType`, `nature` y `verificationStatus`); no incluye rutas de almacenamiento, nombres locales de archivo, MIME ni hashes.
-
-```http
-GET http://localhost:3001/api/sources?search=plan&naturaleza=OFICIAL&tipo_documento=PLAN_GOBIERNO&page=1&limit=20&sortBy=fecha_publicacion&sortOrder=desc
-```
-
-`—` en la columna Servicio significa que el controlador de lectura llama directamente al repositorio; no hay una capa de servicio de lectura en estas rutas. `AIService` participa en rutas POST, no en las GET.
-
-## Semántica de identificadores
-
-Aunque la ruta conserva `/api/candidates/:id`, `id` es `candidaturas.id`, no `candidatos.id`. La respuesta devuelve por separado `personId`, `election`, `party` y `cargoPostulado`. Los planes y propuestas se asocian al partido y elección mediante el plan de gobierno; no se consulta ni se presupone `propuestas.candidato_id`.
-
-## Consultas de ejemplo
-
-```http
-GET http://localhost:3001/api/health
-GET http://localhost:3001/api/candidates
-GET http://localhost:3001/api/candidates?search=Persona
-GET http://localhost:3001/api/candidates/21
-GET http://localhost:3001/api/candidates/21/plans
-GET http://localhost:3001/api/candidates/21/proposals?topicId=3
-GET http://localhost:3001/api/candidates/21/antecedents
-GET http://localhost:3001/api/candidates/21/conflicts
-GET http://localhost:3001/api/parties?search=Partido&estado_registro=INSCRITO&page=1&limit=20
-GET http://localhost:3001/api/parties/3
-GET http://localhost:3001/api/topics
-GET http://localhost:3001/api/sources?naturaleza=OFICIAL&estado_verificacion=VERIFICADA
-GET http://localhost:3001/api/sources/12
-```
-
-Los IDs de ejemplo son ilustrativos; no se insertaron esos registros.
-
-## Respuestas y errores esperados
-
-Listado sin filas:
-
-```json
-[]
-```
-
-Estado de base disponible:
+`GET /api/health`:
 
 ```json
 { "status": "ok", "database": "connected", "aiConfigured": false }
 ```
 
-Detalle de candidatura (forma ilustrativa):
+`GET /api/parties?search=...` devuelve el catálogo paginado:
 
 ```json
 {
-  "id": 21,
-  "personId": 7,
-  "fullName": "Nombre de la persona",
-  "cargoPostulado": "Cargo registrado",
-  "election": { "id": 5, "name": "Elección registrada" },
-  "party": { "id": 3, "name": "Partido registrado", "sources": [] },
-  "plans": [],
-  "proposals": [],
-  "antecedents": [],
-  "sources": []
+  "data": [{
+    "id": 5,
+    "name": "(partido importado)",
+    "acronym": null,
+    "shortDescription": null,
+    "logoUrl": null
+  }],
+  "pagination": { "page": 1, "limit": 20, "total": 1, "totalPages": 1 }
 }
 ```
 
-Los endpoints de planes, propuestas, antecedentes y conflictos devuelven un array. Un partido individual incluye `sources`; las fuentes individuales y del catálogo general no incluyen rutas internas de almacenamiento ni hashes. Por ejemplo:
+## Ejemplos de respuestas
+
+### Candidatos
+
+`GET /api/candidates`
+
+```json
+[
+  {
+    "id": 12,
+    "name": "(nombre importado)",
+    "photoUrl": null,
+    "cargo": "PRESIDENTE",
+    "estadoInscripcion": "NO_VERIFICADA",
+    "party": { "id": 5, "name": "(partido importado)", "siglas": null, "logoUrl": null }
+  }
+]
+```
+
+`GET /api/candidates/12` devuelve hoja de vida, trayectoria, declaraciones, casos y videos. Los datos no disponibles son `null` o arrays vacíos. El DNI no se selecciona ni se devuelve.
 
 ```json
 {
-  "id": 3,
-  "name": "Partido registrado",
+  "id": 12,
+  "name": "(nombre importado)",
+  "photoUrl": null,
+  "cargo": "PRESIDENTE",
+  "estadoInscripcion": "NO_VERIFICADA",
+  "party": {
+    "id": 5,
+    "name": "(partido importado)",
+    "siglas": null,
+    "description": null,
+    "logoUrl": null
+  },
+  "hojaVida": null,
+  "trayectoria": [],
+  "declaraciones": null,
+  "casos": [],
+  "videos": []
+}
+```
+
+### Partidos, plan y organización
+
+`GET /api/parties/5`:
+
+```json
+{
+  "id": 5,
+  "name": "(partido importado)",
   "acronym": null,
-  "description": null,
-  "website": null,
   "logoUrl": null,
-  "registrationStatus": "NO_VERIFICADO",
-  "active": true,
+  "shortDescription": null,
+  "history": { "origin": null, "trajectory": null, "scenario2026": null },
+  "ideology": { "summary": null, "position": null, "source": null, "labels": [] },
+  "directors": [],
   "sources": []
 }
 ```
 
-ID o filtro inválido (`400`):
+`GET /api/parties/5/plan?dimension=SOCIAL&topicId=2` devuelve `{ "plans": [...] }`. Cada plan incluye sus propuestas y datos de trazabilidad. Se incluye `verified` para distinguir el estado de revisión; el comparador y las rutas de IA recuperan solo propuestas verificadas.
 
 ```json
-{ "error": { "code": "VALIDATION_ERROR", "message": "Los datos enviados no son válidos." } }
+{
+  "plans": [{
+    "id": 8,
+    "period": "2026-2031",
+    "pdfUrl": "(URL del PDF)",
+    "pageCount": null,
+    "source": null,
+    "proposals": [{
+      "id": 21,
+      "title": "(título extraído)",
+      "summary": "(resumen extraído)",
+      "citation": "(cita textual del documento)",
+      "section": null,
+      "pdfStartPage": 12,
+      "metaText": null,
+      "verified": false,
+      "hasMeta": false,
+      "hasDeadline": false,
+      "hasBudget": false,
+      "hasResponsible": false,
+      "topics": [],
+      "actions": [],
+      "indicators": []
+    }]
+  }]
+}
 ```
 
-Entidad inexistente (`404`; el código depende del recurso):
+`GET /api/parties/5/organization?cargo=DIPUTADO&distritoId=1`:
 
 ```json
-{ "error": { "code": "CANDIDATE_NOT_FOUND", "message": "No se encontró la candidatura solicitada." } }
+[
+  {
+    "candidateId": 18,
+    "name": "(nombre importado)",
+    "photoUrl": null,
+    "cargo": "DIPUTADO",
+    "listNumber": 1,
+    "externalBiographyUrl": null,
+    "district": { "id": 1, "name": "Nivel Nacional" }
+  }
+]
 ```
 
-Base no disponible (`503`):
+### Temas y fuentes
+
+`GET /api/topics`:
 
 ```json
-{ "error": { "code": "DATABASE_UNAVAILABLE", "message": "La base de datos no está disponible temporalmente." } }
+[{ "id": 2, "dimension": "SOCIAL", "name": "(tema importado)" }]
 ```
 
-Error SQL no clasificado (`500`):
+`GET /api/sources?category=OFICIAL` devuelve `{ "data": [...], "pagination": {...} }`. Cada elemento contiene `id`, `name`, `category`, `subtype`, `description`, `url` e `iconUrl`. No se exponen rutas locales ni credenciales.
 
 ```json
-{ "error": { "code": "INTERNAL_ERROR", "message": "Ocurrió un error interno. Inténtalo más tarde." } }
+{
+  "id": 4,
+  "name": "(fuente importada)",
+  "category": "OFICIAL",
+  "subtype": "(tipo de fuente)",
+  "description": null,
+  "url": "(URL publicada)",
+  "iconUrl": null
+}
 ```
 
-Una ruta no registrada devuelve `404` con `NOT_FOUND`. Los detalles inexistentes devuelven `404`; un array vacío corresponde a una relación sin filas **cuando la entidad padre sí existe**. Los catálogos generales devuelven resultados paginados y `page=999` se acepta como una página sin resultados; filtros no reconocidos se rechazan con `400`.
+### Comparación
 
-## Otros métodos detectados (fuera de esta validación)
+Solicitud:
 
-Las siguientes rutas son POST y no se ejecutaron en esta auditoría:
+```json
+{ "partyIds": [5, 6], "topicIds": [2] }
+```
 
-- `/api/comparisons`
-- `/api/ai/questions`
-- `/api/ai/candidates/:id/questions`
-- `/api/ai/comparisons/questions`
+`POST /api/comparisons` presenta, por tema y partido, las propuestas verificadas y los conteos; no genera puntajes, rankings ni conclusiones valorativas.
 
-## Pruebas ejecutadas
+```json
+{
+  "topics": [{
+    "id": 2,
+    "dimension": "SOCIAL",
+    "name": "(tema importado)",
+    "parties": [{
+      "party": { "id": 5, "name": "(partido importado)", "acronym": null },
+      "proposals": [{
+        "id": 21,
+        "title": "(título importado)",
+        "summary": "(resumen importado)",
+        "citation": "(cita del plan)",
+        "pdfStartPage": 12,
+        "hasMeta": true,
+        "hasDeadline": false,
+        "hasBudget": false,
+        "hasResponsible": false,
+        "indicatorCount": 1,
+        "plan": { "period": "2026-2031", "pdfUrl": "(URL del PDF)" },
+        "source": null
+      }],
+      "concretion": {
+        "proposalCount": 1,
+        "withMeta": 1,
+        "withDeadline": 0,
+        "withBudget": 0,
+        "withIndicators": 1
+      }
+    }]
+  }]
+}
+```
 
-- Suite Vitest/Supertest: incluye escenarios simulados con repositorio mockeado, sin insertar datos.
-- Smoke HTTP contra MariaDB vacía: `/api/health`, listados, búsquedas, detalles inexistentes, subrecursos, filtros inválidos y ruta no registrada. Solo solicitudes GET.
-- Ninguna operación de escritura o modificación del esquema forma parte de estas comprobaciones.
+### Consultas de IA
+
+Los cuerpos son `{ "question": "..." }` para preguntas generales o de una persona; la ruta de comparación de IA recibe `candidateIds` (dos IDs), `topicIds` y `question`. La respuesta contiene texto, estado de evidencia, fuentes verificables y tiempos. Si no hay propuestas verificadas con fuente asociada, la API responde en modo `evidence-only` sin solicitar una respuesta factual al modelo.
+
+```json
+{
+  "answer": "(respuesta descriptiva con referencias [F{id}] y página o fecha)",
+  "evidenceAvailable": true,
+  "sources": [{
+    "id": 4,
+    "title": "(documento o medio)",
+    "issuingOrganization": "OFICIAL",
+    "publishedAt": null,
+    "url": "(URL publicada)",
+    "sourceType": "(tipo)"
+  }],
+  "mode": "ai",
+  "timing": { "systemMs": 1, "providerMs": 20 }
+}
+```
+
+## Seguridad y pruebas
+
+- Las consultas usan parámetros mysql2. Los nombres de columnas de ordenamiento no vienen del usuario.
+- El DNI no se consulta en los DTO públicos.
+- La IA valida que cada cita de un plan incluya página PDF y cada cita de un caso incluya fecha de publicación.
+- Helmet permanece activo; CORS permite `GET`, `POST` y `OPTIONS`.
+- Los endpoints comprueban parámetros y cuerpos con Zod, incluidos parámetros desconocidos.
+- Las pruebas unitarias/API son `npm test`; `npm run build` verifica TypeScript.
+- La integración MariaDB usa solo filas sintéticas dentro de una transacción con rollback y se habilita expresamente con `RUN_MARIADB_INTEGRATION=true`.

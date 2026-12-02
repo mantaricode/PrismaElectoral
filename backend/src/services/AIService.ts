@@ -1,39 +1,27 @@
 import { CandidateRepository } from '../repositories/CandidateRepository.js'
+import { CatalogRepository } from '../repositories/CatalogRepository.js'
 import { AppError } from '../errors.js'
 import { assertInScope } from '../ai/policy.js'
 import { generateAnswer } from '../ai/provider.js'
 
-type Source = { id: number; title: string; issuingOrganization: string | null; publishedAt: string | null; url: string | null; sourceType: string }
-export type ComparisonProposal = Awaited<ReturnType<CandidateRepository['getProposals']>>[number]
-export type ComparisonTopic = { id: number; name: string }
+type Source = {
+  id: number
+  title: string
+  issuingOrganization: string | null
+  publishedAt: string | null
+  url: string | null
+  sourceType: string
+}
 
-function documentContext(
-  proposals: Awaited<ReturnType<CandidateRepository['getProposals']>>,
-  candidateNames: Map<number, string>,
-) {
-  const sourceMap = new Map<number, Source>()
-  const blocks = proposals.map((proposal) => {
-    for (const source of proposal.sources as Source[]) sourceMap.set(source.id, source)
-    const topics = proposal.topics.map((topic) => topic.name).join(', ') || 'Tema no clasificado'
-    const sourceRefs = (proposal.sources as Source[]).map((source) => `[F${source.id}] ${source.title}`).join('; ') || 'Sin fuente asociada'
-    const candidateName = candidateNames.get(proposal.candidacyId) ?? `candidatura ${proposal.candidacyId}`
-    const excerpts = proposal.evidence.map((evidence) => {
-      sourceMap.set(evidence.source.id, evidence.source as Source)
-      const pages = evidence.pdfStartPage === null ? '' : ` (p. ${evidence.pdfStartPage})`
-      return `"${evidence.excerpt}"${pages} [F${evidence.source.id}]`
-    }).join('; ')
-    const actions = proposal.actions.map((action) => action.description).join('; ')
-    const indicators = proposal.indicators.map((indicator) => {
-      const target = indicator.textualTarget ?? indicator.targetValue
-      const baseline = indicator.baselineValue === null || indicator.baselineValue === undefined
-        ? ''
-        : ` (línea base: ${indicator.baselineValue}${indicator.baselineYear ? `, ${indicator.baselineYear}` : ''})`
-      const targetYear = indicator.targetYear ? `, año objetivo ${indicator.targetYear}` : ''
-      return `${indicator.name}${baseline}${target === null || target === undefined ? '' : `; meta: ${target}${indicator.unit ? ` ${indicator.unit}` : ''}${targetYear}`}`
-    }).join('; ')
-    return `Plan de gobierno de ${proposal.partyName} para ${proposal.electionName} | Candidatura relacionada: ${candidateName} (${proposal.cargoPostulado}) | Temas: ${topics}\nPropuesta: ${proposal.title}\nResumen: ${proposal.description}\nObjetivo: ${proposal.objective ?? 'No especificado'}\nPoblación objetivo: ${proposal.targetPopulation ?? 'No especificada'}\nAlcance territorial: ${proposal.territorialScope ?? 'No especificado'}\nPlazo: ${proposal.generalTimeline ?? 'No especificado'}\nAcciones registradas: ${actions || 'No especificadas'}\nIndicadores registrados: ${indicators || 'No especificados'}\nExtractos documentales: ${excerpts || 'No hay extractos vinculados'}\nFuentes: ${sourceRefs}`
-  })
-  return { context: blocks.join('\n\n'), sources: Array.from(sourceMap.values()), sourceMap }
+function sourceDto(source: NonNullable<Awaited<ReturnType<CatalogRepository['getVerifiedProposals']>>[number]['source']>): Source {
+  return {
+    id: source.id,
+    title: source.name,
+    issuingOrganization: source.category,
+    publishedAt: null,
+    url: source.url,
+    sourceType: 'PLAN_GOBIERNO',
+  }
 }
 
 export function replaceCandidateLabels(answer: string, candidateIds: number[], candidateNames: Map<number, string>) {
@@ -54,10 +42,26 @@ export function citedSources(answer: string, sources: Source[]) {
     throw new AppError(502, 'AI_POLICY_VIOLATION', 'La respuesta generada no cumplió las reglas de neutralidad. Inténtalo nuevamente o consulta las fuentes directamente.')
   }
   const citedIds = Array.from(answer.matchAll(/\[F(\d+)\]/g), (match) => Number(match[1]))
-  if (!citedIds.length) throw new AppError(502, 'AI_UNCITED_RESPONSE', 'La respuesta no incluyó referencias verificables. Reformula la pregunta o consulta directamente las fuentes.')
+  if (!citedIds.length) {
+    throw new AppError(502, 'AI_UNCITED_RESPONSE', 'La respuesta no incluyó referencias verificables. Reformula la pregunta o consulta directamente las fuentes.')
+  }
+  const citationMatches = Array.from(answer.matchAll(/\[F(\d+)\]/g))
   const known = new Map(sources.map((source) => [source.id, source]))
   if (citedIds.some((id) => !known.has(id))) {
     throw new AppError(502, 'AI_INVALID_CITATION', 'No fue posible validar las referencias de la respuesta.')
+  }
+  const pagePattern = /\b(?:p(?:\.|ágina)?\s*(?:pdf\s*)?\d+)\b/i
+  const datePattern = /\b\d{4}-\d{2}-\d{2}\b/
+  if (citationMatches.some((match) => {
+    const start = Math.max(0, (match.index ?? 0) - 140)
+    const end = Math.min(answer.length, (match.index ?? 0) + match[0].length + 80)
+    const nearby = answer.slice(start, end)
+    const source = known.get(Number(match[1]))
+    if (source?.sourceType === 'PLAN_GOBIERNO') return !pagePattern.test(nearby)
+    if (source?.sourceType === 'CASO_VINCULADO') return !datePattern.test(nearby)
+    return !pagePattern.test(nearby) && !datePattern.test(nearby)
+  })) {
+    throw new AppError(502, 'AI_UNTRACEABLE_CITATION', 'Cada propuesta debe citar la página del plan y cada caso debe citar el medio y la fecha de publicación.')
   }
   return Array.from(new Set(citedIds), (id) => known.get(id)!)
 }
@@ -81,261 +85,111 @@ export function buildVerifiedAnswer(answer: string, sources: Source[]) {
   }
 }
 
-export function buildComparisonAnswer(
-  candidateIds: number[],
-  candidateNames: Map<number, string>,
-  selectedTopics: ComparisonTopic[],
-  proposals: ComparisonProposal[],
-) {
-  const sourceMap = new Map<number, Source>()
-  const sections: string[] = []
-  const structuredTopics: Array<{
-    id: number
-    name: string
-    candidates: Array<{
-      candidacyId: number
-      name: string
-      partyName: string
-      proposals: Array<{
-        title: string
-        summary: string
-        objective: string | null
-        actions: string[]
-        indicators: string[]
-        sourceIds: number[]
-        evidence: ComparisonProposal['evidence']
-      }>
-    }>
-  }> = []
-
-  for (const topic of selectedTopics) {
-    const topicProposals = proposals.filter((proposal) => proposal.topics.some((proposalTopic) => proposalTopic.id === topic.id))
-    const structuredCandidates = candidateIds.map((candidateId) => {
-      const candidateName = candidateNames.get(candidateId) ?? 'Candidatura no disponible'
-      const candidateProposals = topicProposals.filter((proposal) => proposal.candidacyId === candidateId)
-      const firstCandidate = candidateProposals[0]
-      return {
-        candidacyId: candidateId,
-        name: candidateName,
-        partyName: firstCandidate?.partyName ?? '',
-        proposals: candidateProposals.slice(0, 4).map((proposal) => ({
-          title: proposal.title.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim(),
-          summary: proposal.description.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim(),
-          objective: proposal.objective,
-          targetPopulation: proposal.targetPopulation,
-          territorialScope: proposal.territorialScope,
-          generalTimeline: proposal.generalTimeline,
-          actions: proposal.actions.slice(0, 3).map((action) => action.description),
-          indicators: proposal.indicators.slice(0, 3).map((indicator) => {
-            const target = indicator.textualTarget ?? indicator.targetValue
-            return `${indicator.name}${target === null || target === undefined ? '' : `: ${target}`}`
-          }),
-          sourceIds: proposal.sources.map((source) => source.id),
-          evidence: proposal.evidence,
-        })),
-      }
-    })
-    structuredTopics.push({ id: topic.id, name: topic.name, candidates: structuredCandidates })
-    const candidateBlocks = candidateIds.map((candidateId, index) => {
-      const candidateName = candidateNames.get(candidateId) ?? 'Candidatura no disponible'
-      const candidateProposals = topicProposals.filter((proposal) => proposal.candidacyId === candidateId)
-      const proposalText = candidateProposals.map((proposal) => {
-        const references = (proposal.sources as Source[]).map((source) => {
-          sourceMap.set(source.id, source)
-          const evidence = proposal.evidence.find((item) => item.source.id === source.id)
-          const page = evidence?.pdfStartPage === null || evidence?.pdfStartPage === undefined
-            ? ''
-            : ` (p. ${evidence.pdfStartPage})`
-          return `[F${source.id}]${page}`
-        }).join(' ')
-        const title = proposal.title.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim()
-        const description = proposal.description.replace(/\[F\d+\]/g, '').replace(/\s+/g, ' ').trim()
-        const actions = proposal.actions.map((action) => action.description).join('; ')
-        const indicators = proposal.indicators.map((indicator) => {
-          const target = indicator.textualTarget ?? indicator.targetValue
-          return `${indicator.name}${target === null || target === undefined ? '' : `: ${target}`}`
-        }).join('; ')
-        const details = [actions && `Acciones: ${actions}`, indicators && `Indicadores: ${indicators}`].filter(Boolean).join('. ')
-        return `**${title}** (plan de ${proposal.partyName}): ${description}${details ? ` ${details}.` : ''}${references ? ` ${references}` : ' (sin fuente vinculada)'}`
-      })
-      const content = proposalText.length
-        ? proposalText.join('\n\n')
-        : `En los registros de propuestas clasificados en ${topic.name} consultados para esta comparación no se encontraron propuestas de ${candidateName}.`
-      return `**${candidateName}**\n\n${content}`
-    })
-    sections.push(`## ${topic.name}\n\n${candidateBlocks.join('\n\n')}`)
+function proposalContext(proposals: Awaited<ReturnType<CatalogRepository['getVerifiedProposals']>>) {
+  const sources = new Map<number, Source>()
+  const blocks: string[] = []
+  for (const proposal of proposals) {
+    if (!proposal.source) continue
+    const source = sourceDto(proposal.source)
+    sources.set(source.id, source)
+    blocks.push(
+      `Plan de gobierno de ${proposal.partyName}, periodo ${proposal.period}. Tema: ${proposal.topicName} (${proposal.dimension}).\n` +
+      `Propuesta: ${proposal.title}\nResumen: ${proposal.summary}\n` +
+      `Cita textual: "${proposal.citation}" (página PDF ${proposal.pdfStartPage}).\n` +
+      `Documento: [F${source.id}] ${source.title}. URL: ${source.url}`,
+    )
   }
-
-  const sources = Array.from(sourceMap.values())
-  return {
-    answer: sections.join('\n\n'),
-    evidenceAvailable: proposals.length > 0 && sources.length > 0,
-    sources,
-    mode: 'documentary' as const,
-    comparison: { topics: structuredTopics },
-  }
+  return { context: blocks.join('\n\n'), sources: Array.from(sources.values()) }
 }
 
 export class AIService {
-  constructor(private readonly repository = new CandidateRepository()) {}
+  constructor(
+    private readonly candidates = new CandidateRepository(),
+    private readonly catalog = new CatalogRepository(),
+  ) {}
 
   async answerAcrossCandidates(question: string) {
-    const candidates = await this.repository.listPresidential()
-    return this.answer(question, candidates.map((candidate) => candidate.id), undefined, true)
+    const candidates = await this.candidates.listCandidates()
+    const candidateIds = Array.from(new Set(candidates.map((candidate) => candidate.id)))
+    return this.answer(question, candidateIds, undefined, false)
   }
 
-  async compare(candidateIds: number[], topicIds: number[]) {
-    const candidates = await Promise.all(candidateIds.map((candidateId) => this.repository.findPresidentialById(candidateId)))
-    const candidateNames = new Map(candidateIds.map((candidateId, index) => [
-      candidateId,
-      candidates[index]?.fullName ?? `candidatura ${index + 1}`,
-    ]))
-    const [availableTopics, proposals] = await Promise.all([
-      this.repository.getTopics(),
-      this.repository.getProposals(candidateIds, topicIds),
-    ])
-    const selectedTopics = topicIds
-      .map((topicId) => availableTopics.find((topic) => topic.id === topicId))
-      .filter((topic): topic is ComparisonTopic => Boolean(topic))
-    const documentary = buildComparisonAnswer(candidateIds, candidateNames, selectedTopics, proposals)
-
-    if (!proposals.length) {
-      return {
-        ...documentary,
-        comparison: { ...documentary.comparison, analysis: null, analysisError: 'No hay propuestas registradas en los temas seleccionados para comparar.' },
-        timing: { systemMs: 0, providerMs: 0 },
-      }
-    }
-
-    const { context, sources } = documentContext(proposals, candidateNames)
-    if (sources.length === 0) {
-      return {
-        ...documentary,
-        comparison: { ...documentary.comparison, analysis: null, analysisError: 'Las propuestas recuperadas no tienen fuentes vinculadas; no se puede generar una evaluación verificable.' },
-        timing: { systemMs: 0, providerMs: 0 },
-      }
-    }
-
-    const names = candidateIds.map((id) => candidateNames.get(id)).filter((name): name is string => Boolean(name)).join(' y ')
-    const topics = selectedTopics.map((topic) => topic.name).join(', ')
-    const question = `Compara de forma descriptiva las propuestas de ${names} en los temas ${topics}. Expón solo las diferencias y coincidencias que constan en objetivos, población destinataria, acciones, metas, plazos y alcance. No califiques ni jerarquices propuestas o partidos y no recomiendes el voto. Cada afirmación debe citar el documento y la página indicados en el contexto. Si falta información para comparar un aspecto, indícalo sin inferir resultados.`
-
-    const providerStartedAt = Date.now()
-    try {
-      let totalProviderMs = 0
-      let lastVerificationError = 'La respuesta de IA no incluyó citas verificables.'
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const prompt = attempt === 0
-          ? question
-          : `${question}\n\nREINTENTO: la respuesta anterior no fue verificable. Incluye citas [F{id}] reales del contexto en cada diferencia y en la conclusión. No inventes códigos de fuente.`
-        const generated = await generateAnswer(prompt, context, true, selectedTopics.map((topic) => topic.name), false)
-        totalProviderMs += generated.providerMs
-        const answer = replaceCandidateLabels(generated.answer, candidateIds, candidateNames)
-        try {
-          const verified = buildVerifiedAnswer(answer, sources)
-          if (verified.mode === 'ai') {
-            return {
-              ...documentary,
-              ...verified,
-              comparison: { ...documentary.comparison, analysis: verified.answer, analysisError: null },
-              timing: { systemMs: Math.max(0, Date.now() - providerStartedAt - totalProviderMs), providerMs: totalProviderMs },
-            }
-          }
-        } catch (error) {
-          if (!(error instanceof AppError) || error.code !== 'AI_INVALID_CITATION') throw error
-          lastVerificationError = 'La respuesta incluyó referencias que no corresponden a las fuentes consultadas.'
-          continue
-        }
-      }
-      return {
-        ...documentary,
-        comparison: { ...documentary.comparison, analysis: null, analysisError: `${lastVerificationError} Se intentó regenerar el análisis; revisa las propuestas y fuentes mientras tanto.` },
-        timing: { systemMs: Math.max(0, Date.now() - providerStartedAt - totalProviderMs), providerMs: totalProviderMs },
-      }
-    } catch (error) {
-      if (error instanceof AppError && ['AI_NOT_CONFIGURED', 'AI_PROVIDER_ERROR', 'AI_PROVIDER_RATE_LIMITED', 'AI_TIMEOUT'].includes(error.code)) {
-        const analysisError = error.code === 'AI_NOT_CONFIGURED'
-          ? 'El proveedor de IA no está configurado en el backend.'
-          : error.code === 'AI_PROVIDER_RATE_LIMITED'
-            ? 'El proveedor de IA alcanzó su límite temporal. Intenta de nuevo más tarde.'
-            : error.code === 'AI_TIMEOUT'
-              ? 'La solicitud al proveedor de IA superó el tiempo de espera.'
-              : 'No se pudo contactar al proveedor de IA.'
-        return {
-          ...documentary,
-          comparison: { ...documentary.comparison, analysis: null, analysisError },
-          timing: { systemMs: 0, providerMs: Date.now() - providerStartedAt },
-        }
-      }
-      throw error
-    }
-  }
-
-  async answer(question: string, candidateIds: number[], topicIds?: number[], includeProfile = false, comparisonFollowup = false) {
+  async answer(
+    question: string,
+    candidateIds: number[],
+    topicIds?: number[],
+    includeProfile = false,
+    comparisonFollowup = false,
+  ) {
     const startedAt = Date.now()
     assertInScope(question)
-    const candidates = await Promise.all(candidateIds.map((candidateId) =>
-      comparisonFollowup ? this.repository.findPresidentialById(candidateId) : this.repository.findById(candidateId),
-    ))
-    const candidateNames = new Map(candidateIds.map((candidateId, index) => [
-      candidateId,
-      candidates[index]?.fullName ?? `candidatura ${index + 1}`,
-    ]))
-    const proposals = await this.repository.getProposals(candidateIds, topicIds)
-    const { context: proposalContext, sources: proposalSources, sourceMap } = documentContext(proposals, candidateNames)
-    const contextBlocks = proposalContext ? [proposalContext] : []
-    if (includeProfile) {
-      for (const [index, candidateId] of candidateIds.entries()) {
-        const candidate = candidates[index]
-        if (!candidate) continue
-        const [candidateEvidence, plans, antecedents, partyEvidence] = await Promise.all([
-          this.repository.getCandidateEvidence(candidateId),
-          this.repository.getPlans(candidateId),
-          this.repository.getAntecedents(candidateId),
-          this.repository.getPartyEvidence(candidate.party.id),
-        ])
-        for (const evidence of candidateEvidence) {
-          sourceMap.set(evidence.source.id, evidence.source as Source)
-          contextBlocks.push(`Dato respaldado de ${candidate.fullName} (${evidence.supportedData}): "${evidence.excerpt}"\nFuente: [F${evidence.source.id}] ${evidence.source.title}`)
-        }
-        for (const evidence of partyEvidence) {
-          sourceMap.set(evidence.source.id, evidence.source as Source)
-          contextBlocks.push(`Dato respaldado de ${candidate.party.name} (${evidence.supportedData}): "${evidence.excerpt}"\nFuente: [F${evidence.source.id}] ${evidence.source.title}`)
-        }
-        for (const plan of plans) {
-          for (const source of plan.sources) {
-            sourceMap.set(source.id, source as Source)
-            contextBlocks.push(`Plan de gobierno de ${candidate.fullName}: ${plan.title}\nFuente: [F${source.id}] ${source.title}`)
-          }
-        }
-        for (const antecedent of antecedents) {
-          for (const evidence of antecedent.evidence) {
-            sourceMap.set(evidence.source.id, evidence.source as Source)
-            contextBlocks.push(`Antecedente documentado de ${candidate.fullName}: ${antecedent.title}; tipo: ${antecedent.recordType}; estado jurídico: ${antecedent.legalStatus ?? 'no disponible'}; fecha: ${antecedent.eventDate ?? 'no disponible'}.\nExtracto literal: "${evidence.excerpt}"\nFuente: [F${evidence.source.id}] ${evidence.source.title}`)
-          }
-        }
-      }
+    const candidates = await Promise.all(candidateIds.map((id) => this.candidates.getCandidateProfile(id)))
+    const candidateNames = new Map<number, string>()
+    const partyIds = new Set<number>()
+    for (const [index, candidate] of candidates.entries()) {
+      if (!candidate) continue
+      candidateNames.set(candidateIds[index]!, candidate.name)
+      partyIds.add(candidate.party.id)
     }
-    const sources = Array.from(sourceMap.values())
-    const context = contextBlocks.join('\n\n')
-    if (!context || !sources.length) {
+    if (candidates.some((candidate) => candidate === null)) {
+      throw new AppError(404, 'CANDIDATE_NOT_FOUND', 'No se encontró una candidatura de fórmula presidencial solicitada.')
+    }
+    const [allTopics, proposals] = await Promise.all([
+      this.catalog.listTopics(),
+      this.catalog.getVerifiedProposals(Array.from(partyIds), topicIds),
+    ])
+    const selectedTopics = topicIds?.length
+      ? allTopics.filter((topic) => topicIds.includes(topic.id))
+      : []
+    const { context: proposalsContext, sources } = proposalContext(proposals)
+    const sourceMap = new Map(sources.map((source) => [source.id, source]))
+    const selectedNames = candidates
+      .filter((candidate): candidate is NonNullable<typeof candidate> => candidate !== null)
+      .map((candidate) => candidate.name)
+    const comparison = selectedNames.length > 1 && selectedTopics.length > 0
+    const topicNames = selectedTopics.map((topic) => topic.name)
+    const instruction = comparison
+      ? 'Compara de forma descriptiva las propuestas verificadas. No califiques ni jerarquices partidos o propuestas y no recomiendes el voto. Cada afirmación debe citar el documento y la página PDF indicados. Si falta información, indícalo sin inferir.'
+      : 'Responde en tercera persona y de forma neutral. No recomiendes el voto ni uses adjetivos valorativos. Cada afirmación sobre propuestas debe citar el documento y la página PDF indicados. Si falta información, indícalo sin inferir.'
+    const profileContext = includeProfile
+      ? candidates.flatMap((candidate) => candidate?.casos.map((item) => {
+        if (!item.source) return ''
+        const source = {
+          id: item.source.id,
+          title: item.source.name,
+          issuingOrganization: item.source.category,
+          publishedAt: item.fechaPublicacion,
+          url: item.source.url,
+          sourceType: 'CASO_VINCULADO',
+        }
+        sourceMap.set(source.id, source)
+        return `Registro de caso vinculado a ${candidate.name}: ${item.titulo}; estado registrado: ${item.estado}; medio: ${item.source.name}; fecha de publicación: ${item.fechaPublicacion}; referencia [F${item.source.id}].`
+      }) ?? []).filter(Boolean).join('\n')
+      : ''
+    const context = [proposalsContext, profileContext].filter(Boolean).join('\n\n')
+    if (!context || sourceMap.size === 0) {
       return {
-        answer: 'No hay evidencia documental suficiente en el corpus disponible para responder esta consulta. La ausencia de registros no implica que no existan propuestas o información adicional.',
+        answer: 'No hay propuestas verificadas ni casos documentados con una fuente asociada para responder esta consulta. La ausencia de registros no implica que no exista información adicional.',
         evidenceAvailable: false,
         sources: [],
         mode: 'evidence-only' as const,
         timing: { systemMs: Date.now() - startedAt, providerMs: 0 },
       }
     }
-    const selectedTopicNames = topicIds?.length
-      ? (await this.repository.getTopics()).filter((topic) => topicIds.includes(topic.id)).map((topic) => topic.name)
-      : []
-    const isComparison = candidateIds.length === 2 && selectedTopicNames.length > 0
-    const generated = await generateAnswer(question, context, isComparison, selectedTopicNames, isComparison && comparisonFollowup)
+    const generated = await generateAnswer(
+      `${instruction}\n\nConsulta: ${question}`,
+      context,
+      comparison || comparisonFollowup,
+      topicNames,
+      comparisonFollowup,
+    )
     const answer = replaceCandidateLabels(generated.answer, candidateIds, candidateNames)
     return {
-      ...buildVerifiedAnswer(answer, sources),
-      timing: { systemMs: Math.max(0, Date.now() - startedAt - generated.providerMs), providerMs: generated.providerMs },
+      ...buildVerifiedAnswer(answer, Array.from(sourceMap.values())),
+      timing: {
+        systemMs: Math.max(0, Date.now() - startedAt - generated.providerMs),
+        providerMs: generated.providerMs,
+      },
     }
   }
 }

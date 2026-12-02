@@ -1,106 +1,137 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import request from 'supertest'
 
-const repository = vi.hoisted(() => ({
+const service = vi.hoisted(() => ({
   listParties: vi.fn(),
+  getParty: vi.fn(),
+  getPartyPlan: vi.fn(),
+  getOrganization: vi.fn(),
+  listTopics: vi.fn(),
   listSources: vi.fn(),
+  getSource: vi.fn(),
 }))
 
-vi.mock('../repositories/CatalogRepository.js', () => ({
-  CatalogRepository: vi.fn(function CatalogRepositoryMock() { return repository }),
+vi.mock('../services/CatalogService.js', () => ({
+  CatalogService: vi.fn(function CatalogServiceMock() { return service }),
 }))
 
 import { app } from '../app.js'
 
-describe('catálogos generales de lectura', () => {
+describe('endpoints públicos de catálogos y partidos', () => {
   beforeEach(() => {
-    repository.listParties.mockReset().mockResolvedValue({ data: [], total: 0 })
-    repository.listSources.mockReset().mockResolvedValue({ data: [], total: 0 })
-  })
-
-  it('lista partidos vacíos con paginación predeterminada', async () => {
-    const response = await request(app).get('/api/parties')
-    expect(response.status).toBe(200)
-    expect(response.body).toEqual({
-      data: [],
-      pagination: { page: 1, limit: 20, total: 0, totalPages: 0 },
+    service.listParties.mockReset().mockImplementation((filters) => Promise.resolve({
+      data: [{ id: 2, name: 'Partido de prueba', acronym: 'PDP', shortDescription: null, logoUrl: null }],
+      pagination: { page: filters.page, limit: filters.limit, total: 1, totalPages: 1 },
+    }))
+    service.getParty.mockReset().mockResolvedValue({
+      id: 2,
+      name: 'Partido de prueba',
+      history: { origin: null, trajectory: null, scenario2026: null },
+      ideology: { summary: null, position: null, source: null, labels: [] },
+      directors: [],
+      sources: [],
     })
-    expect(repository.listParties).toHaveBeenCalledWith({
-      page: 1, limit: 20, sortBy: 'nombre', sortOrder: 'asc',
-    }, 0)
-  })
-
-  it('valida filtros, actividad, ordenamiento permitido y offset de partidos', async () => {
-    repository.listParties.mockResolvedValue({ data: [{ id: 8, name: 'Partido' }], total: 23 })
-    const response = await request(app).get(
-      '/api/parties?search=Partido&estado_registro=INSCRITO&activo=false&page=2&limit=5&sortBy=siglas&sortOrder=desc',
-    )
-    expect(response.status).toBe(200)
-    expect(response.body.pagination).toEqual({ page: 2, limit: 5, total: 23, totalPages: 5 })
-    expect(repository.listParties).toHaveBeenCalledWith({
-      search: 'Partido',
-      estado_registro: 'INSCRITO',
-      activo: false,
-      page: 2,
-      limit: 5,
-      sortBy: 'siglas',
-      sortOrder: 'desc',
-    }, 5)
-  })
-
-  it('valida los filtros de fuentes y calcula su paginación', async () => {
-    repository.listSources.mockResolvedValue({ data: [], total: 21 })
-    const response = await request(app).get(
-      '/api/sources?search=plan&naturaleza=OFICIAL&tipo_documento=PLAN_GOBIERNO&entidad_emisora=JNE&estado_verificacion=VERIFICADA&page=2&limit=10&sortBy=fecha_publicacion&sortOrder=desc',
-    )
-    expect(response.status).toBe(200)
-    expect(response.body).toEqual({
-      data: [],
-      pagination: { page: 2, limit: 10, total: 21, totalPages: 3 },
+    service.getPartyPlan.mockReset().mockResolvedValue({ plans: [] })
+    service.getOrganization.mockReset().mockResolvedValue([])
+    service.listTopics.mockReset().mockResolvedValue([{ id: 1, dimension: 'SOCIAL', name: 'Educación' }])
+    service.listSources.mockReset().mockResolvedValue({
+      data: [{ id: 4, name: 'Fuente', category: 'OFICIAL', subtype: 'PORTAL', url: 'https://example.test' }],
+      pagination: { page: 1, limit: 20, total: 1, totalPages: 1 },
     })
-    expect(repository.listSources).toHaveBeenCalledWith({
-      search: 'plan',
-      naturaleza: 'OFICIAL',
-      tipo_documento: 'PLAN_GOBIERNO',
-      entidad_emisora: 'JNE',
-      estado_verificacion: 'VERIFICADA',
-      page: 2,
-      limit: 10,
-      sortBy: 'fecha_publicacion',
-      sortOrder: 'desc',
-    }, 10)
+    service.getSource.mockReset().mockResolvedValue({
+      id: 4, name: 'Fuente', category: 'OFICIAL', subtype: 'PORTAL', url: 'https://example.test',
+    })
   })
 
-  it('rechaza filtros desconocidos, ENUM inválidos y valores fuera de rango', async () => {
+  it('lista y filtra partidos con paginación', async () => {
+    const response = await request(app).get('/api/parties?search=Partido&page=2&limit=5')
+    expect(response.status).toBe(200)
+    expect(response.body.pagination).toMatchObject({ page: 2, limit: 5, total: 1 })
+    expect(service.listParties).toHaveBeenCalledWith({
+      search: 'Partido', page: 2, limit: 5,
+    })
+  })
+
+  it('devuelve ficha del partido con historia, ideología, directivos y fuentes', async () => {
+    const response = await request(app).get('/api/parties/2')
+    expect(response.status).toBe(200)
+    expect(response.body).toMatchObject({
+      id: 2,
+      history: { origin: null, trajectory: null, scenario2026: null },
+      ideology: { labels: [] },
+      directors: [],
+      sources: [],
+    })
+  })
+
+  it('devuelve plan y propuestas con filtros de dimensión y tema', async () => {
+    const response = await request(app).get('/api/parties/2/plan?dimension=SOCIAL&topicId=1')
+    expect(response.status).toBe(200)
+    expect(response.body).toEqual({ plans: [] })
+    expect(service.getPartyPlan).toHaveBeenCalledWith(2, { dimension: 'SOCIAL', topicId: 1 })
+  })
+
+  it('devuelve organización en tarjetas simples y transmite filtros', async () => {
+    service.getOrganization.mockResolvedValueOnce([{
+      candidateId: 8,
+      name: 'Postulante',
+      photoUrl: null,
+      cargo: 'DIPUTADO',
+      listNumber: 1,
+      externalBiographyUrl: 'https://example.test/cv',
+      district: { id: 3, name: 'Lima' },
+    }])
+    const response = await request(app).get('/api/parties/2/organization?cargo=DIPUTADO&distritoId=3')
+    expect(response.status).toBe(200)
+    expect(response.body[0]).toMatchObject({ cargo: 'DIPUTADO', listNumber: 1 })
+    expect(response.body[0]).not.toHaveProperty('profile')
+    expect(service.getOrganization).toHaveBeenCalledWith(2, { cargo: 'DIPUTADO', distritoId: 3 })
+  })
+
+  it('lista temas y fuentes para las pestañas oficial/terciaria', async () => {
+    expect((await request(app).get('/api/topics')).body).toEqual([
+      { id: 1, dimension: 'SOCIAL', name: 'Educación' },
+    ])
+    const sources = await request(app).get('/api/sources?category=OFICIAL&search=JNE')
+    expect(sources.status).toBe(200)
+    expect(sources.body.data[0]).toMatchObject({ category: 'OFICIAL' })
+    expect(service.listSources).toHaveBeenCalledWith({
+      category: 'OFICIAL', search: 'JNE', page: 1, limit: 20,
+    })
+    expect((await request(app).get('/api/sources/4')).status).toBe(200)
+  })
+
+  it('rechaza filtros, ids y consultas desconocidas', async () => {
     for (const path of [
-      '/api/parties?estado_registro=APROBADO',
-      '/api/parties?activo=maybe',
       '/api/parties?sortBy=nombre%20DESC',
-      '/api/parties?limit=101',
       '/api/parties?unknown=value',
-      '/api/sources?naturaleza=INTERNA',
-      '/api/sources?tipo_documento=ARCHIVO',
-      '/api/sources?estado_verificacion=INVALIDA',
-      '/api/sources?sortBy=ruta_archivo',
-      '/api/sources?page=0',
-      '/api/sources?entidad_emisora=',
+      '/api/parties/0',
+      '/api/parties/2?unknown=value',
+      '/api/parties/2/plan?dimension=POLITICA',
+      '/api/parties/2/plan?topicId=no-es-id',
+      '/api/parties/2/organization?cargo=ALCALDE',
+      '/api/parties/2/organization?distritoId=0',
+      '/api/topics?unknown=value',
+      '/api/sources?category=INTERNA',
       '/api/sources?unknown=value',
+      '/api/sources/no-es-id',
+      '/api/sources/4?unknown=value',
     ]) {
       expect((await request(app).get(path)).status, path).toBe(400)
     }
-    expect(repository.listParties).not.toHaveBeenCalled()
-    expect(repository.listSources).not.toHaveBeenCalled()
+    expect(service.listParties).not.toHaveBeenCalled()
+    expect(service.getParty).not.toHaveBeenCalled()
+    expect(service.getPartyPlan).not.toHaveBeenCalled()
+    expect(service.getOrganization).not.toHaveBeenCalled()
+    expect(service.listTopics).not.toHaveBeenCalled()
+    expect(service.listSources).not.toHaveBeenCalled()
+    expect(service.getSource).not.toHaveBeenCalled()
   })
 
-  it('responde con error controlado cuando falla la conexión de lectura', async () => {
-    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-    try {
-      repository.listSources.mockRejectedValueOnce({ code: 'ECONNREFUSED' })
-      const response = await request(app).get('/api/sources')
-      expect(response.status).toBe(503)
-      expect(response.body.error.code).toBe('DATABASE_UNAVAILABLE')
-    } finally {
-      log.mockRestore()
-    }
+  it('responde 404 para partidos y fuentes inexistentes', async () => {
+    service.getParty.mockResolvedValueOnce(null)
+    service.getSource.mockResolvedValueOnce(null)
+    expect((await request(app).get('/api/parties/404')).status).toBe(404)
+    expect((await request(app).get('/api/sources/404')).status).toBe(404)
   })
 })

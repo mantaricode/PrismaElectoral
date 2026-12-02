@@ -15,7 +15,7 @@ export function runWithScopedConnection<T>(connection: PoolConnection, work: () 
 }
 
 async function withSavepoint<T>(connection: PoolConnection, work: (connection: PoolConnection) => Promise<T>) {
-  const savepoint = `crud_test_${++savepointId}`
+  const savepoint = `rollback_test_${++savepointId}`
   await connection.query(`SAVEPOINT ${savepoint}`)
   try {
     const result = await work(connection)

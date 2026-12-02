@@ -52,8 +52,8 @@ describe('withTransaction', () => {
     await withRollbackTransaction(async () => withTransaction(async () => 'ok'))
 
     expect(connection.beginTransaction).toHaveBeenCalledOnce()
-    expect(connection.query).toHaveBeenCalledWith(expect.stringMatching(/^SAVEPOINT crud_test_\d+$/))
-    expect(connection.query).toHaveBeenCalledWith(expect.stringMatching(/^RELEASE SAVEPOINT crud_test_\d+$/))
+    expect(connection.query).toHaveBeenCalledWith(expect.stringMatching(/^SAVEPOINT rollback_test_\d+$/))
+    expect(connection.query).toHaveBeenCalledWith(expect.stringMatching(/^RELEASE SAVEPOINT rollback_test_\d+$/))
     expect(connection.commit).not.toHaveBeenCalled()
     expect(connection.rollback).toHaveBeenCalledOnce()
     expect(connection.release).toHaveBeenCalledOnce()
@@ -70,7 +70,7 @@ describe('withTransaction', () => {
       withTransaction(async () => { throw failure }),
     )).rejects.toBe(failure)
 
-    expect(connection.query).toHaveBeenCalledWith(expect.stringMatching(/^ROLLBACK TO SAVEPOINT crud_test_\d+$/))
+    expect(connection.query).toHaveBeenCalledWith(expect.stringMatching(/^ROLLBACK TO SAVEPOINT rollback_test_\d+$/))
     expect(connection.commit).not.toHaveBeenCalled()
     expect(connection.rollback).toHaveBeenCalledOnce()
     expect(connection.release).toHaveBeenCalledOnce()
