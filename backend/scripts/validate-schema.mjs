@@ -10,20 +10,96 @@ const repositoryRoot = resolve(scriptDirectory, '../..')
 const htdocsRoot = resolve('C:\\xampp\\htdocs')
 const databaseName = 'prisma_electoral_bd'
 const schemaPath = resolve(repositoryRoot, 'database/schema.sql')
+const importMapSchemaPath = resolve(repositoryRoot, 'database/corpus_import_map.sql')
 const strictSqlMode = 'STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
 
 dotenv.config({ path: resolve(repositoryRoot, 'backend/.env') })
 
-const expected = {
-  tables: 19,
-  foreignKeys: 24,
-  uniqueIndexes: 10,
-  checkConstraints: 2,
-  requiredColumnsWithoutDefault: 3,
-  verificationColumns: 1,
+const businessTables = [
+  'fuentes',
+  'partidos',
+  'partido_ideologia',
+  'partido_directivos',
+  'partido_fuente',
+  'temas',
+  'planes_gobierno',
+  'propuestas',
+  'propuesta_tema',
+  'propuesta_acciones',
+  'propuesta_indicadores',
+  'distritos_electorales',
+  'candidatos',
+  'postulaciones',
+  'candidato_hoja_vida',
+  'candidato_trayectoria',
+  'candidato_declaraciones',
+  'casos_vinculados',
+  'videos_cobertura',
+]
+const technicalTable = 'corpus_import_map'
+const businessUniqueIndexes = [
+  ['fuentes', 'uq_fuente_nombre', 'nombre'],
+  ['partidos', 'uq_partido_nombre', 'nombre_oficial'],
+  ['partidos', 'uq_partido_siglas', 'siglas'],
+  ['temas', 'uq_tema', 'dimension,nombre'],
+  ['planes_gobierno', 'uq_plan_partido', 'partido_id,periodo'],
+  ['propuesta_acciones', 'uq_accion_orden', 'propuesta_id,orden'],
+  ['distritos_electorales', 'uq_distrito', 'nombre'],
+  ['candidatos', 'uq_candidato_dni', 'dni'],
+  ['postulaciones', 'uq_posicion', 'partido_id,cargo,distrito_id,numero_lista'],
+  ['videos_cobertura', 'uq_video', 'candidato_id,youtube_id'],
+]
+const businessChecks = [
+  ['partido_ideologia', 'ck_ideologia_orden'],
+  ['postulaciones', 'ck_lista_cargo'],
+]
+const technicalUniqueIndex = [
+  [technicalTable, 'uq_corpus_import_map_table_external', 'table_name,external_id'],
+]
+const technicalChecks = [
+  [technicalTable, 'record_key_json'],
+]
+const requiredColumnsWithoutDefault = [
+  'planes_gobierno.periodo',
+  'postulaciones.distrito_id',
+  'postulaciones.numero_lista',
+]
+const verificationColumn = 'propuestas.verificacion'
+
+function sorted(values) {
+  return [...values].sort((left, right) => left.localeCompare(right))
 }
 
-function inspectSql(sql) {
+function assertSameNames(actual, expectedNames, label) {
+  assert.deepEqual(sorted(actual), sorted(expectedNames), `${label}: nombres encontrados`)
+}
+
+function parseTableDefinitions(sql) {
+  return [...sql.matchAll(/\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([a-z_][a-z0-9_]*)`?\s*\(([\s\S]*?)\)\s*ENGINE=/gi)]
+    .map(([, table, body]) => ({ table, body }))
+}
+
+function schemaObjectNames(sql, tableDefinitions) {
+  const uniqueIndexes = []
+  const checks = []
+  const foreignKeys = []
+  for (const { table, body } of tableDefinitions) {
+    for (const [, name, columns] of body.matchAll(/\bUNIQUE\s+KEY\s+`?([a-z_][a-z0-9_]*)`?\s*\(([^)]*)\)/gi)) {
+      uniqueIndexes.push([table, name, columns.replace(/`/g, '').replace(/\s+/g, '')])
+    }
+    for (const [, name] of body.matchAll(/\bCONSTRAINT\s+`?([a-z_][a-z0-9_]*)`?\s+CHECK\s*\(/gi)) {
+      checks.push([table, name])
+    }
+    for (const [, column, referencedTable, referencedColumn] of body.matchAll(
+      /\bFOREIGN\s+KEY\s*\(\s*`?([a-z_][a-z0-9_]*)`?\s*\)\s*REFERENCES\s+`?([a-z_][a-z0-9_]*)`?\s*\(\s*`?([a-z_][a-z0-9_]*)`?\s*\)/gi,
+    )) {
+      foreignKeys.push(`${table}.${column}->${referencedTable}.${referencedColumn}`)
+    }
+  }
+  return { uniqueIndexes, checks, foreignKeys }
+}
+
+function inspectSql(sql, importMapSql) {
   assert.match(sql, /^\s*DROP\s+DATABASE\s+IF\s+EXISTS\s+`?prisma_electoral_bd`?\s*;/i)
   assert.match(sql, /CREATE\s+DATABASE\s+prisma_electoral_bd/i)
   assert.match(sql, /DEFAULT\s+CHARACTER\s+SET\s+utf8mb4/i)
@@ -38,22 +114,50 @@ function inspectSql(sql) {
     /CONSTRAINT\s+ck_lista_cargo\s+CHECK\s*\(\s*\(cargo\s+IN\s*\('PRESIDENTE','VICEPRESIDENTE_1','VICEPRESIDENTE_2'\)\s+AND\s+numero_lista\s*=\s*0\)\s+OR\s+\(cargo\s+IN\s*\('SENADOR','DIPUTADO','PARLAMENTARIO_ANDINO'\)\s+AND\s+numero_lista\s*>=\s*1\)\s*\)/i,
   )
 
-  const tables = [...sql.matchAll(/\bCREATE\s+TABLE\s+([a-z_][a-z0-9_]*)\s*\(/gi)]
-  const foreignKeys = [...sql.matchAll(/\bFOREIGN\s+KEY\s*\(/gi)]
-  const uniqueIndexes = [...sql.matchAll(/\bUNIQUE\s+KEY\s+[a-z_][a-z0-9_]*\s*\(/gi)]
-  const checkConstraints = [...sql.matchAll(/\bCONSTRAINT\s+[a-z_][a-z0-9_]*\s+CHECK\s*\(/gi)]
-
-  assert.equal(tables.length, expected.tables, 'Cantidad de tablas en el SQL')
-  assert.equal(foreignKeys.length, expected.foreignKeys, 'Cantidad de claves foráneas en el SQL')
-  assert.equal(uniqueIndexes.length, expected.uniqueIndexes, 'Cantidad de índices UNIQUE en el SQL')
-  assert.equal(checkConstraints.length, expected.checkConstraints, 'Cantidad de restricciones CHECK en el SQL')
-  assert.match(sql, /UNIQUE\s+KEY\s+uq_posicion\s*\(partido_id,\s*cargo,\s*distrito_id,\s*numero_lista\)/i)
+  const businessDefinitions = parseTableDefinitions(sql)
+  const businessObjectNames = schemaObjectNames(sql, businessDefinitions)
+  const importMapDefinitions = parseTableDefinitions(importMapSql)
+  const importMapObjectNames = schemaObjectNames(importMapSql, importMapDefinitions)
+  assertSameNames(
+    businessDefinitions.map(({ table }) => table),
+    businessTables,
+    'Tablas de negocio del esquema',
+  )
+  assertSameNames(
+    importMapDefinitions.map(({ table }) => table),
+    [technicalTable],
+    'Tabla técnica del importador',
+  )
+  assert.deepEqual(
+    sorted(businessObjectNames.uniqueIndexes.map(([table, name, columns]) => `${table}.${name}(${columns})`)),
+    sorted(businessUniqueIndexes.map(([table, name, columns]) => `${table}.${name}(${columns})`)),
+    'Índices UNIQUE del esquema de negocio',
+  )
+  assert.deepEqual(
+    sorted(businessObjectNames.checks.map(([table, name]) => `${table}.${name}`)),
+    sorted(businessChecks.map(([table, name]) => `${table}.${name}`)),
+    'Restricciones CHECK del esquema de negocio',
+  )
+  assert.deepEqual(
+    sorted(importMapObjectNames.uniqueIndexes.map(([table, name, columns]) => `${table}.${name}(${columns})`)),
+    sorted(technicalUniqueIndex.map(([table, name, columns]) => `${table}.${name}(${columns})`)),
+    'Índice UNIQUE de corpus_import_map',
+  )
+  assert.match(importMapSql, /`record_key_json`\s+JSON\s+NOT NULL/i)
+  assert.deepEqual(
+    sorted(importMapObjectNames.checks.map(([table, name]) => `${table}.${name}`)),
+    [],
+    'El CHECK JSON de corpus_import_map lo añade MariaDB para la columna JSON',
+  )
 
   return {
-    tables: tables.length,
-    foreignKeys: foreignKeys.length,
-    uniqueIndexes: uniqueIndexes.length,
-    checkConstraints: checkConstraints.length,
+    businessTables: businessDefinitions.length,
+    foreignKeys: businessObjectNames.foreignKeys.length,
+    businessUniqueIndexes: businessObjectNames.uniqueIndexes.length,
+    businessChecks: businessObjectNames.checks.length,
+    technicalTables: importMapDefinitions.length,
+    technicalUniqueIndexes: importMapObjectNames.uniqueIndexes.length,
+    foreignKeyRelations: businessObjectNames.foreignKeys,
   }
 }
 
@@ -289,31 +393,39 @@ async function validateConstraints(connection) {
 
 async function validateDatabase(connection) {
   const [tableRows] = await connection.execute(
-    `SELECT COUNT(*) AS count
+    `SELECT table_name
        FROM information_schema.tables
-      WHERE table_schema = ? AND table_type = 'BASE TABLE'`,
+      WHERE table_schema = ? AND table_type = 'BASE TABLE'
+      ORDER BY table_name`,
     [databaseName],
   )
   const [foreignKeyRows] = await connection.execute(
-    `SELECT COUNT(*) AS count
+    `SELECT table_name, column_name, referenced_table_name, referenced_column_name
        FROM information_schema.key_column_usage
-      WHERE table_schema = ? AND referenced_table_name IS NOT NULL`,
+      WHERE table_schema = ? AND referenced_table_name IS NOT NULL
+      ORDER BY table_name, column_name`,
     [databaseName],
   )
   const [uniqueRows] = await connection.execute(
-    `SELECT COUNT(*) AS count
-       FROM (
-         SELECT table_name, index_name
-           FROM information_schema.statistics
-          WHERE table_schema = ? AND non_unique = 0 AND index_name <> 'PRIMARY'
-          GROUP BY table_name, index_name
-       ) AS unique_indexes`,
+    `SELECT table_name, index_name,
+            GROUP_CONCAT(column_name ORDER BY seq_in_index SEPARATOR ',') AS columns_in_index
+       FROM information_schema.statistics
+      WHERE table_schema = ? AND non_unique = 0 AND index_name <> 'PRIMARY'
+      GROUP BY table_name, index_name
+      ORDER BY table_name, index_name`,
     [databaseName],
   )
   const [checkRows] = await connection.execute(
-    `SELECT COUNT(*) AS count
+    `SELECT table_name, constraint_name
        FROM information_schema.table_constraints
-      WHERE constraint_schema = ? AND constraint_type = 'CHECK'`,
+      WHERE constraint_schema = ? AND constraint_type = 'CHECK'
+      ORDER BY table_name, constraint_name`,
+    [databaseName],
+  )
+  const [checkClauseRows] = await connection.execute(
+    `SELECT constraint_name, check_clause
+       FROM information_schema.check_constraints
+      WHERE constraint_schema = ?`,
     [databaseName],
   )
   const [requiredColumnRows] = await connection.execute(
@@ -322,10 +434,15 @@ async function validateDatabase(connection) {
       WHERE table_schema = ? AND (
         (table_name = 'planes_gobierno' AND column_name = 'periodo') OR
         (table_name = 'postulaciones' AND column_name IN ('distrito_id', 'numero_lista'))
-      )`,
+      )
+      ORDER BY table_name, column_name`,
     [databaseName],
   )
-  assert.equal(requiredColumnRows.length, expected.requiredColumnsWithoutDefault)
+  assertSameNames(
+    requiredColumnRows.map((row) => `${row.table_name}.${row.column_name}`),
+    requiredColumnsWithoutDefault,
+    'Columnas obligatorias sin DEFAULT',
+  )
   assert.ok(
     requiredColumnRows.every((row) => row.is_nullable === 'NO' && row.column_default === null),
     'periodo, distrito_id y numero_lista deben ser NOT NULL y carecer de DEFAULT',
@@ -345,37 +462,79 @@ async function validateDatabase(connection) {
   )
   assert.equal(verificationColumnRows[0].is_nullable, 'YES')
 
-  const actual = {
-    tables: Number(tableRows[0].count),
-    foreignKeys: Number(foreignKeyRows[0].count),
-    uniqueIndexes: Number(uniqueRows[0].count),
-    checkConstraints: Number(checkRows[0].count),
-    requiredColumnsWithoutDefault: requiredColumnRows.length,
-    verificationColumns: verificationColumnRows.length,
-  }
-  assert.deepEqual(actual, expected, 'Estructura creada en MariaDB')
-
-  const [positionIndexRows] = await connection.execute(
-    `SELECT COUNT(*) AS count
-       FROM information_schema.statistics
-      WHERE table_schema = ? AND table_name = 'postulaciones'
-        AND index_name = 'uq_posicion' AND non_unique = 0`,
-    [databaseName],
+  const expectedTableNames = [...businessTables, technicalTable]
+  assertSameNames(
+    tableRows.map((row) => row.table_name),
+    expectedTableNames,
+    'Tablas permitidas en MariaDB',
   )
-  assert.ok(Number(positionIndexRows[0].count) > 0, 'Debe existir el índice UNIQUE uq_posicion')
+  const expectedUnique = [...businessUniqueIndexes, ...technicalUniqueIndex]
+    .map(([table, name, columns]) => `${table}.${name}(${columns})`)
+  assertSameNames(
+    uniqueRows.map((row) => `${row.table_name}.${row.index_name}(${row.columns_in_index})`),
+    expectedUnique,
+    'Índices UNIQUE permitidos en MariaDB',
+  )
+  const expectedChecks = [...businessChecks, ...technicalChecks]
+    .map(([table, name]) => `${table}.${name}`)
+  assertSameNames(
+    checkRows.map((row) => `${row.table_name}.${row.constraint_name}`),
+    expectedChecks,
+    'Restricciones CHECK permitidas en MariaDB',
+  )
+  const jsonCheck = checkClauseRows.find((row) => row.constraint_name === 'record_key_json')
+  assert.equal(
+    String(jsonCheck?.check_clause).replace(/`/g, '').replace(/\s+/g, '').toLowerCase(),
+    'json_valid(record_key_json)',
+    'corpus_import_map debe validar record_key_json con json_valid',
+  )
+  assertSameNames(
+    foreignKeyRows.map((row) =>
+      `${row.table_name}.${row.column_name}->${row.referenced_table_name}.${row.referenced_column_name}`),
+    schemaExpectations.foreignKeyRelations,
+    'Claves foráneas permitidas en MariaDB',
+  )
+
+  const actual = {
+    businessTables: businessTables.length,
+    technicalTables: 1,
+    foreignKeys: foreignKeyRows.length,
+    businessUniqueIndexes: businessUniqueIndexes.length,
+    technicalUniqueIndexes: technicalUniqueIndex.length,
+    businessChecks: businessChecks.length,
+    technicalChecks: technicalChecks.length,
+    requiredColumnsWithoutDefault: requiredColumnRows.length,
+    verificationColumn: {
+      exists: verificationColumnRows.length === 1,
+      columnType: verificationColumnRows[0].column_type,
+      nullable: verificationColumnRows[0].is_nullable === 'YES',
+    },
+  }
 
   const constraintChecks = await validateConstraints(connection)
   return { ...actual, constraintChecks }
 }
 
-const sql = await readFile(schemaPath, 'utf8')
-const sqlCounts = inspectSql(sql)
+const [sql, importMapSql] = await Promise.all([
+  readFile(schemaPath, 'utf8'),
+  readFile(importMapSchemaPath, 'utf8'),
+])
+const schemaExpectations = inspectSql(sql, importMapSql)
+const sqlCounts = {
+  businessTables: schemaExpectations.businessTables,
+  foreignKeys: schemaExpectations.foreignKeys,
+  businessUniqueIndexes: schemaExpectations.businessUniqueIndexes,
+  businessChecks: schemaExpectations.businessChecks,
+  technicalTables: schemaExpectations.technicalTables,
+  technicalUniqueIndexes: schemaExpectations.technicalUniqueIndexes,
+}
 const args = process.argv.slice(2)
 
 if (args.includes('--check-only')) {
-  console.log(
-    `Validación estática OK: ${sqlCounts.tables} tablas, ${sqlCounts.foreignKeys} claves foráneas, ${sqlCounts.uniqueIndexes} índices UNIQUE y ${sqlCounts.checkConstraints} restricciones CHECK; verificacion nullable y periodo, distrito_id y numero_lista sin DEFAULT.`,
-  )
+  console.log(JSON.stringify({
+    status: 'STATIC_SCHEMA_VALID',
+    ...sqlCounts,
+  }, null, 2))
   process.exit(0)
 }
 
@@ -405,25 +564,57 @@ if (args.length === 1 && args[0] === '--migrate-verificacion') {
           AND column_name = 'verificacion'`,
       [databaseName],
     )
+    const columnExistedBeforeMigration = columns.length > 0
     let columnAdded = false
     if (columns.length === 0) {
-      await connection.query(
-        "ALTER TABLE propuestas ADD COLUMN verificacion ENUM('AUTOMATICA','HUMANA') NULL AFTER verificada",
-      )
-      columnAdded = true
-    } else {
-      assert.equal(
-        String(columns[0].column_type).toLowerCase(),
-        "enum('automatica','humana')",
-        'propuestas.verificacion ya existe con un tipo distinto; no se modificó.',
-      )
-      assert.equal(columns[0].is_nullable, 'YES')
+      try {
+        await connection.query(
+          "ALTER TABLE propuestas ADD COLUMN verificacion ENUM('AUTOMATICA','HUMANA') NULL AFTER verificada",
+        )
+        columnAdded = true
+      } catch (error) {
+        console.log(JSON.stringify({
+          migration: {
+            status: 'FAILED',
+            columnExistedBeforeMigration,
+            columnAdded: false,
+            errorCode: error?.code ?? null,
+            error: error instanceof Error ? error.message : 'Error desconocido al ejecutar ALTER TABLE.',
+            destructiveStatementsExecuted: false,
+          },
+        }, null, 2))
+        throw error
+      }
     }
-    const actual = await validateDatabase(connection)
-    console.log(JSON.stringify({
+    const [migrationColumnRows] = await connection.execute(
+      `SELECT column_type, is_nullable
+         FROM information_schema.columns
+        WHERE table_schema = ? AND table_name = 'propuestas'
+          AND column_name = 'verificacion'`,
+      [databaseName],
+    )
+    const migrationColumn = migrationColumnRows[0] ?? null
+    const migrationStatus = {
       status: columnAdded ? 'VERIFICATION_COLUMN_ADDED' : 'VERIFICATION_COLUMN_ALREADY_PRESENT',
       database: databaseName,
+      columnExistedBeforeMigration,
       columnAdded,
+      column: migrationColumn,
+      destructiveStatementsExecuted: false,
+    }
+    console.log(JSON.stringify({ migration: migrationStatus }, null, 2))
+    assert.ok(migrationColumn, 'ALTER terminó sin dejar propuestas.verificacion disponible.')
+    assert.equal(
+      String(migrationColumn.column_type).toLowerCase(),
+      "enum('automatica','humana')",
+      'propuestas.verificacion debe ser ENUM(AUTOMATICA,HUMANA).',
+    )
+    assert.equal(migrationColumn.is_nullable, 'YES')
+
+    const actual = await validateDatabase(connection)
+    console.log(JSON.stringify({
+      status: 'SCHEMA_VALIDATED',
+      migration: migrationStatus,
       destructiveStatementsExecuted: false,
       sessionSqlMode: strictSqlMode,
       ...actual,
