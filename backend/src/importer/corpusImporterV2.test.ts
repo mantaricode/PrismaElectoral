@@ -27,6 +27,20 @@ function corpusWithSources(names: string[]) {
   return result.data
 }
 
+function corpusWithCandidate() {
+  const raw: Record<string, unknown> = Object.fromEntries(
+    Object.keys(collectionSchemas).map((collection) => [collection, []]),
+  )
+  raw.candidatos = [{
+    externalId: 'candidato:sin-documento',
+    nombres_completos: 'Persona de prueba',
+    verificado: true,
+  }]
+  const result = validateCorpusData(raw)
+  expect(result.errors).toEqual([])
+  return result.data
+}
+
 function fakeProvider(failOnName?: string) {
   const identities = new Map<string, StoredIdentity>()
   const rows = new Map<string, Array<Record<string, unknown>>>()
@@ -135,5 +149,18 @@ describe('CorpusImporterV2', () => {
     expect(fake.connection.release).toHaveBeenCalledOnce()
     expect(fake.rows.get('fuentes')).toBeUndefined()
     expect([...fake.identities.keys()].some((key) => key.startsWith('fuentes:'))).toBe(false)
+  })
+
+  it('escribe dni como NULL y no lo toma del JSON de candidatos', async () => {
+    const fake = fakeProvider()
+    const importer = new CorpusImporterV2(fake.provider)
+
+    await importer.apply(corpusWithCandidate())
+
+    const candidateInsert = fake.connection.execute.mock.calls.find(([sql]) =>
+      sql.startsWith('INSERT INTO `candidatos`'),
+    )
+    expect(candidateInsert?.[0]).toContain('`dni`')
+    expect(candidateInsert?.[1]?.[0]).toBeNull()
   })
 })

@@ -50,7 +50,7 @@ Una página con menos de 100 caracteres extraídos se marca `POSIBLE ESCANEO` y 
 
 Las citas se comparan uniendo palabras cortadas por guion al final de línea, colapsando espacios, quitando tildes y pasando a minúsculas. Los borradores conservan el texto original de las citas. Si una propuesta no contiene una cita coincidente, se rechaza y aparece en el informe de rechazos.
 
-Los extractores de partidos y hojas de vida producen informes con dato y página. El DNI puede existir solo en el JSON privado de importación; los informes de revisión lo ocultan. No se extraen direcciones ni placas. Los datos no encontrados permanecen en `null`.
+Los extractores de partidos y hojas de vida producen informes con dato y página. No se extraen ni almacenan DNI, direcciones, placas u otros números de documento; `candidatos.dni` se importa siempre como `null`. Los datos no encontrados permanecen en `null`.
 
 ## Importación
 

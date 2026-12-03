@@ -115,7 +115,6 @@ const distritosElectorales = record({
 })
 
 const candidatos = record({
-  dni: z.string().max(15).nullable().optional(),
   nombres_completos: requiredText(180),
   url_foto: nullableUrl(300),
   verificado: z.boolean().default(false),

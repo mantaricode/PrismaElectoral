@@ -74,6 +74,16 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(invalidApplication.success).toBe(false)
   })
 
+  it('rechaza DNI en el JSON de candidatos', () => {
+    const result = collectionSchemas.candidatos.safeParse([{
+      externalId: 'candidato:uno',
+      nombres_completos: 'Persona de prueba',
+      dni: 'dato-privado',
+    }])
+
+    expect(result.success).toBe(false)
+  })
+
   it('simula los conteos sin ejecutar apply', async () => {
     const raw = emptyCorpus()
     raw.fuentes = [{

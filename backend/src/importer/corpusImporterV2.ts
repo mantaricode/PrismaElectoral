@@ -80,6 +80,10 @@ function buildRow(
   return (async () => {
     const row: Record<string, unknown> = {}
     for (const [field, column] of Object.entries(spec.columns)) {
+      if (collection === 'candidatos' && field === 'dni') {
+        row[column] = null
+        continue
+      }
       const references = spec.references ?? {}
       if (Object.hasOwn(references, field)) {
         const externalRef = item[field]
