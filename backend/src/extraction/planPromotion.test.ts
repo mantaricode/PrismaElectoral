@@ -22,20 +22,28 @@ function emptyCorpus() {
 }
 
 function planDraft() {
+  const citation = 'El plan propone reducir en 20 por ciento los tiempos de espera durante el año 2028 mediante un sistema público de seguimiento.'
   const approvedProposal = {
     externalId: 'propuesta:aprobada',
     plan_ref: 'plan:sicreo:2026-2031',
     titulo_corto: 'Propuesta aprobada',
-    resumen_conciso: 'Resumen sustentado.',
-    cita_textual: 'Cita textual.',
+    resumen_conciso: 'La propuesta reduce en 20 por ciento los tiempos de espera.',
+    cita_textual: citation,
     pagina_pdf_inicio: 2,
     verificada: true,
+    verificacion: 'AUTOMATICA',
+    meta_texto: null,
+    tiene_meta: true,
+    tiene_plazo: true,
+    tiene_presupuesto: false,
   }
   const unapprovedProposal = {
     ...approvedProposal,
     externalId: 'propuesta:pendiente',
     titulo_corto: 'Propuesta pendiente',
+    resumen_conciso: 'La propuesta reduce en 30 por ciento los tiempos de espera.',
     verificada: false,
+    verificacion: null,
   }
   return {
     planes_gobierno: [{
@@ -81,12 +89,21 @@ function planDraft() {
   }
 }
 
+const pageEvidence = [{
+  page: 2,
+  text: 'El plan propone reducir en 20 por ciento los tiempos de espera durante el año 2028 mediante un sistema público de seguimiento.',
+}]
+
 describe('promoción de borradores de planes', () => {
-  it('promueve solo propuestas aprobadas y sus relaciones, de forma idempotente', () => {
-    const first = promoteApprovedPlanDraft(emptyCorpus(), planDraft())
-    const second = promoteApprovedPlanDraft(first.data, planDraft())
+  it('promueve las propuestas verificadas automáticamente y sus relaciones, de forma idempotente', () => {
+    const first = promoteApprovedPlanDraft(emptyCorpus(), planDraft(), pageEvidence)
+    const second = promoteApprovedPlanDraft(first.data, planDraft(), pageEvidence)
 
     expect(first.data.propuestas.map(({ externalId }) => externalId)).toEqual(['propuesta:aprobada'])
+    expect(first.data.propuestas[0]).toMatchObject({
+      verificada: true,
+      verificacion: 'AUTOMATICA',
+    })
     expect(first.data.propuesta_tema.map(({ externalId }) => externalId)).toEqual(['relacion:aprobada'])
     expect(first.data.propuesta_acciones.map(({ externalId }) => externalId)).toEqual(['accion:aprobada'])
     expect(first.data.temas.map(({ externalId }) => externalId)).toEqual(['tema:social:salud'])
@@ -98,13 +115,22 @@ describe('promoción de borradores de planes', () => {
       propuesta_acciones: 0,
       propuesta_indicadores: 0,
     })
+    expect(first.verificationReport).toMatchObject({
+      proposalsChecked: 2,
+      proposalsVerified: 1,
+      proposalsRejected: 1,
+    })
   })
 
-  it('no modifica el corpus si no hay propuestas con verificada=true', () => {
+  it('rechaza propuestas cuya cifra no aparece en la cita ni en la página', () => {
     const draft = planDraft()
-    draft.propuestas = draft.propuestas.map((proposal) => ({ ...proposal, verificada: false }))
+    draft.propuestas = draft.propuestas.map((proposal) => ({
+      ...proposal,
+      resumen_conciso: 'La propuesta reduce en 99 por ciento los tiempos de espera.',
+    }))
 
-    expect(() => promoteApprovedPlanDraft(emptyCorpus(), draft))
-      .toThrow('No hay propuestas con verificada=true; no se modificó el corpus.')
+    const result = promoteApprovedPlanDraft(emptyCorpus(), draft, pageEvidence)
+    expect(result.verificationReport.proposalsVerified).toBe(0)
+    expect(result.verificationReport.proposalsRejected).toBe(2)
   })
 })

@@ -10,7 +10,7 @@ import {
   planDraftCollections,
   promoteApprovedPlanDraft,
 } from '../src/extraction/planPromotion.js'
-import { workDirectory } from '../src/extraction/extractionSupport.js'
+import { workDirectory, writeJson } from '../src/extraction/extractionSupport.js'
 
 const corpusDirectory = fileURLToPath(new URL('../../corpus/', import.meta.url))
 const draftsDirectory = resolve(workDirectory, 'drafts')
@@ -63,6 +63,24 @@ async function loadDraft(directory: string) {
     data[name] = await readJson(resolve(directory, `${name}.json`))
   }
   return data
+}
+
+async function loadDraftPages(directory: string) {
+  const raw = await readJson(resolve(directory, 'paginas-extraidas.json'))
+  if (!Array.isArray(raw)) throw new Error('paginas-extraidas.json debe contener un arreglo.')
+  const pages: Array<{ page: number; text: string }> = []
+  for (const [index, value] of raw.entries()) {
+    if (!value || typeof value !== 'object') {
+      throw new Error(`paginas-extraidas.json[${index}] debe ser un objeto.`)
+    }
+    const page = 'page' in value ? value.page : undefined
+    const text = 'text' in value ? value.text : undefined
+    if (typeof page !== 'number' || !Number.isInteger(page) || typeof text !== 'string') {
+      throw new Error(`paginas-extraidas.json[${index}] debe incluir page y text válidos.`)
+    }
+    pages.push({ page, text })
+  }
+  return pages
 }
 
 async function writePromotedCorpus(
@@ -124,12 +142,21 @@ async function main() {
   const result = promoteApprovedPlanDraft(
     await loadCorpus(),
     await loadDraft(draftDirectory),
+    await loadDraftPages(draftDirectory),
   )
+  await writeJson(
+    resolve(draftDirectory, 'informe-verificaciones-promocion.json'),
+    result.verificationReport,
+  )
+  if (result.verificationReport.proposalsVerified === 0) {
+    throw new Error('Ninguna propuesta pasó la verificación automática; no se modificó el corpus.')
+  }
   await writePromotedCorpus(result.data)
   console.log(JSON.stringify({
     status: 'PROMOTED',
     draftDirectory,
     addedCounts: result.addedCounts,
+    verificationReport: result.verificationReport,
     destination: corpusDirectory,
     databaseChanged: false,
   }, null, 2))

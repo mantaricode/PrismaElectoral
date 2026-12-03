@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest'
+import { verifyPlanProposal, type ProposalEvidenceInput } from './planVerification.js'
+
+const pageText = 'El plan propone reducir en 20 por ciento los tiempos de espera durante el año 2028 mediante un sistema de seguimiento público.'
+
+function proposal(overrides: Partial<ProposalEvidenceInput> = {}): ProposalEvidenceInput {
+  return {
+    cita_textual: pageText,
+    pagina_pdf_inicio: 12,
+    resumen_conciso: 'La propuesta reduce en 20 por ciento los tiempos de espera.',
+    meta_texto: null,
+    tiene_meta: true,
+    tiene_plazo: true,
+    tiene_presupuesto: false,
+    ...overrides,
+  }
+}
+
+describe('verificación automática de propuestas', () => {
+  it('aprueba citas literales extensas y cifras respaldadas', () => {
+    const result = verifyPlanProposal(proposal(), pageText)
+
+    expect(result.verified).toBe(true)
+    expect(result.verificacion).toBe('AUTOMATICA')
+    expect(result.reasons).toEqual([])
+  })
+
+  it('rechaza una cifra inventada en el resumen', () => {
+    const result = verifyPlanProposal(
+      proposal({ resumen_conciso: 'La propuesta reduce en 30 por ciento los tiempos de espera.' }),
+      pageText,
+    )
+
+    expect(result.verified).toBe(false)
+    expect(result.reasons.join(' ')).toContain('"30 por ciento"')
+  })
+
+  it('permite cifras del resumen respaldadas por meta_texto y presentes en la página', () => {
+    const supportingPage = 'El plan propone un sistema público de seguimiento y atención ciudadana. La meta es reducir en 20 por ciento los tiempos durante 2028.'
+    const result = verifyPlanProposal(
+      proposal({
+        cita_textual: 'El plan propone un sistema público de seguimiento y atención ciudadana.',
+        resumen_conciso: 'La meta es reducir en 20 por ciento las demoras.',
+        meta_texto: 'Reducir en 20 por ciento los tiempos de espera durante 2028.',
+        tiene_meta: false,
+        tiene_plazo: false,
+      }),
+      supportingPage,
+    )
+
+    expect(result.verified).toBe(true)
+  })
+
+  it('rechaza citas ausentes o de menos de ocho palabras', () => {
+    const absent = verifyPlanProposal(proposal(), 'Texto distinto de la página.')
+    const short = verifyPlanProposal(proposal({ cita_textual: 'Reducir demoras durante 2028.' }), pageText)
+
+    expect(absent.reasons).toContain('La cita textual no aparece en la página indicada.')
+    expect(short.reasons).toContain('La cita textual tiene menos de 8 palabras.')
+  })
+
+  it('no conserva marcas verdaderas si la cita carece de evidencia numérica', () => {
+    const result = verifyPlanProposal(
+      proposal({
+        cita_textual: 'El plan propone un sistema público de seguimiento y atención ciudadana.',
+        resumen_conciso: 'El plan propone un sistema público de seguimiento ciudadano.',
+        tiene_meta: true,
+        tiene_plazo: false,
+        tiene_presupuesto: true,
+      }),
+      'El plan propone un sistema público de seguimiento y atención ciudadana.',
+    )
+
+    expect(result.verified).toBe(false)
+    expect(result.proposal.tiene_meta).toBe(false)
+    expect(result.proposal.tiene_presupuesto).toBe(false)
+  })
+})

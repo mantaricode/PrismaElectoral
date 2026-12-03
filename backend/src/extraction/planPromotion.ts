@@ -5,6 +5,7 @@ import {
   type CollectionName,
   type CorpusRecord,
 } from '../importer/v2Schemas.js'
+import { verifyPlanProposal } from './planVerification.js'
 
 export const planDraftCollections = [
   'planes_gobierno',
@@ -62,6 +63,7 @@ function mergeRecords(
 export function promoteApprovedPlanDraft(
   existingRaw: Record<string, unknown>,
   draftRaw: Record<string, unknown>,
+  pageEvidence: readonly { page: number; text: string }[],
 ) {
   const existing = validateCorpusData(existingRaw)
   if (existing.errors.length > 0) {
@@ -74,10 +76,37 @@ export function promoteApprovedPlanDraft(
   }
 
   const planId = draft.planes_gobierno[0]!.externalId
-  const approvedProposals = draft.propuestas.filter((proposal) => proposal.verificada === true)
-  if (approvedProposals.length === 0) {
-    throw new Error('No hay propuestas con verificada=true; no se modificó el corpus.')
-  }
+  const pageTextByNumber = new Map(pageEvidence.map(({ page, text }) => [page, text]))
+  const draftProposals = collectionSchemas.propuestas.parse(draftRaw.propuestas)
+  const proposalVerifications = draftProposals.map((proposal) => {
+    const proposalWithMeta = {
+      ...proposal,
+      meta_texto: proposal.meta_texto ?? null,
+    }
+    const result = verifyPlanProposal(
+      proposalWithMeta,
+      pageTextByNumber.get(proposal.pagina_pdf_inicio),
+    )
+    return {
+      proposal: {
+        ...proposalWithMeta,
+        ...result.proposal,
+        verificada: result.verified,
+        verificacion: result.verificacion,
+      },
+      verification: {
+        externalId: proposal.externalId,
+        titulo: proposal.titulo_corto,
+        pagina: proposal.pagina_pdf_inicio,
+        verificada: result.verified,
+        verificacion: result.verificacion,
+        motivos: result.reasons,
+      },
+    }
+  })
+  const approvedProposals = proposalVerifications
+    .filter(({ verification }) => verification.verificada)
+    .map(({ proposal }) => proposal)
   if (approvedProposals.some((proposal) => proposal.plan_ref !== planId)) {
     throw new Error('Todas las propuestas aprobadas deben referenciar el plan del borrador.')
   }
@@ -110,5 +139,14 @@ export function promoteApprovedPlanDraft(
     throw new Error(`La promoción produciría un corpus inválido: ${validation.errors.join('; ')}`)
   }
 
-  return { data: validation.data, addedCounts }
+  return {
+    data: validation.data,
+    addedCounts,
+    verificationReport: {
+      proposalsChecked: proposalVerifications.length,
+      proposalsVerified: approvedProposals.length,
+      proposalsRejected: proposalVerifications.length - approvedProposals.length,
+      proposals: proposalVerifications.map(({ verification }) => verification),
+    },
+  }
 }
