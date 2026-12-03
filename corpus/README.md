@@ -2,7 +2,7 @@
 
 Este corpus nuevo corresponde al esquema de `database/schema.sql`. Los identificadores externos (`externalId`) y sus referencias son estables y no dependen de IDs autoincrementales de MariaDB. El importador solo lee los 19 archivos en español enumerados en `collectionFiles`; no consume colecciones ni documentos del corpus anterior.
 
-Los 19 JSON se inicializaron vacíos. Como preparación del piloto, `partidos.json` contiene la ficha mínima `partido:sicreo` y `fuentes.json` la fuente oficial del JNE; no se han agregado propuestas ni se ha ejecutado la extracción. Agrega únicamente datos respaldados por sus documentos o ingresados manualmente por el dueño del corpus. Un dato ausente se representa como `null`; no uses textos que afirmen ausencia de antecedentes o declaraciones.
+Los 19 JSON se inicializaron vacíos. Como preparación del piloto, `partidos.json` contiene la ficha mínima `partido:sicreo` y `fuentes.json` la fuente oficial del JNE. El piloto de bloque 3 está en `backend/.work`; todavía no se han promovido propuestas al corpus. Agrega únicamente datos respaldados por sus documentos o ingresados manualmente por el dueño del corpus. Un dato ausente se representa como `null`; no uses textos que afirmen ausencia de antecedentes o declaraciones.
 
 ## Un archivo por tabla
 
@@ -51,13 +51,13 @@ La ficha mínima del piloto es `partido:sicreo` (`Partido Político SíCreo`, si
 El PDF del piloto es `Plan de Gobierno - Si Creo.pdf` y debe permanecer en `corpus/documents/planes/`. Desde `backend/`, ejecuta primero el preflight sin `--yes`:
 
 ```powershell
-npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026
+npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026 --model gemini-3.5-flash-lite
 ```
 
 El preflight lee el texto por página para contar páginas, páginas sin texto, bloques y máximo de llamadas posibles; no llama a la IA ni crea borradores. Revisa esas cifras. Solo para autorizar el procesamiento completo, repite el comando agregando `--yes` al final:
 
 ```powershell
-npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026 --yes
+npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026 --model gemini-3.5-flash-lite --yes
 ```
 
 Para elegir un modelo sin editar `backend/.env`, añade `--model <nombre>` tanto al preflight como a la ejecución autorizada. Para previsualizar o procesar solo bloques concretos, añade `--blocks 3` o una lista como `--blocks 1,3`. Los bloques son grupos consecutivos de cinco páginas legibles, numerados desde 1, y no se solapan. Por ejemplo:
@@ -72,16 +72,17 @@ El extractor procesa solo ese PDF y guarda el resultado bajo `backend/.work/pdf-
 
 - `planes_gobierno.json`, `propuestas.json`, `temas.json`, `propuesta_tema.json`, `propuesta_acciones.json` y `propuesta_indicadores.json`: borradores para las tablas del plan.
 - `informe-rechazos.json`: propuestas, bloques u otros datos rechazados y el motivo.
-- `informe-revision.json`: resumen de páginas, propuestas extraídas y rechazadas, llamadas realizadas, periodo y página de evidencia, y muestra aleatoria de revisión.
+- `informe-revision.json`: resumen de páginas, propuestas extraídas, verificadas y rechazadas, llamadas realizadas, regla y evidencia del periodo, páginas sin propuestas y muestra aleatoria de revisión.
 - `informe-escaneos.json`: páginas marcadas como posible escaneo.
 - `paginas-extraidas.json`: texto extraído por página.
 - `respuestas-ia.jsonl`: respuestas crudas de cada llamada y reintento; no incluye la clave de IA.
-- `extraccion-metadata.json`: modelo, fecha, versión del prompt, bloques solicitados, terminados, pendientes y reutilizados.
+- `extraccion-metadata.json`: modelo, fecha, versión del prompt, periodo y evidencia, bloques solicitados, terminados, pendientes y reutilizados.
 - `blocks/block-NNNN.json`: respuesta estructurada validada por bloque, con huella del PDF, modelo, versión del prompt y páginas para comprobar que el cache corresponde a esta ejecución.
+- `informe-verificaciones-promocion.json`: resultado de volver a comprobar cada propuesta al promover el borrador.
 
-Las páginas se numeran por su posición en el visor PDF, empezando en 1; la carátula es la página 1. El informe indica el total de páginas, páginas marcadas como “sin texto extraíble”, propuestas extraídas, propuestas rechazadas con su motivo y llamadas realizadas. La extracción busca el periodo del plan en el texto y registra la página y la cita literal. Si no encuentra un periodo verificable o detecta periodos incompatibles, detiene el plan, informa las páginas legibles que revisó y no genera los JSON del plan; el periodo no se infiere de “Elecciones Generales 2026”.
+Las páginas se numeran por su posición en el visor PDF, empezando en 1; la carátula es la página 1. El informe indica el total de páginas, páginas marcadas como “sin texto extraíble”, propuestas extraídas, verificadas y no verificadas con sus motivos, páginas de contenido sin propuestas, llamadas realizadas y detalle por bloque. El periodo se busca localmente en todo el texto, normalizando espacios, saltos de línea y espacios no separables. Un rango explícito `2026-2031` (también con guiones `–`/`—` o las formas “2026 al 2031” y “2026 a 2031”) se guarda como `2026-2031` con página y cita de evidencia. Solo si no aparece ningún rango explícito, se usa `2026` cuando la carátula acredita “Elecciones Generales 2026”; no se infiere 2031. Si se detectan rangos incompatibles o falta evidencia de carátula para el fallback, se detiene antes de llamar a la IA.
 
-Revisa `informe-revision.json` y contrasta en el PDF las propuestas y citas de la muestra. Antes de promover, comprueba cada propuesta que quieras aprobar en `propuestas.json`; cambia `verificada: false` a `verificada: true` solo después de contrastar su cita y página con el PDF. Las propuestas no aprobadas deben permanecer en `false`.
+Revisa `informe-revision.json` y contrasta en el PDF las propuestas y citas de la muestra. Antes de marcar una propuesta como verificada, el extractor y el promotor ejecutan controles deterministas sin IA: la cita debe aparecer en la página indicada y tener al menos ocho palabras; las cifras y fechas del resumen deben aparecer en la cita o `meta_texto`; los valores numéricos de `meta_texto` deben existir en la página; y las marcas de meta, plazo y presupuesto no pueden ser verdaderas si la cita carece de evidencia numérica. Las propuestas que pasan se guardan con `verificada: true` y `verificacion: "AUTOMATICA"`; las demás con `verificada: false` y `verificacion: null`, y el informe registra el motivo. La muestra sirve para revisión y auditoría; no requiere editar manualmente las marcas de verificación.
 
 Promueve únicamente las propuestas aprobadas y sus relaciones, usando el identificador de ejecución que aparece como `<run-id>` en la ruta del borrador:
 
@@ -89,7 +90,7 @@ Promueve únicamente las propuestas aprobadas y sus relaciones, usando el identi
 npm run promote:plan -- --draft ".work\pdf-extraction\drafts\sicreo\<run-id>"
 ```
 
-El promotor valida el borrador y el corpus completo antes de escribir, no toca MariaDB, filtra las relaciones de propuestas no aprobadas y rechaza conflictos de identificadores. Después ejecuta:
+El promotor vuelve a ejecutar los controles sobre cada propuesta usando `paginas-extraidas.json`, escribe `informe-verificaciones-promocion.json` y promueve únicamente las propuestas con `verificada: true` y `verificacion: "AUTOMATICA"` que vuelven a pasar. Valida el borrador y el corpus completo antes de escribir, no toca MariaDB, filtra las relaciones de propuestas no verificadas y rechaza conflictos de identificadores. Después ejecuta:
 
 ```powershell
 npm run import:corpus -- --mode validate
@@ -104,7 +105,7 @@ Las páginas se reparten en bloques contiguos sin solapamiento. Al combinar bloq
 
 Una página con menos de 100 caracteres extraídos se marca `POSIBLE ESCANEO` y se informa como “sin texto extraíble”; nunca genera datos. Si las páginas marcadas superan el 20 % del PDF, ese archivo se detiene sin producir JSON. OCR no está implementado.
 
-Las citas se comparan uniendo palabras cortadas por guion al final de línea, colapsando espacios, quitando tildes y pasando a minúsculas. Los borradores conservan el texto original de las citas. Si una propuesta no contiene una cita coincidente, se rechaza y aparece en el informe de rechazos.
+Las citas se comparan uniendo palabras cortadas por guion al final de línea, colapsando espacios, quitando tildes y pasando a minúsculas. Los borradores conservan el texto original de las citas. Si una propuesta no contiene una cita coincidente o no supera los controles automáticos, queda no verificada y aparece con su motivo en el informe de rechazos.
 
 Los extractores de partidos y hojas de vida producen informes con dato y página. No se extraen ni almacenan DNI, direcciones, placas u otros números de documento; `candidatos.dni` se importa siempre como `null`. Los datos no encontrados permanecen en `null`.
 
