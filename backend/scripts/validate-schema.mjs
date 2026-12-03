@@ -10,6 +10,7 @@ const repositoryRoot = resolve(scriptDirectory, '../..')
 const htdocsRoot = resolve('C:\\xampp\\htdocs')
 const databaseName = 'prisma_electoral_bd'
 const schemaPath = resolve(repositoryRoot, 'database/schema.sql')
+const strictSqlMode = 'STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
 
 dotenv.config({ path: resolve(repositoryRoot, 'backend/.env') })
 
@@ -66,6 +67,7 @@ async function assertDuplicatePosition(connection, insertSql, values) {
   assert.equal(caughtError.errno, 1062)
   assert.equal(caughtError.code, 'ER_DUP_ENTRY')
   assert.match(caughtError.message, /uq_posicion/i)
+  return caughtError
 }
 
 async function assertRejected(connection, insertSql, values, expectedErrno, expectedCode, expectedConstraint) {
@@ -81,10 +83,12 @@ async function assertRejected(connection, insertSql, values, expectedErrno, expe
   if (expectedCode) assert.equal(caughtError.code, expectedCode)
   if (expectedErrno === 4025) assert.equal(caughtError.sqlState, '23000')
   if (expectedConstraint) assert.match(caughtError.message, new RegExp(expectedConstraint, 'i'))
+  return caughtError
 }
 
 async function validateConstraints(connection) {
   const suffix = `${Date.now()}_${Math.floor(Math.random() * 1_000_000)}`
+  const checks = []
   await connection.beginTransaction()
   try {
     const [partyResult] = await connection.execute(
@@ -110,13 +114,18 @@ async function validateConstraints(connection) {
        VALUES (?, ?, 'PRESIDENTE', 1, 0)`,
       [candidateA, partyId],
     )
-    await assertDuplicatePosition(
+    let caughtError = await assertDuplicatePosition(
       connection,
       `INSERT INTO postulaciones
         (candidato_id, partido_id, cargo, distrito_id, numero_lista)
        VALUES (?, ?, 'PRESIDENTE', 1, 0)`,
       [candidateB, partyId],
     )
+    checks.push({
+      name: 'segundo presidente en la misma posición',
+      sql: `INSERT INTO postulaciones (candidato_id, partido_id, cargo, distrito_id, numero_lista) VALUES (?, ?, 'PRESIDENTE', 1, 0)`,
+      errno: caughtError.errno,
+    })
 
     const [districtResult] = await connection.execute(
       'INSERT INTO distritos_electorales (nombre) VALUES (?)',
@@ -129,15 +138,20 @@ async function validateConstraints(connection) {
        VALUES (?, ?, 'DIPUTADO', ?, 1)`,
       [candidateB, partyId, districtId],
     )
-    await assertDuplicatePosition(
+    caughtError = await assertDuplicatePosition(
       connection,
       `INSERT INTO postulaciones
         (candidato_id, partido_id, cargo, distrito_id, numero_lista)
        VALUES (?, ?, 'DIPUTADO', ?, 1)`,
       [candidateC, partyId, districtId],
     )
+    checks.push({
+      name: 'diputado repetido en la misma posición',
+      sql: `INSERT INTO postulaciones (candidato_id, partido_id, cargo, distrito_id, numero_lista) VALUES (?, ?, 'DIPUTADO', ?, 1)`,
+      errno: caughtError.errno,
+    })
 
-    await assertRejected(
+    caughtError = await assertRejected(
       connection,
       `INSERT INTO postulaciones
         (candidato_id, partido_id, cargo, distrito_id, numero_lista)
@@ -147,7 +161,12 @@ async function validateConstraints(connection) {
       null,
       'ck_lista_cargo',
     )
-    await assertRejected(
+    checks.push({
+      name: 'presidente con numero_lista 1',
+      sql: `INSERT INTO postulaciones (candidato_id, partido_id, cargo, distrito_id, numero_lista) VALUES (?, ?, 'PRESIDENTE', 1, 1)`,
+      errno: caughtError.errno,
+    })
+    caughtError = await assertRejected(
       connection,
       `INSERT INTO postulaciones
         (candidato_id, partido_id, cargo, distrito_id, numero_lista)
@@ -157,25 +176,66 @@ async function validateConstraints(connection) {
       null,
       'ck_lista_cargo',
     )
-    await assertRejected(
+    checks.push({
+      name: 'senador con numero_lista 0',
+      sql: `INSERT INTO postulaciones (candidato_id, partido_id, cargo, distrito_id, numero_lista) VALUES (?, ?, 'SENADOR', 1, 0)`,
+      errno: caughtError.errno,
+    })
+    caughtError = await assertRejected(
       connection,
       `INSERT INTO postulaciones
         (candidato_id, partido_id, cargo, distrito_id)
        VALUES (?, ?, 'DIPUTADO', 1)`,
       [candidateB, partyId],
-      4025,
+      1364,
       null,
-      'ck_lista_cargo',
     )
-    await assertRejected(
+    checks.push({
+      name: 'postulación sin numero_lista',
+      sql: `INSERT INTO postulaciones (candidato_id, partido_id, cargo, distrito_id) VALUES (?, ?, 'DIPUTADO', 1)`,
+      errno: caughtError.errno,
+    })
+    caughtError = await assertRejected(
       connection,
       `INSERT INTO postulaciones
         (candidato_id, partido_id, cargo, numero_lista)
        VALUES (?, ?, 'DIPUTADO', 1)`,
       [candidateB, partyId],
-      1452,
-      'ER_NO_REFERENCED_ROW_2',
+      1364,
     )
+    checks.push({
+      name: 'postulación sin distrito_id',
+      sql: `INSERT INTO postulaciones (candidato_id, partido_id, cargo, numero_lista) VALUES (?, ?, 'DIPUTADO', 1)`,
+      errno: caughtError.errno,
+    })
+
+    caughtError = await assertRejected(
+      connection,
+      'INSERT INTO planes_gobierno (partido_id, url_pdf) VALUES (?, ?)',
+      [partyId, `https://example.test/plan-${suffix}.pdf`],
+      1364,
+    )
+    checks.push({
+      name: 'plan sin periodo',
+      sql: 'INSERT INTO planes_gobierno (partido_id, url_pdf) VALUES (?, ?)',
+      errno: caughtError.errno,
+    })
+    const [planResult] = await connection.execute(
+      'INSERT INTO planes_gobierno (partido_id, periodo, url_pdf) VALUES (?, ?, ?)',
+      [partyId, `SCHEMA${suffix.slice(-10)}`, `https://example.test/plan-${suffix}.pdf`],
+    )
+    caughtError = await assertRejected(
+      connection,
+      `INSERT INTO propuestas (plan_id, titulo_corto, resumen_conciso, pagina_pdf_inicio)
+       VALUES (?, 'Propuesta de prueba', 'Resumen de prueba', 1)`,
+      [planResult.insertId],
+      1364,
+    )
+    checks.push({
+      name: 'propuesta sin cita_textual',
+      sql: `INSERT INTO propuestas (plan_id, titulo_corto, resumen_conciso, pagina_pdf_inicio) VALUES (?, 'Propuesta de prueba', 'Resumen de prueba', 1)`,
+      errno: caughtError.errno,
+    })
 
     await connection.execute(
       `INSERT INTO partido_ideologia (partido_id, orden, etiqueta)
@@ -185,7 +245,7 @@ async function validateConstraints(connection) {
               (?, 4, 'Etiqueta ficticia 4')`,
       [partyId, partyId, partyId, partyId],
     )
-    await assertRejected(
+    caughtError = await assertRejected(
       connection,
       `INSERT INTO partido_ideologia (partido_id, orden, etiqueta)
        VALUES (?, 5, 'Etiqueta ficticia 5')`,
@@ -194,6 +254,11 @@ async function validateConstraints(connection) {
       null,
       'ck_ideologia_orden',
     )
+    checks.push({
+      name: 'quinta etiqueta ideológica',
+      sql: `INSERT INTO partido_ideologia (partido_id, orden, etiqueta) VALUES (?, 5, 'Etiqueta ficticia 5')`,
+      errno: caughtError.errno,
+    })
 
     await connection.execute(
       `INSERT INTO postulaciones
@@ -208,6 +273,12 @@ async function validateConstraints(connection) {
     )
     assert.equal(cascadeRows[0].remaining, 0, 'DELETE de candidato debe eliminar postulaciones por CASCADE')
     await connection.rollback()
+    checks.push({
+      name: 'borrado de candidato elimina postulaciones por CASCADE',
+      sql: 'DELETE FROM candidatos WHERE candidato_id = ?',
+      remainingPostulations: Number(cascadeRows[0].remaining),
+    })
+    return checks
   } catch (error) {
     await connection.rollback()
     throw error
@@ -276,21 +347,53 @@ async function validateDatabase(connection) {
   )
   assert.ok(Number(positionIndexRows[0].count) > 0, 'Debe existir el índice UNIQUE uq_posicion')
 
-  await validateConstraints(connection)
-  return actual
+  const constraintChecks = await validateConstraints(connection)
+  return { ...actual, constraintChecks }
 }
 
 const sql = await readFile(schemaPath, 'utf8')
 const sqlCounts = inspectSql(sql)
+const args = process.argv.slice(2)
 
-if (process.argv.includes('--check-only')) {
+if (args.includes('--check-only')) {
   console.log(
     `Validación estática OK: ${sqlCounts.tables} tablas, ${sqlCounts.foreignKeys} claves foráneas, ${sqlCounts.uniqueIndexes} índices UNIQUE y ${sqlCounts.checkConstraints} restricciones CHECK; periodo, distrito_id y numero_lista sin DEFAULT.`,
   )
   process.exit(0)
 }
 
-const args = process.argv.slice(2)
+async function initializeStrictMode(connection) {
+  await connection.query(`SET SESSION sql_mode = '${strictSqlMode}'`)
+  const [rows] = await connection.query('SELECT @@SESSION.sql_mode AS session_mode')
+  assert.equal(rows[0].session_mode, strictSqlMode, 'La conexión debe usar el sql_mode estricto requerido')
+}
+
+if (args.length === 1 && args[0] === '--check-current') {
+  const configuredDatabase = process.env.DB_NAME || databaseName
+  assert.equal(configuredDatabase, databaseName, 'DB_NAME debe ser prisma_electoral_bd.')
+  const connection = await mysql.createConnection({
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: databaseName,
+    connectTimeout: 10_000,
+  })
+  try {
+    await initializeStrictMode(connection)
+    const actual = await validateDatabase(connection)
+    console.log(JSON.stringify({
+      status: 'VALIDATED_WITHOUT_SCHEMA_CHANGES',
+      database: databaseName,
+      sessionSqlMode: strictSqlMode,
+      ...actual,
+    }, null, 2))
+  } finally {
+    await connection.end()
+  }
+  process.exit(0)
+}
+
 const backupFlag = args.indexOf('--backup-file')
 const confirmationFlag = args.indexOf('--confirm-drop')
 if (
@@ -307,9 +410,6 @@ if (
 }
 
 const backupPath = resolve(args[backupFlag + 1])
-const backupStat = await stat(backupPath)
-assert.ok(backupStat.isFile() && backupStat.size > 0, 'El respaldo debe existir y no estar vacío.')
-const resolvedBackupPath = await realpath(backupPath)
 const isWithin = (parent, candidate) => {
   const pathFromParent = relative(parent, candidate)
   return pathFromParent === '' ||
@@ -318,12 +418,19 @@ const isWithin = (parent, candidate) => {
       !isAbsolute(pathFromParent))
 }
 assert.ok(
-  !isWithin(repositoryRoot, backupPath) && !isWithin(repositoryRoot, resolvedBackupPath),
+  !isWithin(repositoryRoot, backupPath),
   'El respaldo debe estar fuera del repositorio.',
 )
 assert.ok(
-  !isWithin(htdocsRoot, backupPath) && !isWithin(htdocsRoot, resolvedBackupPath),
+  !isWithin(htdocsRoot, backupPath),
   'El respaldo debe estar fuera de C:\\xampp\\htdocs. Usa C:\\respaldos\\prisma.',
+)
+const backupStat = await stat(backupPath)
+assert.ok(backupStat.isFile() && backupStat.size > 0, 'El respaldo debe existir y no estar vacío.')
+const resolvedBackupPath = await realpath(backupPath)
+assert.ok(
+  !isWithin(repositoryRoot, resolvedBackupPath) && !isWithin(htdocsRoot, resolvedBackupPath),
+  'La ruta real del respaldo debe estar fuera del repositorio y de C:\\xampp\\htdocs.',
 )
 
 const configuredDatabase = process.env.DB_NAME || databaseName
@@ -339,11 +446,15 @@ const connection = await mysql.createConnection({
 })
 
 try {
+  await initializeStrictMode(connection)
   await connection.query(sql)
   const actual = await validateDatabase(connection)
-  console.log(
-    `Validación MariaDB OK: ${actual.tables} tablas, ${actual.foreignKeys} claves foráneas, ${actual.uniqueIndexes} índices UNIQUE, ${actual.checkConstraints} restricciones CHECK y ${actual.requiredColumnsWithoutDefault} columnas NOT NULL sin DEFAULT; duplicados uq_posicion, CHECK por cargo/lista y quinta etiqueta rechazados; CASCADE verificado.`,
-  )
+  console.log(JSON.stringify({
+    status: 'SCHEMA_APPLIED_AND_VALIDATED',
+    database: databaseName,
+    sessionSqlMode: strictSqlMode,
+    ...actual,
+  }, null, 2))
 } finally {
   await connection.end()
 }

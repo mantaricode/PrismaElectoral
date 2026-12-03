@@ -13,6 +13,27 @@ async function insertId(connection: PoolConnection, sql: string, values: (string
 }
 
 describe.skipIf(!enabled)('API de lectura integrada con MariaDB', () => {
+  it('inicializa cada conexión nueva del pool con sql_mode estricto', async () => {
+    if (!pool) throw new Error('RUN_MARIADB_INTEGRATION requiere DB_* configurado.')
+
+    const connections = await Promise.all([
+      pool.getConnection(),
+      pool.getConnection(),
+    ])
+    try {
+      const modes = await Promise.all(connections.map(async (connection) => {
+        const [rows] = await connection.query<Array<RowDataPacket & { session_mode: string }>>(
+          'SELECT @@SESSION.sql_mode AS session_mode',
+        )
+        return rows[0]?.session_mode
+      }))
+      const expected = 'STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+      expect(modes).toEqual([expected, expected])
+    } finally {
+      for (const connection of connections) connection.release()
+    }
+  })
+
   it('lee filas sintéticas dentro de una transacción que siempre se revierte', async () => {
     if (!pool) throw new Error('RUN_MARIADB_INTEGRATION requiere DB_* configurado.')
 
