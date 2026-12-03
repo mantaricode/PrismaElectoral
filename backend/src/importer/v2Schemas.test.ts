@@ -167,6 +167,28 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(invalidApplication.success).toBe(false)
   })
 
+  it('valida la fuente de verificación de una propuesta y la normaliza a null si falta', () => {
+    const proposal = {
+      externalId: 'propuesta:uno',
+      plan_ref: 'plan:uno',
+      titulo_corto: 'Propuesta',
+      resumen_conciso: 'Resumen documentado.',
+      cita_textual: 'Cita textual documentada.',
+      pagina_pdf_inicio: 12,
+    }
+
+    expect(collectionSchemas.propuestas.parse([proposal])[0]?.verificacion).toBeNull()
+    expect(collectionSchemas.propuestas.parse([{
+      ...proposal,
+      verificada: true,
+      verificacion: 'AUTOMATICA',
+    }])[0]?.verificacion).toBe('AUTOMATICA')
+    expect(collectionSchemas.propuestas.safeParse([{
+      ...proposal,
+      verificacion: 'SISTEMA',
+    }]).success).toBe(false)
+  })
+
   it('rechaza DNI en el JSON de candidatos', () => {
     const result = collectionSchemas.candidatos.safeParse([{
       externalId: 'candidato:uno',

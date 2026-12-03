@@ -89,6 +89,7 @@ const propuestas = record({
   tiene_presupuesto: z.boolean().default(false),
   tiene_responsable: z.boolean().default(false),
   verificada: z.boolean().default(false),
+  verificacion: z.enum(['AUTOMATICA', 'HUMANA']).nullable().default(null),
 })
 
 const propuestaTema = record({
@@ -339,7 +340,7 @@ export const tableSpecs: Record<CollectionName, TableSpec> = {
       pagina_pdf_inicio: 'pagina_pdf_inicio', meta_texto: 'meta_texto',
       tiene_meta: 'tiene_meta', tiene_plazo: 'tiene_plazo',
       tiene_presupuesto: 'tiene_presupuesto', tiene_responsable: 'tiene_responsable',
-      verificada: 'verificada',
+      verificada: 'verificada', verificacion: 'verificacion',
     },
     references: { plan_ref: 'planes_gobierno' },
     primary: ['propuesta_id'], autoIncrement: 'propuesta_id',
