@@ -28,6 +28,23 @@ export function truncateErrorBody(value: string, limit = 500) {
   return trimmed.length > limit ? `${trimmed.slice(0, limit)}…[truncated]` : trimmed
 }
 
+export function extractModelNames(payload: unknown) {
+  const entries = payload && typeof payload === 'object' && 'data' in payload &&
+    Array.isArray(payload.data)
+    ? payload.data
+    : payload && typeof payload === 'object' && 'models' in payload &&
+      Array.isArray(payload.models) ? payload.models : null
+  if (!entries) return []
+
+  return entries.flatMap((entry) => {
+    if (!entry || typeof entry !== 'object') return []
+    const value = 'id' in entry && typeof entry.id === 'string'
+      ? entry.id
+      : 'name' in entry && typeof entry.name === 'string' ? entry.name : null
+    return value ? [value.replace(/^models\//, '')] : []
+  })
+}
+
 export function responseFormatResult(
   status: number,
   validJsonResponse: boolean,

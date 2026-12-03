@@ -4,6 +4,7 @@ import { config } from '../src/config.js'
 import {
   classifyHttpFailure,
   describeFailure,
+  extractModelNames,
   redactSecrets,
   responseFormatResult,
   truncateErrorBody,
@@ -142,6 +143,54 @@ async function checkModel(model: string): Promise<AttemptResult> {
   }
 }
 
+async function listModels() {
+  if (!config.AI_API_KEY) {
+    throw new Error('AI_API_KEY no está configurada en backend/.env.')
+  }
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS)
+  let response: Response
+  let responseText: string
+  try {
+    response = await fetch(modelsEndpoint, {
+      headers: { Authorization: `Bearer ${config.AI_API_KEY}` },
+      signal: controller.signal,
+    })
+    responseText = await response.text()
+  } catch (error) {
+    const message = error instanceof Error && error.name === 'AbortError'
+      ? `Timeout tras ${CHAT_TIMEOUT_MS} ms al listar modelos.`
+      : error instanceof Error
+        ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
+        : 'Error de red desconocido al listar modelos.'
+    throw new Error(message)
+  } finally {
+    clearTimeout(timeout)
+  }
+
+  if (!response.ok) {
+    const kind = classifyHttpFailure(response.status)
+    throw new Error(
+      `${describeFailure(kind)} (HTTP ${response.status}): ${providerError(responseText)}`,
+    )
+  }
+
+  let payload: unknown
+  try {
+    payload = JSON.parse(responseText) as unknown
+  } catch {
+    throw new Error('El endpoint de modelos devolvió una respuesta no JSON.')
+  }
+
+  const names = extractModelNames(payload)
+  if (names.length === 0) throw new Error('El endpoint no devolvió nombres de modelos.')
+
+  for (const name of names) {
+    const selected = name === config.AI_MODEL ? ' (AI_MODEL)' : ''
+    console.log(`${name}${selected}`)
+  }
+}
+
 function report(result: AttemptResult, model: string) {
   console.log(JSON.stringify({
     ...result,
@@ -153,6 +202,24 @@ function report(result: AttemptResult, model: string) {
 }
 
 async function main() {
+  const args = process.argv.slice(2)
+  if (args.length === 1 && args[0] === '--list-models') {
+    try {
+      await listModels()
+    } catch (error) {
+      console.error(error instanceof Error
+        ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
+        : 'Error desconocido al listar modelos.')
+      process.exitCode = 1
+    }
+    return
+  }
+  if (args.length > 0) {
+    console.error('Uso: npm run check:ai [-- --list-models]')
+    process.exitCode = 2
+    return
+  }
+
   if (!config.AI_API_KEY) {
     report({
       status: 'ERROR',

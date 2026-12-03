@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   classifyHttpFailure,
   describeFailure,
+  extractModelNames,
   redactSecrets,
   responseFormatResult,
   truncateErrorBody,
@@ -34,5 +35,12 @@ describe('diagnóstico de check:ai', () => {
     expect(responseFormatResult(200, true, '')).toBe('supported')
     expect(responseFormatResult(400, false, 'response_format is unsupported')).toBe('rejected')
     expect(responseFormatResult(503, false, 'service unavailable')).toBe('unconfirmed')
+  })
+
+  it('extrae y normaliza solo los nombres del endpoint de modelos', () => {
+    expect(extractModelNames({
+      data: [{ id: 'models/gemini-3.8-flash', extra: 'ignored' }, { id: 'gemini-3.6-flash' }],
+    })).toEqual(['gemini-3.8-flash', 'gemini-3.6-flash'])
+    expect(extractModelNames({ invalid: [] })).toEqual([])
   })
 })
