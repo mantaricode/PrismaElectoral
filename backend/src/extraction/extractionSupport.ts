@@ -1,6 +1,6 @@
 import { createHash, randomInt } from 'node:crypto'
-import { mkdir, realpath, writeFile } from 'node:fs/promises'
-import { basename, isAbsolute, relative, resolve, sep } from 'node:path'
+import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
+import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   citationAppearsOnPage,
@@ -53,6 +53,27 @@ export function createRunDirectory(label: string) {
   return resolve(workDirectory, 'drafts', slug(label), runId)
 }
 
+export async function createStablePlanRunDirectory(
+  label: string,
+  pdfPath: string,
+  model: string,
+  promptVersion: string,
+) {
+  const digest = createHash('sha256').update(await readFile(pdfPath)).digest('hex')
+  const runId = createHash('sha256')
+    .update(`${digest}\0${model}\0${promptVersion}`)
+    .digest('hex')
+    .slice(0, 20)
+  return {
+    digest,
+    directory: resolve(workDirectory, 'drafts', slug(label), runId),
+  }
+}
+
+export function planBlockCachePath(runDirectory: string, blockNumber: number) {
+  return join(runDirectory, 'blocks', `block-${String(blockNumber).padStart(4, '0')}.json`)
+}
+
 export async function writeJson(path: string, value: unknown) {
   await mkdir(resolve(path, '..'), { recursive: true })
   await writeFile(path, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
@@ -87,14 +108,25 @@ export function planPreflight(
   pages: readonly ExtractedPage[],
   fileName: string,
   maxAttempts: number,
+  selectedBlockNumbers?: readonly number[],
 ) {
   const report = scanReport(pages, fileName)
   const groups = groupPages(pages)
+  const selectedNumbers = selectedBlockNumbers ?? groups.map((_, index) => index + 1)
+  const selectedGroups = selectedNumbers.map((block) => ({
+    block,
+    pages: groups[block - 1] ?? [],
+  }))
   return {
     ...report,
     paginasNumeradasPor: 'posición en el visor PDF, empezando en 1',
     bloques: groups.length,
-    llamadasMaximas: report.stopped ? 0 : groups.length * maxAttempts,
+    bloquesSeleccionados: selectedGroups.map(({ block, pages: blockPages }) => ({
+      bloque: block,
+      paginas: blockPages.map(({ page }) => page),
+      caracteresTextoPDF: blockPages.reduce((sum, page) => sum + page.text.length, 0),
+    })),
+    llamadasMaximas: report.stopped ? 0 : selectedGroups.length * maxAttempts,
   }
 }
 

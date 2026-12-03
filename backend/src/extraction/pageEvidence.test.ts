@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { pageEvidence, isPageEvidenceSupported } from './pageEvidence.js'
 import { citationAppearsOnPage, markPageText, shouldStopForPossibleScans } from './pdfText.js'
 import { groupPages, planPreflight, scanReport, verifyQuoteOnPage } from './extractionSupport.js'
+import { parseBlockSelection } from './planResume.js'
 
 describe('evidencia y texto extraído por página', () => {
   it('normaliza tildes, mayúsculas, guiones de final de línea y espacios solo al comparar', () => {
@@ -74,5 +75,26 @@ describe('evidencia y texto extraído por página', () => {
       llamadasMaximas: 6,
       paginasNumeradasPor: 'posición en el visor PDF, empezando en 1',
     })
+  })
+
+  it('previsualiza solo el bloque elegido y sus páginas de visor', () => {
+    const pages = Array.from({ length: 11 }, (_, index) =>
+      markPageText(`Page ${index + 1} ${'x'.repeat(100)}`, index + 1))
+    const report = planPreflight(pages, 'plan.pdf', 4, [3])
+
+    expect(report.bloquesSeleccionados).toMatchObject([{
+      bloque: 3,
+      paginas: [11],
+      caracteresTextoPDF: pages[10]!.text.length,
+    }])
+    expect(report.llamadasMaximas).toBe(4)
+  })
+
+  it('selecciona bloques por índice y rechaza valores inválidos', () => {
+    expect(parseBlockSelection('3,1', 4)).toEqual([1, 3])
+    expect(parseBlockSelection(undefined, 3)).toEqual([1, 2, 3])
+    expect(() => parseBlockSelection('0', 4)).toThrow('--blocks requiere números positivos')
+    expect(() => parseBlockSelection('1,1', 4)).toThrow('--blocks no puede repetir')
+    expect(() => parseBlockSelection('5', 4)).toThrow('--blocks excede el total')
   })
 })
