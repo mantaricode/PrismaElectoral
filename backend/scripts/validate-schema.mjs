@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
-import { readFile, stat } from 'node:fs/promises'
-import { dirname, isAbsolute, resolve, sep } from 'node:path'
+import { readFile, realpath, stat } from 'node:fs/promises'
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import dotenv from 'dotenv'
 import mysql from 'mysql2/promise'
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url))
 const repositoryRoot = resolve(scriptDirectory, '../..')
+const htdocsRoot = resolve('C:\\xampp\\htdocs')
 const databaseName = 'prisma_electoral_bd'
 const schemaPath = resolve(repositoryRoot, 'database/schema.sql')
 
@@ -306,13 +307,24 @@ if (
 }
 
 const backupPath = resolve(args[backupFlag + 1])
-const rootWithSeparator = `${resolve(repositoryRoot)}${sep}`
-assert.ok(
-  !backupPath.toLowerCase().startsWith(rootWithSeparator.toLowerCase()),
-  'El respaldo debe estar fuera del repositorio.',
-)
 const backupStat = await stat(backupPath)
 assert.ok(backupStat.isFile() && backupStat.size > 0, 'El respaldo debe existir y no estar vacío.')
+const resolvedBackupPath = await realpath(backupPath)
+const isWithin = (parent, candidate) => {
+  const pathFromParent = relative(parent, candidate)
+  return pathFromParent === '' ||
+    (pathFromParent !== '..' &&
+      !pathFromParent.startsWith(`..${sep}`) &&
+      !isAbsolute(pathFromParent))
+}
+assert.ok(
+  !isWithin(repositoryRoot, backupPath) && !isWithin(repositoryRoot, resolvedBackupPath),
+  'El respaldo debe estar fuera del repositorio.',
+)
+assert.ok(
+  !isWithin(htdocsRoot, backupPath) && !isWithin(htdocsRoot, resolvedBackupPath),
+  'El respaldo debe estar fuera de C:\\xampp\\htdocs. Usa C:\\respaldos\\prisma.',
+)
 
 const configuredDatabase = process.env.DB_NAME || databaseName
 assert.equal(configuredDatabase, databaseName, 'DB_NAME debe ser prisma_electoral_bd.')
