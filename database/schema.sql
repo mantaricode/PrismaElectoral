@@ -99,6 +99,7 @@ CREATE TABLE propuestas (
   tiene_presupuesto BOOLEAN NOT NULL DEFAULT FALSE,
   tiene_responsable BOOLEAN NOT NULL DEFAULT FALSE,
   verificada       BOOLEAN NOT NULL DEFAULT FALSE,
+  verificacion     ENUM('AUTOMATICA','HUMANA') NULL,
   KEY idx_propuestas_plan (plan_id),
   FOREIGN KEY (plan_id) REFERENCES planes_gobierno(plan_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

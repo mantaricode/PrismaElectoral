@@ -20,6 +20,7 @@ const expected = {
   uniqueIndexes: 10,
   checkConstraints: 2,
   requiredColumnsWithoutDefault: 3,
+  verificationColumns: 1,
 }
 
 function inspectSql(sql) {
@@ -31,6 +32,7 @@ function inspectSql(sql) {
   assert.match(sql, /^\s*distrito_id\s+INT\s+UNSIGNED\s+NOT NULL\s*,/im)
   assert.match(sql, /^\s*numero_lista\s+SMALLINT\s+UNSIGNED\s+NOT NULL\s*,/im)
   assert.match(sql, /CONSTRAINT\s+ck_ideologia_orden\s+CHECK\s*\(\s*orden\s+BETWEEN\s+1\s+AND\s+4\s*\)/i)
+  assert.match(sql, /^\s*verificacion\s+ENUM\('AUTOMATICA','HUMANA'\)\s+NULL\s*,/im)
   assert.match(
     sql,
     /CONSTRAINT\s+ck_lista_cargo\s+CHECK\s*\(\s*\(cargo\s+IN\s*\('PRESIDENTE','VICEPRESIDENTE_1','VICEPRESIDENTE_2'\)\s+AND\s+numero_lista\s*=\s*0\)\s+OR\s+\(cargo\s+IN\s*\('SENADOR','DIPUTADO','PARLAMENTARIO_ANDINO'\)\s+AND\s+numero_lista\s*>=\s*1\)\s*\)/i,
@@ -328,6 +330,20 @@ async function validateDatabase(connection) {
     requiredColumnRows.every((row) => row.is_nullable === 'NO' && row.column_default === null),
     'periodo, distrito_id y numero_lista deben ser NOT NULL y carecer de DEFAULT',
   )
+  const [verificationColumnRows] = await connection.execute(
+    `SELECT column_type, is_nullable
+       FROM information_schema.columns
+      WHERE table_schema = ? AND table_name = 'propuestas'
+        AND column_name = 'verificacion'`,
+    [databaseName],
+  )
+  assert.equal(verificationColumnRows.length, 1, 'Debe existir propuestas.verificacion')
+  assert.equal(
+    String(verificationColumnRows[0].column_type).toLowerCase(),
+    "enum('automatica','humana')",
+    'propuestas.verificacion debe ser ENUM(AUTOMATICA,HUMANA)',
+  )
+  assert.equal(verificationColumnRows[0].is_nullable, 'YES')
 
   const actual = {
     tables: Number(tableRows[0].count),
@@ -335,6 +351,7 @@ async function validateDatabase(connection) {
     uniqueIndexes: Number(uniqueRows[0].count),
     checkConstraints: Number(checkRows[0].count),
     requiredColumnsWithoutDefault: requiredColumnRows.length,
+    verificationColumns: verificationColumnRows.length,
   }
   assert.deepEqual(actual, expected, 'Estructura creada en MariaDB')
 
@@ -357,7 +374,7 @@ const args = process.argv.slice(2)
 
 if (args.includes('--check-only')) {
   console.log(
-    `Validación estática OK: ${sqlCounts.tables} tablas, ${sqlCounts.foreignKeys} claves foráneas, ${sqlCounts.uniqueIndexes} índices UNIQUE y ${sqlCounts.checkConstraints} restricciones CHECK; periodo, distrito_id y numero_lista sin DEFAULT.`,
+    `Validación estática OK: ${sqlCounts.tables} tablas, ${sqlCounts.foreignKeys} claves foráneas, ${sqlCounts.uniqueIndexes} índices UNIQUE y ${sqlCounts.checkConstraints} restricciones CHECK; verificacion nullable y periodo, distrito_id y numero_lista sin DEFAULT.`,
   )
   process.exit(0)
 }
@@ -366,6 +383,55 @@ async function initializeStrictMode(connection) {
   await connection.query(`SET SESSION sql_mode = '${strictSqlMode}'`)
   const [rows] = await connection.query('SELECT @@SESSION.sql_mode AS session_mode')
   assert.equal(rows[0].session_mode, strictSqlMode, 'La conexión debe usar el sql_mode estricto requerido')
+}
+
+if (args.length === 1 && args[0] === '--migrate-verificacion') {
+  const configuredDatabase = process.env.DB_NAME || databaseName
+  assert.equal(configuredDatabase, databaseName, 'DB_NAME debe ser prisma_electoral_bd.')
+  const connection = await mysql.createConnection({
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: databaseName,
+    connectTimeout: 10_000,
+  })
+  try {
+    await initializeStrictMode(connection)
+    const [columns] = await connection.execute(
+      `SELECT column_type, is_nullable
+         FROM information_schema.columns
+        WHERE table_schema = ? AND table_name = 'propuestas'
+          AND column_name = 'verificacion'`,
+      [databaseName],
+    )
+    let columnAdded = false
+    if (columns.length === 0) {
+      await connection.query(
+        "ALTER TABLE propuestas ADD COLUMN verificacion ENUM('AUTOMATICA','HUMANA') NULL AFTER verificada",
+      )
+      columnAdded = true
+    } else {
+      assert.equal(
+        String(columns[0].column_type).toLowerCase(),
+        "enum('automatica','humana')",
+        'propuestas.verificacion ya existe con un tipo distinto; no se modificó.',
+      )
+      assert.equal(columns[0].is_nullable, 'YES')
+    }
+    const actual = await validateDatabase(connection)
+    console.log(JSON.stringify({
+      status: columnAdded ? 'VERIFICATION_COLUMN_ADDED' : 'VERIFICATION_COLUMN_ALREADY_PRESENT',
+      database: databaseName,
+      columnAdded,
+      destructiveStatementsExecuted: false,
+      sessionSqlMode: strictSqlMode,
+      ...actual,
+    }, null, 2))
+  } finally {
+    await connection.end()
+  }
+  process.exit(0)
 }
 
 if (args.length === 1 && args[0] === '--check-current') {
