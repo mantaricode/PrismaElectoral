@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+import {
+  classifyHttpFailure,
+  describeFailure,
+  redactSecrets,
+  responseFormatResult,
+  truncateErrorBody,
+} from './checkAiSupport.js'
+
+describe('diagnóstico de check:ai', () => {
+  it.each([
+    [401, 'authentication'],
+    [403, 'authentication'],
+    [404, 'model-not-found'],
+    [429, 'quota'],
+    [503, 'service-saturated'],
+    [400, 'http-error'],
+  ] as const)('clasifica HTTP %i', (status, expected) => {
+    expect(classifyHttpFailure(status)).toBe(expected)
+  })
+
+  it('identifica timeout y entrega etiquetas legibles', () => {
+    expect(describeFailure('timeout')).toBe('timeout')
+    expect(describeFailure('model-not-found')).toBe('modelo no encontrado')
+  })
+
+  it('redacta credenciales y recorta cuerpos largos', () => {
+    expect(redactSecrets('Bearer secret-token', 'secret-token')).toBe('Bearer [REDACTED]')
+    expect(redactSecrets('?key=secret-key')).toBe('?key=[REDACTED]')
+    expect(truncateErrorBody('x'.repeat(8), 5)).toBe('xxxxx…[truncated]')
+  })
+
+  it('solo confirma response_format tras respuesta JSON válida o su rechazo explícito', () => {
+    expect(responseFormatResult(200, true, '')).toBe('supported')
+    expect(responseFormatResult(400, false, 'response_format is unsupported')).toBe('rejected')
+    expect(responseFormatResult(503, false, 'service unavailable')).toBe('unconfirmed')
+  })
+})

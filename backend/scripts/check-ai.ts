@@ -1,69 +1,73 @@
+import { performance } from 'node:perf_hooks'
 import { z } from 'zod'
 import { config } from '../src/config.js'
+import {
+  classifyHttpFailure,
+  describeFailure,
+  redactSecrets,
+  responseFormatResult,
+  truncateErrorBody,
+} from '../src/extraction/checkAiSupport.js'
 
 const responseSchema = z.object({ ok: z.literal(true) }).strict()
 const responseFormat = { type: 'json_object' } as const
-const endpoint = `${config.AI_BASE_URL.replace(/\/$/, '')}/chat/completions`
-const endpointUrl = new URL(endpoint)
-const displayEndpoint = `${endpointUrl.origin}${endpointUrl.pathname}`
-let callsMade = 0
+const CHAT_TIMEOUT_MS = 30_000
+const baseUrl = config.AI_BASE_URL.replace(/\/+$/, '')
+const chatEndpoint = `${baseUrl}/chat/completions`
+const modelsEndpoint = `${baseUrl}/models`
+const host = new URL(chatEndpoint).host
 
-function redact(value: string) {
-  let safeValue = value
-  if (config.AI_API_KEY) safeValue = safeValue.split(config.AI_API_KEY).join('[REDACTED]')
-  return safeValue
-    .replace(/Bearer\s+\S+/gi, 'Bearer [REDACTED]')
-    .replace(/([?&](?:key|api_key|token|access_token)=)[^&\s]+/gi, '$1[REDACTED]')
+type AttemptResult = {
+  status: 'OK' | 'ERROR'
+  category: string
+  latencyMs: number
+  responseFormatJsonObject: 'sí' | 'no' | 'no confirmado'
+  httpStatus?: number
+  error?: string
 }
 
-function providerMessage(responseText: string, status: number) {
+function providerError(responseText: string) {
   let payload: unknown
   try {
     payload = JSON.parse(responseText) as unknown
   } catch {
-    const body = redact(responseText.trim())
-    return `HTTP ${status}; cuerpo: ${body ? body.slice(0, 2000) : 'vacío'}.`
+    return truncateErrorBody(responseText)
   }
 
-  if (payload && typeof payload === 'object') {
-    const error = 'error' in payload ? payload.error : null
-    if (error !== null && error !== undefined) {
-      return `HTTP ${status}; ${redact(JSON.stringify(error))}`
-    }
-    if ('message' in payload && typeof payload.message === 'string') {
-      return `HTTP ${status}; ${redact(payload.message)}`
-    }
+  if (payload && typeof payload === 'object' && 'error' in payload) {
+    const error = payload.error
+    const message = error && typeof error === 'object' && 'message' in error &&
+      typeof error.message === 'string'
+      ? error.message
+      : JSON.stringify(error)
+    return truncateErrorBody(redactSecrets(message, config.AI_API_KEY))
   }
-  const body = redact(responseText.trim())
-  return `HTTP ${status}; cuerpo: ${body ? body.slice(0, 2000) : 'vacío'}.`
+  if (payload && typeof payload === 'object' && 'message' in payload &&
+      typeof payload.message === 'string') {
+    return truncateErrorBody(redactSecrets(payload.message, config.AI_API_KEY))
+  }
+  return truncateErrorBody(redactSecrets(responseText, config.AI_API_KEY))
 }
 
-function report(status: 'OK' | 'ERROR', error?: string, httpStatus?: number) {
-  console.log(JSON.stringify({
-    status,
-    apiKeyConfigured: Boolean(config.AI_API_KEY),
-    endpoint: displayEndpoint,
-    model: config.AI_MODEL,
-    responseFormat,
-    callsMade,
-    ...(httpStatus === undefined ? {} : { httpStatus }),
-    ...(error === undefined ? {} : { error: redact(error) }),
-  }, null, 2))
-}
-
-async function main() {
-  if (!config.AI_API_KEY) {
-    report('ERROR', 'AI_API_KEY no está configurada en backend/.env.')
-    process.exitCode = 1
-    return
-  }
-
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), config.AI_REQUEST_TIMEOUT)
-  let response: Response
-  callsMade += 1
+function parseValidJsonContent(responseText: string) {
   try {
-    response = await fetch(endpoint, {
+    const payload: unknown = JSON.parse(responseText)
+    if (!payload || typeof payload !== 'object' ||
+        !('choices' in payload) || !Array.isArray(payload.choices)) return false
+    const content = payload.choices[0]?.message?.content
+    if (typeof content !== 'string') return false
+    return responseSchema.safeParse(JSON.parse(content) as unknown).success
+  } catch {
+    return false
+  }
+}
+
+async function checkModel(model: string): Promise<AttemptResult> {
+  const controller = new AbortController()
+  const startedAt = performance.now()
+  const timeout = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS)
+  try {
+    const response = await fetch(chatEndpoint, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${config.AI_API_KEY}`,
@@ -71,8 +75,7 @@ async function main() {
       },
       signal: controller.signal,
       body: JSON.stringify({
-        model: config.AI_MODEL,
-        temperature: 0,
+        model,
         response_format: responseFormat,
         messages: [
           { role: 'system', content: 'Responde únicamente con JSON válido.' },
@@ -80,62 +83,102 @@ async function main() {
         ],
       }),
     })
+    const responseText = await response.text()
+    const latencyMs = Math.round(performance.now() - startedAt)
+    const validJson = response.ok && parseValidJsonContent(responseText)
+    const formatResult = responseFormatResult(
+      response.status,
+      validJson,
+      providerError(responseText),
+    )
+
+    if (!response.ok) {
+      const kind = classifyHttpFailure(response.status)
+      return {
+        status: 'ERROR',
+        category: describeFailure(kind),
+        latencyMs,
+        responseFormatJsonObject: formatResult === 'supported'
+          ? 'sí' : formatResult === 'rejected' ? 'no' : 'no confirmado',
+        httpStatus: response.status,
+        error: providerError(responseText),
+      }
+    }
+
+    if (!validJson) {
+      return {
+        status: 'ERROR',
+        category: 'respuesta JSON inválida',
+        latencyMs,
+        responseFormatJsonObject: formatResult === 'rejected' ? 'no' : 'no confirmado',
+        httpStatus: response.status,
+        error: 'La respuesta no cumplió el JSON mínimo { "ok": true }.',
+      }
+    }
+
+    return {
+      status: 'OK',
+      category: 'conexión y JSON válidos',
+      latencyMs,
+      responseFormatJsonObject: 'sí',
+      httpStatus: response.status,
+    }
   } catch (error) {
-    const message = error instanceof Error && error.name === 'AbortError'
-      ? `Timeout de ${config.AI_REQUEST_TIMEOUT} ms.`
-      : error instanceof Error ? redact(error.message) : 'Error de red desconocido.'
-    report('ERROR', message)
-    process.exitCode = 1
-    return
+    const latencyMs = Math.round(performance.now() - startedAt)
+    const isTimeout = error instanceof Error && error.name === 'AbortError'
+    return {
+      status: 'ERROR',
+      category: isTimeout ? describeFailure('timeout') : describeFailure('network-error'),
+      latencyMs,
+      responseFormatJsonObject: 'no confirmado',
+      error: isTimeout
+        ? `Timeout tras ${CHAT_TIMEOUT_MS} ms.`
+        : error instanceof Error
+          ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
+          : 'Error de red desconocido.',
+    }
   } finally {
     clearTimeout(timeout)
   }
+}
 
-  const responseText = await response.text()
-  if (!response.ok) {
-    report('ERROR', providerMessage(responseText, response.status), response.status)
+function report(result: AttemptResult, model: string) {
+  console.log(JSON.stringify({
+    ...result,
+    model,
+    host,
+    apiKeyConfigured: Boolean(config.AI_API_KEY),
+    responseFormat: 'json_object',
+  }, null, 2))
+}
+
+async function main() {
+  if (!config.AI_API_KEY) {
+    report({
+      status: 'ERROR',
+      category: 'configuración',
+      latencyMs: 0,
+      responseFormatJsonObject: 'no confirmado',
+      error: 'AI_API_KEY no está configurada en backend/.env.',
+    }, config.AI_MODEL)
     process.exitCode = 1
     return
   }
 
-  let payload: unknown
-  try {
-    payload = JSON.parse(responseText) as unknown
-  } catch {
-    report('ERROR', 'El proveedor respondió con un cuerpo no JSON.', response.status)
-    process.exitCode = 1
-    return
-  }
-
-  const content = payload && typeof payload === 'object' &&
-    'choices' in payload && Array.isArray(payload.choices)
-    ? payload.choices[0]?.message?.content
-    : undefined
-  if (typeof content !== 'string') {
-    report('ERROR', 'La respuesta no contiene choices[0].message.content.', response.status)
-    process.exitCode = 1
-    return
-  }
-
-  let decoded: unknown
-  try {
-    decoded = JSON.parse(content) as unknown
-  } catch {
-    report('ERROR', 'El contenido generado no es JSON válido.', response.status)
-    process.exitCode = 1
-    return
-  }
-
-  if (!responseSchema.safeParse(decoded).success) {
-    report('ERROR', 'La respuesta JSON no coincide con el esquema mínimo.', response.status)
-    process.exitCode = 1
-    return
-  }
-
-  report('OK', undefined, response.status)
+  const result = await checkModel(config.AI_MODEL)
+  report(result, config.AI_MODEL)
+  if (result.status === 'ERROR') process.exitCode = 1
 }
 
 main().catch((error: unknown) => {
-  report('ERROR', error instanceof Error ? redact(error.message) : 'Error desconocido.')
+  report({
+    status: 'ERROR',
+    category: 'error inesperado',
+    latencyMs: 0,
+    responseFormatJsonObject: 'no confirmado',
+    error: error instanceof Error
+      ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
+      : 'Error desconocido.',
+  }, config.AI_MODEL)
   process.exitCode = 1
 })

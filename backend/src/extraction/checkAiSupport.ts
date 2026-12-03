@@ -1,0 +1,57 @@
+export type AiFailureKind =
+  | 'authentication'
+  | 'model-not-found'
+  | 'quota'
+  | 'service-saturated'
+  | 'http-error'
+  | 'timeout'
+  | 'network-error'
+
+export function classifyHttpFailure(status: number): AiFailureKind {
+  if (status === 401 || status === 403) return 'authentication'
+  if (status === 404) return 'model-not-found'
+  if (status === 429) return 'quota'
+  if (status === 503) return 'service-saturated'
+  return 'http-error'
+}
+
+export function redactSecrets(value: string, apiKey?: string) {
+  let safeValue = value
+  if (apiKey) safeValue = safeValue.split(apiKey).join('[REDACTED]')
+  return safeValue
+    .replace(/Bearer\s+\S+/gi, 'Bearer [REDACTED]')
+    .replace(/([?&](?:key|api_key|token|access_token)=)[^&\s]+/gi, '$1[REDACTED]')
+}
+
+export function truncateErrorBody(value: string, limit = 500) {
+  const trimmed = value.trim()
+  return trimmed.length > limit ? `${trimmed.slice(0, limit)}…[truncated]` : trimmed
+}
+
+export function responseFormatResult(
+  status: number,
+  validJsonResponse: boolean,
+  providerError: string,
+): 'supported' | 'rejected' | 'unconfirmed' {
+  if (status >= 200 && status < 300 && validJsonResponse) return 'supported'
+  if (
+    status === 400 &&
+    /response[_ ]?format|json[_ ]?object|structured output/i.test(providerError) &&
+    /unsupported|not support|invalid|unknown|unrecognized/i.test(providerError)
+  ) {
+    return 'rejected'
+  }
+  return 'unconfirmed'
+}
+
+export function describeFailure(kind: AiFailureKind) {
+  switch (kind) {
+    case 'authentication': return 'error de autenticación/autorización'
+    case 'model-not-found': return 'modelo no encontrado'
+    case 'quota': return 'cuota o límite de solicitudes'
+    case 'service-saturated': return 'servicio saturado'
+    case 'http-error': return 'error HTTP del proveedor'
+    case 'timeout': return 'timeout'
+    case 'network-error': return 'error de red'
+  }
+}
