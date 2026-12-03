@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "test": "vitest run",
     "import:corpus": "tsx scripts/import-corpus.ts",
+    "check:ai": "tsx scripts/check-ai.ts",
     "extract:plan": "tsx scripts/extraer-plan.ts",
     "extract:party": "tsx scripts/extraer-partido.ts",
     "extract:cv": "tsx scripts/extraer-hoja-vida.ts",
