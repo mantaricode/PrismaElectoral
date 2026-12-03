@@ -43,6 +43,7 @@ CREATE TABLE partido_ideologia (
   orden      TINYINT UNSIGNED NOT NULL,
   etiqueta   VARCHAR(60) NOT NULL,
   PRIMARY KEY (partido_id, orden),
+  CONSTRAINT ck_ideologia_orden CHECK (orden BETWEEN 1 AND 4),  -- máximo 4 etiquetas ideológicas
   FOREIGN KEY (partido_id) REFERENCES partidos(partido_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -75,7 +76,7 @@ CREATE TABLE temas (
 CREATE TABLE planes_gobierno (
   plan_id        INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   partido_id     INT UNSIGNED NOT NULL,
-  periodo        VARCHAR(20) NOT NULL,
+  periodo        VARCHAR(20) NOT NULL,  -- sin valor por defecto: debe venir del documento
   url_pdf        VARCHAR(500) NOT NULL,
   total_paginas  INT UNSIGNED NULL,
   fuente_id      INT UNSIGNED NULL,
@@ -137,7 +138,7 @@ CREATE TABLE distritos_electorales (
   UNIQUE KEY uq_distrito (nombre)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Fila obligatoria; el importador asigna este distrito explicitamente.
+-- Fila obligatoria: postulaciones.distrito_id apunta a ella por defecto
 INSERT INTO distritos_electorales (distrito_id, nombre) VALUES (1, 'Nivel Nacional');
 
 CREATE TABLE candidatos (
@@ -156,11 +157,14 @@ CREATE TABLE postulaciones (
   partido_id         INT UNSIGNED NOT NULL,
   cargo ENUM('PRESIDENTE','VICEPRESIDENTE_1','VICEPRESIDENTE_2',
              'SENADOR','DIPUTADO','PARLAMENTARIO_ANDINO') NOT NULL,
-  distrito_id        INT UNSIGNED NOT NULL,  -- 1 = Nivel Nacional (NOT NULL: un UNIQUE no detecta duplicados con NULL)
-  numero_lista       SMALLINT UNSIGNED NOT NULL,
+  distrito_id        INT UNSIGNED NOT NULL,  -- 1 = Nivel Nacional. NOT NULL porque un UNIQUE no detecta duplicados con NULL; sin DEFAULT para no asignar un distrito por omisión
+  numero_lista       SMALLINT UNSIGNED NOT NULL,  -- 0 = fórmula presidencial; 1 en adelante = posición en la lista
   estado_inscripcion ENUM('INSCRITA','EN_TRAMITE','EXCLUIDA','RETIRADA','NO_VERIFICADA')
                      NOT NULL DEFAULT 'NO_VERIFICADA',
   url_hoja_vida      VARCHAR(500) NULL,
+  CONSTRAINT ck_lista_cargo CHECK (
+    (cargo IN ('PRESIDENTE','VICEPRESIDENTE_1','VICEPRESIDENTE_2') AND numero_lista = 0) OR
+    (cargo IN ('SENADOR','DIPUTADO','PARLAMENTARIO_ANDINO') AND numero_lista >= 1)),
   UNIQUE KEY uq_posicion (partido_id, cargo, distrito_id, numero_lista),
   KEY idx_post_partido_cargo (partido_id, cargo),
   KEY idx_post_candidato (candidato_id),

@@ -26,6 +26,7 @@ SET @candidato_tres = (
   SELECT candidato_id FROM candidatos WHERE nombres_completos = 'PERSONA FICTICIA DE PRUEBA TRES'
 );
 
+-- Las posiciones presidenciales fijan explícitamente distrito nacional (1) y lista 0.
 INSERT INTO postulaciones
   (candidato_id, partido_id, cargo, distrito_id, numero_lista)
 VALUES

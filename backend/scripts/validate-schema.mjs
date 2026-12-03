@@ -16,6 +16,7 @@ const expected = {
   tables: 19,
   foreignKeys: 24,
   uniqueIndexes: 10,
+  checkConstraints: 2,
 }
 
 function inspectSql(sql) {
@@ -23,21 +24,31 @@ function inspectSql(sql) {
   assert.match(sql, /CREATE\s+DATABASE\s+prisma_electoral_bd/i)
   assert.match(sql, /DEFAULT\s+CHARACTER\s+SET\s+utf8mb4/i)
   assert.match(sql, /INSERT\s+INTO\s+distritos_electorales\s*\(distrito_id,\s*nombre\)\s*VALUES\s*\(1,\s*'Nivel Nacional'\)/i)
-  assert.match(sql, /distrito_id\s+INT\s+UNSIGNED\s+NOT\s+NULL\s+DEFAULT\s+1/i)
+  assert.match(sql, /^\s*periodo\s+VARCHAR\(20\)\s+NOT NULL\s*,/im)
+  assert.match(sql, /^\s*distrito_id\s+INT\s+UNSIGNED\s+NOT NULL\s*,/im)
+  assert.match(sql, /^\s*numero_lista\s+SMALLINT\s+UNSIGNED\s+NOT NULL\s*,/im)
+  assert.match(sql, /CONSTRAINT\s+ck_ideologia_orden\s+CHECK\s*\(\s*orden\s+BETWEEN\s+1\s+AND\s+4\s*\)/i)
+  assert.match(
+    sql,
+    /CONSTRAINT\s+ck_lista_cargo\s+CHECK\s*\(\s*\(cargo\s+IN\s*\('PRESIDENTE','VICEPRESIDENTE_1','VICEPRESIDENTE_2'\)\s+AND\s+numero_lista\s*=\s*0\)\s+OR\s+\(cargo\s+IN\s*\('SENADOR','DIPUTADO','PARLAMENTARIO_ANDINO'\)\s+AND\s+numero_lista\s*>=\s*1\)\s*\)/i,
+  )
 
   const tables = [...sql.matchAll(/\bCREATE\s+TABLE\s+([a-z_][a-z0-9_]*)\s*\(/gi)]
   const foreignKeys = [...sql.matchAll(/\bFOREIGN\s+KEY\s*\(/gi)]
   const uniqueIndexes = [...sql.matchAll(/\bUNIQUE\s+KEY\s+[a-z_][a-z0-9_]*\s*\(/gi)]
+  const checkConstraints = [...sql.matchAll(/\bCONSTRAINT\s+[a-z_][a-z0-9_]*\s+CHECK\s*\(/gi)]
 
   assert.equal(tables.length, expected.tables, 'Cantidad de tablas en el SQL')
   assert.equal(foreignKeys.length, expected.foreignKeys, 'Cantidad de claves foráneas en el SQL')
   assert.equal(uniqueIndexes.length, expected.uniqueIndexes, 'Cantidad de índices UNIQUE en el SQL')
+  assert.equal(checkConstraints.length, expected.checkConstraints, 'Cantidad de restricciones CHECK en el SQL')
   assert.match(sql, /UNIQUE\s+KEY\s+uq_posicion\s*\(partido_id,\s*cargo,\s*distrito_id,\s*numero_lista\)/i)
 
   return {
     tables: tables.length,
     foreignKeys: foreignKeys.length,
     uniqueIndexes: uniqueIndexes.length,
+    checkConstraints: checkConstraints.length,
   }
 }
 
@@ -53,6 +64,20 @@ async function assertDuplicatePosition(connection, insertSql, values) {
   assert.equal(caughtError.errno, 1062)
   assert.equal(caughtError.code, 'ER_DUP_ENTRY')
   assert.match(caughtError.message, /uq_posicion/i)
+}
+
+async function assertRejected(connection, insertSql, values, expectedErrno, expectedCode, expectedConstraint) {
+  let caughtError
+  try {
+    await connection.execute(insertSql, values)
+  } catch (error) {
+    caughtError = error
+  }
+
+  assert.ok(caughtError, 'La inserción inválida debía rechazarse')
+  assert.equal(caughtError.errno, expectedErrno)
+  assert.equal(caughtError.code, expectedCode)
+  if (expectedConstraint) assert.match(caughtError.message, new RegExp(expectedConstraint, 'i'))
 }
 
 async function validateConstraints(connection) {
@@ -109,6 +134,63 @@ async function validateConstraints(connection) {
       [candidateC, partyId, districtId],
     )
 
+    await assertRejected(
+      connection,
+      `INSERT INTO postulaciones
+        (candidato_id, partido_id, cargo, distrito_id, numero_lista)
+       VALUES (?, ?, 'PRESIDENTE', 1, 1)`,
+      [candidateB, partyId],
+      4025,
+      'ER_CONSTRAINT_FAILED',
+      'ck_lista_cargo',
+    )
+    await assertRejected(
+      connection,
+      `INSERT INTO postulaciones
+        (candidato_id, partido_id, cargo, distrito_id, numero_lista)
+       VALUES (?, ?, 'SENADOR', 1, 0)`,
+      [candidateB, partyId],
+      4025,
+      'ER_CONSTRAINT_FAILED',
+      'ck_lista_cargo',
+    )
+    await assertRejected(
+      connection,
+      `INSERT INTO postulaciones
+        (candidato_id, partido_id, cargo, distrito_id)
+       VALUES (?, ?, 'DIPUTADO', 1)`,
+      [candidateB, partyId],
+      1364,
+      'ER_NO_DEFAULT_FOR_FIELD',
+    )
+    await assertRejected(
+      connection,
+      `INSERT INTO postulaciones
+        (candidato_id, partido_id, cargo, numero_lista)
+       VALUES (?, ?, 'DIPUTADO', 1)`,
+      [candidateB, partyId],
+      1364,
+      'ER_NO_DEFAULT_FOR_FIELD',
+    )
+
+    await connection.execute(
+      `INSERT INTO partido_ideologia (partido_id, orden, etiqueta)
+       VALUES (?, 1, 'Etiqueta ficticia 1'),
+              (?, 2, 'Etiqueta ficticia 2'),
+              (?, 3, 'Etiqueta ficticia 3'),
+              (?, 4, 'Etiqueta ficticia 4')`,
+      [partyId, partyId, partyId, partyId],
+    )
+    await assertRejected(
+      connection,
+      `INSERT INTO partido_ideologia (partido_id, orden, etiqueta)
+       VALUES (?, 5, 'Etiqueta ficticia 5')`,
+      [partyId],
+      4025,
+      'ER_CONSTRAINT_FAILED',
+      'ck_ideologia_orden',
+    )
+
     await connection.execute(
       `INSERT INTO postulaciones
         (candidato_id, partido_id, cargo, distrito_id, numero_lista)
@@ -151,11 +233,18 @@ async function validateDatabase(connection) {
        ) AS unique_indexes`,
     [databaseName],
   )
+  const [checkRows] = await connection.execute(
+    `SELECT COUNT(*) AS count
+       FROM information_schema.table_constraints
+      WHERE constraint_schema = ? AND constraint_type = 'CHECK'`,
+    [databaseName],
+  )
 
   const actual = {
     tables: Number(tableRows[0].count),
     foreignKeys: Number(foreignKeyRows[0].count),
     uniqueIndexes: Number(uniqueRows[0].count),
+    checkConstraints: Number(checkRows[0].count),
   }
   assert.deepEqual(actual, expected, 'Estructura creada en MariaDB')
 
@@ -176,7 +265,9 @@ const sql = await readFile(schemaPath, 'utf8')
 const sqlCounts = inspectSql(sql)
 
 if (process.argv.includes('--check-only')) {
-  console.log(`Validación estática OK: ${sqlCounts.tables} tablas, ${sqlCounts.foreignKeys} claves foráneas, ${sqlCounts.uniqueIndexes} índices UNIQUE.`)
+  console.log(
+    `Validación estática OK: ${sqlCounts.tables} tablas, ${sqlCounts.foreignKeys} claves foráneas, ${sqlCounts.uniqueIndexes} índices UNIQUE y ${sqlCounts.checkConstraints} restricciones CHECK; periodo, distrito_id y numero_lista sin DEFAULT.`,
+  )
   process.exit(0)
 }
 
@@ -221,7 +312,7 @@ try {
   await connection.query(sql)
   const actual = await validateDatabase(connection)
   console.log(
-    `Validación MariaDB OK: ${actual.tables} tablas, ${actual.foreignKeys} claves foráneas, ${actual.uniqueIndexes} índices UNIQUE; restricciones uq_posicion y CASCADE verificadas.`,
+    `Validación MariaDB OK: ${actual.tables} tablas, ${actual.foreignKeys} claves foráneas, ${actual.uniqueIndexes} índices UNIQUE, ${actual.checkConstraints} restricciones CHECK; duplicados uq_posicion, ck_lista_cargo, ck_ideologia_orden, columnas NOT NULL sin DEFAULT y CASCADE verificados.`,
   )
 } finally {
   await connection.end()
