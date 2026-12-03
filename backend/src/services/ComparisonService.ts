@@ -44,6 +44,10 @@ export class ComparisonService {
                 hasDeadline: proposal.hasDeadline,
                 hasBudget: proposal.hasBudget,
                 hasResponsible: proposal.hasResponsible,
+                verificacion: proposal.verificacion,
+                verificationNote: proposal.verificacion === 'AUTOMATICA'
+                  ? 'verificada automáticamente contra el PDF'
+                  : null,
                 indicatorCount: proposal.indicatorCount,
                 plan: { period: proposal.period, pdfUrl: proposal.planUrl },
                 source: proposal.source,

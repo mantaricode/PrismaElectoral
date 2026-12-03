@@ -187,7 +187,7 @@ export class CatalogRepository {
       `SELECT pr.propuesta_id, pr.plan_id, pr.titulo_corto, pr.resumen_conciso,
         pr.cita_textual, pr.seccion_documento, pr.pagina_pdf_inicio, pr.meta_texto,
         pr.tiene_meta, pr.tiene_plazo, pr.tiene_presupuesto, pr.tiene_responsable,
-        pr.verificada, t.tema_id, t.dimension, t.nombre AS tema_nombre,
+        pr.verificada, pr.verificacion, t.tema_id, t.dimension, t.nombre AS tema_nombre,
         pt.es_principal
        FROM propuestas pr
        ${topicJoin}
@@ -210,6 +210,7 @@ export class CatalogRepository {
       hasBudget: boolean
       hasResponsible: boolean
       verified: boolean
+      verification: 'AUTOMATICA' | 'HUMANA' | null
       topics: Map<number, { id: number; dimension: string; name: string; primary: boolean }>
       actions: Array<{ id: number; order: number; description: string }>
       indicators: Array<{ id: number; name: string; target: string | null; targetYear: number | null }>
@@ -232,6 +233,7 @@ export class CatalogRepository {
           hasBudget: Boolean(item.tiene_presupuesto),
           hasResponsible: Boolean(item.tiene_responsable),
           verified: Boolean(item.verificada),
+          verification: item.verificacion as 'AUTOMATICA' | 'HUMANA' | null,
           topics: new Map(),
           actions: [],
           indicators: [],
@@ -309,6 +311,7 @@ export class CatalogRepository {
           hasBudget: proposal.hasBudget,
           hasResponsible: proposal.hasResponsible,
           verified: proposal.verified,
+          verificacion: proposal.verification,
           topics: Array.from(proposal.topics.values()),
           actions: proposal.actions,
           indicators: proposal.indicators,
@@ -452,6 +455,7 @@ export class CatalogRepository {
         pg.url_pdf, pr.propuesta_id, pr.titulo_corto, pr.resumen_conciso,
         pr.cita_textual, pr.pagina_pdf_inicio, pr.meta_texto, pr.tiene_meta,
         pr.tiene_plazo, pr.tiene_presupuesto, pr.tiene_responsable,
+        pr.verificacion,
         t.tema_id, t.dimension, t.nombre AS tema_nombre,
         pt.es_principal,
         COALESCE(ind.indicador_count, 0) AS indicador_count,
@@ -490,6 +494,7 @@ export class CatalogRepository {
       hasDeadline: Boolean(row.tiene_plazo),
       hasBudget: Boolean(row.tiene_presupuesto),
       hasResponsible: Boolean(row.tiene_responsable),
+      verificacion: row.verificacion as 'AUTOMATICA' | 'HUMANA' | null,
       indicatorCount: Number(row.indicador_count),
       topicId: Number(row.tema_id),
       dimension: row.dimension as string,

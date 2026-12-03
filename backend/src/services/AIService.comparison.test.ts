@@ -37,6 +37,7 @@ describe('ComparisonService', () => {
         hasDeadline: true,
         hasBudget: false,
         hasResponsible: true,
+        verificacion: 'AUTOMATICA',
         indicatorCount: 1,
         topicId: 5,
         dimension: 'SOCIAL',
@@ -53,7 +54,12 @@ describe('ComparisonService', () => {
 
     expect(partyA).toMatchObject({
       party: { id: 1, name: 'Partido A' },
-      proposals: [{ title: 'Propuesta A', pdfStartPage: 12 }],
+      proposals: [{
+        title: 'Propuesta A',
+        pdfStartPage: 12,
+        verificacion: 'AUTOMATICA',
+        verificationNote: 'verificada automáticamente contra el PDF',
+      }],
       concretion: {
         proposalCount: 1,
         withMeta: 1,

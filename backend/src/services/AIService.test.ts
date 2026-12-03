@@ -46,6 +46,8 @@ const proposal = {
   summary: 'Resumen documentado.',
   citation: 'Cita literal.',
   pdfStartPage: 7,
+  proposalId: 20,
+  verificacion: 'AUTOMATICA',
   source: {
     id: 5,
     name: 'Plan ficticio',
@@ -80,11 +82,19 @@ describe('AIService', () => {
       ['Educación'],
       false,
     )
+    expect(mocks.generateAnswer.mock.calls[0]?.[1])
+      .toContain('Verificación: verificada automáticamente contra el PDF.')
     expect(result).toMatchObject({
       answer: 'El plan incluye la propuesta citada (p. 7) [F5].',
       evidenceAvailable: true,
       sources: [{ id: 5, title: 'Plan ficticio', url: 'https://example.test/plan.pdf' }],
       mode: 'ai',
+      propuestas: [{
+        id: 20,
+        title: 'Propuesta ficticia',
+        verificacion: 'AUTOMATICA',
+        verificationNote: 'verificada automáticamente contra el PDF',
+      }],
     })
   })
 

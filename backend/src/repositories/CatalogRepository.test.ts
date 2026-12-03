@@ -115,6 +115,7 @@ describe('CatalogRepository', () => {
         tiene_plazo: 0,
         tiene_presupuesto: 1,
         tiene_responsable: 0,
+        verificacion: 'AUTOMATICA',
         tema_id: 3,
         dimension: 'SOCIAL',
         tema_nombre: 'Educación',
@@ -135,7 +136,51 @@ describe('CatalogRepository', () => {
       pdfStartPage: 12,
       hasMeta: true,
       indicatorCount: 2,
+      verificacion: 'AUTOMATICA',
       source: null,
+    })
+  })
+
+  it('incluye verificacion en el endpoint de plan', async () => {
+    database.execute
+      .mockResolvedValueOnce([[
+        {
+          plan_id: 8,
+          periodo: '2026-2031',
+          url_pdf: 'documents/planes/plan.pdf',
+          total_paginas: 36,
+          fuente_id: null,
+        },
+      ], []])
+      .mockResolvedValueOnce([[
+        {
+          propuesta_id: 11,
+          plan_id: 8,
+          titulo_corto: 'Propuesta',
+          resumen_conciso: 'Resumen documentado.',
+          cita_textual: 'Cita literal.',
+          seccion_documento: null,
+          pagina_pdf_inicio: 12,
+          meta_texto: null,
+          tiene_meta: 0,
+          tiene_plazo: 0,
+          tiene_presupuesto: 0,
+          tiene_responsable: 0,
+          verificada: 1,
+          verificacion: 'AUTOMATICA',
+          tema_id: null,
+        },
+      ], []])
+      .mockResolvedValueOnce([[], []])
+      .mockResolvedValueOnce([[], []])
+
+    const result = await repository.getPartyPlan(5, partyPlanQuerySchema.parse({}))
+    const proposalQuery = database.execute.mock.calls[1]?.[0] as string
+
+    expect(proposalQuery).toContain('pr.verificacion')
+    expect(result[0]?.proposals[0]).toMatchObject({
+      verified: true,
+      verificacion: 'AUTOMATICA',
     })
   })
 

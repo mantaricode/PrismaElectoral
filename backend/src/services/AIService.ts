@@ -13,6 +13,13 @@ type Source = {
   sourceType: string
 }
 
+type ProposalVerificationDto = {
+  id: number
+  title: string
+  verificacion: 'AUTOMATICA' | 'HUMANA' | null
+  verificationNote: string | null
+}
+
 function sourceDto(source: NonNullable<Awaited<ReturnType<CatalogRepository['getVerifiedProposals']>>[number]['source']>): Source {
   return {
     id: source.id,
@@ -88,18 +95,33 @@ export function buildVerifiedAnswer(answer: string, sources: Source[]) {
 function proposalContext(proposals: Awaited<ReturnType<CatalogRepository['getVerifiedProposals']>>) {
   const sources = new Map<number, Source>()
   const blocks: string[] = []
+  const proposalVerifications: ProposalVerificationDto[] = []
   for (const proposal of proposals) {
     if (!proposal.source) continue
     const source = sourceDto(proposal.source)
     sources.set(source.id, source)
+    const verificationNote = proposal.verificacion === 'AUTOMATICA'
+      ? 'verificada automáticamente contra el PDF'
+      : null
+    proposalVerifications.push({
+      id: proposal.proposalId,
+      title: proposal.title,
+      verificacion: proposal.verificacion,
+      verificationNote,
+    })
     blocks.push(
       `Plan de gobierno de ${proposal.partyName}, periodo ${proposal.period}. Tema: ${proposal.topicName} (${proposal.dimension}).\n` +
       `Propuesta: ${proposal.title}\nResumen: ${proposal.summary}\n` +
       `Cita textual: "${proposal.citation}" (página PDF ${proposal.pdfStartPage}).\n` +
+      `Verificación: ${verificationNote ?? proposal.verificacion ?? 'sin dato'}.\n` +
       `Documento: [F${source.id}] ${source.title}. URL: ${source.url}`,
     )
   }
-  return { context: blocks.join('\n\n'), sources: Array.from(sources.values()) }
+  return {
+    context: blocks.join('\n\n'),
+    sources: Array.from(sources.values()),
+    proposalVerifications,
+  }
 }
 
 export class AIService {
@@ -141,7 +163,11 @@ export class AIService {
     const selectedTopics = topicIds?.length
       ? allTopics.filter((topic) => topicIds.includes(topic.id))
       : []
-    const { context: proposalsContext, sources } = proposalContext(proposals)
+    const {
+      context: proposalsContext,
+      sources,
+      proposalVerifications,
+    } = proposalContext(proposals)
     const sourceMap = new Map(sources.map((source) => [source.id, source]))
     const selectedNames = candidates
       .filter((candidate): candidate is NonNullable<typeof candidate> => candidate !== null)
@@ -149,8 +175,8 @@ export class AIService {
     const comparison = selectedNames.length > 1 && selectedTopics.length > 0
     const topicNames = selectedTopics.map((topic) => topic.name)
     const instruction = comparison
-      ? 'Compara de forma descriptiva las propuestas verificadas. No califiques ni jerarquices partidos o propuestas y no recomiendes el voto. Cada afirmación debe citar el documento y la página PDF indicados. Si falta información, indícalo sin inferir.'
-      : 'Responde en tercera persona y de forma neutral. No recomiendes el voto ni uses adjetivos valorativos. Cada afirmación sobre propuestas debe citar el documento y la página PDF indicados. Si falta información, indícalo sin inferir.'
+      ? 'Compara de forma descriptiva las propuestas verificadas. No califiques ni jerarquices partidos o propuestas y no recomiendes el voto. Cada afirmación debe citar el documento y la página PDF indicados. Si una propuesta tiene verificacion AUTOMATICA, aclara literalmente "verificada automáticamente contra el PDF". Si falta información, indícalo sin inferir.'
+      : 'Responde en tercera persona y de forma neutral. No recomiendes el voto ni uses adjetivos valorativos. Cada afirmación sobre propuestas debe citar el documento y la página PDF indicados. Si una propuesta tiene verificacion AUTOMATICA, aclara literalmente "verificada automáticamente contra el PDF". Si falta información, indícalo sin inferir.'
     const profileContext = includeProfile
       ? candidates.flatMap((candidate) => candidate?.casos.map((item) => {
         if (!item.source) return ''
@@ -172,6 +198,7 @@ export class AIService {
         answer: 'No hay propuestas verificadas ni casos documentados con una fuente asociada para responder esta consulta. La ausencia de registros no implica que no exista información adicional.',
         evidenceAvailable: false,
         sources: [],
+        propuestas: [],
         mode: 'evidence-only' as const,
         timing: { systemMs: Date.now() - startedAt, providerMs: 0 },
       }
@@ -186,6 +213,7 @@ export class AIService {
     const answer = replaceCandidateLabels(generated.answer, candidateIds, candidateNames)
     return {
       ...buildVerifiedAnswer(answer, Array.from(sourceMap.values())),
+      propuestas: proposalVerifications,
       timing: {
         systemMs: Math.max(0, Date.now() - startedAt - generated.providerMs),
         providerMs: generated.providerMs,
