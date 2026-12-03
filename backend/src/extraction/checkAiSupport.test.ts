@@ -3,6 +3,7 @@ import {
   classifyHttpFailure,
   describeFailure,
   extractModelNames,
+  parseCheckAiArgs,
   redactSecrets,
   responseFormatResult,
   truncateErrorBody,
@@ -42,5 +43,20 @@ describe('diagnóstico de check:ai', () => {
       data: [{ id: 'models/gemini-3.8-flash', extra: 'ignored' }, { id: 'gemini-3.6-flash' }],
     })).toEqual(['gemini-3.8-flash', 'gemini-3.6-flash'])
     expect(extractModelNames({ invalid: [] })).toEqual([])
+  })
+
+  it('permite elegir modelo y limita los intentos a dos', () => {
+    expect(parseCheckAiArgs(
+      ['--model', 'gemini-3.8-flash', '--attempts', '2'],
+      'gemini-3.6-flash',
+    )).toEqual({
+      listModels: false,
+      model: 'gemini-3.8-flash',
+      attempts: 2,
+    })
+    expect(parseCheckAiArgs([], 'gemini-3.6-flash').model).toBe('gemini-3.6-flash')
+    expect(() => parseCheckAiArgs(['--attempts', '3'], 'model')).toThrow('--attempts solo acepta 1 o 2.')
+    expect(() => parseCheckAiArgs(['--list-models', '--model', 'x'], 'model'))
+      .toThrow('--list-models no se combina con --model ni --attempts.')
   })
 })

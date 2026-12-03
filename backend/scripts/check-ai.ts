@@ -5,6 +5,7 @@ import {
   classifyHttpFailure,
   describeFailure,
   extractModelNames,
+  parseCheckAiArgs,
   redactSecrets,
   responseFormatResult,
   truncateErrorBody,
@@ -13,6 +14,7 @@ import {
 const responseSchema = z.object({ ok: z.literal(true) }).strict()
 const responseFormat = { type: 'json_object' } as const
 const CHAT_TIMEOUT_MS = 30_000
+const RETRY_DELAY_MS = 30_000
 const baseUrl = config.AI_BASE_URL.replace(/\/+$/, '')
 const chatEndpoint = `${baseUrl}/chat/completions`
 const modelsEndpoint = `${baseUrl}/models`
@@ -191,19 +193,29 @@ async function listModels() {
   }
 }
 
-function report(result: AttemptResult, model: string) {
+function report(results: readonly AttemptResult[], model: string) {
+  const succeeded = results.some(({ status }) => status === 'OK')
   console.log(JSON.stringify({
-    ...result,
+    status: succeeded ? 'OK' : 'ERROR',
     model,
     host,
     apiKeyConfigured: Boolean(config.AI_API_KEY),
     responseFormat: 'json_object',
+    attempts: results.map((result, index) => ({ attempt: index + 1, ...result })),
   }, null, 2))
 }
 
 async function main() {
-  const args = process.argv.slice(2)
-  if (args.length === 1 && args[0] === '--list-models') {
+  let options
+  try {
+    options = parseCheckAiArgs(process.argv.slice(2), config.AI_MODEL)
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : 'Argumentos inválidos.')
+    process.exitCode = 2
+    return
+  }
+
+  if (options.listModels) {
     try {
       await listModels()
     } catch (error) {
@@ -214,31 +226,34 @@ async function main() {
     }
     return
   }
-  if (args.length > 0) {
-    console.error('Uso: npm run check:ai [-- --list-models]')
-    process.exitCode = 2
-    return
-  }
 
   if (!config.AI_API_KEY) {
-    report({
+    report([{
       status: 'ERROR',
       category: 'configuración',
       latencyMs: 0,
       responseFormatJsonObject: 'no confirmado',
       error: 'AI_API_KEY no está configurada en backend/.env.',
-    }, config.AI_MODEL)
+    }], options.model)
     process.exitCode = 1
     return
   }
 
-  const result = await checkModel(config.AI_MODEL)
-  report(result, config.AI_MODEL)
-  if (result.status === 'ERROR') process.exitCode = 1
+  const results: AttemptResult[] = []
+  for (let attempt = 1; attempt <= options.attempts; attempt += 1) {
+    const result = await checkModel(options.model)
+    results.push(result)
+    if (result.status === 'OK') break
+    if (attempt < options.attempts) {
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS))
+    }
+  }
+  report(results, options.model)
+  if (results.every(({ status }) => status === 'ERROR')) process.exitCode = 1
 }
 
 main().catch((error: unknown) => {
-  report({
+  report([{
     status: 'ERROR',
     category: 'error inesperado',
     latencyMs: 0,
@@ -246,6 +261,6 @@ main().catch((error: unknown) => {
     error: error instanceof Error
       ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
       : 'Error desconocido.',
-  }, config.AI_MODEL)
+  }], config.AI_MODEL)
   process.exitCode = 1
 })

@@ -45,6 +45,46 @@ export function extractModelNames(payload: unknown) {
   })
 }
 
+export type CheckAiOptions = {
+  listModels: boolean
+  model: string
+  attempts: number
+}
+
+export function parseCheckAiArgs(args: string[], defaultModel: string): CheckAiOptions {
+  const values = new Map<string, string>()
+  let listModels = false
+  for (let index = 0; index < args.length;) {
+    const key = args[index]
+    if (key === '--list-models') {
+      if (listModels) throw new Error('No repitas --list-models.')
+      listModels = true
+      index += 1
+      continue
+    }
+    if (key !== '--model' && key !== '--attempts') {
+      throw new Error(`Opción desconocida: ${key ?? ''}`)
+    }
+    const value = args[index + 1]
+    if (!value || value.startsWith('--') || values.has(key)) {
+      throw new Error(`La opción ${key} requiere un valor y no puede repetirse.`)
+    }
+    values.set(key, value)
+    index += 2
+  }
+
+  if (listModels && values.size > 0) {
+    throw new Error('--list-models no se combina con --model ni --attempts.')
+  }
+  const model = values.get('--model') ?? defaultModel
+  if (!model.trim()) throw new Error('--model no puede estar vacío.')
+  const attempts = Number(values.get('--attempts') ?? 1)
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 2) {
+    throw new Error('--attempts solo acepta 1 o 2.')
+  }
+  return { listModels, model, attempts }
+}
+
 export function responseFormatResult(
   status: number,
   validJsonResponse: boolean,
