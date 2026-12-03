@@ -3,7 +3,7 @@ import { dirname } from 'node:path'
 import type { ZodType } from 'zod'
 import { config } from '../config.js'
 
-const MAX_ATTEMPTS = 3
+export const MAX_JSON_ATTEMPTS = 3
 
 export type JsonCallOptions<T> = {
   schema: ZodType<T>
@@ -28,7 +28,7 @@ export async function requestValidatedJson<T>(options: JsonCallOptions<T>): Prom
   let feedback: string | undefined
   let lastIssues: string[] = []
 
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+  for (let attempt = 1; attempt <= MAX_JSON_ATTEMPTS; attempt += 1) {
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), config.AI_REQUEST_TIMEOUT)
     let response: Response | undefined
@@ -117,11 +117,11 @@ export async function requestValidatedJson<T>(options: JsonCallOptions<T>): Prom
       clearTimeout(timeout)
     }
 
-    if (attempt < MAX_ATTEMPTS) {
+    if (attempt < MAX_JSON_ATTEMPTS) {
       feedback = validationFeedback(lastIssues)
       await wait(attempt * 1000)
     }
   }
 
-  throw new Error(`Respuesta rechazada tras ${MAX_ATTEMPTS} intentos: ${lastIssues.join('; ')}`)
+  throw new Error(`Respuesta rechazada tras ${MAX_JSON_ATTEMPTS} intentos: ${lastIssues.join('; ')}`)
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { pageEvidence, isPageEvidenceSupported } from './pageEvidence.js'
 import { citationAppearsOnPage, markPageText, shouldStopForPossibleScans } from './pdfText.js'
-import { groupPages, scanReport, verifyQuoteOnPage } from './extractionSupport.js'
+import { groupPages, planPreflight, scanReport, verifyQuoteOnPage } from './extractionSupport.js'
 
 describe('evidencia y texto extraído por página', () => {
   it('normaliza tildes, mayúsculas, guiones de final de línea y espacios solo al comparar', () => {
@@ -54,5 +54,25 @@ describe('evidencia y texto extraído por página', () => {
 
     expect(groupPages([flagged, readable]).flat().map(({ page }) => page)).toEqual([2])
     expect(verifyQuoteOnPage('Texto corto', 1, [flagged, readable])).toBe(false)
+  })
+
+  it('previsualiza bloques y llamadas máximas usando solo páginas legibles', () => {
+    const pages = [
+      markPageText('x'.repeat(100), 1),
+      markPageText('x'.repeat(100), 2),
+      markPageText('x'.repeat(100), 3),
+      markPageText('x'.repeat(100), 4),
+      markPageText('x'.repeat(100), 5),
+      markPageText('x'.repeat(100), 6),
+      markPageText('x'.repeat(99), 7),
+    ]
+
+    expect(planPreflight(pages, 'plan.pdf', 3)).toMatchObject({
+      totalPages: 7,
+      possibleScanCount: 1,
+      bloques: 2,
+      llamadasMaximas: 6,
+      paginasNumeradasPor: 'posición en el visor PDF, empezando en 1',
+    })
   })
 })

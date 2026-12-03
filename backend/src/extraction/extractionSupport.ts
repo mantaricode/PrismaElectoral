@@ -83,6 +83,21 @@ export function scanReport(pages: readonly ExtractedPage[], fileName: string) {
   }
 }
 
+export function planPreflight(
+  pages: readonly ExtractedPage[],
+  fileName: string,
+  maxAttempts: number,
+) {
+  const report = scanReport(pages, fileName)
+  const groups = groupPages(pages)
+  return {
+    ...report,
+    paginasNumeradasPor: 'posición en el visor PDF, empezando en 1',
+    bloques: groups.length,
+    llamadasMaximas: report.stopped ? 0 : groups.length * maxAttempts,
+  }
+}
+
 export function verifyQuoteOnPage(
   quote: string | null,
   pageNumber: number | null,

@@ -1,20 +1,20 @@
 import { z } from 'zod'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { extractPdfPages, LOW_TEXT_THRESHOLD } from '../src/extraction/pdfText.js'
 import {
   assertDocumentPath,
   createRunDirectory,
   groupPages,
+  planPreflight,
   randomReviewSample,
-  scanReport,
   slug,
   stableId,
   toDocumentRelativePath,
   verifyQuoteOnPage,
   writeJson,
 } from '../src/extraction/extractionSupport.js'
-import { requestValidatedJson } from '../src/extraction/aiJson.js'
+import { MAX_JSON_ATTEMPTS, requestValidatedJson } from '../src/extraction/aiJson.js'
 
 const pageNumber = z.number().int().min(1)
 const topicSchema = z.object({
@@ -60,20 +60,37 @@ type ProposalDraft = z.infer<typeof proposalSchema>
 
 function parseArgs(args: string[]) {
   const parsed = new Map<string, string>()
-  for (let index = 0; index < args.length; index += 2) {
+  let confirmed = false
+  for (let index = 0; index < args.length;) {
     const key = args[index]
+    if (key === '--yes') {
+      if (confirmed) throw new Error('No repitas la opción --yes.')
+      confirmed = true
+      index += 1
+      continue
+    }
     const value = args[index + 1]
-    if (!key?.startsWith('--') || !value || parsed.has(key)) {
-      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug')
+    if (
+      !key?.startsWith('--') ||
+      !['--pdf', '--party-id', '--source-id'].includes(key) ||
+      !value ||
+      parsed.has(key)
+    ) {
+      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug [--source-id fuente:slug] [--yes]')
     }
     parsed.set(key, value)
+    index += 2
   }
   const pdf = parsed.get('--pdf')
   const partyId = parsed.get('--party-id')
+  const sourceId = parsed.get('--source-id')
   if (!pdf || !partyId || !/^partido:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(partyId)) {
     throw new Error('Se requieren --pdf dentro de corpus/documents/planes/ y --party-id partido:slug.')
   }
-  return { pdf, partyId }
+  if (sourceId && !/^fuente:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(sourceId)) {
+    throw new Error('--source-id debe usar un identificador externo fuente:slug.')
+  }
+  return { pdf, partyId, sourceId, confirmed }
 }
 
 function extractPeriodAndCitation(pageData: Awaited<ReturnType<typeof extractPdfPages>>, value: z.infer<typeof periodSchema>) {
@@ -81,11 +98,61 @@ function extractPeriodAndCitation(pageData: Awaited<ReturnType<typeof extractPdf
   return verifyQuoteOnPage(value.cita, value.pagina, pageData)
 }
 
+async function countLoggedCalls(path: string) {
+  try {
+    return (await readFile(path, 'utf8')).split(/\r?\n/u).filter(Boolean).length
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return 0
+    throw error
+  }
+}
+
+function extractionSummary(
+  report: ReturnType<typeof planPreflight>,
+  rejected: Array<Record<string, unknown>>,
+  proposalsExtracted: number,
+  callsMade: number,
+  pagesSearched: number[],
+  outputGenerated: boolean,
+) {
+  const rejectedProposals = rejected.filter((item) => typeof item.titulo === 'string')
+  const rejectedBlocks = rejected.filter((item) =>
+    typeof item.bloque === 'number' && typeof item.titulo !== 'string')
+  const otherRejections = rejected.filter((item) =>
+    typeof item.bloque !== 'number' && typeof item.titulo !== 'string')
+  return {
+    archivo: report.fileName,
+    paginasNumeradasPor: report.paginasNumeradasPor,
+    totalPaginas: report.totalPages,
+    paginasSinTexto: report.possibleScanCount,
+    paginasSinTextoDetalle: report.possibleScanPages,
+    bloques: report.bloques,
+    llamadasMaximas: report.llamadasMaximas,
+    llamadasRealizadas: callsMade,
+    propuestasExtraidas: proposalsExtracted,
+    cantidadPropuestasRechazadas: rejectedProposals.length,
+    propuestasRechazadas: rejectedProposals,
+    rechazosDeBloque: rejectedBlocks,
+    rechazosAdicionales: otherRejections,
+    paginasBuscadasPeriodo: pagesSearched,
+    jsonGenerado: outputGenerated,
+  }
+}
+
 async function main() {
-  const { pdf, partyId } = parseArgs(process.argv.slice(2))
+  const { pdf, partyId, sourceId, confirmed } = parseArgs(process.argv.slice(2))
   const document = await assertDocumentPath('planes', pdf)
   const pages = await extractPdfPages(document.path)
-  const report = scanReport(pages, document.fileName)
+  const report = planPreflight(pages, document.fileName, MAX_JSON_ATTEMPTS)
+  if (!confirmed) {
+    console.log(JSON.stringify({
+      ...report,
+      confirmacionRequerida: 'Vuelve a ejecutar el mismo comando con --yes para autorizar las llamadas a IA.',
+      extraccionIniciada: false,
+    }, null, 2))
+    return
+  }
+
   const runDirectory = createRunDirectory(partyId)
   await mkdir(runDirectory, { recursive: true })
   await writeJson(resolve(runDirectory, 'paginas-extraidas.json'), pages)
@@ -95,11 +162,18 @@ async function main() {
   })
 
   if (report.stopped) {
-    await writeJson(resolve(runDirectory, 'informe-rechazos.json'), [{
+    const rejected = [{
       archivo: document.fileName,
       motivo: `Se detuvo: ${report.possibleScanCount}/${report.totalPages} páginas son POSIBLE ESCANEO (más del 20 %).`,
-    }])
-    console.error(`${document.fileName}: se detuvo; páginas marcadas: ${report.possibleScanCount}/${report.totalPages}. No se generó JSON.`)
+    }]
+    const summary = extractionSummary(report, rejected, 0, 0, [], false)
+    await writeJson(resolve(runDirectory, 'informe-rechazos.json'), rejected)
+    await writeJson(resolve(runDirectory, 'informe-revision.json'), {
+      ...summary,
+      umbralCaracteres: LOW_TEXT_THRESHOLD,
+      sampleForManualReview: [],
+    })
+    console.error(JSON.stringify({ ...summary, directorioBorrador: runDirectory }, null, 2))
     process.exitCode = 2
     return
   }
@@ -109,6 +183,7 @@ async function main() {
   const rejected: Array<Record<string, unknown>> = []
   const accepted: ProposalDraft[] = []
   const periodCandidates: z.infer<typeof periodSchema>[] = []
+  const pagesSearched = pageGroups.flatMap((group) => group.map(({ page }) => page))
 
   for (const [index, group] of pageGroups.entries()) {
     try {
@@ -182,21 +257,24 @@ async function main() {
   }
 
   const periods = [...new Set(periodCandidates.map(({ valor }) => valor))]
+  const callsMade = await countLoggedCalls(rawLog)
   if (periods.length !== 1) {
     rejected.push({
       campo: 'periodo_documento',
       motivo: periods.length === 0
         ? 'No se encontró un periodo explícito y verificable; no se generó JSON.'
         : 'El documento produjo periodos incompatibles; no se generó JSON.',
+      paginasBuscadas: pagesSearched,
     })
+    const summary = extractionSummary(report, rejected, accepted.length, callsMade, pagesSearched, false)
     await writeJson(resolve(runDirectory, 'informe-rechazos.json'), rejected)
     await writeJson(resolve(runDirectory, 'informe-revision.json'), {
-      ...report,
-      proposalsAccepted: accepted.length,
+      ...summary,
+      periodoCandidatos: periodCandidates,
+      umbralCaracteres: LOW_TEXT_THRESHOLD,
       sampleForManualReview: [],
-      outputGenerated: false,
     })
-    console.error(`${document.fileName}: no se pudo determinar un periodo con cita verificable. No se generó JSON.`)
+    console.error(JSON.stringify({ ...summary, directorioBorrador: runDirectory }, null, 2))
     process.exitCode = 1
     return
   }
@@ -273,7 +351,7 @@ async function main() {
     periodo: period,
     url_pdf: toDocumentRelativePath('planes', document.fileName),
     total_paginas: pages.length,
-    fuente_ref: null,
+    fuente_ref: sourceId ?? null,
   }
   const drafts: Record<string, unknown> = {
     planes_gobierno: [planRecord],
@@ -287,22 +365,23 @@ async function main() {
     await writeJson(resolve(runDirectory, `${name}.json`), records)
   }
   await writeJson(resolve(runDirectory, 'informe-rechazos.json'), rejected)
+  const summary = extractionSummary(
+    report,
+    rejected,
+    proposalRecords.length,
+    callsMade,
+    pagesSearched,
+    true,
+  )
   await writeJson(resolve(runDirectory, 'informe-revision.json'), {
-    ...report,
-    proposalsAccepted: proposalRecords.length,
-    proposalsRejected: rejected.length,
+    ...summary,
+    umbralCaracteres: LOW_TEXT_THRESHOLD,
     periodoFuente: periodCandidates[0],
     sampleForManualReview: randomReviewSample(proposalRecords),
-    outputGenerated: true,
   })
 
   console.log(JSON.stringify({
-    archivo: document.fileName,
-    paginas: pages.length,
-    paginasMarcadas: report.possibleScanCount,
-    paginasMarcadasDetalle: report.possibleScanPages,
-    propuestasAceptadas: proposalRecords.length,
-    rechazadas: rejected.length,
+    ...summary,
     directorioBorrador: runDirectory,
   }, null, 2))
 }
