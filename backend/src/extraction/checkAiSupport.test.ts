@@ -54,16 +54,19 @@ describe('diagnóstico de check:ai', () => {
 
   it('permite elegir modelo y limita los intentos a dos', () => {
     expect(parseCheckAiArgs(
-      ['--model', 'gemini-3.8-flash', '--attempts', '2'],
+      ['--json', '--model', 'gemini-3.8-flash', '--attempts', '3'],
       'gemini-3.6-flash',
     )).toEqual({
       listModels: false,
+      mode: 'json',
       model: 'gemini-3.8-flash',
-      attempts: 2,
+      attempts: 3,
     })
     expect(parseCheckAiArgs([], 'gemini-3.6-flash').model).toBe('gemini-3.6-flash')
-    expect(() => parseCheckAiArgs(['--attempts', '3'], 'model')).toThrow('--attempts solo acepta 1 o 2.')
+    expect(() => parseCheckAiArgs(['--attempts', '4'], 'model')).toThrow('--attempts solo acepta 1, 2 o 3.')
     expect(() => parseCheckAiArgs(['--list-models', '--model', 'x'], 'model'))
-      .toThrow('--list-models no se combina con --model ni --attempts.')
+      .toThrow('--list-models no se combina con modos ni otras opciones.')
+    expect(() => parseCheckAiArgs(['--plain', '--json'], 'model'))
+      .toThrow('Selecciona solo un modo de diagnóstico.')
   })
 })

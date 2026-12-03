@@ -1,5 +1,4 @@
 import { performance } from 'node:perf_hooks'
-import { z } from 'zod'
 import { config } from '../src/config.js'
 import {
   classifyHttpFailure,
@@ -8,25 +7,27 @@ import {
   extractProviderErrorMessage,
   parseCheckAiArgs,
   redactSecrets,
-  responseFormatResult,
   truncateErrorBody,
 } from '../src/extraction/checkAiSupport.js'
 
-const responseSchema = z.object({ ok: z.literal(true) }).strict()
-const responseFormat = { type: 'json_object' } as const
 const CHAT_TIMEOUT_MS = 30_000
-const RETRY_DELAY_MS = 30_000
+const RETRY_DELAY_MS = 60_000
+const MAX_OUTPUT_TOKENS = 16
 const baseUrl = config.AI_BASE_URL.replace(/\/+$/, '')
-const chatEndpoint = `${baseUrl}/chat/completions`
+const compatibleUrl = new URL(baseUrl)
+const nativeBaseUrl = `${compatibleUrl.origin}/v1beta`
 const modelsEndpoint = `${baseUrl}/models`
-const host = new URL(chatEndpoint).host
+
+type DiagnosticMode = 'plain' | 'json' | 'reasoning-low' | 'native-plain'
 
 type AttemptResult = {
+  attempt: number
   status: 'OK' | 'ERROR'
   category: string
   latencyMs: number
-  responseFormatJsonObject: 'sí' | 'no' | 'no confirmado'
-  httpStatus?: number
+  httpStatus: number | null
+  retryAfter: string | null
+  usage: unknown
   error?: string
 }
 
@@ -35,7 +36,7 @@ function providerError(responseText: string) {
   try {
     payload = JSON.parse(responseText) as unknown
   } catch {
-    return truncateErrorBody(responseText)
+    return truncateErrorBody(redactSecrets(responseText, config.AI_API_KEY))
   }
 
   const message = extractProviderErrorMessage(payload)
@@ -43,89 +44,183 @@ function providerError(responseText: string) {
   return truncateErrorBody(redactSecrets(responseText, config.AI_API_KEY))
 }
 
-function parseValidJsonContent(responseText: string) {
+function endpointFor(mode: DiagnosticMode, model: string) {
+  if (mode === 'native-plain') {
+    return `${nativeBaseUrl}/models/${encodeURIComponent(model)}:generateContent`
+  }
+  return `${baseUrl}/chat/completions`
+}
+
+function requestBodyFor(mode: DiagnosticMode, model: string) {
+  if (mode === 'native-plain') {
+    return {
+      contents: [{ parts: [{ text: 'Hola' }] }],
+      generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
+    }
+  }
+
+  const body: Record<string, unknown> = {
+    model,
+    max_tokens: MAX_OUTPUT_TOKENS,
+    messages: [{ role: 'user', content: 'Hola' }],
+  }
+  if (mode === 'json') body.response_format = { type: 'json_object' }
+  if (mode === 'reasoning-low') body.reasoning_effort = 'low'
+  return body
+}
+
+function responseContent(mode: DiagnosticMode, payload: unknown) {
+  if (!payload || typeof payload !== 'object') return null
+  if (mode === 'native-plain') {
+    if (!('candidates' in payload) || !Array.isArray(payload.candidates)) return null
+    const candidate = payload.candidates[0]
+    if (!candidate || typeof candidate !== 'object' ||
+        !('content' in candidate) || !candidate.content ||
+        typeof candidate.content !== 'object' ||
+        !('parts' in candidate.content) || !Array.isArray(candidate.content.parts)) return null
+    return candidate.content.parts
+      .filter((part: unknown): part is { text: string } =>
+        Boolean(part && typeof part === 'object' && 'text' in part && typeof part.text === 'string'))
+      .map((part: { text: string }) => part.text)
+      .join('')
+  }
+  if (!('choices' in payload) || !Array.isArray(payload.choices)) return null
+  const message = payload.choices[0]?.message
+  return message && typeof message === 'object' &&
+    'content' in message && typeof message.content === 'string'
+    ? message.content
+    : null
+}
+
+function responseUsage(mode: DiagnosticMode, payload: unknown) {
+  if (!payload || typeof payload !== 'object') return null
+  if (mode === 'native-plain') {
+    return 'usageMetadata' in payload ? payload.usageMetadata : null
+  }
+  return 'usage' in payload ? payload.usage : null
+}
+
+function isValidJson(value: string | null) {
+  if (value === null) return false
   try {
-    const payload: unknown = JSON.parse(responseText)
-    if (!payload || typeof payload !== 'object' ||
-        !('choices' in payload) || !Array.isArray(payload.choices)) return false
-    const content = payload.choices[0]?.message?.content
-    if (typeof content !== 'string') return false
-    return responseSchema.safeParse(JSON.parse(content) as unknown).success
+    const parsed: unknown = JSON.parse(value)
+    return Boolean(parsed && typeof parsed === 'object' && !Array.isArray(parsed))
   } catch {
     return false
   }
 }
 
-async function checkModel(model: string): Promise<AttemptResult> {
+async function runAttempt(
+  mode: DiagnosticMode,
+  model: string,
+  endpoint: string,
+  body: string,
+  attempt: number,
+): Promise<AttemptResult> {
   const controller = new AbortController()
   const startedAt = performance.now()
   const timeout = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS)
+  let httpStatus: number | null = null
+  let retryAfter: string | null = null
+
   try {
-    const response = await fetch(chatEndpoint, {
+    const response = await fetch(endpoint, {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${config.AI_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
+      headers: mode === 'native-plain'
+        ? {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': config.AI_API_KEY!,
+          }
+        : {
+            Authorization: `Bearer ${config.AI_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
       signal: controller.signal,
-      body: JSON.stringify({
-        model,
-        response_format: responseFormat,
-        messages: [
-          { role: 'system', content: 'Responde únicamente con JSON válido.' },
-          { role: 'user', content: '{"ok":true}' },
-        ],
-      }),
+      body,
     })
+    httpStatus = response.status
+    retryAfter = response.headers.get('retry-after')
     const responseText = await response.text()
     const latencyMs = Math.round(performance.now() - startedAt)
-    const validJson = response.ok && parseValidJsonContent(responseText)
-    const formatResult = responseFormatResult(
-      response.status,
-      validJson,
-      providerError(responseText),
-    )
 
     if (!response.ok) {
-      const kind = classifyHttpFailure(response.status)
+      const failure = describeFailure(classifyHttpFailure(response.status))
       return {
+        attempt,
         status: 'ERROR',
-        category: describeFailure(kind),
+        category: failure,
         latencyMs,
-        responseFormatJsonObject: formatResult === 'supported'
-          ? 'sí' : formatResult === 'rejected' ? 'no' : 'no confirmado',
-        httpStatus: response.status,
+        httpStatus,
+        retryAfter,
+        usage: null,
         error: providerError(responseText),
       }
     }
 
-    if (!validJson) {
+    let payload: unknown
+    try {
+      payload = JSON.parse(responseText) as unknown
+    } catch {
       return {
+        attempt,
         status: 'ERROR',
-        category: 'respuesta JSON inválida',
+        category: 'respuesta del proveedor no JSON',
         latencyMs,
-        responseFormatJsonObject: formatResult === 'rejected' ? 'no' : 'no confirmado',
-        httpStatus: response.status,
-        error: 'La respuesta no cumplió el JSON mínimo { "ok": true }.',
+        httpStatus,
+        retryAfter,
+        usage: null,
+        error: 'El cuerpo de respuesta no es JSON válido.',
+      }
+    }
+
+    const content = responseContent(mode, payload)
+    if (content === null) {
+      return {
+        attempt,
+        status: 'ERROR',
+        category: 'respuesta sin texto',
+        latencyMs,
+        httpStatus,
+        retryAfter,
+        usage: responseUsage(mode, payload),
+        error: 'La respuesta no contiene texto generado.',
+      }
+    }
+
+    if (mode === 'json' && !isValidJson(content)) {
+      return {
+        attempt,
+        status: 'ERROR',
+        category: 'salida no JSON',
+        latencyMs,
+        httpStatus,
+        retryAfter,
+        usage: responseUsage(mode, payload),
+        error: 'El contenido generado no es un objeto JSON.',
       }
     }
 
     return {
+      attempt,
       status: 'OK',
-      category: 'conexión y JSON válidos',
+      category: 'respuesta recibida',
       latencyMs,
-      responseFormatJsonObject: 'sí',
-      httpStatus: response.status,
+      httpStatus,
+      retryAfter,
+      usage: responseUsage(mode, payload),
     }
   } catch (error) {
     const latencyMs = Math.round(performance.now() - startedAt)
-    const isTimeout = error instanceof Error && error.name === 'AbortError'
+    const timeoutError = error instanceof Error && error.name === 'AbortError'
     return {
+      attempt,
       status: 'ERROR',
-      category: isTimeout ? describeFailure('timeout') : describeFailure('network-error'),
+      category: timeoutError ? 'timeout' : describeFailure('network-error'),
       latencyMs,
-      responseFormatJsonObject: 'no confirmado',
-      error: isTimeout
+      httpStatus,
+      retryAfter,
+      usage: null,
+      error: timeoutError
         ? `Timeout tras ${CHAT_TIMEOUT_MS} ms.`
         : error instanceof Error
           ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
@@ -137,121 +232,65 @@ async function checkModel(model: string): Promise<AttemptResult> {
 }
 
 async function listModels() {
-  if (!config.AI_API_KEY) {
-    throw new Error('AI_API_KEY no está configurada en backend/.env.')
-  }
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS)
-  let response: Response
-  let responseText: string
-  try {
-    response = await fetch(modelsEndpoint, {
-      headers: { Authorization: `Bearer ${config.AI_API_KEY}` },
-      signal: controller.signal,
-    })
-    responseText = await response.text()
-  } catch (error) {
-    const message = error instanceof Error && error.name === 'AbortError'
-      ? `Timeout tras ${CHAT_TIMEOUT_MS} ms al listar modelos.`
-      : error instanceof Error
-        ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
-        : 'Error de red desconocido al listar modelos.'
-    throw new Error(message)
-  } finally {
-    clearTimeout(timeout)
-  }
+  const response = await fetch(modelsEndpoint, {
+    headers: { Authorization: `Bearer ${config.AI_API_KEY}` },
+    signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
+  })
+  const responseText = await response.text()
+  if (!response.ok) throw new Error(providerError(responseText))
 
-  if (!response.ok) {
-    const kind = classifyHttpFailure(response.status)
-    throw new Error(
-      `${describeFailure(kind)} (HTTP ${response.status}): ${providerError(responseText)}`,
-    )
-  }
-
-  let payload: unknown
-  try {
-    payload = JSON.parse(responseText) as unknown
-  } catch {
-    throw new Error('El endpoint de modelos devolvió una respuesta no JSON.')
-  }
-
+  const payload: unknown = JSON.parse(responseText)
   const names = extractModelNames(payload)
   if (names.length === 0) throw new Error('El endpoint no devolvió nombres de modelos.')
-
   for (const name of names) {
-    const selected = name === config.AI_MODEL ? ' (AI_MODEL)' : ''
-    console.log(`${name}${selected}`)
+    console.log(`${name}${name === config.AI_MODEL ? ' (AI_MODEL)' : ''}`)
   }
-}
-
-function report(results: readonly AttemptResult[], model: string) {
-  const succeeded = results.some(({ status }) => status === 'OK')
-  console.log(JSON.stringify({
-    status: succeeded ? 'OK' : 'ERROR',
-    model,
-    host,
-    apiKeyConfigured: Boolean(config.AI_API_KEY),
-    responseFormat: 'json_object',
-    attempts: results.map((result, index) => ({ attempt: index + 1, ...result })),
-  }, null, 2))
 }
 
 async function main() {
-  let options
-  try {
-    options = parseCheckAiArgs(process.argv.slice(2), config.AI_MODEL)
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : 'Argumentos inválidos.')
-    process.exitCode = 2
-    return
-  }
-
+  const options = parseCheckAiArgs(process.argv.slice(2), config.AI_MODEL)
+  if (!config.AI_API_KEY) throw new Error('AI_API_KEY no está configurada en backend/.env.')
   if (options.listModels) {
-    try {
-      await listModels()
-    } catch (error) {
-      console.error(error instanceof Error
-        ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
-        : 'Error desconocido al listar modelos.')
-      process.exitCode = 1
-    }
+    await listModels()
     return
   }
 
-  if (!config.AI_API_KEY) {
-    report([{
-      status: 'ERROR',
-      category: 'configuración',
-      latencyMs: 0,
-      responseFormatJsonObject: 'no confirmado',
-      error: 'AI_API_KEY no está configurada en backend/.env.',
-    }], options.model)
-    process.exitCode = 1
-    return
-  }
+  const mode = options.mode as DiagnosticMode
+  const endpoint = endpointFor(mode, options.model)
+  const body = JSON.stringify(requestBodyFor(mode, options.model))
+  const host = new URL(endpoint).host
+  console.log(JSON.stringify({
+    mode,
+    model: options.model,
+    endpoint,
+    host,
+    requestBodyExact: body,
+    authorizationHeaderOmitted: true,
+    timeoutPerAttemptMs: CHAT_TIMEOUT_MS,
+    intervalBetweenAttemptsMs: RETRY_DELAY_MS,
+  }, null, 2))
 
-  const results: AttemptResult[] = []
+  const attempts: AttemptResult[] = []
   for (let attempt = 1; attempt <= options.attempts; attempt += 1) {
-    const result = await checkModel(options.model)
-    results.push(result)
-    if (result.status === 'OK') break
+    attempts.push(await runAttempt(mode, options.model, endpoint, body, attempt))
     if (attempt < options.attempts) {
       await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS))
     }
   }
-  report(results, options.model)
-  if (results.every(({ status }) => status === 'ERROR')) process.exitCode = 1
+
+  console.log(JSON.stringify({
+    mode,
+    model: options.model,
+    endpoint,
+    host,
+    attempts,
+  }, null, 2))
+  if (attempts.every(({ status }) => status === 'ERROR')) process.exitCode = 1
 }
 
 main().catch((error: unknown) => {
-  report([{
-    status: 'ERROR',
-    category: 'error inesperado',
-    latencyMs: 0,
-    responseFormatJsonObject: 'no confirmado',
-    error: error instanceof Error
-      ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
-      : 'Error desconocido.',
-  }], config.AI_MODEL)
+  console.error(error instanceof Error
+    ? truncateErrorBody(redactSecrets(error.message, config.AI_API_KEY))
+    : 'Error desconocido en check:ai.')
   process.exitCode = 1
 })

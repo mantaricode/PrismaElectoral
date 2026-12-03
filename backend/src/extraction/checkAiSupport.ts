@@ -69,6 +69,7 @@ export function extractProviderErrorMessage(payload: unknown): string | null {
 
 export type CheckAiOptions = {
   listModels: boolean
+  mode: 'plain' | 'json' | 'reasoning-low' | 'native-plain'
   model: string
   attempts: number
 }
@@ -76,11 +77,24 @@ export type CheckAiOptions = {
 export function parseCheckAiArgs(args: string[], defaultModel: string): CheckAiOptions {
   const values = new Map<string, string>()
   let listModels = false
+  let mode: CheckAiOptions['mode'] = 'plain'
   for (let index = 0; index < args.length;) {
     const key = args[index]
     if (key === '--list-models') {
       if (listModels) throw new Error('No repitas --list-models.')
       listModels = true
+      index += 1
+      continue
+    }
+    if (key === '--plain' || key === '--json' ||
+        key === '--reasoning-low' || key === '--native-plain') {
+      if (mode !== 'plain' || values.has('mode')) {
+        throw new Error('Selecciona solo un modo de diagnóstico.')
+      }
+      mode = key === '--plain' ? 'plain'
+        : key === '--json' ? 'json'
+          : key === '--reasoning-low' ? 'reasoning-low' : 'native-plain'
+      values.set('mode', mode)
       index += 1
       continue
     }
@@ -96,15 +110,15 @@ export function parseCheckAiArgs(args: string[], defaultModel: string): CheckAiO
   }
 
   if (listModels && values.size > 0) {
-    throw new Error('--list-models no se combina con --model ni --attempts.')
+    throw new Error('--list-models no se combina con modos ni otras opciones.')
   }
   const model = values.get('--model') ?? defaultModel
   if (!model.trim()) throw new Error('--model no puede estar vacío.')
   const attempts = Number(values.get('--attempts') ?? 1)
-  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 2) {
-    throw new Error('--attempts solo acepta 1 o 2.')
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 3) {
+    throw new Error('--attempts solo acepta 1, 2 o 3.')
   }
-  return { listModels, model, attempts }
+  return { listModels, mode, model, attempts }
 }
 
 export function responseFormatResult(
