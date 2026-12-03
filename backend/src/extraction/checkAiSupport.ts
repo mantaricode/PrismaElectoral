@@ -45,6 +45,28 @@ export function extractModelNames(payload: unknown) {
   })
 }
 
+export function extractProviderErrorMessage(payload: unknown): string | null {
+  if (Array.isArray(payload)) {
+    for (const item of payload) {
+      const message = extractProviderErrorMessage(item)
+      if (message) return message
+    }
+    return null
+  }
+  if (!payload || typeof payload !== 'object') return null
+
+  if ('error' in payload) {
+    const error = payload.error
+    if (typeof error === 'string') return error
+    if (error && typeof error === 'object' && 'message' in error &&
+        typeof error.message === 'string') return error.message
+  }
+  if ('message' in payload && typeof payload.message === 'string') {
+    return payload.message
+  }
+  return null
+}
+
 export type CheckAiOptions = {
   listModels: boolean
   model: string

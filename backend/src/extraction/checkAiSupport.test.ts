@@ -3,6 +3,7 @@ import {
   classifyHttpFailure,
   describeFailure,
   extractModelNames,
+  extractProviderErrorMessage,
   parseCheckAiArgs,
   redactSecrets,
   responseFormatResult,
@@ -43,6 +44,12 @@ describe('diagnóstico de check:ai', () => {
       data: [{ id: 'models/gemini-3.8-flash', extra: 'ignored' }, { id: 'gemini-3.6-flash' }],
     })).toEqual(['gemini-3.8-flash', 'gemini-3.6-flash'])
     expect(extractModelNames({ invalid: [] })).toEqual([])
+  })
+
+  it('extrae el mensaje de error del formato envuelto que devuelve Gemini', () => {
+    expect(extractProviderErrorMessage([{
+      error: { code: 503, message: 'High demand', status: 'UNAVAILABLE' },
+    }])).toBe('High demand')
   })
 
   it('permite elegir modelo y limita los intentos a dos', () => {

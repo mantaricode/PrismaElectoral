@@ -5,6 +5,7 @@ import {
   classifyHttpFailure,
   describeFailure,
   extractModelNames,
+  extractProviderErrorMessage,
   parseCheckAiArgs,
   redactSecrets,
   responseFormatResult,
@@ -37,18 +38,8 @@ function providerError(responseText: string) {
     return truncateErrorBody(responseText)
   }
 
-  if (payload && typeof payload === 'object' && 'error' in payload) {
-    const error = payload.error
-    const message = error && typeof error === 'object' && 'message' in error &&
-      typeof error.message === 'string'
-      ? error.message
-      : JSON.stringify(error)
-    return truncateErrorBody(redactSecrets(message, config.AI_API_KEY))
-  }
-  if (payload && typeof payload === 'object' && 'message' in payload &&
-      typeof payload.message === 'string') {
-    return truncateErrorBody(redactSecrets(payload.message, config.AI_API_KEY))
-  }
+  const message = extractProviderErrorMessage(payload)
+  if (message) return truncateErrorBody(redactSecrets(message, config.AI_API_KEY))
   return truncateErrorBody(redactSecrets(responseText, config.AI_API_KEY))
 }
 
