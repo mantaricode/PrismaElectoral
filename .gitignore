@@ -30,6 +30,7 @@ coverage/
 .vite/
 .cache/
 .work/
+backend/.work/
 .turbo/
 
 # Logs and temporary files
@@ -88,6 +89,7 @@ corpus/*
 !corpus/videos_cobertura.json
 !corpus/informe-cobertura.json
 !corpus/documents/
+corpus/documents/**/*.pdf
 
 # Backups, local databases, and database dumps
 *.bak
