@@ -90,7 +90,7 @@ npm run import:corpus -- --mode dry-run
 
 No ejecutes `apply` hasta que el dueño lo autorice.
 
-Los extractores guardan texto por página, respuestas crudas de IA, borradores e informes bajo `backend/.work/pdf-extraction/` (ignorado por Git). La API key de IA no se guarda allí ni se imprime. Se envían bloques de cinco páginas, con temperatura 0, timeout por llamada y hasta tres intentos con espera creciente. Gemini recibe `response_format: { "type": "json_object" }`; Zod valida la forma y el código comprueba cada cita contra la página.
+Los extractores guardan texto por página, respuestas crudas de IA, borradores e informes bajo `backend/.work/pdf-extraction/` (ignorado por Git). La API key de IA no se guarda allí ni se imprime. Se envían bloques de cinco páginas, solicitando temperatura 0, con timeout por llamada y hasta tres intentos con espera creciente. Esa temperatura no garantiza respuestas reproducibles y el modelo puede no respetarla. La garantía del pipeline está en validar la estructura con Zod y comprobar cada cita contra la página indicada; la revisión humana sigue siendo necesaria.
 
 Una página con menos de 100 caracteres extraídos se marca `POSIBLE ESCANEO` y se informa como “sin texto extraíble”; nunca genera datos. Si las páginas marcadas superan el 20 % del PDF, ese archivo se detiene sin producir JSON. OCR no está implementado.
 
