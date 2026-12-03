@@ -2,7 +2,7 @@
 
 Este corpus nuevo corresponde al esquema de `database/schema.sql`. Los identificadores externos (`externalId`) y sus referencias son estables y no dependen de IDs autoincrementales de MariaDB. El importador solo lee los 19 archivos en español enumerados en `collectionFiles`; no consume colecciones ni documentos del corpus anterior.
 
-Los 19 JSON comienzan vacíos. Agrega únicamente datos respaldados por sus documentos o ingresados manualmente por el dueño del corpus. Un dato ausente se representa como `null`; no uses textos que afirmen ausencia de antecedentes o declaraciones.
+Los 19 JSON se inicializaron vacíos. Como preparación del piloto, `partidos.json` contiene la ficha mínima `partido:sicreo` y `fuentes.json` la fuente oficial del JNE; no se han agregado propuestas ni se ha ejecutado la extracción. Agrega únicamente datos respaldados por sus documentos o ingresados manualmente por el dueño del corpus. Un dato ausente se representa como `null`; no uses textos que afirmen ausencia de antecedentes o declaraciones.
 
 ## Un archivo por tabla
 
@@ -44,15 +44,51 @@ Los PDF proporcionados por el dueño van en:
 - `documents/partidos/`
 - `documents/hojas-de-vida/`
 
-Para extraer un plan completo en modo piloto, desde `backend/` ejecuta el comando con el nombre del archivo y el identificador externo real del partido:
+La ficha mínima del piloto es `partido:sicreo` (`Partido Político SíCreo`, siglas `null`). Su fuente oficial es `fuente:jne-plan-sicreo-2026`, Jurado Nacional de Elecciones (JNE), categoría `OFICIAL`, con URL principal <https://plataformaelectoral.jne.gob.pe/>.
+
+### Piloto del plan de SíCreo
+
+El PDF del piloto es `Plan de Gobierno - Si Creo.pdf` y debe permanecer en `corpus/documents/planes/`. Desde `backend/`, ejecuta primero el preflight sin `--yes`:
 
 ```powershell
-$archivo = 'NOMBRE-REAL.pdf'
-$partidoId = 'partido:ID-EXTERNO-REAL'
-npm run extract:plan -- --pdf "..\corpus\documents\planes\$archivo" --party-id $partidoId
+npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026
 ```
 
-Reemplaza ambos valores por el nombre del archivo y el `externalId` existente en `partidos.json`. La extracción requiere `AI_API_KEY` en `backend/.env`. `AI_BASE_URL`, `AI_MODEL` y `AI_REQUEST_TIMEOUT` son opcionales y tienen valores predeterminados en el backend. El comando procesa solo el PDF indicado y escribe borradores en `backend/.work/pdf-extraction/drafts/`; no importa nada a MariaDB.
+El preflight lee el texto por página para contar páginas, páginas sin texto, bloques y máximo de llamadas posibles; no llama a la IA ni crea borradores. Revisa esas cifras. Solo para autorizar el procesamiento completo, repite el comando agregando `--yes` al final:
+
+```powershell
+npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026 --yes
+```
+
+La extracción requiere `AI_API_KEY` en `backend/.env`. `AI_BASE_URL`, `AI_MODEL` y `AI_REQUEST_TIMEOUT` son opcionales y tienen valores predeterminados en el backend. Para comprobar la conexión con una sola llamada mínima, sin contenido de PDF, ejecuta `npm run check:ai` desde `backend/`; el informe no imprime la clave ni la cabecera de autorización.
+
+El extractor procesa solo ese PDF y guarda el resultado bajo `backend/.work/pdf-extraction/drafts/sicreo/<run-id>/` (ignorado por Git):
+
+- `planes_gobierno.json`, `propuestas.json`, `temas.json`, `propuesta_tema.json`, `propuesta_acciones.json` y `propuesta_indicadores.json`: borradores para las tablas del plan.
+- `informe-rechazos.json`: propuestas, bloques u otros datos rechazados y el motivo.
+- `informe-revision.json`: resumen de páginas, propuestas extraídas y rechazadas, llamadas realizadas, periodo y página de evidencia, y muestra aleatoria de revisión.
+- `informe-escaneos.json`: páginas marcadas como posible escaneo.
+- `paginas-extraidas.json`: texto extraído por página.
+- `respuestas-ia.jsonl`: respuestas crudas de cada llamada y reintento; no incluye la clave de IA.
+
+Las páginas se numeran por su posición en el visor PDF, empezando en 1; la carátula es la página 1. El informe indica el total de páginas, páginas marcadas como “sin texto extraíble”, propuestas extraídas, propuestas rechazadas con su motivo y llamadas realizadas. La extracción busca el periodo del plan en el texto y registra la página y la cita literal. Si no encuentra un periodo verificable o detecta periodos incompatibles, detiene el plan, informa las páginas legibles que revisó y no genera los JSON del plan; el periodo no se infiere de “Elecciones Generales 2026”.
+
+Revisa `informe-revision.json` y contrasta en el PDF las propuestas y citas de la muestra. Antes de promover, comprueba cada propuesta que quieras aprobar en `propuestas.json`; cambia `verificada: false` a `verificada: true` solo después de contrastar su cita y página con el PDF. Las propuestas no aprobadas deben permanecer en `false`.
+
+Promueve únicamente las propuestas aprobadas y sus relaciones, usando el identificador de ejecución que aparece como `<run-id>` en la ruta del borrador:
+
+```powershell
+npm run promote:plan -- --draft ".work\pdf-extraction\drafts\sicreo\<run-id>"
+```
+
+El promotor valida el borrador y el corpus completo antes de escribir, no toca MariaDB, filtra las relaciones de propuestas no aprobadas y rechaza conflictos de identificadores. Después ejecuta:
+
+```powershell
+npm run import:corpus -- --mode validate
+npm run import:corpus -- --mode dry-run
+```
+
+No ejecutes `apply` hasta que el dueño lo autorice.
 
 Los extractores guardan texto por página, respuestas crudas de IA, borradores e informes bajo `backend/.work/pdf-extraction/` (ignorado por Git). La API key de IA no se guarda allí ni se imprime. Se envían bloques de cinco páginas, con temperatura 0, timeout por llamada y hasta tres intentos con espera creciente. Gemini recibe `response_format: { "type": "json_object" }`; Zod valida la forma y el código comprueba cada cita contra la página.
 
