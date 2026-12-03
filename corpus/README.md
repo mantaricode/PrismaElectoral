@@ -32,7 +32,7 @@ Cada JSON es un arreglo. Los registros tienen `externalId`, por ejemplo `partido
 
 ## Regla de candidatos
 
-Cada objeto de `candidatos.json` requiere `verificado`. El extractor crea siempre borradores con `verificado: false`. `validate`, `dry-run` y `apply` bloquean el corpus completo si algún candidato está pendiente; la lista de pendientes se imprime en español. Cambia a `true` solo tras revisar el PDF fuente. Esta marca autoriza cargar también su hoja de vida, trayectoria y declaraciones asociadas.
+El extractor crea candidatos con `verificado: false`. La revisión se exige únicamente a quienes tengan una postulación `PRESIDENTE`, `VICEPRESIDENTE_1` o `VICEPRESIDENTE_2`, o filas en `candidato_hoja_vida`, `candidato_trayectoria` o `candidato_declaraciones`. Los candidatos con solo postulaciones de `SENADOR`, `DIPUTADO` o `PARLAMENTARIO_ANDINO` no necesitan esa marca. `validate` y `dry-run` muestran los pendientes como advertencias y continúan; `apply` detiene todo el lote antes de abrir una conexión si alguno sigue pendiente. Cambia `verificado` a `true` solo tras revisar el PDF fuente.
 
 Los candidatos de la fórmula presidencial usan `distrito_ref: "distrito:nivel-nacional"` y `numero_lista: 0`. Senadores, diputados y Parlamento Andino usan números desde 1 y solo se muestran como tarjetas simples, sin perfil propio. El importador resuelve el distrito nacional al registro obligatorio `distrito_id=1`.
 
@@ -43,6 +43,16 @@ Los PDF proporcionados por el dueño van en:
 - `documents/planes/`
 - `documents/partidos/`
 - `documents/hojas-de-vida/`
+
+Para extraer un plan completo en modo piloto, desde `backend/` ejecuta el comando con el nombre del archivo y el identificador externo real del partido:
+
+```powershell
+$archivo = 'NOMBRE-REAL.pdf'
+$partidoId = 'partido:ID-EXTERNO-REAL'
+npm run extract:plan -- --pdf "..\corpus\documents\planes\$archivo" --party-id $partidoId
+```
+
+Reemplaza ambos valores por el nombre del archivo y el `externalId` existente en `partidos.json`. La extracción requiere `AI_API_KEY` en `backend/.env`. `AI_BASE_URL`, `AI_MODEL` y `AI_REQUEST_TIMEOUT` son opcionales y tienen valores predeterminados en el backend. El comando procesa solo el PDF indicado y escribe borradores en `backend/.work/pdf-extraction/drafts/`; no importa nada a MariaDB.
 
 Los extractores guardan texto por página, respuestas crudas de IA, borradores e informes bajo `backend/.work/pdf-extraction/` (ignorado por Git). La API key de IA no se guarda allí ni se imprime. Se envían bloques de cinco páginas, con temperatura 0, timeout por llamada y hasta tres intentos con espera creciente. Gemini recibe `response_format: { "type": "json_object" }`; Zod valida la forma y el código comprueba cada cita contra la página.
 

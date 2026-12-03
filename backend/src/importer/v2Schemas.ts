@@ -452,6 +452,38 @@ export const referenceTargets: Partial<Record<CollectionName, Record<string, Col
       .map(([name, spec]) => [name, spec.references]),
   ) as Partial<Record<CollectionName, Record<string, CollectionName>>>
 
+const formulaRoles = new Set(['PRESIDENTE', 'VICEPRESIDENTE_1', 'VICEPRESIDENTE_2'])
+
+export function getPendingCandidates(data: CorpusData) {
+  const candidatesRequiringReview = new Set<string>()
+  for (const application of data.postulaciones) {
+    if (
+      typeof application.cargo === 'string' &&
+      formulaRoles.has(application.cargo) &&
+      typeof application.candidato_ref === 'string'
+    ) {
+      candidatesRequiringReview.add(application.candidato_ref)
+    }
+  }
+  for (const personalRecord of [
+    ...data.candidato_hoja_vida,
+    ...data.candidato_trayectoria,
+    ...data.candidato_declaraciones,
+  ]) {
+    if (typeof personalRecord.candidato_ref === 'string') {
+      candidatesRequiringReview.add(personalRecord.candidato_ref)
+    }
+  }
+
+  return data.candidatos
+    .filter((item) => candidatesRequiringReview.has(item.externalId) && item.verificado !== true)
+    .map((item) => `${item.externalId} — ${String(item.nombres_completos)}`)
+}
+
+export function pendingCandidateMessage(pendingCandidates: readonly string[]) {
+  return `Candidatos pendientes de revisión manual: ${pendingCandidates.join('; ')}. Cambia verificado a true solo después de contrastar el PDF.`
+}
+
 export function validateCorpusData(raw: Record<string, unknown>) {
   const errors: string[] = []
   const parsed = {} as CorpusData
@@ -506,13 +538,7 @@ export function validateCorpusData(raw: Record<string, unknown>) {
     }
   }
 
-  const pendingCandidates = parsed.candidatos
-    .filter((item) => item.verificado !== true)
-    .map((item) => `${item.externalId} — ${String(item.nombres_completos)}`)
-
-  if (pendingCandidates.length > 0) {
-    errors.push(`BLOQUEO DE SEGURIDAD: candidatos pendientes de revisión manual: ${pendingCandidates.join('; ')}. Cambia verificado a true solo después de contrastar el PDF.`)
-  }
+  const pendingCandidates = getPendingCandidates(parsed)
 
   return { data: parsed, errors, pendingCandidates }
 }

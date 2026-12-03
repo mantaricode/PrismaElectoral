@@ -91,10 +91,20 @@ async function main() {
         writesPerformed: false,
         counts,
         total: Object.values(counts).reduce((sum, count) => sum + Number(count), 0),
+        pendientesRevision: result.pendingCandidates,
+        advertencias: result.pendingCandidates.length > 0
+          ? [pendingCandidateWarning(result.pendingCandidates)]
+          : [],
       }, null, 2))
     } else {
       const { validation: _validation, ...report } = result
-      console.log(JSON.stringify(report, null, 2))
+      console.log(JSON.stringify({
+        ...report,
+        pendientesRevision: result.pendingCandidates,
+        advertencias: result.pendingCandidates.length > 0
+          ? [pendingCandidateWarning(result.pendingCandidates)]
+          : [],
+      }, null, 2))
     }
   } catch (error) {
     console.error(`Importación revertida: ${error instanceof Error ? error.message : 'error desconocido'}`)
@@ -102,6 +112,10 @@ async function main() {
   } finally {
     if (mode === 'apply') await closePool()
   }
+}
+
+function pendingCandidateWarning(candidates: readonly string[]) {
+  return `AVISO: requieren revisión manual antes de apply: ${candidates.join('; ')}.`
 }
 
 main().catch((error: unknown) => {

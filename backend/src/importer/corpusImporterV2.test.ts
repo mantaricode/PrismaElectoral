@@ -41,6 +41,29 @@ function corpusWithCandidate() {
   return result.data
 }
 
+function corpusWithUnverifiedFormulaCandidate() {
+  const raw: Record<string, unknown> = Object.fromEntries(
+    Object.keys(collectionSchemas).map((collection) => [collection, []]),
+  )
+  raw.partidos = [{ externalId: 'partido:uno', nombre_oficial: 'Partido de prueba' }]
+  raw.candidatos = [{
+    externalId: 'candidato:formula-uno',
+    nombres_completos: 'Persona de prueba',
+    verificado: false,
+  }]
+  raw.postulaciones = [{
+    externalId: 'postulacion:formula-uno',
+    candidato_ref: 'candidato:formula-uno',
+    partido_ref: 'partido:uno',
+    cargo: 'PRESIDENTE',
+    distrito_ref: 'distrito:nivel-nacional',
+    numero_lista: 0,
+  }]
+  const result = validateCorpusData(raw)
+  expect(result.errors).toEqual([])
+  return result.data
+}
+
 function fakeProvider(failOnName?: string) {
   const identities = new Map<string, StoredIdentity>()
   const rows = new Map<string, Array<Record<string, unknown>>>()
@@ -110,7 +133,7 @@ function fakeProvider(failOnName?: string) {
     }),
   }
   const provider = {
-    getConnection: async () => connection as unknown as PoolConnection,
+    getConnection: vi.fn(async () => connection as unknown as PoolConnection),
   }
   return { provider, connection, identities, rows }
 }
@@ -162,5 +185,15 @@ describe('CorpusImporterV2', () => {
     )
     expect(candidateInsert?.[0]).toContain('`dni`')
     expect(candidateInsert?.[1]?.[0]).toBeNull()
+  })
+
+  it('rechaza candidatos de fórmula pendientes antes de adquirir conexión', async () => {
+    const fake = fakeProvider()
+    const importer = new CorpusImporterV2(fake.provider)
+
+    await expect(importer.apply(corpusWithUnverifiedFormulaCandidate()))
+      .rejects.toThrow('BLOQUEO DE SEGURIDAD')
+
+    expect(fake.provider.getConnection).not.toHaveBeenCalled()
   })
 })

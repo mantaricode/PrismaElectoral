@@ -1,6 +1,11 @@
 import type { ExecuteValues } from 'mysql2'
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise'
-import type { CorpusData, CollectionName } from './v2Schemas.js'
+import {
+  getPendingCandidates,
+  pendingCandidateMessage,
+  type CorpusData,
+  type CollectionName,
+} from './v2Schemas.js'
 import {
   collectionFiles,
   importOrder,
@@ -247,6 +252,11 @@ export class CorpusImporterV2 {
   constructor(private readonly provider: ConnectionProvider) {}
 
   async apply(data: CorpusData): Promise<ImportResult> {
+    const pendingCandidates = getPendingCandidates(data)
+    if (pendingCandidates.length > 0) {
+      throw new Error(`BLOQUEO DE SEGURIDAD: ${pendingCandidateMessage(pendingCandidates)}`)
+    }
+
     const connection = await this.provider.getConnection()
     let started = false
     try {

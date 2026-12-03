@@ -18,7 +18,7 @@ describe('esquemas del corpus v2', () => {
     expect(result.errors).toEqual([])
   })
 
-  it('bloquea candidatos que no fueron aprobados manualmente', () => {
+  it('no bloquea a candidatos sin postulación de fórmula ni datos personales', () => {
     const raw = emptyCorpus()
     raw.candidatos = [{
       externalId: 'candidato:prueba',
@@ -27,20 +27,32 @@ describe('esquemas del corpus v2', () => {
 
     const result = validateCorpusData(raw)
 
-    expect(result.pendingCandidates).toEqual([
-      'candidato:prueba — Candidato Ficticio',
-    ])
-    expect(result.errors.join(' ')).toContain('BLOQUEO DE SEGURIDAD')
+    expect(result.pendingCandidates).toEqual([])
+    expect(result.errors).toEqual([])
   })
 
-  it('permite validar el lote cuando todos los candidatos están verificados', () => {
+  it('avisa sin invalidar validate para una fórmula pendiente', () => {
     const raw = emptyCorpus()
+    raw.partidos = [{ externalId: 'partido:prueba', nombre_oficial: 'Partido de prueba' }]
     raw.candidatos = [{
       externalId: 'candidato:prueba',
       nombres_completos: 'Candidato Ficticio',
-      verificado: true,
+      verificado: false,
+    }]
+    raw.postulaciones = [{
+      externalId: 'postulacion:prueba',
+      candidato_ref: 'candidato:prueba',
+      partido_ref: 'partido:prueba',
+      cargo: 'VICEPRESIDENTE_1',
+      distrito_ref: 'distrito:nivel-nacional',
+      numero_lista: 0,
     }]
 
-    expect(validateCorpusData(raw).errors).toEqual([])
+    const result = validateCorpusData(raw)
+
+    expect(result.errors).toEqual([])
+    expect(result.pendingCandidates).toEqual([
+      'candidato:prueba — Candidato Ficticio',
+    ])
   })
 })

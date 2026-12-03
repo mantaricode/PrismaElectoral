@@ -8,6 +8,25 @@ function emptyCorpus() {
   return raw
 }
 
+function formulaCorpus(verificado = false) {
+  const raw = emptyCorpus()
+  raw.partidos = [{ externalId: 'partido:uno', nombre_oficial: 'Partido de prueba' }]
+  raw.candidatos = [{
+    externalId: 'candidato:formula-uno',
+    nombres_completos: 'Persona de prueba',
+    verificado,
+  }]
+  raw.postulaciones = [{
+    externalId: 'postulacion:formula-uno',
+    candidato_ref: 'candidato:formula-uno',
+    partido_ref: 'partido:uno',
+    cargo: 'PRESIDENTE',
+    distrito_ref: 'distrito:nivel-nacional',
+    numero_lista: 0,
+  }]
+  return raw
+}
+
 describe('esquemas e importación del corpus nuevo', () => {
   it('valida una colección vacía por cada tabla del esquema', () => {
     const parsed = validateCorpusData(emptyCorpus())
@@ -17,19 +36,33 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(Object.keys(parsed.data)).toHaveLength(19)
   })
 
-  it('bloquea cualquier dato personal de un candidato pendiente antes de apply', async () => {
-    const raw = emptyCorpus()
-    raw.candidatos = [{
-      externalId: 'candidato:formula-uno',
-      nombres_completos: 'Persona de prueba',
-      verificado: false,
-    }]
+  it('avisa de candidatos de fórmula pendientes en validate y dry-run sin bloquearlos', async () => {
+    const raw = formulaCorpus()
     const apply = vi.fn()
 
-    const result = await runCorpusMode('apply', raw, { apply })
+    const validation = await runCorpusMode('validate', raw, { apply })
+    const dryRun = await runCorpusMode('dry-run', raw, { apply })
+
+    expect(validation.status).toBe('VALID')
+    expect(validation.pendingCandidates).toEqual([
+      'candidato:formula-uno — Persona de prueba',
+    ])
+    expect(dryRun.status).toBe('SIMULATED')
+    expect(dryRun.writesPerformed).toBe(false)
+    expect(dryRun.pendingCandidates).toEqual([
+      'candidato:formula-uno — Persona de prueba',
+    ])
+    expect(apply).not.toHaveBeenCalled()
+  })
+
+  it('bloquea apply si una persona de la fórmula presidencial sigue pendiente', async () => {
+    const apply = vi.fn()
+    const result = await runCorpusMode('apply', formulaCorpus(), { apply })
 
     expect(result.status).toBe('FAILED')
+    if (result.status !== 'FAILED') throw new Error('Apply debía quedar bloqueado.')
     expect(result.writesPerformed).toBe(false)
+    expect(result.errors.join(' ')).toContain('BLOQUEO DE SEGURIDAD')
     expect(result.validation.pendingCandidates).toEqual([
       'candidato:formula-uno — Persona de prueba',
     ])
@@ -37,11 +70,37 @@ describe('esquemas e importación del corpus nuevo', () => {
   })
 
   it('permite apply solo después de marcar explícitamente verificado=true', async () => {
+    const apply = vi.fn().mockResolvedValue({
+      mode: 'apply',
+      counts: {},
+      total: 1,
+      status: 'COMPLETED',
+    })
+
+    const result = await runCorpusMode('apply', formulaCorpus(true), { apply })
+
+    expect(result.status).toBe('COMPLETED')
+    expect(result.writesPerformed).toBe(true)
+    expect(apply).toHaveBeenCalledTimes(1)
+  })
+
+  it.each(['SENADOR', 'DIPUTADO', 'PARLAMENTARIO_ANDINO'] as const)(
+    'no exige verificado a postulantes %s sin datos personales',
+    async (cargo) => {
     const raw = emptyCorpus()
+    raw.partidos = [{ externalId: 'partido:uno', nombre_oficial: 'Partido de prueba' }]
     raw.candidatos = [{
-      externalId: 'candidato:formula-uno',
+      externalId: 'candidato:diputado',
       nombres_completos: 'Persona de prueba',
-      verificado: true,
+      verificado: false,
+    }]
+    raw.postulaciones = [{
+      externalId: 'postulacion:diputado',
+      candidato_ref: 'candidato:diputado',
+      partido_ref: 'partido:uno',
+      cargo,
+      distrito_ref: 'distrito:nivel-nacional',
+      numero_lista: 1,
     }]
     const apply = vi.fn().mockResolvedValue({
       mode: 'apply',
@@ -53,8 +112,42 @@ describe('esquemas e importación del corpus nuevo', () => {
     const result = await runCorpusMode('apply', raw, { apply })
 
     expect(result.status).toBe('COMPLETED')
-    expect(result.writesPerformed).toBe(true)
-    expect(apply).toHaveBeenCalledTimes(1)
+    expect(result.validation.pendingCandidates).toEqual([])
+    expect(apply).toHaveBeenCalledOnce()
+    },
+  )
+
+  it.each([
+    ['candidato_hoja_vida', {
+      externalId: 'hoja-vida:perfil',
+      candidato_ref: 'candidato:perfil',
+    }],
+    ['candidato_trayectoria', {
+      externalId: 'trayectoria:perfil',
+      candidato_ref: 'candidato:perfil',
+      categoria: 'LABORAL',
+      cargo_o_puesto: 'Puesto de prueba',
+      institucion: 'Entidad de prueba',
+    }],
+    ['candidato_declaraciones', {
+      externalId: 'declaraciones:perfil',
+      candidato_ref: 'candidato:perfil',
+    }],
+  ])('exige verificado si hay filas en %s aunque no haya postulación de fórmula', (collection, record) => {
+    const raw = emptyCorpus()
+    raw.candidatos = [{
+      externalId: 'candidato:perfil',
+      nombres_completos: 'Persona de prueba',
+      verificado: false,
+    }]
+    raw[collection] = [record]
+
+    const result = validateCorpusData(raw)
+
+    expect(result.errors).toEqual([])
+    expect(result.pendingCandidates).toEqual([
+      'candidato:perfil — Persona de prueba',
+    ])
   })
 
   it('exige periodo, distrito y numero_lista en los planes y postulaciones', () => {
