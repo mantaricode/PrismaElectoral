@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "externalId": "fuente:jne-plan-sicreo-2026",
+    "nombre": "Jurado Nacional de Elecciones (JNE)",
+    "categoria": "OFICIAL",
+    "subtipo": "PLAN DE GOBIERNO",
+    "descripcion_uso": "Plan de gobierno del Partido Político SíCreo para las Elecciones Generales 2026.",
+    "url_principal": "https://plataformaelectoral.jne.gob.pe/",
+    "url_icono": null,
+    "en_directorio": true
+  }
+]
