@@ -17,6 +17,7 @@ const expected = {
   foreignKeys: 24,
   uniqueIndexes: 10,
   checkConstraints: 2,
+  requiredColumnsWithoutDefault: 3,
 }
 
 function inspectSql(sql) {
@@ -76,7 +77,8 @@ async function assertRejected(connection, insertSql, values, expectedErrno, expe
 
   assert.ok(caughtError, 'La inserción inválida debía rechazarse')
   assert.equal(caughtError.errno, expectedErrno)
-  assert.equal(caughtError.code, expectedCode)
+  if (expectedCode) assert.equal(caughtError.code, expectedCode)
+  if (expectedErrno === 4025) assert.equal(caughtError.sqlState, '23000')
   if (expectedConstraint) assert.match(caughtError.message, new RegExp(expectedConstraint, 'i'))
 }
 
@@ -141,7 +143,7 @@ async function validateConstraints(connection) {
        VALUES (?, ?, 'PRESIDENTE', 1, 1)`,
       [candidateB, partyId],
       4025,
-      'ER_CONSTRAINT_FAILED',
+      null,
       'ck_lista_cargo',
     )
     await assertRejected(
@@ -151,7 +153,7 @@ async function validateConstraints(connection) {
        VALUES (?, ?, 'SENADOR', 1, 0)`,
       [candidateB, partyId],
       4025,
-      'ER_CONSTRAINT_FAILED',
+      null,
       'ck_lista_cargo',
     )
     await assertRejected(
@@ -160,8 +162,9 @@ async function validateConstraints(connection) {
         (candidato_id, partido_id, cargo, distrito_id)
        VALUES (?, ?, 'DIPUTADO', 1)`,
       [candidateB, partyId],
-      1364,
-      'ER_NO_DEFAULT_FOR_FIELD',
+      4025,
+      null,
+      'ck_lista_cargo',
     )
     await assertRejected(
       connection,
@@ -169,8 +172,8 @@ async function validateConstraints(connection) {
         (candidato_id, partido_id, cargo, numero_lista)
        VALUES (?, ?, 'DIPUTADO', 1)`,
       [candidateB, partyId],
-      1364,
-      'ER_NO_DEFAULT_FOR_FIELD',
+      1452,
+      'ER_NO_REFERENCED_ROW_2',
     )
 
     await connection.execute(
@@ -187,7 +190,7 @@ async function validateConstraints(connection) {
        VALUES (?, 5, 'Etiqueta ficticia 5')`,
       [partyId],
       4025,
-      'ER_CONSTRAINT_FAILED',
+      null,
       'ck_ideologia_orden',
     )
 
@@ -239,12 +242,27 @@ async function validateDatabase(connection) {
       WHERE constraint_schema = ? AND constraint_type = 'CHECK'`,
     [databaseName],
   )
+  const [requiredColumnRows] = await connection.execute(
+    `SELECT table_name, column_name, is_nullable, column_default
+       FROM information_schema.columns
+      WHERE table_schema = ? AND (
+        (table_name = 'planes_gobierno' AND column_name = 'periodo') OR
+        (table_name = 'postulaciones' AND column_name IN ('distrito_id', 'numero_lista'))
+      )`,
+    [databaseName],
+  )
+  assert.equal(requiredColumnRows.length, expected.requiredColumnsWithoutDefault)
+  assert.ok(
+    requiredColumnRows.every((row) => row.is_nullable === 'NO' && row.column_default === null),
+    'periodo, distrito_id y numero_lista deben ser NOT NULL y carecer de DEFAULT',
+  )
 
   const actual = {
     tables: Number(tableRows[0].count),
     foreignKeys: Number(foreignKeyRows[0].count),
     uniqueIndexes: Number(uniqueRows[0].count),
     checkConstraints: Number(checkRows[0].count),
+    requiredColumnsWithoutDefault: requiredColumnRows.length,
   }
   assert.deepEqual(actual, expected, 'Estructura creada en MariaDB')
 
@@ -312,7 +330,7 @@ try {
   await connection.query(sql)
   const actual = await validateDatabase(connection)
   console.log(
-    `Validación MariaDB OK: ${actual.tables} tablas, ${actual.foreignKeys} claves foráneas, ${actual.uniqueIndexes} índices UNIQUE, ${actual.checkConstraints} restricciones CHECK; duplicados uq_posicion, ck_lista_cargo, ck_ideologia_orden, columnas NOT NULL sin DEFAULT y CASCADE verificados.`,
+    `Validación MariaDB OK: ${actual.tables} tablas, ${actual.foreignKeys} claves foráneas, ${actual.uniqueIndexes} índices UNIQUE, ${actual.checkConstraints} restricciones CHECK y ${actual.requiredColumnsWithoutDefault} columnas NOT NULL sin DEFAULT; duplicados uq_posicion, CHECK por cargo/lista y quinta etiqueta rechazados; CASCADE verificado.`,
   )
 } finally {
   await connection.end()
