@@ -60,9 +60,15 @@ El preflight lee el texto por página para contar páginas, páginas sin texto, 
 npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026 --yes
 ```
 
-La extracción requiere `AI_API_KEY` en `backend/.env`. `AI_BASE_URL`, `AI_MODEL` y `AI_REQUEST_TIMEOUT` son opcionales y tienen valores predeterminados en el backend. Para comprobar la conexión con una sola llamada mínima, sin contenido de PDF, ejecuta `npm run check:ai` desde `backend/`; el informe no imprime la clave ni la cabecera de autorización.
+Para elegir un modelo sin editar `backend/.env`, añade `--model <nombre>` tanto al preflight como a la ejecución autorizada. Para previsualizar o procesar solo bloques concretos, añade `--blocks 3` o una lista como `--blocks 1,3`. Los bloques son grupos consecutivos de cinco páginas legibles, numerados desde 1, y no se solapan. Por ejemplo:
 
-El extractor procesa solo ese PDF y guarda el resultado bajo `backend/.work/pdf-extraction/drafts/sicreo/<run-id>/` (ignorado por Git):
+```powershell
+npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si Creo.pdf" --party-id partido:sicreo --source-id fuente:jne-plan-sicreo-2026 --model gemini-3.5-flash-lite --blocks 3
+```
+
+El preflight detalla para cada bloque sus páginas, caracteres del texto PDF, caracteres de los prompts y llamadas máximas. La ejecución requiere agregar `--yes`. La extracción requiere `AI_API_KEY` en `backend/.env`; el timeout de cada llamada lee `AI_REQUEST_TIMEOUT` de esa configuración. `AI_BASE_URL`, `AI_MODEL` y `AI_REQUEST_TIMEOUT` tienen valores predeterminados en el backend. Para comprobar la conexión con una llamada mínima, sin contenido de PDF, ejecuta `npm run check:ai` desde `backend/`; el informe no imprime la clave ni la cabecera de autorización.
+
+El extractor procesa solo ese PDF y guarda el resultado bajo `backend/.work/pdf-extraction/drafts/sicreo/<run-id>/` (ignorado por Git). El directorio es estable para el mismo PDF, modelo y versión del prompt, por lo que repetir el mismo comando reanuda el trabajo y reutiliza los bloques terminados. Un cambio en los bytes del PDF, el modelo o la versión del prompt crea una ejecución independiente.
 
 - `planes_gobierno.json`, `propuestas.json`, `temas.json`, `propuesta_tema.json`, `propuesta_acciones.json` y `propuesta_indicadores.json`: borradores para las tablas del plan.
 - `informe-rechazos.json`: propuestas, bloques u otros datos rechazados y el motivo.
@@ -70,6 +76,8 @@ El extractor procesa solo ese PDF y guarda el resultado bajo `backend/.work/pdf-
 - `informe-escaneos.json`: páginas marcadas como posible escaneo.
 - `paginas-extraidas.json`: texto extraído por página.
 - `respuestas-ia.jsonl`: respuestas crudas de cada llamada y reintento; no incluye la clave de IA.
+- `extraccion-metadata.json`: modelo, fecha, versión del prompt, bloques solicitados, terminados, pendientes y reutilizados.
+- `blocks/block-NNNN.json`: respuesta estructurada validada por bloque, con huella del PDF, modelo, versión del prompt y páginas para comprobar que el cache corresponde a esta ejecución.
 
 Las páginas se numeran por su posición en el visor PDF, empezando en 1; la carátula es la página 1. El informe indica el total de páginas, páginas marcadas como “sin texto extraíble”, propuestas extraídas, propuestas rechazadas con su motivo y llamadas realizadas. La extracción busca el periodo del plan en el texto y registra la página y la cita literal. Si no encuentra un periodo verificable o detecta periodos incompatibles, detiene el plan, informa las páginas legibles que revisó y no genera los JSON del plan; el periodo no se infiere de “Elecciones Generales 2026”.
 
@@ -90,7 +98,9 @@ npm run import:corpus -- --mode dry-run
 
 No ejecutes `apply` hasta que el dueño lo autorice.
 
-Los extractores guardan texto por página, respuestas crudas de IA, borradores e informes bajo `backend/.work/pdf-extraction/` (ignorado por Git). La API key de IA no se guarda allí ni se imprime. Se envían bloques de cinco páginas, solicitando temperatura 0, con timeout por llamada y hasta tres intentos con espera creciente. Esa temperatura no garantiza respuestas reproducibles y el modelo puede no respetarla. La garantía del pipeline está en validar la estructura con Zod y comprobar cada cita contra la página indicada; la revisión humana sigue siendo necesaria.
+Los extractores guardan texto por página, respuestas crudas de IA, borradores e informes bajo `backend/.work/pdf-extraction/` (ignorado por Git). La API key de IA no se guarda allí ni se imprime. Se envían bloques de cinco páginas, solicitando temperatura 0, con timeout por llamada configurado con `AI_REQUEST_TIMEOUT`. Ante HTTP 503 se realizan hasta tres reintentos, esperando 30, 60 y 120 segundos; esto permite un máximo de cuatro llamadas por bloque. Los errores de validación JSON se reintentan hasta tres veces. La temperatura 0 no garantiza respuestas reproducibles y el modelo puede no respetarla. La garantía del pipeline está en validar la estructura con Zod y comprobar cada cita contra la página indicada; la revisión humana sigue siendo necesaria.
+
+Las páginas se reparten en bloques contiguos sin solapamiento. Al combinar bloques, las propuestas con el mismo identificador derivado de partido, página de inicio y cita se consideran duplicadas y la segunda aparición se registra como rechazo.
 
 Una página con menos de 100 caracteres extraídos se marca `POSIBLE ESCANEO` y se informa como “sin texto extraíble”; nunca genera datos. Si las páginas marcadas superan el 20 % del PDF, ese archivo se detiene sin producir JSON. OCR no está implementado.
 
