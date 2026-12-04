@@ -177,4 +177,106 @@ describe('promoción de borradores de planes', () => {
       'aparece en varias páginas del bloque (3, 4)',
     )
   })
+
+  it('reconstruye citas casi literales y vuelve a verificar el resumen con la cita corregida', () => {
+    const draft = planDraft()
+    draft.propuestas = draft.propuestas.map((proposal) => ({
+      ...proposal,
+      cita_textual: proposal.cita_textual.replace('reducir', 'disminuir'),
+      resumen_conciso: 'La propuesta reduce en 20 por ciento los tiempos de espera.',
+    }))
+
+    const result = promoteApprovedPlanDraft(emptyCorpus(), draft, pageEvidence)
+
+    expect(result.verificationReport.proposalsVerified).toBe(2)
+    expect(result.verificationReport.proposalsReconstructed).toBe(2)
+    expect(result.data.propuestas[0]!.cita_textual).toBe(pageEvidence[0]!.text)
+    expect(result.verificationReport.proposals[0]!.citaReconstruida).toMatchObject({
+      motivo: 'cita reconstruida',
+      citaLiteral: pageEvidence[0]!.text,
+    })
+  })
+
+  it('deduplica corpus y borrador, redirigiendo también las relaciones a la propuesta elegida', () => {
+    const draft = planDraft()
+    const corpus = emptyCorpus()
+    const existingProposal = {
+      ...draft.propuestas[0],
+      externalId: 'propuesta:corpus:duplicada',
+      cita_textual: 'El plan propone reducir en 20 por ciento los tiempos de espera.',
+      titulo_corto: draft.propuestas[0]!.titulo_corto,
+    }
+    Object.assign(corpus, {
+      planes_gobierno: draft.planes_gobierno,
+      propuestas: [existingProposal],
+      temas: [{ externalId: 'tema:social:salud', dimension: 'SOCIAL', nombre: 'Salud' }],
+      propuesta_tema: [{
+        externalId: 'relacion:corpus:duplicada',
+        propuesta_ref: existingProposal.externalId,
+        tema_ref: 'tema:social:salud',
+      }],
+      propuesta_acciones: [{
+        externalId: 'accion:corpus:duplicada',
+        propuesta_ref: existingProposal.externalId,
+        orden: 1,
+        descripcion: 'Acción previa.',
+      }],
+    })
+
+    const result = promoteApprovedPlanDraft(corpus, draft, pageEvidence)
+
+    expect(result.data.propuestas.map(({ externalId }) => externalId)).toEqual([
+      'propuesta:aprobada',
+    ])
+    expect(result.data.propuesta_tema.map(({ propuesta_ref }) => propuesta_ref)).toEqual([
+      'propuesta:aprobada',
+    ])
+    expect(result.data.propuesta_acciones.map(({ propuesta_ref, descripcion }) => ({
+      propuesta_ref,
+      descripcion,
+    }))).toEqual([{
+      propuesta_ref: 'propuesta:aprobada',
+      descripcion: 'Acción aprobada.',
+    }])
+    expect(result.verificationReport.duplicateProposalsDiscarded).toBe(1)
+  })
+
+  it('incorpora y verifica propuestas del borrador v1 con sus relaciones', () => {
+    const legacyProposal = {
+      titulo_corto: 'Atención ciudadana',
+      resumen_conciso: 'El plan propone habilitar módulos de atención ciudadana.',
+      cita_textual: 'El plan propone habilitar módulos de atención ciudadana en las provincias del país.',
+      pagina_pdf_inicio: 3,
+      seccion_documento: 'Dimensión social',
+      meta_texto: null,
+      temas: [{ dimension: 'SOCIAL', nombre: 'Servicios públicos' }],
+      acciones: ['Habilitar módulos de atención ciudadana.'],
+      indicadores: [],
+      tiene_meta: false,
+      tiene_plazo: false,
+      tiene_presupuesto: false,
+      tiene_responsable: false,
+    }
+    const evidence = [
+      ...pageEvidence,
+      {
+        page: 3,
+        text: legacyProposal.cita_textual,
+      },
+    ]
+
+    const result = promoteApprovedPlanDraft(emptyCorpus(), planDraft(), evidence, {}, {
+      legacyProposals: [legacyProposal],
+      legacyPages: [3],
+    })
+    const legacyReport = result.verificationReport.proposals.find(
+      ({ origen }) => origen === 'v1',
+    )
+
+    expect(legacyReport).toMatchObject({ verificada: true, pagina: 3 })
+    expect(result.data.propuestas).toHaveLength(2)
+    expect(result.data.propuesta_acciones.some(
+      ({ descripcion }) => descripcion === 'Habilitar módulos de atención ciudadana.',
+    )).toBe(true)
+  })
 })
