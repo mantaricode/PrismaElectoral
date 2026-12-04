@@ -3,13 +3,15 @@ import {
   maxRequestsWithRecursiveSplits,
   requestPlanChunkWithSplitting,
 } from './planBlockSplitting.js'
+import { MAX_BLOCK_REQUESTS } from './aiJson.js'
 import { JsonResponseTruncatedError } from './truncationError.js'
 
 describe('reintento de bloques truncados', () => {
   it('estima el máximo de llamadas según todas las divisiones posibles', () => {
-    expect(maxRequestsWithRecursiveSplits(0, 7)).toBe(0)
-    expect(maxRequestsWithRecursiveSplits(1, 7)).toBe(7)
-    expect(maxRequestsWithRecursiveSplits(5, 7)).toBe(63)
+    expect(MAX_BLOCK_REQUESTS).toBe(6)
+    expect(maxRequestsWithRecursiveSplits(0, MAX_BLOCK_REQUESTS)).toBe(0)
+    expect(maxRequestsWithRecursiveSplits(1, MAX_BLOCK_REQUESTS)).toBe(6)
+    expect(maxRequestsWithRecursiveSplits(5, MAX_BLOCK_REQUESTS)).toBe(54)
   })
 
   it('divide las páginas en mitades y no repite la petición truncada', async () => {

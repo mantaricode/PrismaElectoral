@@ -28,6 +28,7 @@ import {
 } from '../src/extraction/planBlockSplitting.js'
 import {
   MAX_BLOCK_REQUESTS,
+  PLAN_REQUEST_RETRY_BUDGET,
   requestValidatedJson,
 } from '../src/extraction/aiJson.js'
 import {
@@ -321,9 +322,13 @@ async function main() {
       caracteresEnviados: prompts.systemPrompt.length + prompts.userPrompt.length,
       cacheDisponible: cachedResults.has(block.bloque),
       llamadasMaximas: cachedResults.has(block.bloque) ? 0 : maxRequestsPerBlock,
+      presupuestoMaximoPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
     }
   })
   const uncachedSelections = selectedBlocks.filter(({ cacheDisponible }) => !cacheDisponible).length
+  const llamadasMaximasSinLimiteGlobal = report.stopped
+    ? 0
+    : uncachedSelections * maxRequestsPerBlock
   const preflight = {
     ...report,
     modelo: model,
@@ -335,12 +340,12 @@ async function main() {
     bloquesCacheadosSeleccionados: selectedBlocks
       .filter(({ cacheDisponible }) => cacheDisponible)
       .map(({ bloque }) => bloque),
-    llamadasMaximas: report.stopped
-      ? 0
-      : Math.min(
-        uncachedSelections * maxRequestsPerBlock,
-        maxCalls ?? Number.MAX_SAFE_INTEGER,
-      ),
+    presupuestoMaximoPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
+    llamadasMaximasSinLimiteGlobal,
+    llamadasMaximas: Math.min(
+      llamadasMaximasSinLimiteGlobal,
+      maxCalls ?? Number.MAX_SAFE_INTEGER,
+    ),
   }
   if (!confirmed) {
     console.log(JSON.stringify({
@@ -366,6 +371,7 @@ async function main() {
     bloquesFusionados: [] as Array<Record<string, unknown>>,
     limiteLlamadas: maxCalls ?? null,
     llamadasRealizadasEnEstaEjecucion: 0,
+    presupuestoMaximoPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
     periodoFuente: periodEvidence,
   }
   await mkdir(runDirectory, { recursive: true })

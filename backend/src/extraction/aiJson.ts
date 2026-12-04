@@ -7,7 +7,14 @@ import { JsonResponseTruncatedError } from './truncationError.js'
 export const HTTP_503_BACKOFF_MS = [30_000, 60_000, 120_000] as const
 export const MAX_JSON_VALIDATION_RETRIES = 2
 export const MAX_JSON_ATTEMPTS = 1 + MAX_JSON_VALIDATION_RETRIES
-export const MAX_BLOCK_REQUESTS = 1 + HTTP_503_BACKOFF_MS.length + MAX_JSON_ATTEMPTS
+export const MAX_BLOCK_REQUESTS =
+  1 + HTTP_503_BACKOFF_MS.length + MAX_JSON_VALIDATION_RETRIES
+export const PLAN_REQUEST_RETRY_BUDGET = {
+  initialCalls: 1,
+  serviceUnavailable503Retries: HTTP_503_BACKOFF_MS.length,
+  validationRetries: MAX_JSON_VALIDATION_RETRIES,
+  maxCallsPerRequest: MAX_BLOCK_REQUESTS,
+} as const
 
 export type JsonCallOptions<T> = {
   schema: ZodType<T>

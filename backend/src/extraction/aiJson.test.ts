@@ -14,7 +14,13 @@ vi.mock('../config.js', () => ({
   },
 }))
 
-import { HTTP_503_BACKOFF_MS, requestValidatedJson } from './aiJson.js'
+import {
+  HTTP_503_BACKOFF_MS,
+  MAX_BLOCK_REQUESTS,
+  MAX_JSON_VALIDATION_RETRIES,
+  PLAN_REQUEST_RETRY_BUDGET,
+  requestValidatedJson,
+} from './aiJson.js'
 
 const responseSchema = z.object({ ok: z.literal(true) })
 
@@ -52,6 +58,50 @@ describe('solicitudes JSON para extracción de planes', () => {
     expect(body.model).toBe('gemini-3.5-flash-lite')
     expect(wait.mock.calls.map(([delay]) => delay)).toEqual([...HTTP_503_BACKOFF_MS])
     expect(await readFile(rawLogPath, 'utf8')).toContain('"rawResponse":"busy"')
+    await rm(directory, { recursive: true, force: true })
+  })
+
+  it('incluye el intento inicial, reintentos 503 y reintentos de validación en el presupuesto máximo', async () => {
+    expect(PLAN_REQUEST_RETRY_BUDGET).toEqual({
+      initialCalls: 1,
+      serviceUnavailable503Retries: 3,
+      validationRetries: 2,
+      maxCallsPerRequest: 6,
+    })
+    expect(MAX_BLOCK_REQUESTS).toBe(
+      1 + HTTP_503_BACKOFF_MS.length + MAX_JSON_VALIDATION_RETRIES,
+    )
+
+    const invalid = new Response(JSON.stringify({
+      choices: [{ message: { content: '{"ok":false}' } }],
+    }), { status: 200 })
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(invalid.clone())
+      .mockResolvedValueOnce(new Response('busy', { status: 503 }))
+      .mockResolvedValueOnce(invalid.clone())
+      .mockResolvedValueOnce(new Response('busy', { status: 503 }))
+      .mockResolvedValueOnce(new Response('busy', { status: 503 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        choices: [{ message: { content: '{"ok":true}' } }],
+      }), { status: 200 }))
+    const wait = vi.fn().mockResolvedValue(undefined)
+    const directory = await mkdtemp(join(tmpdir(), 'plan-json-retry-budget-'))
+
+    await expect(requestValidatedJson({
+      schema: responseSchema,
+      systemPrompt: 'system',
+      userPrompt: 'user',
+      rawLogPath: join(directory, 'responses.jsonl'),
+      auditContext: { bloque: 4 },
+    }, { fetch: fetchMock, wait })).resolves.toEqual({ ok: true })
+
+    expect(fetchMock).toHaveBeenCalledTimes(6)
+    expect(wait.mock.calls.map(([delay]) => delay)).toEqual([
+      1_000,
+      ...HTTP_503_BACKOFF_MS.slice(0, 1),
+      2_000,
+      ...HTTP_503_BACKOFF_MS.slice(1),
+    ])
     await rm(directory, { recursive: true, force: true })
   })
 
