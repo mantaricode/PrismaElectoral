@@ -22,6 +22,10 @@ import {
 } from '../src/extraction/planVerification.js'
 import { parsePlanProposalsResponse } from '../src/extraction/planResponseParser.js'
 import {
+  maxRequestsWithRecursiveSplits,
+  requestPlanChunkWithSplitting,
+} from '../src/extraction/planBlockSplitting.js'
+import {
   MAX_BLOCK_REQUESTS,
   requestValidatedJson,
 } from '../src/extraction/aiJson.js'
@@ -240,6 +244,13 @@ async function main() {
   const periodEvidence = findPlanPeriod(pages)
   const pageGroups = groupPages(pages)
   const selectedBlockNumbers = parseBlockSelection(blocks, pageGroups.length)
+  const maxRequestsPerBlock = pageGroups.reduce(
+    (maximum, group) => Math.max(
+      maximum,
+      maxRequestsWithRecursiveSplits(group.length, MAX_BLOCK_REQUESTS),
+    ),
+    0,
+  )
   const { digest: pdfSha256, directory: runDirectory } = await createStablePlanRunDirectory(
     partyId,
     document.path,
@@ -252,7 +263,7 @@ async function main() {
     if (cached) cachedResults.set(index + 1, cached)
   }
 
-  const report = planPreflight(pages, document.fileName, MAX_BLOCK_REQUESTS, selectedBlockNumbers)
+  const report = planPreflight(pages, document.fileName, maxRequestsPerBlock, selectedBlockNumbers)
   const selectedBlocks = report.bloquesSeleccionados.map((block) => {
     const group = pageGroups[block.bloque - 1]!
     const prompts = buildPrompts(group)
@@ -262,6 +273,7 @@ async function main() {
       caracteresPromptUsuario: prompts.userPrompt.length,
       caracteresEnviados: prompts.systemPrompt.length + prompts.userPrompt.length,
       cacheDisponible: cachedResults.has(block.bloque),
+      llamadasMaximas: cachedResults.has(block.bloque) ? 0 : maxRequestsPerBlock,
     }
   })
   const uncachedSelections = selectedBlocks.filter(({ cacheDisponible }) => !cacheDisponible).length
@@ -275,7 +287,7 @@ async function main() {
     bloquesCacheadosSeleccionados: selectedBlocks
       .filter(({ cacheDisponible }) => cacheDisponible)
       .map(({ bloque }) => bloque),
-    llamadasMaximas: report.stopped ? 0 : uncachedSelections * MAX_BLOCK_REQUESTS,
+      llamadasMaximas: report.stopped ? 0 : uncachedSelections * maxRequestsPerBlock,
   }
   if (!confirmed) {
     console.log(JSON.stringify({
@@ -309,6 +321,11 @@ async function main() {
   const rawLog = resolve(runDirectory, 'respuestas-ia.jsonl')
   const callsBefore = await countLoggedCalls(rawLog)
   const rejected: Array<Record<string, unknown>> = []
+  const blockSplits: Array<{
+    bloque: number
+    paginas: number[]
+    mitades: [number[], number[]]
+  }> = []
 
   let blockFailed = false
   if (report.stopped) {
@@ -320,22 +337,35 @@ async function main() {
     for (const blockNumber of selectedBlockNumbers) {
       if (cachedResults.has(blockNumber)) continue
       const group = pageGroups[blockNumber - 1]!
-      const prompts = buildPrompts(group)
       try {
-        const result = await requestValidatedJson({
-          schema: responseSchema,
-          parseContent: parsePlanProposalsResponse,
-          expectedFormat: EXPECTED_PLAN_RESPONSE_FORMAT,
-          model,
-          rawLogPath: rawLog,
-          auditContext: {
-            archivo: document.fileName,
-            bloque: blockNumber,
-            paginas: group.map(({ page }) => page).join(','),
-            versionPrompt: PLAN_PROMPT_VERSION,
+        const result = await requestPlanChunkWithSplitting(
+          group,
+          async (chunk) => requestValidatedJson({
+            schema: responseSchema,
+            parseContent: parsePlanProposalsResponse,
+            expectedFormat: EXPECTED_PLAN_RESPONSE_FORMAT,
+            model,
+            rawLogPath: rawLog,
+            auditContext: {
+              archivo: document.fileName,
+              bloque: blockNumber,
+              paginas: chunk.map(({ page }) => page).join(','),
+              versionPrompt: PLAN_PROMPT_VERSION,
+            },
+            ...buildPrompts(chunk),
+          }),
+          (parts) => ({ propuestas: parts.flatMap(({ propuestas }) => propuestas) }),
+          (parent, left, right) => {
+            blockSplits.push({
+              bloque: blockNumber,
+              paginas: parent.map(({ page }) => page),
+              mitades: [
+                left.map(({ page }) => page),
+                right.map(({ page }) => page),
+              ],
+            })
           },
-          ...prompts,
-        })
+        )
         await writePlanBlockCache(planBlockCachePath(runDirectory, blockNumber), {
           model,
           promptVersion: PLAN_PROMPT_VERSION,
@@ -571,6 +601,7 @@ async function main() {
     .filter((block) => !metadata.bloquesProcesadosEnEstaEjecucion.includes(block))
   const finalMetadata: Record<string, unknown> = {
     ...metadata,
+    bloquesDivididosPorTruncamiento: blockSplits,
     bloquesProcesados: completedBlocks,
     bloquesPendientes: pageGroups
       .map((_, index) => index + 1)
@@ -602,6 +633,7 @@ async function main() {
           paginaCorregida: correctedPage,
           motivo: 'página corregida',
         })),
+      divisionesPorTruncamiento: blockSplits.filter(({ bloque }) => bloque === block),
     }
   })
   finalMetadata.bloquesDetalle = blockDetails
