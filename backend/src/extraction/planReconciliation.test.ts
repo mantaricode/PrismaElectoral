@@ -71,4 +71,29 @@ describe('reconciliación de propuestas', () => {
     expect(result.duplicates).toHaveLength(2)
     expect(result.duplicates.every(({ selected }) => selected.externalId === 'v3')).toBe(true)
   })
+
+  it('mantiene la misma selección al reconciliar de nuevo un conjunto ya promovido', () => {
+    const candidates = [
+      candidate('corpus', { origin: 'CORPUS', verified: true }),
+      candidate('v1', {
+        origin: 'v1',
+        verified: true,
+        cita_textual: 'El plan establece una estrategia integral de prevención de la violencia mediante acciones comunitarias y educativas. Una ampliación.',
+      }),
+      candidate('v2', {
+        origin: 'v2',
+        verified: true,
+        cita_textual: 'El plan establece una estrategia integral de prevención de la violencia mediante acciones comunitarias y educativas. Una ampliación con coordinación.',
+      }),
+    ]
+    const first = deduplicatePlanProposals(candidates)
+    const repeated = deduplicatePlanProposals([
+      ...first.selectedCandidates,
+      ...candidates,
+    ])
+
+    expect(repeated.winners.map(({ externalId }) => externalId)).toEqual(
+      first.winners.map(({ externalId }) => externalId),
+    )
+  })
 })

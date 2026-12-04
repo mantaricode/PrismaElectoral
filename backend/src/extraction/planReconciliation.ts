@@ -79,56 +79,36 @@ export function deduplicatePlanProposals<T extends {
 }>(
   candidates: readonly ReconciliationCandidate<T>[],
 ) {
-  const parents = candidates.map((_, index) => index)
-  const find = (index: number): number => {
-    const parent = parents[index]!
-    if (parent === index) return index
-    parents[index] = find(parent)
-    return parents[index]!
-  }
-  const union = (left: number, right: number) => {
-    const leftRoot = find(left)
-    const rightRoot = find(right)
-    if (leftRoot !== rightRoot) parents[rightRoot] = leftRoot
-  }
-
-  for (let left = 0; left < candidates.length; left += 1) {
-    for (let right = left + 1; right < candidates.length; right += 1) {
-      if (areDuplicatePlanProposals(candidates[left]!.proposal, candidates[right]!.proposal)) {
-        union(left, right)
-      }
-    }
+  const orderedCandidates = candidates
+    .map((candidate, index) => ({ candidate, index }))
+    .sort((left, right) =>
+      compareCandidates(left.candidate, right.candidate) || left.index - right.index)
+  const groups: Array<{
+    selected: ReconciliationCandidate<T>
+    duplicates: ReconciliationCandidate<T>[]
+  }> = []
+  for (const { candidate } of orderedCandidates) {
+    const group = groups.find(({ selected }) =>
+      areDuplicatePlanProposals(selected.proposal, candidate.proposal))
+    if (group) group.duplicates.push(candidate)
+    else groups.push({ selected: candidate, duplicates: [] })
   }
 
-  const groups = new Map<number, number[]>()
-  for (let index = 0; index < candidates.length; index += 1) {
-    const root = find(index)
-    const group = groups.get(root) ?? []
-    group.push(index)
-    groups.set(root, group)
-  }
-
-  const winners: T[] = []
-  const selectedCandidates: ReconciliationCandidate<T>[] = []
+  const winners = groups.map(({ selected }) => selected.proposal)
+  const selectedCandidates = groups.map(({ selected }) => selected)
   const duplicates: Array<{
     discarded: T
     selected: T
     discardedOrigin: ReconciliationCandidate<T>['origin']
     selectedOrigin: ReconciliationCandidate<T>['origin']
   }> = []
-  for (const indexes of groups.values()) {
-    const ordered = indexes
-      .map((index) => candidates[index]!)
-      .sort(compareCandidates)
-    const winner = ordered[0]!
-    winners.push(winner.proposal)
-    selectedCandidates.push(winner)
-    for (const duplicate of ordered.slice(1)) {
+  for (const group of groups) {
+    for (const duplicate of group.duplicates) {
       duplicates.push({
         discarded: duplicate.proposal,
-        selected: winner.proposal,
+        selected: group.selected.proposal,
         discardedOrigin: duplicate.origin,
-        selectedOrigin: winner.origin,
+        selectedOrigin: group.selected.origin,
       })
     }
   }
