@@ -1,207 +1,72 @@
 [
   {
-    "externalId": "tema:institucional:94d663a9a6a74d55",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Seguridad y Lucha contra el Narcotráfico"
-  },
-  {
-    "externalId": "tema:social:72ca52faaf60ac56",
+    "externalId": "tema:catalogo:salud",
     "dimension": "SOCIAL",
-    "nombre": "Pobreza"
+    "nombre": "Salud"
   },
   {
-    "externalId": "tema:social:58e0f4f076085329",
-    "dimension": "SOCIAL",
-    "nombre": "INSEGURIDAD"
-  },
-  {
-    "externalId": "tema:social:0c9cccf94070c7d3",
-    "dimension": "SOCIAL",
-    "nombre": "SALUD"
-  },
-  {
-    "externalId": "tema:economica:aa59f4b88429e98f",
-    "dimension": "ECONOMICA",
-    "nombre": "Impuestos"
-  },
-  {
-    "externalId": "tema:institucional:768aed9877cc68e2",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Burocracia"
-  },
-  {
-    "externalId": "tema:economica:8d38e9323b02ef5a",
-    "dimension": "ECONOMICA",
-    "nombre": "Empleo"
-  },
-  {
-    "externalId": "tema:economica:1ce048dac407ae1d",
-    "dimension": "ECONOMICA",
-    "nombre": "Laboral"
-  },
-  {
-    "externalId": "tema:economica:eda3322a2593f946",
-    "dimension": "ECONOMICA",
-    "nombre": "Infraestructura"
-  },
-  {
-    "externalId": "tema:economica:a31baa68016d4585",
-    "dimension": "ECONOMICA",
-    "nombre": "Conectividad"
-  },
-  {
-    "externalId": "tema:economica:7a08e7c507779851",
-    "dimension": "ECONOMICA",
-    "nombre": "Comercio"
-  },
-  {
-    "externalId": "tema:institucional:61c1c5928e123456",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Tecnología"
-  },
-  {
-    "externalId": "tema:economica:a4ddb7a40204b78e",
-    "dimension": "ECONOMICA",
-    "nombre": "Empresas Públicas"
-  },
-  {
-    "externalId": "tema:economica:de19bdbc727ffe10",
-    "dimension": "ECONOMICA",
-    "nombre": "Transporte"
-  },
-  {
-    "externalId": "tema:economica:3e10b383a18a745b",
-    "dimension": "ECONOMICA",
-    "nombre": "Agricultura"
-  },
-  {
-    "externalId": "tema:institucional:9b37996788d03491",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Lucha contra la Corrupción"
-  },
-  {
-    "externalId": "tema:institucional:a47273d7d377a040",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Corrupción"
-  },
-  {
-    "externalId": "tema:institucional:b75e04dcbc9328df",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Control gubernamental"
-  },
-  {
-    "externalId": "tema:institucional:ae7920808980b1d9",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Contrataciones estatales"
-  },
-  {
-    "externalId": "tema:institucional:cd49d5288cfe5e2b",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Extinción de dominio"
-  },
-  {
-    "externalId": "tema:institucional:11410d885a44e7a3",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Gobierno digital"
-  },
-  {
-    "externalId": "tema:institucional:34437f47d9dcf067",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Transformación digital"
-  },
-  {
-    "externalId": "tema:ambiental:6d467ceaf2aae772",
-    "dimension": "AMBIENTAL",
-    "nombre": "Minería ilegal"
-  },
-  {
-    "externalId": "tema:ambiental:13fe4b9ea213dcea",
-    "dimension": "AMBIENTAL",
-    "nombre": "Recursos hídricos"
-  },
-  {
-    "externalId": "tema:institucional:7d793c8f31495691",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Seguridad y narcotráfico"
-  },
-  {
-    "externalId": "tema:ambiental:e381c9c9a88370b1",
-    "dimension": "AMBIENTAL",
-    "nombre": "Protección marítima y recursos hidrobiológicos"
-  },
-  {
-    "externalId": "tema:economica:ed8a0c920fcd60a1",
-    "dimension": "ECONOMICA",
-    "nombre": "Tributación y Zonas Económicas Especiales"
-  },
-  {
-    "externalId": "tema:economica:69d5822bbeb9dc00",
-    "dimension": "ECONOMICA",
-    "nombre": "Energía y Gas Natural"
-  },
-  {
-    "externalId": "tema:ambiental:07839a9b4b3ec1e9",
-    "dimension": "AMBIENTAL",
-    "nombre": "Narcotráfico y cultivos ilegales"
-  },
-  {
-    "externalId": "tema:economica:546c0eec27f09ced",
-    "dimension": "ECONOMICA",
-    "nombre": "Formalización"
-  },
-  {
-    "externalId": "tema:institucional:7804474d515f0db1",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Reforma del Estado"
-  },
-  {
-    "externalId": "tema:social:1055262e51509b80",
+    "externalId": "tema:catalogo:educacion",
     "dimension": "SOCIAL",
     "nombre": "Educación"
   },
   {
-    "externalId": "tema:institucional:126b3613ce7d56a7",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Meritocracia"
-  },
-  {
-    "externalId": "tema:social:8f20c17d35474770",
+    "externalId": "tema:catalogo:seguridad-ciudadana",
     "dimension": "SOCIAL",
-    "nombre": "Educación Cívica"
+    "nombre": "Seguridad ciudadana"
   },
   {
-    "externalId": "tema:social:c1bd80f603395ba4",
+    "externalId": "tema:catalogo:vivienda-agua-saneamiento",
     "dimension": "SOCIAL",
-    "nombre": "Deporte"
+    "nombre": "Vivienda, agua y saneamiento"
   },
   {
-    "externalId": "tema:institucional:346285e5db20a2db",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Seguridad y Control Fronterizo"
+    "externalId": "tema:catalogo:proteccion-social-inclusion",
+    "dimension": "SOCIAL",
+    "nombre": "Protección social e inclusión"
   },
   {
-    "externalId": "tema:institucional:1ea9f394f510e2be",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Seguridad"
-  },
-  {
-    "externalId": "tema:institucional:91c1a230ed583ffe",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Migración"
-  },
-  {
-    "externalId": "tema:economica:6980416ddb13cc65",
+    "externalId": "tema:catalogo:economia-empleo",
     "dimension": "ECONOMICA",
-    "nombre": "Vivienda y Desarrollo Urbano"
+    "nombre": "Economía y empleo"
   },
   {
-    "externalId": "tema:institucional:ca32f856f2d4efea",
-    "dimension": "INSTITUCIONAL",
-    "nombre": "Catastro y Propiedad"
-  },
-  {
-    "externalId": "tema:economica:c379ba670ed96b37",
+    "externalId": "tema:catalogo:agricultura-desarrollo-rural",
     "dimension": "ECONOMICA",
-    "nombre": "Vivienda y Alquileres"
+    "nombre": "Agricultura y desarrollo rural"
+  },
+  {
+    "externalId": "tema:catalogo:infraestructura-transporte",
+    "dimension": "ECONOMICA",
+    "nombre": "Infraestructura y transporte"
+  },
+  {
+    "externalId": "tema:catalogo:energia-mineria",
+    "dimension": "ECONOMICA",
+    "nombre": "Energía y minería"
+  },
+  {
+    "externalId": "tema:catalogo:reforma-estado-justicia",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Reforma del Estado y justicia"
+  },
+  {
+    "externalId": "tema:catalogo:lucha-corrupcion",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Lucha contra la corrupción"
+  },
+  {
+    "externalId": "tema:catalogo:defensa-relaciones-exteriores",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Defensa y relaciones exteriores"
+  },
+  {
+    "externalId": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "dimension": "AMBIENTAL",
+    "nombre": "Medio ambiente y cambio climático"
+  },
+  {
+    "externalId": "tema:catalogo:otros",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Otros"
   }
 ]
