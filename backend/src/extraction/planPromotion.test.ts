@@ -249,7 +249,7 @@ describe('promoción de borradores de planes', () => {
       pagina_pdf_inicio: 3,
       seccion_documento: 'Dimensión social',
       meta_texto: null,
-      temas: [{ dimension: 'SOCIAL', nombre: 'Servicios públicos' }],
+      temas: [{ dimension: 'SOCIAL', nombre: 'Inseguridad' }],
       acciones: ['Habilitar módulos de atención ciudadana.'],
       indicadores: [],
       tiene_meta: false,
@@ -264,8 +264,14 @@ describe('promoción de borradores de planes', () => {
         text: legacyProposal.cita_textual,
       },
     ]
+    const corpus = emptyCorpus()
+    corpus.temas = [{
+      externalId: 'tema:social:58e0f4f076085329',
+      dimension: 'SOCIAL',
+      nombre: 'INSEGURIDAD',
+    }]
 
-    const result = promoteApprovedPlanDraft(emptyCorpus(), planDraft(), evidence, {}, {
+    const result = promoteApprovedPlanDraft(corpus, planDraft(), evidence, {}, {
       legacyProposals: [legacyProposal],
       legacyPages: [3],
     })

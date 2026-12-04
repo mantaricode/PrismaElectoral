@@ -88,6 +88,13 @@ function mergeRecords(
     const current = merged.get(record.externalId)
     if (current) {
       if (!isDeepStrictEqual(current, record)) {
+        if (
+          name === 'temas' &&
+          normalizeCitationText(String(current.dimension)) ===
+            normalizeCitationText(String(record.dimension)) &&
+          normalizeCitationText(String(current.nombre)) ===
+            normalizeCitationText(String(record.nombre))
+        ) continue
         throw new Error(`${name}: ${record.externalId} ya existe con datos diferentes.`)
       }
       continue
@@ -422,7 +429,9 @@ export function promoteApprovedPlanDraft(
       origen: 'CORPUS' as const,
       estado: selectedProposalSources.has(proposalSourceKey(proposal.externalId, 'CORPUS'))
         ? 'CONSERVADA'
-        : 'DUPLICADA',
+        : redirectProposalIds.has(proposal.externalId)
+          ? `DUPLICADA: ${redirectProposalIds.get(proposal.externalId)}`
+          : `MISMO ID; seleccionada desde ${selectedOriginByProposalId.get(proposal.externalId) ?? 'otra fuente'}`,
     })),
     ...proposalVerifications.map(({ proposal, verification, origin }) => ({
       id: proposal.externalId,
@@ -434,7 +443,7 @@ export function promoteApprovedPlanDraft(
         : duplicateProposalSources.has(proposalSourceKey(proposal.externalId, origin))
           ? redirectProposalIds.has(proposal.externalId)
             ? `DUPLICADA: ${redirectProposalIds.get(proposal.externalId)}`
-            : 'DUPLICADA'
+            : `MISMO ID; seleccionada desde ${selectedOriginByProposalId.get(proposal.externalId) ?? 'otra fuente'}`
           : selectedProposalSources.has(proposalSourceKey(proposal.externalId, origin))
             ? 'SELECCIONADA'
             : 'DUPLICADA',
@@ -547,6 +556,10 @@ export function promoteApprovedPlanDraft(
   if (validation.errors.length > 0) {
     throw new Error(`La promoción produciría un corpus inválido: ${validation.errors.join('; ')}`)
   }
+  const distinctProposalDuplicates = reconciliation.duplicates.filter(
+    ({ discarded, selected }) => discarded.externalId !== selected.externalId,
+  )
+  const sameIdSourceCopies = reconciliation.duplicates.length - distinctProposalDuplicates.length
 
   return {
     data: validation.data,
@@ -559,11 +572,15 @@ export function promoteApprovedPlanDraft(
         verification.paginaCorregida !== null).length,
       proposalsReconstructed: proposalVerifications.filter(({ verification }) =>
         verification.citaReconstruida !== null).length,
-      proposalsPromoted: reconciliation.winners.length,
-      duplicateProposalsDiscarded: reconciliation.duplicates.length,
+      proposalsAfterDeduplication: reconciliation.winners.length,
+      duplicateProposalsDiscarded: distinctProposalDuplicates.length,
+      sameIdSourceCopiesMerged: sameIdSourceCopies,
       deduplicationRule: 'Título normalizado idéntico en cualquier página; o, en la misma página, similitud de título >= 0.80 o similitud de cita >= 0.90. Se prefiere verificada, luego cita más larga y finalmente origen más reciente.',
       proposalLedger,
       duplicates: reconciliation.duplicates.map(({ discarded, selected, discardedOrigin, selectedOrigin }) => ({
+        tipo: discarded.externalId === selected.externalId
+          ? 'MISMO_ID_ENTRE_FUENTES'
+          : 'PROPUESTA_DUPLICADA',
         discarded: {
           externalId: discarded.externalId,
           titulo: discarded.titulo_corto,
