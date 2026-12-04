@@ -50,10 +50,22 @@ export function resolveCitationPage(
 }
 
 const numericTokenPattern =
-  /(?:\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|(?:s\/\.?|us\$|usd|[$€])\s*\d+(?:[.,]\d+)*(?:\s*(?:%|por\s+ciento|mil(?:es)?|mill[oó]n(?:es)?|soles?|d[oó]lares?))?|\d+(?:[.,]\d+)*(?:\s*(?:%|por\s+ciento|mil(?:es)?|mill[oó]n(?:es)?|soles?|d[oó]lares?))?)/giu
+  /(?:\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|(?:s\/\.?|us\$|usd|[$€])\s*(?:cero|\d+(?:[.,]\d+)*)(?:\s*(?:%|por\s+ciento|mil(?:es)?|mill[oó]n(?:es)?|soles?|d[oó]lares?))?|\b(?:cero|\d+(?:[.,]\d+)*)(?:\s*(?:%|por\s+ciento|mil(?:es)?|mill[oó]n(?:es)?|soles?|d[oó]lares?))?)/giu
 
 function numericTokens(value: string) {
   return value.match(numericTokenPattern) ?? []
+}
+
+function normalizeNumericEvidence(value: string) {
+  return normalizeCitationText(value)
+    .replace(/\bcero\b/gu, '0')
+    .replace(/\b(\d+),(\d+)\b/gu, (_match, whole: string, fraction: string) => {
+      if (fraction.length === 3 && whole.length <= 3 && whole !== '0') {
+        return `${whole}${fraction}`
+      }
+      return `${whole}.${fraction}`
+    })
+    .replace(/(\d+(?:\.\d+)?)\s*(?:%|por\s+ciento)(?!\p{L})/gu, '$1 por ciento')
 }
 
 function wordCount(value: string) {
@@ -75,19 +87,19 @@ export function verifyPlanProposal<T extends ProposalEvidenceInput>(
   }
 
   const summaryTokens = numericTokens(proposal.resumen_conciso)
-  const summaryEvidence = normalizeCitationText(
+  const summaryEvidence = normalizeNumericEvidence(
     `${proposal.cita_textual} ${proposal.meta_texto ?? ''}`,
   )
   for (const token of summaryTokens) {
-    if (!summaryEvidence.includes(normalizeCitationText(token))) {
+    if (!summaryEvidence.includes(normalizeNumericEvidence(token))) {
       reasons.push(`La cifra o fecha "${token.trim()}" del resumen no aparece en la cita ni en meta_texto.`)
     }
   }
 
   if (proposal.meta_texto !== null && hasPage) {
-    const pageEvidence = normalizeCitationText(pageText)
+    const pageEvidence = normalizeNumericEvidence(pageText)
     for (const token of numericTokens(proposal.meta_texto)) {
-      if (!pageEvidence.includes(normalizeCitationText(token))) {
+      if (!pageEvidence.includes(normalizeNumericEvidence(token))) {
         reasons.push(`La cifra o fecha "${token.trim()}" de meta_texto no aparece en la página.`)
       }
     }

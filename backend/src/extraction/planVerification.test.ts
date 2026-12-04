@@ -64,6 +64,22 @@ describe('verificación automática de propuestas', () => {
     expect(result.reasons.join(' ')).toContain('"30 por ciento"')
   })
 
+  it('normaliza porcentajes escritos con signo, palabras, cero y separadores decimales', () => {
+    const evidence = 'El plan fija cero por ciento de IGV y una cobertura de 71,1 por ciento.'
+    const result = verifyPlanProposal(
+      proposal({
+        cita_textual: evidence,
+        resumen_conciso: 'El plan fija 0% de IGV y una cobertura de 71.1%.',
+        tiene_meta: false,
+        tiene_plazo: false,
+      }),
+      evidence,
+    )
+
+    expect(result.verified).toBe(true)
+    expect(result.reasons).toEqual([])
+  })
+
   it('permite cifras del resumen respaldadas por meta_texto y presentes en la página', () => {
     const supportingPage = 'El plan propone un sistema público de seguimiento y atención ciudadana. La meta es reducir en 20 por ciento los tiempos durante 2028.'
     const result = verifyPlanProposal(
