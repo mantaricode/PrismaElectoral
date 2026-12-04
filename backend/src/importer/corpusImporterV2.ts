@@ -233,6 +233,32 @@ async function upsertRecord(
     }
   }
 
+  if (collection === 'propuesta_tema') {
+    const propuestaId = row.propuesta_id
+    const temaId = row.tema_id
+    const esPrincipal = row.es_principal
+    if (typeof propuestaId !== 'number' || typeof temaId !== 'number' ||
+        typeof esPrincipal !== 'boolean') {
+      throw new Error(`La relación temática ${String(item.externalId)} tiene referencias inválidas.`)
+    }
+    const [matches] = await connection.execute<RowDataPacket[]>(
+      `SELECT propuesta_id FROM propuesta_tema
+        WHERE propuesta_id = ? AND tema_id = ? LIMIT 1`,
+      [propuestaId, temaId],
+    )
+    if (matches.length > 0) {
+      await connection.execute(
+        'UPDATE `propuesta_tema` SET `es_principal` = ? WHERE `propuesta_id` = ? AND `tema_id` = ?',
+        [esPrincipal, propuestaId, temaId],
+      )
+      await storeIdentity(connection, collection, String(item.externalId), null, {
+        propuesta_id: propuestaId,
+        tema_id: temaId,
+      })
+      return
+    }
+  }
+
   const columns = Object.keys(row)
   const placeholders = columns.map(() => '?').join(', ')
   const [result] = await connection.execute(

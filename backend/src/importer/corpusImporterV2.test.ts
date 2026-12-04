@@ -115,6 +115,14 @@ function fakeProvider(
           String(row.nombre).toLocaleLowerCase('es') === String(name).toLocaleLowerCase('es'))
         return [match ? [{ tema_id: match.tema_id }] : [], []]
       }
+      if (statement.startsWith('SELECT propuesta_id FROM propuesta_tema')) {
+        const [propuestaId, temaId] = values
+        const match = (rows.get('propuesta_tema') ?? []).find((row) =>
+          Array.isArray(row.values) &&
+          row.values[0] === propuestaId &&
+          row.values[1] === temaId)
+        return [match ? [{ propuesta_id: propuestaId }] : [], []]
+      }
       if (statement.startsWith('SELECT internal_id, record_key_json')) {
         const key = `${String(values[0])}:${String(values[1])}`
         const identity = identities.get(key)
@@ -149,6 +157,17 @@ function fakeProvider(
         if (topic) Object.assign(topic, { dimension, nombre })
         return [{ affectedRows: topic ? 1 : 0 }, []]
       }
+      if (statement.startsWith('UPDATE `propuesta_tema`')) {
+        const [principal, propostaId, temaId] = values
+        const relation = (rows.get('propuesta_tema') ?? []).find((row) =>
+          Array.isArray(row.values) &&
+          row.values[0] === propostaId &&
+          row.values[1] === temaId)
+        if (relation && Array.isArray(relation.values)) {
+          relation.values[2] = principal
+        }
+        return [{ affectedRows: relation ? 1 : 0 }, []]
+      }
       if (statement.startsWith('UPDATE `')) return [{ affectedRows: 1 }, []]
       throw new Error(`Consulta no esperada en prueba: ${sql}`)
     }),
@@ -178,6 +197,58 @@ describe('CorpusImporterV2', () => {
     expect(fake.connection.execute.mock.calls.some(([sql, values]) =>
       sql.startsWith('INSERT INTO `temas`') && values?.[1] === 'Salud',
     )).toBe(false)
+  })
+
+  it('reutiliza una relación temática existente cuando cambia su externalId', async () => {
+    const fake = fakeProvider()
+    const importer = new CorpusImporterV2(fake.provider)
+    const data = corpusWithSources([])
+    data.partidos = [{
+      externalId: 'partido:uno',
+      nombre_oficial: 'Partido de prueba',
+    }]
+    data.planes_gobierno = [{
+      externalId: 'plan:uno',
+      partido_ref: 'partido:uno',
+      periodo: '2026',
+      url_pdf: 'documents/plan.pdf',
+      total_paginas: 1,
+      fuente_ref: null,
+    }]
+    data.propuestas = [{
+      externalId: 'propuesta:uno',
+      plan_ref: 'plan:uno',
+      titulo_corto: 'Propuesta',
+      resumen_conciso: 'Resumen.',
+      cita_textual: 'Cita.',
+      pagina_pdf_inicio: 1,
+      verificada: true,
+    }]
+    data.propuesta_tema = [{
+      externalId: 'relacion:anterior',
+      propuesta_ref: 'propuesta:uno',
+      tema_ref: 'tema:catalogo:salud',
+      es_principal: true,
+    }]
+
+    await importer.apply(data)
+    const replacement = {
+      ...data,
+      propuesta_tema: [{
+        ...data.propuesta_tema[0]!,
+        externalId: 'relacion:catalogo',
+      }],
+    }
+    await importer.apply(replacement)
+
+    expect(fake.connection.execute.mock.calls.filter(([sql]) =>
+      sql.startsWith('INSERT INTO `propuesta_tema`'),
+    )).toHaveLength(1)
+    expect(fake.connection.execute.mock.calls.filter(([sql]) =>
+      sql.startsWith('UPDATE `propuesta_tema`'),
+    )).toHaveLength(1)
+    expect(fake.identities.get('propuesta_tema:relacion:catalogo')?.record_key_json)
+      .toBe(fake.identities.get('propuesta_tema:relacion:anterior')?.record_key_json)
   })
 
   it('reutiliza los IDs externos en una segunda ejecución', async () => {
