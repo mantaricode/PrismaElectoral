@@ -16,6 +16,7 @@ export type JsonCallOptions<T> = {
   userPrompt: string
   parseContent?: (content: string) => unknown
   expectedFormat?: string
+  onRequest?: () => void
   rawLogPath: string
   auditContext: Record<string, string | number>
 }
@@ -69,6 +70,7 @@ export async function requestValidatedJson<T>(
   let transientRetries = 0
 
   for (let attempt = 1; attempt <= MAX_BLOCK_REQUESTS; attempt += 1) {
+    options.onRequest?.()
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), config.AI_REQUEST_TIMEOUT)
     let response: Response

@@ -140,4 +140,27 @@ describe('solicitudes JSON para extracción de planes', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
     await rm(directory, { recursive: true, force: true })
   })
+
+  it('detiene reintentos antes de superar el presupuesto global de llamadas', async () => {
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockResolvedValue(new Response('busy', { status: 503 }))
+    const directory = await mkdtemp(join(tmpdir(), 'plan-json-budget-'))
+    let requests = 0
+
+    await expect(requestValidatedJson({
+      schema: responseSchema,
+      systemPrompt: 'system',
+      userPrompt: 'user',
+      rawLogPath: join(directory, 'responses.jsonl'),
+      auditContext: { bloque: 3 },
+      onRequest: () => {
+        requests += 1
+        if (requests > 1) throw new Error('Se alcanzó el límite de 1 llamada.')
+      },
+    }, { fetch: fetchMock, wait: vi.fn().mockResolvedValue(undefined) }))
+      .rejects.toThrow('Se alcanzó el límite de 1 llamada')
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    await rm(directory, { recursive: true, force: true })
+  })
 })

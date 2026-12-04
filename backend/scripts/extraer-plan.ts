@@ -21,6 +21,7 @@ import {
   verifyPlanProposal,
 } from '../src/extraction/planVerification.js'
 import { parsePlanProposalsResponse } from '../src/extraction/planResponseParser.js'
+import { mergePlanProposals } from '../src/extraction/planProposalMerge.js'
 import {
   maxRequestsWithRecursiveSplits,
   requestPlanChunkWithSplitting,
@@ -36,7 +37,8 @@ import {
   type PlanBlockCache,
 } from '../src/extraction/planResume.js'
 
-const PLAN_PROMPT_VERSION = 'plan-proposals-v2'
+const BASE_PROMPT_VERSION = 'plan-proposals-v2'
+const PLAN_PROMPT_VERSION = 'plan-proposals-v3'
 const EXPECTED_PLAN_RESPONSE_FORMAT = JSON.stringify({
   propuestas: [{
     titulo_corto: 'string',
@@ -100,12 +102,12 @@ function parseArgs(args: string[]) {
     const value = args[index + 1]
     if (
       !key?.startsWith('--') ||
-      !['--pdf', '--party-id', '--source-id', '--model', '--blocks'].includes(key) ||
+      !['--pdf', '--party-id', '--source-id', '--model', '--blocks', '--max-calls'].includes(key) ||
       !value ||
       value.startsWith('--') ||
       parsed.has(key)
     ) {
-      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug [--source-id fuente:slug] [--model nombre] [--blocks 1,3] [--yes]')
+      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug [--source-id fuente:slug] [--model nombre] [--blocks 1,3] [--max-calls entero] [--yes]')
     }
     parsed.set(key, value)
     index += 2
@@ -115,6 +117,8 @@ function parseArgs(args: string[]) {
   const sourceId = parsed.get('--source-id')
   const model = parsed.get('--model')?.trim() || config.AI_MODEL
   const blocks = parsed.get('--blocks')
+  const maxCallsValue = parsed.get('--max-calls')
+  const maxCalls = maxCallsValue === undefined ? undefined : Number(maxCallsValue)
   if (!pdf || !partyId || !/^partido:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(partyId)) {
     throw new Error('Se requieren --pdf dentro de corpus/documents/planes/ y --party-id partido:slug.')
   }
@@ -122,7 +126,10 @@ function parseArgs(args: string[]) {
     throw new Error('--source-id debe usar un identificador externo fuente:slug.')
   }
   if (!model) throw new Error('--model no puede estar vacío.')
-  return { pdf, partyId, sourceId, model, blocks, confirmed }
+  if (maxCalls !== undefined && (!Number.isSafeInteger(maxCalls) || maxCalls < 1)) {
+    throw new Error('--max-calls debe ser un entero positivo.')
+  }
+  return { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed }
 }
 
 function buildPrompts(group: Awaited<ReturnType<typeof extractPdfPages>>) {
@@ -133,6 +140,9 @@ function buildPrompts(group: Awaited<ReturnType<typeof extractPdfPages>>) {
     'Devuelve exclusivamente un objeto JSON según el esquema solicitado.',
     'Para cada propuesta devuelve una cita textual literal de la página indicada, con espacios y tildes originales.',
     'No reformules la cita. Cada propuesta debe señalar pagina_pdf_inicio.',
+    'Extrae TODAS las propuestas explícitas de cada página; no omitas ninguna.',
+    'Si hay una tabla, extrae una propuesta por fila y conserva juntas la cita y los datos de esa misma fila.',
+    'Antes de terminar, comprueba que cada fila que presenta una propuesta tenga una propuesta correspondiente.',
     'resumen_conciso solo puede afirmar información que aparezca en cita_textual.',
     'Los datos numéricos de metas, plazos o presupuesto que estén en la misma fila o tabla deben ir en meta_texto e indicadores, o incluirse literalmente en cita_textual.',
     'Las booleanas tiene_meta, tiene_plazo y tiene_presupuesto solo pueden ser true si cita_textual contiene evidencia numérica, una fecha o un monto.',
@@ -218,12 +228,13 @@ async function loadBlockCache(
   group: ReturnType<typeof groupPages>[number],
   pdfSha256: string,
   model: string,
+  promptVersion = PLAN_PROMPT_VERSION,
 ) {
   const cached = await readPlanBlockCache<unknown>(
     planBlockCachePath(runDirectory, block),
     {
       model,
-      promptVersion: PLAN_PROMPT_VERSION,
+      promptVersion,
       pdfSha256,
       block,
       pages: group.map(({ page }) => page),
@@ -238,7 +249,8 @@ async function loadBlockCache(
 }
 
 async function main() {
-  const { pdf, partyId, sourceId, model, blocks, confirmed } = parseArgs(process.argv.slice(2))
+  const { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed } =
+    parseArgs(process.argv.slice(2))
   const document = await assertDocumentPath('planes', pdf)
   const pages = await extractPdfPages(document.path)
   const periodEvidence = findPlanPeriod(pages)
@@ -257,10 +269,45 @@ async function main() {
     model,
     PLAN_PROMPT_VERSION,
   )
+  const { directory: previousRunDirectory } = await createStablePlanRunDirectory(
+    partyId,
+    document.path,
+    model,
+    BASE_PROMPT_VERSION,
+  )
   const cachedResults = new Map<number, z.infer<typeof responseSchema>>()
+  const previousResults = new Map<number, z.infer<typeof responseSchema>>()
+  const blockPromptVersions = new Map<number, string>()
   for (const [index, group] of pageGroups.entries()) {
-    const cached = await loadBlockCache(runDirectory, index + 1, group, pdfSha256, model)
-    if (cached) cachedResults.set(index + 1, cached)
+    const blockNumber = index + 1
+    const current = await loadBlockCache(
+      runDirectory,
+      blockNumber,
+      group,
+      pdfSha256,
+      model,
+      PLAN_PROMPT_VERSION,
+    )
+    if (current) {
+      cachedResults.set(blockNumber, current)
+      blockPromptVersions.set(blockNumber, PLAN_PROMPT_VERSION)
+    }
+
+    const previous = await loadBlockCache(
+      previousRunDirectory,
+      blockNumber,
+      group,
+      pdfSha256,
+      model,
+      BASE_PROMPT_VERSION,
+    )
+    if (previous) {
+      previousResults.set(blockNumber, previous)
+      if (!current && !selectedBlockNumbers.includes(blockNumber)) {
+        cachedResults.set(blockNumber, previous)
+        blockPromptVersions.set(blockNumber, BASE_PROMPT_VERSION)
+      }
+    }
   }
 
   const report = planPreflight(pages, document.fileName, maxRequestsPerBlock, selectedBlockNumbers)
@@ -283,11 +330,17 @@ async function main() {
     fecha: new Date().toISOString(),
     versionPrompt: PLAN_PROMPT_VERSION,
     periodoFuente: periodEvidence,
+    limiteLlamadas: maxCalls ?? null,
     bloquesSeleccionados: selectedBlocks,
     bloquesCacheadosSeleccionados: selectedBlocks
       .filter(({ cacheDisponible }) => cacheDisponible)
       .map(({ bloque }) => bloque),
-      llamadasMaximas: report.stopped ? 0 : uncachedSelections * maxRequestsPerBlock,
+    llamadasMaximas: report.stopped
+      ? 0
+      : Math.min(
+        uncachedSelections * maxRequestsPerBlock,
+        maxCalls ?? Number.MAX_SAFE_INTEGER,
+      ),
   }
   if (!confirmed) {
     console.log(JSON.stringify({
@@ -307,8 +360,12 @@ async function main() {
     pdfSha256,
     bloquesSolicitados: selectedBlockNumbers,
     bloquesProcesadosEnEstaEjecucion: [] as number[],
-    bloquesReutilizadosEnEstaEjecucion: selectedBlockNumbers
-      .filter((block) => cachedResults.has(block)),
+    bloquesReutilizadosEnEstaEjecucion: [...cachedResults.keys()],
+    bloquesReutilizadosDesde: Object.fromEntries([...blockPromptVersions.entries()]),
+    versionPromptPorBloque: Object.fromEntries([...blockPromptVersions.entries()]),
+    bloquesFusionados: [] as Array<Record<string, unknown>>,
+    limiteLlamadas: maxCalls ?? null,
+    llamadasRealizadasEnEstaEjecucion: 0,
     periodoFuente: periodEvidence,
   }
   await mkdir(runDirectory, { recursive: true })
@@ -319,8 +376,8 @@ async function main() {
   })
 
   const rawLog = resolve(runDirectory, 'respuestas-ia.jsonl')
-  const callsBefore = await countLoggedCalls(rawLog)
   const rejected: Array<Record<string, unknown>> = []
+  let apiCallsStarted = 0
   const blockSplits: Array<{
     bloque: number
     paginas: number[]
@@ -338,7 +395,7 @@ async function main() {
       if (cachedResults.has(blockNumber)) continue
       const group = pageGroups[blockNumber - 1]!
       try {
-        const result = await requestPlanChunkWithSplitting(
+        let result = await requestPlanChunkWithSplitting(
           group,
           async (chunk) => requestValidatedJson({
             schema: responseSchema,
@@ -346,6 +403,12 @@ async function main() {
             expectedFormat: EXPECTED_PLAN_RESPONSE_FORMAT,
             model,
             rawLogPath: rawLog,
+            onRequest: () => {
+              if (maxCalls !== undefined && apiCallsStarted >= maxCalls) {
+                throw new Error(`Se alcanzó el límite global de ${maxCalls} llamadas --max-calls.`)
+              }
+              apiCallsStarted += 1
+            },
             auditContext: {
               archivo: document.fileName,
               bloque: blockNumber,
@@ -366,6 +429,11 @@ async function main() {
             })
           },
         )
+        const previous = previousResults.get(blockNumber)
+        if (previous) {
+          const merged = mergePlanProposals(result.propuestas, previous.propuestas)
+          result = { propuestas: merged.proposals }
+        }
         await writePlanBlockCache(planBlockCachePath(runDirectory, blockNumber), {
           model,
           promptVersion: PLAN_PROMPT_VERSION,
@@ -377,6 +445,7 @@ async function main() {
         })
         cachedResults.set(blockNumber, result)
         metadata.bloquesProcesadosEnEstaEjecucion.push(blockNumber)
+        blockPromptVersions.set(blockNumber, PLAN_PROMPT_VERSION)
       } catch (error) {
         rejected.push({
           bloque: blockNumber,
@@ -390,6 +459,25 @@ async function main() {
   }
 
   const completedBlocks = [...cachedResults.keys()].sort((left, right) => left - right)
+  const proposalMerges = completedBlocks.flatMap((blockNumber) => {
+    const current = cachedResults.get(blockNumber)
+    const previous = previousResults.get(blockNumber)
+    if (!current || !previous || blockPromptVersions.get(blockNumber) !== PLAN_PROMPT_VERSION) {
+      return []
+    }
+    const merged = mergePlanProposals(current.propuestas, previous.propuestas)
+    return [{
+      bloque: blockNumber,
+      versionAnterior: BASE_PROMPT_VERSION,
+      versionActual: PLAN_PROMPT_VERSION,
+      propuestasEnCacheAnterior: previous.propuestas.length,
+      propuestasEnCacheActual: current.propuestas.length,
+      coincidenciasPorPaginaYCita: current.propuestas.length +
+        previous.propuestas.length - merged.proposals.length,
+      propuestasFusionadas: merged.proposals.length,
+      propuestasNuevasRespectoAnterior: merged.proposals.length - previous.propuestas.length,
+    }]
+  })
   const allBlocksCompleted = pageGroups.length > 0 &&
     completedBlocks.length === pageGroups.length
   const extracted: Array<{ block: number; proposal: ProposalDraft }> = []
@@ -601,6 +689,11 @@ async function main() {
     .filter((block) => !metadata.bloquesProcesadosEnEstaEjecucion.includes(block))
   const finalMetadata: Record<string, unknown> = {
     ...metadata,
+    bloquesFusionados: proposalMerges,
+    versionPromptPorBloque: Object.fromEntries([...blockPromptVersions.entries()]),
+    bloquesReutilizadosDesde: Object.fromEntries([...blockPromptVersions.entries()]
+      .filter(([block]) => !metadata.bloquesProcesadosEnEstaEjecucion.includes(block))),
+    llamadasRealizadasEnEstaEjecucion: apiCallsStarted,
     bloquesDivididosPorTruncamiento: blockSplits,
     bloquesProcesados: completedBlocks,
     bloquesPendientes: pageGroups
@@ -652,6 +745,7 @@ async function main() {
     pagesWithoutProposalsDetails,
     shouldGenerateDrafts,
   )
+  summary.llamadasMaximas = Math.min(summary.llamadasMaximas, maxCalls ?? summary.llamadasMaximas)
   const revisionReport = {
     ...summary,
     umbralCaracteres: LOW_TEXT_THRESHOLD,
@@ -678,7 +772,7 @@ async function main() {
 
   console.log(JSON.stringify({
     ...summary,
-    llamadasEstaEjecucion: callsMade - callsBefore,
+    llamadasEstaEjecucion: apiCallsStarted,
     directorioBorrador: runDirectory,
     extraccionIniciada: true,
   }, null, 2))

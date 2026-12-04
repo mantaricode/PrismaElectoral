@@ -68,6 +68,8 @@ npm run extract:plan -- --pdf "..\corpus\documents\planes\Plan de Gobierno - Si 
 
 El preflight detalla para cada bloque sus páginas, caracteres del texto PDF, caracteres de los prompts y llamadas máximas. La ejecución requiere agregar `--yes`. La extracción requiere `AI_API_KEY` en `backend/.env`; el timeout de cada llamada lee `AI_REQUEST_TIMEOUT` de esa configuración. `AI_BASE_URL`, `AI_MODEL` y `AI_REQUEST_TIMEOUT` tienen valores predeterminados en el backend. Para comprobar la conexión con una llamada mínima, sin contenido de PDF, ejecuta `npm run check:ai` desde `backend/`; el informe no imprime la clave ni la cabecera de autorización.
 
+Para limitar el presupuesto de una recuperación, añade `--max-calls 20` al preflight y a la ejecución con `--yes`; el extractor detiene nuevas solicitudes al alcanzar ese total, incluidos reintentos y divisiones por truncamiento. La versión `plan-proposals-v3` puede procesar solo los bloques con omisiones y reutilizar las cachés v2 de los demás. En el bloque reprocesado, la fusión prefiere las propuestas v3 y deduplica por página y cita normalizada.
+
 El extractor procesa solo ese PDF y guarda el resultado bajo `backend/.work/pdf-extraction/drafts/sicreo/<run-id>/` (ignorado por Git). El directorio es estable para el mismo PDF, modelo y versión del prompt, por lo que repetir el mismo comando reanuda el trabajo y reutiliza los bloques terminados. Un cambio en los bytes del PDF, el modelo o la versión del prompt crea una ejecución independiente.
 
 - `planes_gobierno.json`, `propuestas.json`, `temas.json`, `propuesta_tema.json`, `propuesta_acciones.json` y `propuesta_indicadores.json`: borradores para las tablas del plan.
