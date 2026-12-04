@@ -6,7 +6,7 @@ import {
 import { topicCatalog } from './topicCatalog.js'
 
 function emptyCorpus(): Record<string, unknown> {
-  const corpus = Object.fromEntries(
+  const corpus: Record<string, unknown> = Object.fromEntries(
     Object.keys(collectionSchemas).map((collection) => [collection, []]),
   )
   corpus.temas = topicCatalog.map((topic) => ({ ...topic }))

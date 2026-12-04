@@ -210,6 +210,29 @@ async function upsertRecord(
     return
   }
 
+  if (collection === 'temas') {
+    const dimension = row.dimension
+    const nombre = row.nombre
+    if (typeof dimension !== 'string' || typeof nombre !== 'string') {
+      throw new Error(`El tema ${String(item.externalId)} no tiene dimensión y nombre válidos.`)
+    }
+    const [matches] = await connection.execute<RowDataPacket[]>(
+      `SELECT tema_id FROM temas WHERE dimension = ? AND nombre = ? LIMIT 1`,
+      [dimension, nombre],
+    )
+    const temaId = matches[0]?.tema_id
+    if (typeof temaId === 'number') {
+      await connection.execute(
+        'UPDATE `temas` SET `dimension` = ?, `nombre` = ? WHERE `tema_id` = ?',
+        [dimension, nombre, temaId],
+      )
+      await storeIdentity(connection, collection, String(item.externalId), temaId, {
+        tema_id: temaId,
+      })
+      return
+    }
+  }
+
   const columns = Object.keys(row)
   const placeholders = columns.map(() => '?').join(', ')
   const [result] = await connection.execute(

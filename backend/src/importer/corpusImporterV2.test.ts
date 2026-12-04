@@ -68,10 +68,14 @@ function corpusWithUnverifiedFormulaCandidate() {
   return result.data
 }
 
-function fakeProvider(failOnName?: string) {
+function fakeProvider(
+  failOnName?: string,
+  initialTopics: Array<{ tema_id: number; dimension: string; nombre: string }> = [],
+) {
   const identities = new Map<string, StoredIdentity>()
   const rows = new Map<string, Array<Record<string, unknown>>>()
-  let nextId = 0
+  if (initialTopics.length > 0) rows.set('temas', initialTopics.map((topic) => ({ ...topic })))
+  let nextId = Math.max(0, ...initialTopics.map(({ tema_id }) => tema_id))
   let snapshot: {
     identities: Map<string, StoredIdentity>
     rows: Map<string, Array<Record<string, unknown>>>
@@ -104,6 +108,13 @@ function fakeProvider(failOnName?: string) {
       if (statement.startsWith('SELECT distrito_id FROM distritos_electorales')) {
         return [[{ distrito_id: 1 }], []]
       }
+      if (statement.startsWith('SELECT tema_id FROM temas WHERE dimension = ? AND nombre = ?')) {
+        const [dimension, name] = values
+        const match = (rows.get('temas') ?? []).find((row) =>
+          row.dimension === dimension &&
+          String(row.nombre).toLocaleLowerCase('es') === String(name).toLocaleLowerCase('es'))
+        return [match ? [{ tema_id: match.tema_id }] : [], []]
+      }
       if (statement.startsWith('SELECT internal_id, record_key_json')) {
         const key = `${String(values[0])}:${String(values[1])}`
         const identity = identities.get(key)
@@ -132,6 +143,12 @@ function fakeProvider(failOnName?: string) {
         rows.set(table, [...(rows.get(table) ?? []), { values }])
         return [{ insertId: nextId }, []]
       }
+      if (statement.startsWith('UPDATE `temas`')) {
+        const [dimension, nombre, temaId] = values
+        const topic = (rows.get('temas') ?? []).find((row) => row.tema_id === temaId)
+        if (topic) Object.assign(topic, { dimension, nombre })
+        return [{ affectedRows: topic ? 1 : 0 }, []]
+      }
       if (statement.startsWith('UPDATE `')) return [{ affectedRows: 1 }, []]
       throw new Error(`Consulta no esperada en prueba: ${sql}`)
     }),
@@ -143,6 +160,26 @@ function fakeProvider(failOnName?: string) {
 }
 
 describe('CorpusImporterV2', () => {
+  it('reutiliza el tema por dimensión y nombre cuando cambia el externalId del catálogo', async () => {
+    const fake = fakeProvider(undefined, [{
+      tema_id: 91,
+      dimension: 'SOCIAL',
+      nombre: 'SALUD',
+    }])
+    const importer = new CorpusImporterV2(fake.provider)
+
+    await importer.apply(corpusWithSources([]))
+
+    expect(fake.rows.get('temas')?.find(({ tema_id }) => tema_id === 91)?.nombre).toBe('Salud')
+    expect(fake.identities.get('temas:tema:catalogo:salud')).toMatchObject({
+      internal_id: 91,
+      record_key_json: JSON.stringify({ tema_id: 91 }),
+    })
+    expect(fake.connection.execute.mock.calls.some(([sql, values]) =>
+      sql.startsWith('INSERT INTO `temas`') && values?.[1] === 'Salud',
+    )).toBe(false)
+  })
+
   it('reutiliza los IDs externos en una segunda ejecución', async () => {
     const fake = fakeProvider()
     const importer = new CorpusImporterV2(fake.provider)
