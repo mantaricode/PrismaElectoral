@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  CITATION_RECONSTRUCTION_THRESHOLD,
+  findClosestCitationWindow,
   resolveCitationPage,
   verifyPlanProposal,
   type ProposalEvidenceInput,
@@ -26,6 +28,26 @@ describe('verificación automática de propuestas', () => {
       { page: 12, text: 'otra página' },
       { page: 13, text: 'Una cita literal aparece aquí.' },
     ])).toEqual({ status: 'CORRECTED', page: 13, matchingPages: [13] })
+  })
+
+  it('reconstruye una cita casi literal con una ventana literal de la página', () => {
+    const source = 'El plan propone reducir en 20 por ciento los tiempos de espera durante el año 2028 mediante un sistema de seguimiento público.'
+    const modelCitation = source.replace('reducir', 'disminuir')
+    const match = findClosestCitationWindow(modelCitation, source)
+
+    expect(match?.citation).toBe(source)
+    expect(match?.similarity).toBeGreaterThanOrEqual(CITATION_RECONSTRUCTION_THRESHOLD)
+  })
+
+  it('no considera reconstruible una cita con similitud inferior a 0.95', () => {
+    const source = 'El plan propone reducir en 20 por ciento los tiempos de espera durante el año 2028 mediante un sistema de seguimiento público.'
+    const modelCitation = source.replace(
+      'reducir en 20 por ciento los tiempos de espera',
+      'aumentar de forma considerable los servicios de salud',
+    )
+    const match = findClosestCitationWindow(modelCitation, source)
+
+    expect(match?.similarity).toBeLessThan(CITATION_RECONSTRUCTION_THRESHOLD)
   })
 
   it('no corrige una cita que aparece en varias páginas o en ninguna', () => {
