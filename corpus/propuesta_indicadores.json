@@ -68,5 +68,47 @@
     "nombre": "Zanjas de infiltración",
     "valor_meta": "50000 kilómetros lineales",
     "anio_objetivo": 2027
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:13:eff359009dc4cbbe:1",
+    "propuesta_ref": "propuesta:sicreo:13:eff359009dc4cbbe",
+    "nombre": "Porcentaje de internos primarios con grilletes electrónicos",
+    "valor_meta": "15%",
+    "anio_objetivo": 2027
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:f38dbac58f600209:1",
+    "propuesta_ref": "propuesta:sicreo:14:f38dbac58f600209",
+    "nombre": "Cobertura de cámaras de seguridad",
+    "valor_meta": "100%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:d1068ae44a863cbc:1",
+    "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
+    "nombre": "Nuevos penales construidos",
+    "valor_meta": "3",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:15:33fcea2b1315d581:1",
+    "propuesta_ref": "propuesta:sicreo:15:33fcea2b1315d581",
+    "nombre": "Porcentaje de reducción de anemia infantil",
+    "valor_meta": "Más del 90%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:27:9efa3a5864c97e05:1",
+    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "nombre": "Estabilidad jurídica en ZEE",
+    "valor_meta": "30 años",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:28:58bdd15900dc6cba:1",
+    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
+    "nombre": "Hogares urbanos de Juliaca y Puno con conexión a gas natural residencial",
+    "valor_meta": "40%",
+    "anio_objetivo": 2028
   }
 ]

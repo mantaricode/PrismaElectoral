@@ -154,5 +154,53 @@
     "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
     "tema_ref": "tema:ambiental:13fe4b9ea213dcea",
     "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:6:5d95680fa9b41084:tema:institucional:7d793c8f31495691",
+    "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
+    "tema_ref": "tema:institucional:7d793c8f31495691",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:6:82fe7d18fc0768ac:tema:ambiental:e381c9c9a88370b1",
+    "propuesta_ref": "propuesta:sicreo:6:82fe7d18fc0768ac",
+    "tema_ref": "tema:ambiental:e381c9c9a88370b1",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:13:eff359009dc4cbbe:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:13:eff359009dc4cbbe",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:14:f38dbac58f600209:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:14:f38dbac58f600209",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:14:d1068ae44a863cbc:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:15:33fcea2b1315d581:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:15:33fcea2b1315d581",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:27:9efa3a5864c97e05:tema:economica:ed8a0c920fcd60a1",
+    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "tema_ref": "tema:economica:ed8a0c920fcd60a1",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:28:58bdd15900dc6cba:tema:economica:69d5822bbeb9dc00",
+    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
+    "tema_ref": "tema:economica:69d5822bbeb9dc00",
+    "es_principal": true
   }
 ]

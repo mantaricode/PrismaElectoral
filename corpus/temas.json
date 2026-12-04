@@ -118,5 +118,25 @@
     "externalId": "tema:ambiental:13fe4b9ea213dcea",
     "dimension": "AMBIENTAL",
     "nombre": "Recursos hídricos"
+  },
+  {
+    "externalId": "tema:institucional:7d793c8f31495691",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Seguridad y narcotráfico"
+  },
+  {
+    "externalId": "tema:ambiental:e381c9c9a88370b1",
+    "dimension": "AMBIENTAL",
+    "nombre": "Protección marítima y recursos hidrobiológicos"
+  },
+  {
+    "externalId": "tema:economica:ed8a0c920fcd60a1",
+    "dimension": "ECONOMICA",
+    "nombre": "Tributación y Zonas Económicas Especiales"
+  },
+  {
+    "externalId": "tema:economica:69d5822bbeb9dc00",
+    "dimension": "ECONOMICA",
+    "nombre": "Energía y Gas Natural"
   }
 ]
