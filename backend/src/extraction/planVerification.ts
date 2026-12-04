@@ -17,6 +17,38 @@ export type ProposalEvidenceResult<T extends ProposalEvidenceInput> = {
   reasons: string[]
 }
 
+export type CitationPageResolution =
+  | { status: 'MATCH'; page: number; matchingPages: number[] }
+  | { status: 'CORRECTED'; page: number; matchingPages: number[] }
+  | { status: 'NOT_FOUND'; page: null; matchingPages: [] }
+  | { status: 'AMBIGUOUS'; page: null; matchingPages: number[] }
+
+export function resolveCitationPage(
+  citation: string,
+  expectedPage: number,
+  pageEvidence: readonly { page: number; text: string }[],
+): CitationPageResolution {
+  const expectedEvidence = pageEvidence.find(({ page }) => page === expectedPage)
+  if (expectedEvidence && citationAppearsOnPage(citation, expectedEvidence.text)) {
+    return {
+      status: 'MATCH',
+      page: expectedPage,
+      matchingPages: [expectedPage],
+    }
+  }
+
+  const matchingPages = pageEvidence
+    .filter(({ text }) => citationAppearsOnPage(citation, text))
+    .map(({ page }) => page)
+  if (matchingPages.length === 1) {
+    return { status: 'CORRECTED', page: matchingPages[0]!, matchingPages }
+  }
+  if (matchingPages.length > 1) {
+    return { status: 'AMBIGUOUS', page: null, matchingPages }
+  }
+  return { status: 'NOT_FOUND', page: null, matchingPages: [] }
+}
+
 const numericTokenPattern =
   /(?:\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b|(?:s\/\.?|us\$|usd|[$€])\s*\d+(?:[.,]\d+)*(?:\s*(?:%|por\s+ciento|mil(?:es)?|mill[oó]n(?:es)?|soles?|d[oó]lares?))?|\d+(?:[.,]\d+)*(?:\s*(?:%|por\s+ciento|mil(?:es)?|mill[oó]n(?:es)?|soles?|d[oó]lares?))?)/giu
 

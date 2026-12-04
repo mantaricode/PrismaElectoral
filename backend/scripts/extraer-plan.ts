@@ -16,7 +16,11 @@ import {
   writeJson,
 } from '../src/extraction/extractionSupport.js'
 import { findPlanPeriod } from '../src/extraction/planPeriod.js'
-import { verifyPlanProposal } from '../src/extraction/planVerification.js'
+import {
+  resolveCitationPage,
+  verifyPlanProposal,
+} from '../src/extraction/planVerification.js'
+import { parsePlanProposalsResponse } from '../src/extraction/planResponseParser.js'
 import {
   MAX_BLOCK_REQUESTS,
   requestValidatedJson,
@@ -29,6 +33,23 @@ import {
 } from '../src/extraction/planResume.js'
 
 const PLAN_PROMPT_VERSION = 'plan-proposals-v2'
+const EXPECTED_PLAN_RESPONSE_FORMAT = JSON.stringify({
+  propuestas: [{
+    titulo_corto: 'string',
+    resumen_conciso: 'string',
+    cita_textual: 'texto literal',
+    pagina_pdf_inicio: 1,
+    seccion_documento: null,
+    meta_texto: null,
+    temas: [{ dimension: 'SOCIAL', nombre: 'string' }],
+    acciones: [],
+    indicadores: [{ nombre: 'string', valor_meta: null, anio_objetivo: null }],
+    tiene_meta: false,
+    tiene_plazo: false,
+    tiene_presupuesto: false,
+    tiene_responsable: false,
+  }],
+})
 
 const pageNumber = z.number().int().min(1)
 const topicSchema = z.object({
@@ -155,6 +176,7 @@ function extractionSummary(
   callsMade: number,
   pagesSearched: number[],
   pagesWithoutProposals: number[],
+  pagesWithoutProposalsDetails: Array<Record<string, unknown>>,
   outputGenerated: boolean,
 ) {
   const rejectedProposals = rejected.filter((item) => typeof item.titulo === 'string')
@@ -181,6 +203,7 @@ function extractionSummary(
     rechazosAdicionales: otherRejections,
     paginasBuscadasPeriodo: pagesSearched,
     paginasDeContenidoSinPropuestas: pagesWithoutProposals,
+    paginasSinPropuestasDetalle: pagesWithoutProposalsDetails,
     jsonGenerado: outputGenerated,
   }
 }
@@ -301,6 +324,8 @@ async function main() {
       try {
         const result = await requestValidatedJson({
           schema: responseSchema,
+          parseContent: parsePlanProposalsResponse,
+          expectedFormat: EXPECTED_PLAN_RESPONSE_FORMAT,
           model,
           rawLogPath: rawLog,
           auditContext: {
@@ -346,15 +371,7 @@ async function main() {
     const group = pageGroups[blockNumber - 1]!
     const result = cachedResults.get(blockNumber)!
     pagesSearched.push(...group.map(({ page }) => page))
-    blockProposalPages.set(
-      blockNumber,
-      new Set(result.propuestas.map(({ pagina_pdf_inicio }) => pagina_pdf_inicio)),
-    )
-    pagesWithoutProposals.push(
-      ...group
-        .filter(({ page }) => !blockProposalPages.get(blockNumber)!.has(page))
-        .map(({ page }) => page),
-    )
+    blockProposalPages.set(blockNumber, new Set())
     for (const proposal of result.propuestas) {
       extracted.push({ block: blockNumber, proposal })
     }
@@ -369,17 +386,44 @@ async function main() {
     proposalId: string
     verified: boolean
     verification: 'AUTOMATICA' | null
+    pageCorrected: boolean
+    originalPage: number
+  }> = []
+  const pageCorrections: Array<{
+    block: number
+    title: string
+    originalPage: number
+    correctedPage: number
   }> = []
   for (const { block, proposal } of extracted) {
-    const proposalId = stableId(
-      `propuesta:${partyId.slice('partido:'.length)}:${proposal.pagina_pdf_inicio}`,
+    const blockEvidence = pageGroups[block - 1]!
+    const pageResolution = resolveCitationPage(
       proposal.cita_textual,
+      proposal.pagina_pdf_inicio,
+      blockEvidence.map(({ page, text }) => ({ page, text })),
+    )
+    const corrected = pageResolution.status === 'CORRECTED'
+    const resolvedProposal = pageResolution.status === 'CORRECTED'
+      ? { ...proposal, pagina_pdf_inicio: pageResolution.page }
+      : proposal
+    if (pageResolution.status === 'CORRECTED') {
+      pageCorrections.push({
+        block,
+        title: proposal.titulo_corto,
+        originalPage: proposal.pagina_pdf_inicio,
+        correctedPage: pageResolution.page,
+      })
+    }
+    blockProposalPages.get(block)!.add(resolvedProposal.pagina_pdf_inicio)
+    const proposalId = stableId(
+      `propuesta:${partyId.slice('partido:'.length)}:${resolvedProposal.pagina_pdf_inicio}`,
+      resolvedProposal.cita_textual,
     )
     if (proposalIds.has(proposalId)) {
       rejected.push({
         bloque: block,
-        titulo: proposal.titulo_corto,
-        pagina: proposal.pagina_pdf_inicio,
+        titulo: resolvedProposal.titulo_corto,
+        pagina: resolvedProposal.pagina_pdf_inicio,
         motivo: 'Propuesta duplicada entre bloques por página y cita.',
       })
       continue
@@ -387,21 +431,32 @@ async function main() {
     proposalIds.add(proposalId)
 
     const blockPages = new Set(pageGroups[block - 1]!.map(({ page }) => page))
+    const resolvedPageText = pageResolution.page === null
+      ? undefined
+      : pageTextByNumber.get(pageResolution.page)
     const verification = verifyPlanProposal(
-      proposal,
-      pageTextByNumber.get(proposal.pagina_pdf_inicio),
+      resolvedProposal,
+      resolvedPageText,
     )
     const reasons = [...verification.reasons]
-    if (!blockPages.has(proposal.pagina_pdf_inicio)) {
+    if (pageResolution.status === 'AMBIGUOUS') {
+      reasons.push(`La cita aparece en varias páginas del bloque (${pageResolution.matchingPages.join(', ')}); no se corrigió la página.`)
+    }
+    if (!blockPages.has(resolvedProposal.pagina_pdf_inicio)) {
       reasons.push('La propuesta cita una página fuera de su bloque.')
     }
     const verified = reasons.length === 0
     if (!verified) {
       rejected.push({
         bloque: block,
-        titulo: proposal.titulo_corto,
-        pagina: proposal.pagina_pdf_inicio,
-        motivo: reasons.join(' '),
+        titulo: resolvedProposal.titulo_corto,
+        pagina: resolvedProposal.pagina_pdf_inicio,
+        motivo: [
+          corrected
+            ? `Página corregida de ${proposal.pagina_pdf_inicio} a ${resolvedProposal.pagina_pdf_inicio}.`
+            : '',
+          reasons.join(' '),
+        ].filter(Boolean).join(' '),
       })
     }
     evaluatedProposals.push({
@@ -410,8 +465,30 @@ async function main() {
       proposalId,
       verified,
       verification: verified ? 'AUTOMATICA' : null,
+      pageCorrected: corrected,
+      originalPage: proposal.pagina_pdf_inicio,
     })
   }
+
+  for (const block of completedBlocks) {
+    const group = pageGroups[block - 1]!
+    const proposedPages = blockProposalPages.get(block)!
+    pagesWithoutProposals.push(
+      ...group.filter(({ page }) => !proposedPages.has(page)).map(({ page }) => page),
+    )
+  }
+  const pagesWithoutProposalsDetails = pagesWithoutProposals.map((page) => {
+    const text = pageTextByNumber.get(page) ?? ''
+    const hasMetasHeading = /metas\s*\(\s*2026\s*[-–—]\s*2031\s*\)/iu.test(text)
+    const hasGovernmentProposalsPhrase = /propuestas\s+de\s+gobierno/iu.test(text)
+    const possibleOmission = hasMetasHeading || hasGovernmentProposalsPhrase
+    return {
+      pagina: page,
+      contieneEncabezadoMetas2026_2031: hasMetasHeading,
+      contieneFrasePropuestasDeGobierno: hasGovernmentProposalsPhrase,
+      estado: possibleOmission ? 'POSIBLE OMISIÓN' : 'SIN INDICIO',
+    }
+  })
 
   const partySlug = partyId.slice('partido:'.length)
   const topicRecords = new Map<string, Record<string, unknown>>()
@@ -498,6 +575,10 @@ async function main() {
     bloquesPendientes: pageGroups
       .map((_, index) => index + 1)
       .filter((block) => !completedBlocks.includes(block)),
+    propuestaPaginasPorBloque: Object.fromEntries(evaluatedProposals.map(({ block, proposalId }) => [
+      proposalId,
+      pageGroups[block - 1]!.map(({ page }) => page),
+    ])),
   }
   const blockDetails = completedBlocks.map((block) => {
     const group = pageGroups[block - 1]!
@@ -511,6 +592,16 @@ async function main() {
       paginasDeContenidoSinPropuestas: group
         .filter(({ page }) => !blockProposalPages.get(block)!.has(page))
         .map(({ page }) => page),
+      paginasSinPropuestasDetalle: pagesWithoutProposalsDetails.filter((item) =>
+        group.some(({ page }) => page === item.pagina)),
+      propuestasConPaginaCorregida: pageCorrections
+        .filter(({ block: correctionBlock }) => correctionBlock === block)
+        .map(({ title, originalPage, correctedPage }) => ({
+          titulo: title,
+          paginaOriginal: originalPage,
+          paginaCorregida: correctedPage,
+          motivo: 'página corregida',
+        })),
     }
   })
   finalMetadata.bloquesDetalle = blockDetails
@@ -526,6 +617,7 @@ async function main() {
     callsMade,
     pagesSearched,
     pagesWithoutProposals,
+    pagesWithoutProposalsDetails,
     shouldGenerateDrafts,
   )
   const revisionReport = {
@@ -534,6 +626,18 @@ async function main() {
     periodoFuente: periodEvidence,
     bloquesDetalle: blockDetails,
     propuestasNoVerificadasDetalle: rejected.filter((item) => typeof item.titulo === 'string'),
+    propuestasConPaginaCorregida: pageCorrections.map(({
+      block,
+      title,
+      originalPage,
+      correctedPage,
+    }) => ({
+      bloque: block,
+      titulo: title,
+      paginaOriginal: originalPage,
+      paginaCorregida: correctedPage,
+      motivo: 'página corregida',
+    })),
     sampleForManualReview: shouldGenerateDrafts
       ? randomReviewSample(proposalRecords)
       : [],

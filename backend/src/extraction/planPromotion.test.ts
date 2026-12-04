@@ -133,4 +133,48 @@ describe('promoción de borradores de planes', () => {
     expect(result.verificationReport.proposalsVerified).toBe(0)
     expect(result.verificationReport.proposalsRejected).toBe(2)
   })
+
+  it('corrige la página al promover solo si la cita aparece en una página única del bloque', () => {
+    const draft = planDraft()
+    const scopes = Object.fromEntries(
+      draft.propuestas.map(({ externalId }) => [externalId, [2, 3]]),
+    )
+    const evidence = [
+      { page: 2, text: 'Otra información del plan.' },
+      { page: 3, text: pageEvidence[0]!.text },
+    ]
+
+    const result = promoteApprovedPlanDraft(emptyCorpus(), draft, evidence, scopes)
+
+    expect(result.data.propuestas[0]).toMatchObject({
+      externalId: 'propuesta:aprobada',
+      pagina_pdf_inicio: 3,
+      verificada: true,
+    })
+    expect(result.verificationReport.proposalsPageCorrected).toBe(2)
+    expect(result.verificationReport.proposals[0]).toMatchObject({
+      pagina: 3,
+      paginaOriginal: 2,
+      paginaCorregida: { de: 2, a: 3, motivo: 'página corregida' },
+    })
+  })
+
+  it('rechaza la corrección al promover si la cita aparece en varias páginas del bloque', () => {
+    const draft = planDraft()
+    const scopes = Object.fromEntries(
+      draft.propuestas.map(({ externalId }) => [externalId, [2, 3, 4]]),
+    )
+    const evidence = [
+      { page: 2, text: 'Otra información del plan.' },
+      { page: 3, text: pageEvidence[0]!.text },
+      { page: 4, text: pageEvidence[0]!.text },
+    ]
+
+    const result = promoteApprovedPlanDraft(emptyCorpus(), draft, evidence, scopes)
+
+    expect(result.verificationReport.proposalsVerified).toBe(0)
+    expect(result.verificationReport.proposals[0]!.motivos.join(' ')).toContain(
+      'aparece en varias páginas del bloque (3, 4)',
+    )
+  })
 })

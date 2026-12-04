@@ -5,7 +5,7 @@ import {
   type CollectionName,
   type CorpusRecord,
 } from '../importer/v2Schemas.js'
-import { verifyPlanProposal } from './planVerification.js'
+import { resolveCitationPage, verifyPlanProposal } from './planVerification.js'
 
 export const planDraftCollections = [
   'planes_gobierno',
@@ -64,6 +64,7 @@ export function promoteApprovedPlanDraft(
   existingRaw: Record<string, unknown>,
   draftRaw: Record<string, unknown>,
   pageEvidence: readonly { page: number; text: string }[],
+  proposalPageScopes: Readonly<Record<string, readonly number[]>> = {},
 ) {
   const existing = validateCorpusData(existingRaw)
   if (existing.errors.length > 0) {
@@ -79,14 +80,46 @@ export function promoteApprovedPlanDraft(
   const pageTextByNumber = new Map(pageEvidence.map(({ page, text }) => [page, text]))
   const draftProposals = collectionSchemas.propuestas.parse(draftRaw.propuestas)
   const proposalVerifications = draftProposals.map((proposal) => {
-    const proposalWithMeta = {
+    let proposalWithMeta = {
       ...proposal,
       meta_texto: proposal.meta_texto ?? null,
     }
+    const allowedPages = proposalPageScopes[proposal.externalId]
+    let pageCorrection: { from: number; to: number } | null = null
+    let evidencePageText: string | undefined
+    let pageResolution: ReturnType<typeof resolveCitationPage> | undefined
+    if (allowedPages) {
+      const scopedEvidence = pageEvidence.filter(({ page }) => allowedPages.includes(page))
+      pageResolution = resolveCitationPage(
+        proposal.cita_textual,
+        proposal.pagina_pdf_inicio,
+        scopedEvidence,
+      )
+      if (pageResolution.status === 'MATCH' || pageResolution.status === 'CORRECTED') {
+        const resolvedPage = pageResolution.page
+        evidencePageText = pageEvidence.find(({ page }) => page === resolvedPage)?.text
+      }
+      if (pageResolution.status === 'CORRECTED') {
+        pageCorrection = { from: proposal.pagina_pdf_inicio, to: pageResolution.page }
+        proposalWithMeta = {
+          ...proposalWithMeta,
+          pagina_pdf_inicio: pageResolution.page,
+        }
+      }
+    } else {
+      evidencePageText = pageTextByNumber.get(proposal.pagina_pdf_inicio)
+    }
     const result = verifyPlanProposal(
       proposalWithMeta,
-      pageTextByNumber.get(proposal.pagina_pdf_inicio),
+      evidencePageText,
     )
+    if (pageResolution?.status === 'AMBIGUOUS') {
+      result.reasons.push(
+        `La cita aparece en varias páginas del bloque (${pageResolution.matchingPages.join(', ')}); no se corrigió la página.`,
+      )
+      result.verified = false
+      result.verificacion = null
+    }
     return {
       proposal: {
         ...proposalWithMeta,
@@ -97,7 +130,11 @@ export function promoteApprovedPlanDraft(
       verification: {
         externalId: proposal.externalId,
         titulo: proposal.titulo_corto,
-        pagina: proposal.pagina_pdf_inicio,
+        pagina: proposalWithMeta.pagina_pdf_inicio,
+        paginaOriginal: pageCorrection?.from ?? proposal.pagina_pdf_inicio,
+        paginaCorregida: pageCorrection
+          ? { de: pageCorrection.from, a: pageCorrection.to, motivo: 'página corregida' }
+          : null,
         verificada: result.verified,
         verificacion: result.verificacion,
         motivos: result.reasons,
@@ -146,6 +183,8 @@ export function promoteApprovedPlanDraft(
       proposalsChecked: proposalVerifications.length,
       proposalsVerified: approvedProposals.length,
       proposalsRejected: proposalVerifications.length - approvedProposals.length,
+      proposalsPageCorrected: proposalVerifications.filter(({ verification }) =>
+        verification.paginaCorregida !== null).length,
       proposals: proposalVerifications.map(({ verification }) => verification),
     },
   }

@@ -83,6 +83,29 @@ async function loadDraftPages(directory: string) {
   return pages
 }
 
+async function loadProposalPageScopes(directory: string) {
+  const raw = await readJson(resolve(directory, 'extraccion-metadata.json'))
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('extraccion-metadata.json debe contener un objeto.')
+  }
+  const scopes = 'propuestaPaginasPorBloque' in raw ? raw.propuestaPaginasPorBloque : {}
+  if (!scopes || typeof scopes !== 'object' || Array.isArray(scopes)) {
+    throw new Error('propuestaPaginasPorBloque debe contener un objeto.')
+  }
+  const result: Record<string, number[]> = {}
+  for (const [proposalId, pages] of Object.entries(scopes)) {
+    if (
+      !proposalId ||
+      !Array.isArray(pages) ||
+      pages.some((page) => typeof page !== 'number' || !Number.isInteger(page) || page < 1)
+    ) {
+      throw new Error(`El ámbito de páginas de ${proposalId || 'una propuesta'} es inválido.`)
+    }
+    result[proposalId] = pages
+  }
+  return result
+}
+
 async function writePromotedCorpus(
   data: Awaited<ReturnType<typeof promoteApprovedPlanDraft>>['data'],
 ) {
@@ -143,6 +166,7 @@ async function main() {
     await loadCorpus(),
     await loadDraft(draftDirectory),
     await loadDraftPages(draftDirectory),
+    await loadProposalPageScopes(draftDirectory),
   )
   await writeJson(
     resolve(draftDirectory, 'informe-verificaciones-promocion.json'),

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { verifyPlanProposal, type ProposalEvidenceInput } from './planVerification.js'
+import {
+  resolveCitationPage,
+  verifyPlanProposal,
+  type ProposalEvidenceInput,
+} from './planVerification.js'
 
 const pageText = 'El plan propone reducir en 20 por ciento los tiempos de espera durante el año 2028 mediante un sistema de seguimiento público.'
 
@@ -17,6 +21,31 @@ function proposal(overrides: Partial<ProposalEvidenceInput> = {}): ProposalEvide
 }
 
 describe('verificación automática de propuestas', () => {
+  it('corrige la página solo cuando la cita aparece en una página única del bloque', () => {
+    expect(resolveCitationPage('cita literal', 12, [
+      { page: 12, text: 'otra página' },
+      { page: 13, text: 'Una cita literal aparece aquí.' },
+    ])).toEqual({ status: 'CORRECTED', page: 13, matchingPages: [13] })
+  })
+
+  it('no corrige una cita que aparece en varias páginas o en ninguna', () => {
+    expect(resolveCitationPage('cita literal', 12, [
+      { page: 12, text: 'otra página' },
+      { page: 13, text: 'Una cita literal aparece aquí.' },
+      { page: 14, text: 'Otra cita literal aparece aquí.' },
+    ])).toEqual({ status: 'AMBIGUOUS', page: null, matchingPages: [13, 14] })
+    expect(resolveCitationPage('cita ausente', 12, [
+      { page: 12, text: 'otra página' },
+    ])).toEqual({ status: 'NOT_FOUND', page: null, matchingPages: [] })
+  })
+
+  it('conserva la página indicada cuando la cita ya aparece en ella', () => {
+    expect(resolveCitationPage('cita literal', 12, [
+      { page: 12, text: 'Una cita literal aparece aquí.' },
+      { page: 13, text: 'Otra cita literal aparece aquí.' },
+    ])).toEqual({ status: 'MATCH', page: 12, matchingPages: [12] })
+  })
+
   it('aprueba citas literales extensas y cifras respaldadas', () => {
     const result = verifyPlanProposal(proposal(), pageText)
 
