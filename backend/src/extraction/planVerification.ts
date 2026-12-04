@@ -94,12 +94,6 @@ export function verifyPlanProposal<T extends ProposalEvidenceInput>(
   }
 
   const citationHasNumericEvidence = numericTokens(proposal.cita_textual).length > 0
-  const hasUnsupportedTrueFlag = !citationHasNumericEvidence &&
-    (proposal.tiene_meta || proposal.tiene_plazo || proposal.tiene_presupuesto)
-  if (hasUnsupportedTrueFlag) {
-    reasons.push('Las marcas de meta, plazo o presupuesto requieren evidencia numérica en la cita.')
-  }
-
   const normalizedProposal = citationHasNumericEvidence
     ? proposal
     : {

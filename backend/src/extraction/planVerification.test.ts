@@ -88,7 +88,7 @@ describe('verificación automática de propuestas', () => {
     expect(short.reasons).toContain('La cita textual tiene menos de 8 palabras.')
   })
 
-  it('no conserva marcas verdaderas si la cita carece de evidencia numérica', () => {
+  it('normaliza marcas sin evidencia numérica y conserva la verificación si el resto pasa', () => {
     const result = verifyPlanProposal(
       proposal({
         cita_textual: 'El plan propone un sistema público de seguimiento y atención ciudadana.',
@@ -100,8 +100,10 @@ describe('verificación automática de propuestas', () => {
       'El plan propone un sistema público de seguimiento y atención ciudadana.',
     )
 
-    expect(result.verified).toBe(false)
+    expect(result.verified).toBe(true)
+    expect(result.verificacion).toBe('AUTOMATICA')
     expect(result.proposal.tiene_meta).toBe(false)
     expect(result.proposal.tiene_presupuesto).toBe(false)
+    expect(result.reasons).toEqual([])
   })
 })
