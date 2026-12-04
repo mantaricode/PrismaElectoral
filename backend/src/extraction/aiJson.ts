@@ -2,6 +2,7 @@ import { appendFile, mkdir } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import type { ZodType } from 'zod'
 import { config } from '../config.js'
+import { JsonResponseTruncatedError } from './truncationError.js'
 
 export const HTTP_503_BACKOFF_MS = [30_000, 60_000, 120_000] as const
 export const MAX_JSON_VALIDATION_RETRIES = 2
@@ -149,6 +150,14 @@ export async function requestValidatedJson<T>(
       const message = choice && typeof choice === 'object' && 'message' in choice
         ? choice.message
         : null
+      const finishReason = choice && typeof choice === 'object' && 'finish_reason' in choice
+        ? choice.finish_reason
+        : null
+      if (finishReason === 'length') {
+        throw new JsonResponseTruncatedError(
+          'El proveedor terminó la respuesta por límite de salida (finish_reason=length).',
+        )
+      }
       const content = message && typeof message === 'object' && 'content' in message
         ? message.content
         : null
@@ -163,6 +172,7 @@ export async function requestValidatedJson<T>(
             : JSON.parse(content) as unknown
           contentDecoded = true
         } catch (error) {
+          if (error instanceof JsonResponseTruncatedError) throw error
           issues = [error instanceof Error
             ? error.message
             : 'El contenido generado no es JSON válido.']

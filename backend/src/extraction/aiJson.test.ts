@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { z } from 'zod'
+import { JsonResponseTruncatedError } from './truncationError.js'
 
 vi.mock('../config.js', () => ({
   config: {
@@ -118,6 +119,25 @@ describe('solicitudes JSON para extracción de planes', () => {
       .rejects.toThrow('Respuesta rechazada tras 3 validaciones')
 
     expect(fetchMock).toHaveBeenCalledTimes(3)
+    await rm(directory, { recursive: true, force: true })
+  })
+
+  it('propaga finish_reason=length como truncamiento sin repetir la misma petición', async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({
+      choices: [{ finish_reason: 'length', message: { content: '{"ok":true}' } }],
+    }), { status: 200 }))
+    const directory = await mkdtemp(join(tmpdir(), 'plan-json-truncated-'))
+
+    await expect(requestValidatedJson({
+      schema: responseSchema,
+      systemPrompt: 'system',
+      userPrompt: 'user',
+      rawLogPath: join(directory, 'responses.jsonl'),
+      auditContext: { bloque: 3 },
+    }, { fetch: fetchMock }))
+      .rejects.toBeInstanceOf(JsonResponseTruncatedError)
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
     await rm(directory, { recursive: true, force: true })
   })
 })

@@ -1,3 +1,5 @@
+import { JsonResponseTruncatedError } from './truncationError.js'
+
 function extractBalancedJson(value: string, start: number) {
   const opening = value[start]
   if (opening !== '{' && opening !== '[') return null
@@ -43,7 +45,9 @@ function parseJsonContent(content: string): unknown {
     if (start < 0) throw new Error('El contenido no contiene un objeto o arreglo JSON.')
     const candidate = extractBalancedJson(cleaned, start)
     if (candidate === null) {
-      throw new Error('El contenido JSON está truncado: no se cerró el objeto o arreglo.')
+      throw new JsonResponseTruncatedError(
+        'El contenido JSON está truncado: terminó antes de cerrar el objeto o arreglo.',
+      )
     }
     try {
       return JSON.parse(candidate) as unknown

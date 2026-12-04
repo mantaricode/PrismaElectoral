@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { parsePlanProposalsResponse } from './planResponseParser.js'
+import { JsonResponseTruncatedError } from './truncationError.js'
 
 const responseSchema = z.object({
   propuestas: z.array(z.object({ titulo: z.string() })),
@@ -36,7 +37,12 @@ describe('parser tolerante de respuestas del plan', () => {
   })
 
   it('reporta JSON truncado para que el request solicite una corrección', () => {
-    expect(() => parsePlanProposalsResponse('{"propuestas":[{"titulo":"Propuesta"}'))
-      .toThrow('El contenido JSON está truncado')
+    try {
+      parsePlanProposalsResponse('{"propuestas":[{"titulo":"Propuesta"}')
+      throw new Error('Se esperaba un error de truncamiento.')
+    } catch (error) {
+      expect(error).toBeInstanceOf(JsonResponseTruncatedError)
+      expect(error).toHaveProperty('message', expect.stringContaining('El contenido JSON está truncado'))
+    }
   })
 })
