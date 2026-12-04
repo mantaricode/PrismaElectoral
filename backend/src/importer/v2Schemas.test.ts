@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { runCorpusMode } from './runCorpusMode.js'
 import { collectionSchemas, validateCorpusData, type CollectionName } from './v2Schemas.js'
+import { topicCatalog } from './topicCatalog.js'
 
 function emptyCorpus() {
   const raw: Record<string, unknown> = {}
   for (const name of Object.keys(collectionSchemas) as CollectionName[]) raw[name] = []
+  raw.temas = topicCatalog.map((topic) => ({ ...topic }))
   return raw
 }
 
@@ -34,6 +36,52 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(parsed.errors).toEqual([])
     expect(Object.keys(collectionSchemas)).toHaveLength(19)
     expect(Object.keys(parsed.data)).toHaveLength(19)
+  })
+
+  it('solo acepta la lista completa y canónica de temas fijos', () => {
+    expect(collectionSchemas.temas.safeParse(topicCatalog).success).toBe(true)
+    expect(collectionSchemas.temas.safeParse([
+      ...topicCatalog.slice(0, -1),
+      {
+        externalId: 'tema:inventado',
+        dimension: 'SOCIAL',
+        nombre: 'Tema nuevo',
+      },
+    ]).success).toBe(false)
+    expect(collectionSchemas.temas.safeParse(topicCatalog.slice(0, -1)).success).toBe(false)
+  })
+
+  it('rechaza relaciones a temas que no pertenecen al catálogo', () => {
+    const result = collectionSchemas.propuesta_tema.safeParse([{
+      externalId: 'relacion:fuera-catalogo',
+      propuesta_ref: 'propuesta:uno',
+      tema_ref: 'tema:social:inventado',
+      es_principal: true,
+    }])
+
+    expect(result.success).toBe(false)
+  })
+
+  it('exige entre 1 y 3 temas catalogados y exactamente un principal por propuesta', () => {
+    const raw = emptyCorpus()
+    raw.propuestas = [{
+      externalId: 'propuesta:uno',
+      plan_ref: 'plan:uno',
+      titulo_corto: 'Propuesta',
+      resumen_conciso: 'Resumen de propuesta.',
+      cita_textual: 'Cita literal suficientemente larga para probar el esquema.',
+      pagina_pdf_inicio: 1,
+    }]
+    raw.propuesta_tema = [{
+      externalId: 'relacion:uno',
+      propuesta_ref: 'propuesta:uno',
+      tema_ref: topicCatalog[0]!.externalId,
+      es_principal: false,
+    }]
+
+    const result = validateCorpusData(raw)
+
+    expect(result.errors.join(' ')).toContain('exactamente un tema principal')
   })
 
   it('avisa de candidatos de fórmula pendientes en validate y dry-run sin bloquearlos', async () => {

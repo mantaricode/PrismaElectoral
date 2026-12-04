@@ -2,6 +2,7 @@ import type { PoolConnection } from 'mysql2/promise'
 import { describe, expect, it, vi } from 'vitest'
 import { CorpusImporterV2 } from './corpusImporterV2.js'
 import { collectionSchemas, validateCorpusData } from './v2Schemas.js'
+import { topicCatalog } from './topicCatalog.js'
 
 type StoredIdentity = {
   internal_id: number | null
@@ -12,6 +13,7 @@ function corpusWithSources(names: string[]) {
   const raw: Record<string, unknown> = Object.fromEntries(
     Object.keys(collectionSchemas).map((collection) => [collection, []]),
   )
+  raw.temas = topicCatalog.map((topic) => ({ ...topic }))
   raw.fuentes = names.map((name, index) => ({
     externalId: `fuente:${index + 1}`,
     nombre: name,
@@ -31,6 +33,7 @@ function corpusWithCandidate() {
   const raw: Record<string, unknown> = Object.fromEntries(
     Object.keys(collectionSchemas).map((collection) => [collection, []]),
   )
+  raw.temas = topicCatalog.map((topic) => ({ ...topic }))
   raw.candidatos = [{
     externalId: 'candidato:sin-documento',
     nombres_completos: 'Persona de prueba',
@@ -45,6 +48,7 @@ function corpusWithUnverifiedFormulaCandidate() {
   const raw: Record<string, unknown> = Object.fromEntries(
     Object.keys(collectionSchemas).map((collection) => [collection, []]),
   )
+  raw.temas = topicCatalog.map((topic) => ({ ...topic }))
   raw.partidos = [{ externalId: 'partido:uno', nombre_oficial: 'Partido de prueba' }]
   raw.candidatos = [{
     externalId: 'candidato:formula-uno',
@@ -155,7 +159,7 @@ describe('CorpusImporterV2', () => {
     )
     expect(sourceInserts).toHaveLength(1)
     expect(sourceUpdates).toHaveLength(1)
-    expect(second.total).toBe(1)
+    expect(second.total).toBe(topicCatalog.length + 1)
     expect(fake.connection.commit).toHaveBeenCalledTimes(2)
     expect(fake.connection.rollback).not.toHaveBeenCalled()
   })

@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import {
+  topicCatalog,
+  topicCatalogIds,
+} from './topicCatalog.js'
 
 const externalId = z.string()
   .min(1)
@@ -63,9 +67,45 @@ const partidoFuente = record({
   url: requiredText(500),
 })
 
+const catalogTopicById = new Map<string, typeof topicCatalog[number]>(
+  topicCatalog.map((topic) => [topic.externalId, topic]),
+)
+
 const temas = record({
   dimension: z.enum(['SOCIAL', 'ECONOMICA', 'INSTITUCIONAL', 'AMBIENTAL']),
   nombre: requiredText(100),
+}).array().superRefine((records, context) => {
+  const found = new Set<string>()
+  for (const [index, topic] of records.entries()) {
+    const catalogTopic = catalogTopicById.get(topic.externalId)
+    if (
+      !catalogTopic ||
+      catalogTopic.dimension !== topic.dimension ||
+      catalogTopic.nombre !== topic.nombre
+    ) {
+      context.addIssue({
+        code: 'custom',
+        path: [index],
+        message: 'El tema no coincide con una entrada del catálogo fijo.',
+      })
+      continue
+    }
+    found.add(topic.externalId)
+  }
+  for (const topic of topicCatalog) {
+    if (!found.has(topic.externalId)) {
+      context.addIssue({
+        code: 'custom',
+        message: `Falta el tema fijo ${topic.externalId} en temas.json.`,
+      })
+    }
+  }
+  if (records.length !== topicCatalog.length) {
+    context.addIssue({
+      code: 'custom',
+      message: `temas.json debe contener exactamente ${topicCatalog.length} entradas del catálogo.`,
+    })
+  }
 })
 
 const planesGobierno = record({
@@ -94,7 +134,7 @@ const propuestas = record({
 
 const propuestaTema = record({
   propuesta_ref: externalId,
-  tema_ref: externalId,
+  tema_ref: z.enum(topicCatalogIds),
   es_principal: z.boolean().default(false),
 })
 
@@ -204,7 +244,7 @@ export const collectionSchemas = {
   partido_ideologia: z.array(partidoIdeologia),
   partido_directivos: z.array(partidoDirectivos),
   partido_fuente: z.array(partidoFuente),
-  temas: z.array(temas),
+  temas,
   planes_gobierno: z.array(planesGobierno),
   propuestas: z.array(propuestas),
   propuesta_tema: z.array(propuestaTema),
@@ -525,6 +565,28 @@ export function validateCorpusData(raw: Record<string, unknown>) {
           errors.push(`${collectionFiles[source]}[externalId=${item.externalId}].${field}: no existe ${collectionFiles[target]}[externalId=${externalRef}].`)
         }
       }
+    }
+  }
+
+  const proposalTopicsByProposal = new Map<string, CorpusRecord[]>()
+  for (const relation of parsed.propuesta_tema) {
+    const proposalRef = String(relation.propuesta_ref)
+    const relations = proposalTopicsByProposal.get(proposalRef) ?? []
+    relations.push(relation)
+    proposalTopicsByProposal.set(proposalRef, relations)
+  }
+  for (const proposal of parsed.propuestas) {
+    const relations = proposalTopicsByProposal.get(String(proposal.externalId)) ?? []
+    const principalCount = relations.filter((relation) => relation.es_principal === true).length
+    if (relations.length < 1 || relations.length > 3) {
+      errors.push(
+        `propuesta_tema.json[propuesta_ref=${proposal.externalId}]: cada propuesta debe tener entre 1 y 3 temas del catálogo.`,
+      )
+    }
+    if (principalCount !== 1) {
+      errors.push(
+        `propuesta_tema.json[propuesta_ref=${proposal.externalId}]: cada propuesta debe tener exactamente un tema principal.`,
+      )
     }
   }
 

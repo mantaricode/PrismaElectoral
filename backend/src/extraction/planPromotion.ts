@@ -6,8 +6,9 @@ import {
   type CollectionName,
   type CorpusRecord,
 } from '../importer/v2Schemas.js'
-import { slug, stableId } from './extractionSupport.js'
+import { stableId } from './extractionSupport.js'
 import { citationAppearsOnPage, normalizeCitationText } from './pdfText.js'
+import { catalogTopicById, resolveCatalogTopic } from '../importer/topicCatalog.js'
 import {
   CITATION_RECONSTRUCTION_THRESHOLD,
   findClosestCitationWindow,
@@ -142,11 +143,14 @@ function legacyProposalCollections(
     }])[0]!)
 
     for (const [index, topic] of proposal.temas.entries()) {
-      const topicId = stableId(`tema:${topic.dimension.toLowerCase()}`, slug(topic.nombre))
+      const catalogTopic = resolveCatalogTopic(topic.nombre) ??
+        catalogTopicById('tema:catalogo:otros')
+      if (!catalogTopic) throw new Error('El catálogo fijo no contiene el tema Otros.')
+      const topicId = catalogTopic.externalId
       topics.set(topicId, {
         externalId: topicId,
-        dimension: topic.dimension,
-        nombre: topic.nombre,
+        dimension: catalogTopic.dimension,
+        nombre: catalogTopic.nombre,
       })
       proposalTopics.push({
         externalId: `propuesta-tema:${externalId}:${topicId}`,
@@ -473,12 +477,18 @@ export function promoteApprovedPlanDraft(
   const remapRelations = (
     records: readonly { record: CorpusRecord; origin: ProposalOrigin }[],
   ): CorpusRecord[] => records
-    .map(({ record, origin }) => ({
-      ...record,
-      proposalId: redirectProposalIds.get(String(record.propuesta_ref)) ??
-        String(record.propuesta_ref),
-      origin,
-    }))
+    .map(({ record, origin }) => {
+      const sourceProposalId = String(record.propuesta_ref)
+      const proposalId = redirectProposalIds.get(sourceProposalId) ?? sourceProposalId
+      return {
+        ...record,
+        proposalId,
+        origin,
+        ...(proposalId !== sourceProposalId && 'es_principal' in record
+          ? { es_principal: false }
+          : {}),
+      }
+    })
     .filter(({ proposalId, origin }) =>
       finalProposalIds.has(proposalId) &&
       selectedOriginByProposalId.get(proposalId) === origin)

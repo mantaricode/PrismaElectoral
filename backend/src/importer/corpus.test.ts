@@ -3,11 +3,14 @@ import {
   collectionSchemas,
   validateCorpusData,
 } from './v2Schemas.js'
+import { topicCatalog } from './topicCatalog.js'
 
 function emptyCorpus(): Record<string, unknown> {
-  return Object.fromEntries(
+  const corpus = Object.fromEntries(
     Object.keys(collectionSchemas).map((collection) => [collection, []]),
   )
+  corpus.temas = topicCatalog.map((topic) => ({ ...topic }))
+  return corpus
 }
 
 describe('esquemas del corpus v2', () => {

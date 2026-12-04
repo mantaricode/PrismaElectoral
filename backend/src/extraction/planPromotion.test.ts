@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { collectionFiles } from '../importer/v2Schemas.js'
+import { topicCatalog } from '../importer/topicCatalog.js'
 import { promoteApprovedPlanDraft } from './planPromotion.js'
 
 function emptyCorpus() {
   const corpus = Object.fromEntries(
     Object.keys(collectionFiles).map((name) => [name, []]),
   ) as Record<string, unknown>
+  corpus.temas = topicCatalog.map((topic) => ({ ...topic }))
   corpus.fuentes = [{
     externalId: 'fuente:jne-plan-sicreo-2026',
     nombre: 'Jurado Nacional de Elecciones (JNE)',
@@ -32,10 +34,10 @@ function planDraft() {
     pagina_pdf_inicio: 2,
     verificada: true,
     verificacion: 'AUTOMATICA',
-    meta_texto: null,
     tiene_meta: true,
     tiene_plazo: true,
     tiene_presupuesto: false,
+    meta_texto: null,
   }
   const unapprovedProposal = {
     ...approvedProposal,
@@ -55,20 +57,19 @@ function planDraft() {
       fuente_ref: 'fuente:jne-plan-sicreo-2026',
     }],
     propuestas: [approvedProposal, unapprovedProposal],
-    temas: [
-      { externalId: 'tema:social:salud', dimension: 'SOCIAL', nombre: 'Salud' },
-      { externalId: 'tema:social:educacion', dimension: 'SOCIAL', nombre: 'Educación' },
-    ],
+    temas: topicCatalog.map((topic) => ({ ...topic })),
     propuesta_tema: [
       {
         externalId: 'relacion:aprobada',
         propuesta_ref: approvedProposal.externalId,
-        tema_ref: 'tema:social:salud',
+        tema_ref: 'tema:catalogo:salud',
+        es_principal: true,
       },
       {
         externalId: 'relacion:pendiente',
         propuesta_ref: unapprovedProposal.externalId,
-        tema_ref: 'tema:social:educacion',
+        tema_ref: 'tema:catalogo:educacion',
+        es_principal: true,
       },
     ],
     propuesta_acciones: [
@@ -106,7 +107,9 @@ describe('promoción de borradores de planes', () => {
     })
     expect(first.data.propuesta_tema.map(({ externalId }) => externalId)).toEqual(['relacion:aprobada'])
     expect(first.data.propuesta_acciones.map(({ externalId }) => externalId)).toEqual(['accion:aprobada'])
-    expect(first.data.temas.map(({ externalId }) => externalId)).toEqual(['tema:social:salud'])
+    expect(first.data.temas.map(({ externalId }) => externalId)).toEqual(
+      topicCatalog.map(({ externalId }) => externalId),
+    )
     expect(second.addedCounts).toEqual({
       planes_gobierno: 0,
       propuestas: 0,
@@ -209,11 +212,12 @@ describe('promoción de borradores de planes', () => {
     Object.assign(corpus, {
       planes_gobierno: draft.planes_gobierno,
       propuestas: [existingProposal],
-      temas: [{ externalId: 'tema:social:salud', dimension: 'SOCIAL', nombre: 'Salud' }],
+      temas: topicCatalog.map((topic) => ({ ...topic })),
       propuesta_tema: [{
         externalId: 'relacion:corpus:duplicada',
         propuesta_ref: existingProposal.externalId,
-        tema_ref: 'tema:social:salud',
+        tema_ref: 'tema:catalogo:salud',
+        es_principal: true,
       }],
       propuesta_acciones: [{
         externalId: 'accion:corpus:duplicada',
@@ -265,11 +269,6 @@ describe('promoción de borradores de planes', () => {
       },
     ]
     const corpus = emptyCorpus()
-    corpus.temas = [{
-      externalId: 'tema:social:58e0f4f076085329',
-      dimension: 'SOCIAL',
-      nombre: 'INSEGURIDAD',
-    }]
 
     const result = promoteApprovedPlanDraft(corpus, planDraft(), evidence, {}, {
       legacyProposals: [legacyProposal],
