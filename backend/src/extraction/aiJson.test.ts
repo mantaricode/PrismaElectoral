@@ -71,4 +71,53 @@ describe('solicitudes JSON para extracción de planes', () => {
     expect(setTimeoutSpy).toHaveBeenCalledWith(expect.any(Function), 25)
     await rm(directory, { recursive: true, force: true })
   })
+
+  it('cambia la petición de reparación e incluye error y formato exacto', async () => {
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        choices: [{ message: { content: '{"ok":false}' } }],
+      }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({
+        choices: [{ message: { content: '{"ok":true}' } }],
+      }), { status: 200 }))
+    const directory = await mkdtemp(join(tmpdir(), 'plan-json-repair-'))
+
+    await requestValidatedJson({
+      schema: responseSchema,
+      systemPrompt: 'system',
+      userPrompt: 'user',
+      expectedFormat: '{"propuestas":[...]}',
+      rawLogPath: join(directory, 'responses.jsonl'),
+      auditContext: { bloque: 3 },
+    }, { fetch: fetchMock, wait: vi.fn().mockResolvedValue(undefined) })
+
+    const firstBody = JSON.parse(fetchMock.mock.calls[0]![1]!.body as string)
+    const secondBody = JSON.parse(fetchMock.mock.calls[1]![1]!.body as string)
+    expect(secondBody.messages[1].content).toContain('No repitas la respuesta anterior')
+    expect(secondBody.messages[1].content).toContain('Errores de validación')
+    expect(secondBody.messages[1].content).toContain('Formato exacto esperado: {"propuestas":[...]}')
+    expect(secondBody.messages[1].content).not.toBe(firstBody.messages[1].content)
+    await rm(directory, { recursive: true, force: true })
+  })
+
+  it('limita la validación a dos reintentos además de la petición inicial', async () => {
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockImplementation(async () => new Response(JSON.stringify({
+        choices: [{ message: { content: '{"ok":false}' } }],
+      }), { status: 200 }))
+    const directory = await mkdtemp(join(tmpdir(), 'plan-json-validation-limit-'))
+
+    await expect(requestValidatedJson({
+      schema: responseSchema,
+      systemPrompt: 'system',
+      userPrompt: 'user',
+      expectedFormat: '{"ok":true}',
+      rawLogPath: join(directory, 'responses.jsonl'),
+      auditContext: { bloque: 3 },
+    }, { fetch: fetchMock, wait: vi.fn().mockResolvedValue(undefined) }))
+      .rejects.toThrow('Respuesta rechazada tras 3 validaciones')
+
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    await rm(directory, { recursive: true, force: true })
+  })
 })

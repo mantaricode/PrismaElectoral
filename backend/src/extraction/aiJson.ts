@@ -3,15 +3,18 @@ import { dirname } from 'node:path'
 import type { ZodType } from 'zod'
 import { config } from '../config.js'
 
-export const MAX_JSON_ATTEMPTS = 3
 export const HTTP_503_BACKOFF_MS = [30_000, 60_000, 120_000] as const
-export const MAX_BLOCK_REQUESTS = 1 + HTTP_503_BACKOFF_MS.length
+export const MAX_JSON_VALIDATION_RETRIES = 2
+export const MAX_JSON_ATTEMPTS = 1 + MAX_JSON_VALIDATION_RETRIES
+export const MAX_BLOCK_REQUESTS = 1 + HTTP_503_BACKOFF_MS.length + MAX_JSON_ATTEMPTS
 
 export type JsonCallOptions<T> = {
   schema: ZodType<T>
   model?: string
   systemPrompt: string
   userPrompt: string
+  parseContent?: (content: string) => unknown
+  expectedFormat?: string
   rawLogPath: string
   auditContext: Record<string, string | number>
 }
@@ -25,8 +28,12 @@ function wait(milliseconds: number) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds))
 }
 
-function validationFeedback(issues: string[]) {
-  return `La respuesta anterior no cumplió el esquema. Corrígela sin agregar datos no sustentados. Errores: ${issues.join('; ')}`
+function validationFeedback(issues: string[], expectedFormat?: string) {
+  return [
+    'No repitas la respuesta anterior. Corrige estos errores sin agregar datos no sustentados.',
+    `Errores de validación: ${issues.join('; ')}`,
+    expectedFormat ? `Formato exacto esperado: ${expectedFormat}` : '',
+  ].filter(Boolean).join('\n')
 }
 
 async function logTransportError<T>(
@@ -149,12 +156,18 @@ export async function requestValidatedJson<T>(
         issues = ['La respuesta no contiene texto JSON en choices[0].message.content.']
       } else {
         let decoded: unknown
+        let contentDecoded = false
         try {
-          decoded = JSON.parse(content) as unknown
-        } catch {
-          issues = ['El contenido generado no es JSON válido.']
+          decoded = options.parseContent
+            ? options.parseContent(content)
+            : JSON.parse(content) as unknown
+          contentDecoded = true
+        } catch (error) {
+          issues = [error instanceof Error
+            ? error.message
+            : 'El contenido generado no es JSON válido.']
         }
-        if (decoded !== undefined) {
+        if (contentDecoded) {
           const parsed = options.schema.safeParse(decoded)
           if (parsed.success) return parsed.data
           issues = parsed.error.issues.map((issue) =>
@@ -171,7 +184,7 @@ export async function requestValidatedJson<T>(
     if (validationFailures >= MAX_JSON_ATTEMPTS) {
       throw new Error(`Respuesta rechazada tras ${MAX_JSON_ATTEMPTS} validaciones: ${lastIssues.join('; ')}`)
     }
-    feedback = validationFeedback(lastIssues)
+    feedback = validationFeedback(lastIssues, options.expectedFormat)
     if (attempt < MAX_BLOCK_REQUESTS) {
       await sleep(Math.min(validationFailures, 2) * 1000)
     }
