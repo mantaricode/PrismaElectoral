@@ -138,5 +138,20 @@
     "externalId": "tema:economica:69d5822bbeb9dc00",
     "dimension": "ECONOMICA",
     "nombre": "Energía y Gas Natural"
+  },
+  {
+    "externalId": "tema:ambiental:07839a9b4b3ec1e9",
+    "dimension": "AMBIENTAL",
+    "nombre": "Narcotráfico y cultivos ilegales"
+  },
+  {
+    "externalId": "tema:economica:546c0eec27f09ced",
+    "dimension": "ECONOMICA",
+    "nombre": "Formalización"
+  },
+  {
+    "externalId": "tema:institucional:7804474d515f0db1",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Reforma del Estado"
   }
 ]

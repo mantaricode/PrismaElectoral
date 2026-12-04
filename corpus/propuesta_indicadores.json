@@ -7,25 +7,39 @@
     "anio_objetivo": 2023
   },
   {
-    "externalId": "propuesta-indicador:propuesta:sicreo:13:c42ddfb3036c6db6:1",
-    "propuesta_ref": "propuesta:sicreo:13:c42ddfb3036c6db6",
-    "nombre": "Porcentaje de internos primarios sentenciados por delitos no violentos y con penas menores a 6 años con grilletes electrónicos",
+    "externalId": "propuesta-indicador:propuesta:sicreo:9:678c31360960a114:1",
+    "propuesta_ref": "propuesta:sicreo:9:678c31360960a114",
+    "nombre": "Hectáreas de cultivos ilegales de coca",
+    "valor_meta": "100000",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:13:eff359009dc4cbbe:1",
+    "propuesta_ref": "propuesta:sicreo:13:eff359009dc4cbbe",
+    "nombre": "Porcentaje de internos primarios con grilletes electrónicos",
     "valor_meta": "15%",
     "anio_objetivo": 2027
   },
   {
-    "externalId": "propuesta-indicador:propuesta:sicreo:14:850a31c4de8fafc8:1",
-    "propuesta_ref": "propuesta:sicreo:14:850a31c4de8fafc8",
-    "nombre": "Cobertura de cámaras de seguridad en penales y comisarías",
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:f38dbac58f600209:1",
+    "propuesta_ref": "propuesta:sicreo:14:f38dbac58f600209",
+    "nombre": "Cobertura de cámaras de seguridad",
     "valor_meta": "100%",
     "anio_objetivo": null
   },
   {
-    "externalId": "propuesta-indicador:propuesta:sicreo:15:cc802c3993cc765d:1",
-    "propuesta_ref": "propuesta:sicreo:15:cc802c3993cc765d",
-    "nombre": "Porcentaje de reducción de anemia infantil",
-    "valor_meta": "Más del 90%",
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:d1068ae44a863cbc:1",
+    "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
+    "nombre": "Nuevos penales construidos",
+    "valor_meta": "3",
     "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:22:2bbcb83e38264270:1",
+    "propuesta_ref": "propuesta:sicreo:22:2bbcb83e38264270",
+    "nombre": "Informalidad",
+    "valor_meta": "45%",
+    "anio_objetivo": 2031
   },
   {
     "externalId": "propuesta-indicador:propuesta:sicreo:23:1c6b1009183cc0d5:1",
@@ -39,6 +53,27 @@
     "propuesta_ref": "propuesta:sicreo:24:cfbcc48936d5b4bd",
     "nombre": "Nuevas Ha. irrigación",
     "valor_meta": "200,000",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:27:9efa3a5864c97e05:1",
+    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "nombre": "Estabilidad jurídica en ZEE",
+    "valor_meta": "30 años",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:28:58bdd15900dc6cba:1",
+    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
+    "nombre": "Hogares urbanos de Juliaca y Puno con conexión a gas natural residencial",
+    "valor_meta": "40%",
+    "anio_objetivo": 2028
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:29:a036bc3a2b4d9ddc:1",
+    "propuesta_ref": "propuesta:sicreo:29:a036bc3a2b4d9ddc",
+    "nombre": "Número de supraministerios",
+    "valor_meta": "entre 5 y 7",
     "anio_objetivo": null
   },
   {
@@ -70,45 +105,31 @@
     "anio_objetivo": 2027
   },
   {
-    "externalId": "propuesta-indicador:propuesta:sicreo:13:eff359009dc4cbbe:1",
-    "propuesta_ref": "propuesta:sicreo:13:eff359009dc4cbbe",
-    "nombre": "Porcentaje de internos primarios con grilletes electrónicos",
-    "valor_meta": "15%",
-    "anio_objetivo": 2027
+    "externalId": "propuesta-indicador:propuesta:sicreo:13:fbb30514865dad6f:1",
+    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
+    "nombre": "Captar egresados del servicio militar voluntario",
+    "valor_meta": "40%",
+    "anio_objetivo": null
   },
   {
-    "externalId": "propuesta-indicador:propuesta:sicreo:14:f38dbac58f600209:1",
-    "propuesta_ref": "propuesta:sicreo:14:f38dbac58f600209",
-    "nombre": "Cobertura de cámaras de seguridad",
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:c505f268f553c1c3:1",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "nombre": "Cobertura de cámaras",
     "valor_meta": "100%",
     "anio_objetivo": null
   },
   {
-    "externalId": "propuesta-indicador:propuesta:sicreo:14:d1068ae44a863cbc:1",
-    "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:b9aebfe3c6cd4f5b:1",
+    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
     "nombre": "Nuevos penales construidos",
     "valor_meta": "3",
     "anio_objetivo": null
   },
   {
-    "externalId": "propuesta-indicador:propuesta:sicreo:15:33fcea2b1315d581:1",
-    "propuesta_ref": "propuesta:sicreo:15:33fcea2b1315d581",
-    "nombre": "Porcentaje de reducción de anemia infantil",
-    "valor_meta": "Más del 90%",
+    "externalId": "propuesta-indicador:propuesta:sicreo:15:adcfd74de50953cf:1",
+    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
+    "nombre": "Eliminación de anemia infantil",
+    "valor_meta": ">90%",
     "anio_objetivo": null
-  },
-  {
-    "externalId": "propuesta-indicador:propuesta:sicreo:27:9efa3a5864c97e05:1",
-    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
-    "nombre": "Estabilidad jurídica en ZEE",
-    "valor_meta": "30 años",
-    "anio_objetivo": null
-  },
-  {
-    "externalId": "propuesta-indicador:propuesta:sicreo:28:58bdd15900dc6cba:1",
-    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
-    "nombre": "Hogares urbanos de Juliaca y Puno con conexión a gas natural residencial",
-    "valor_meta": "40%",
-    "anio_objetivo": 2028
   }
 ]

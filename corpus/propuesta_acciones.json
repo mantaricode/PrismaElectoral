@@ -1,33 +1,63 @@
 [
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:6:4a4945b0fb303dc1:1",
-    "propuesta_ref": "propuesta:sicreo:6:4a4945b0fb303dc1",
+    "externalId": "propuesta-accion:propuesta:sicreo:6:5d95680fa9b41084:1",
+    "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
     "orden": 1,
-    "descripcion": "Realizar acciones de prevención, interdicción y erradicación de los cultivos ilegales de coca en todo el territorio nacional, con especial énfasis en el VRAEM y las regiones de Cusco, Puno y Madre de Dios."
+    "descripcion": "prevención"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:13:c42ddfb3036c6db6:1",
-    "propuesta_ref": "propuesta:sicreo:13:c42ddfb3036c6db6",
-    "orden": 1,
-    "descripcion": "Delincuentes primerizos podrán tener libertad condicional con grilletes electrónicos y firma mensual en el Juzgado."
+    "externalId": "propuesta-accion:propuesta:sicreo:6:5d95680fa9b41084:2",
+    "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
+    "orden": 2,
+    "descripcion": "interdicción"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:850a31c4de8fafc8:1",
-    "propuesta_ref": "propuesta:sicreo:14:850a31c4de8fafc8",
-    "orden": 1,
-    "descripcion": "Licitación internacional para la privatización e instalación y operación de cámaras de seguridad en los penales y el interior de las comisarías y sus alrededores."
+    "externalId": "propuesta-accion:propuesta:sicreo:6:5d95680fa9b41084:3",
+    "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
+    "orden": 3,
+    "descripcion": "erradicación de los cultivos ilegales de coca"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:cc802c3993cc765d:1",
-    "propuesta_ref": "propuesta:sicreo:15:cc802c3993cc765d",
+    "externalId": "propuesta-accion:propuesta:sicreo:6:82fe7d18fc0768ac:1",
+    "propuesta_ref": "propuesta:sicreo:6:82fe7d18fc0768ac",
     "orden": 1,
-    "descripcion": "Acabar con la anemia; brindar asistencia social a madres en los procedimientos de controles durante la gestación, la atención durante el parto, cultura de crianza temprana."
+    "descripcion": "fortalecer a la Marina de Guerra del Perú y a la Dirección General de Capitanías y Guardacostas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:6:82fe7d18fc0768ac:2",
+    "propuesta_ref": "propuesta:sicreo:6:82fe7d18fc0768ac",
+    "orden": 2,
+    "descripcion": "impedir que embarcaciones foráneas involucradas en pesca ilegal violen el espacio marítimo peruano"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:13:eff359009dc4cbbe:1",
+    "propuesta_ref": "propuesta:sicreo:13:eff359009dc4cbbe",
+    "orden": 1,
+    "descripcion": "Otorgar libertad condicional con grilletes electrónicos y firma mensual en el Juzgado a delincuentes primerizos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:f38dbac58f600209:1",
+    "propuesta_ref": "propuesta:sicreo:14:f38dbac58f600209",
+    "orden": 1,
+    "descripcion": "Licitación internacional para la privatización e instalación y operación de cámaras de seguridad en los penales y el interior de las comisarías y sus alrededores"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:d1068ae44a863cbc:1",
+    "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
+    "orden": 1,
+    "descripcion": "Construcción de nuevos penales de máxima seguridad"
   },
   {
     "externalId": "propuesta-accion:propuesta:sicreo:22:ace0bba28bd96245:1",
     "propuesta_ref": "propuesta:sicreo:22:ace0bba28bd96245",
     "orden": 1,
     "descripcion": "Simplificar y reducir impuestos antitécnicos de forma sustentada"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:22:2bbcb83e38264270:1",
+    "propuesta_ref": "propuesta:sicreo:22:2bbcb83e38264270",
+    "orden": 1,
+    "descripcion": "Realizar las simplificaciones anunciadas en un marco legal y financiero sin descuidar el balance fiscal con la recaudación."
   },
   {
     "externalId": "propuesta-accion:propuesta:sicreo:22:a32a2df5b9dd26e3:1",
@@ -94,6 +124,54 @@
     "propuesta_ref": "propuesta:sicreo:26:46fb0b802df419ed",
     "orden": 1,
     "descripcion": "Extender el modelo agroexportador de la costa a la agricultura de la sierra"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:1",
+    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "orden": 1,
+    "descripcion": "Crear Zonas Económicas Especiales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:2",
+    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "orden": 2,
+    "descripcion": "Instalar Institutos Tecnológicos Superiores"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:3",
+    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "orden": 3,
+    "descripcion": "Licitación de Operadores"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:4",
+    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "orden": 4,
+    "descripcion": "Infraestructura y Atracción de Inversión"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:28:58bdd15900dc6cba:1",
+    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
+    "orden": 1,
+    "descripcion": "Iniciar la construcción del ramal del Sistema Integrado de Transporte de Gas hacia Puno"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:28:58bdd15900dc6cba:2",
+    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
+    "orden": 2,
+    "descripcion": "Establecer Zona Económica Especial libre de impuestos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:29:a036bc3a2b4d9ddc:1",
+    "propuesta_ref": "propuesta:sicreo:29:a036bc3a2b4d9ddc",
+    "orden": 1,
+    "descripcion": "Crear Super-Ministerios integrando direcciones y reparticiones"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:29:a036bc3a2b4d9ddc:2",
+    "propuesta_ref": "propuesta:sicreo:29:a036bc3a2b4d9ddc",
+    "orden": 2,
+    "descripcion": "Fusión de competencias y entidades públicas"
   },
   {
     "externalId": "propuesta-accion:propuesta:sicreo:31:6c3acfdd58a39c18:1",
@@ -174,93 +252,153 @@
     "descripcion": "Construcción de Qochas"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:6:5d95680fa9b41084:1",
-    "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:1",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
     "orden": 1,
-    "descripcion": "prevención"
+    "descripcion": "Recuperación e iluminación de espacios públicos en los 20 distritos más peligrosos del país"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:6:5d95680fa9b41084:2",
-    "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:2",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
     "orden": 2,
-    "descripcion": "interdicción"
+    "descripcion": "Empleabilidad juvenil"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:6:5d95680fa9b41084:3",
-    "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:3",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
     "orden": 3,
-    "descripcion": "erradicación de los cultivos ilegales de coca"
+    "descripcion": "Masificación deportiva y cultural"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:6:82fe7d18fc0768ac:1",
-    "propuesta_ref": "propuesta:sicreo:6:82fe7d18fc0768ac",
-    "orden": 1,
-    "descripcion": "fortalecer a la Marina de Guerra del Perú y a la Dirección General de Capitanías y Guardacostas"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:6:82fe7d18fc0768ac:2",
-    "propuesta_ref": "propuesta:sicreo:6:82fe7d18fc0768ac",
-    "orden": 2,
-    "descripcion": "impedir que embarcaciones foráneas involucradas en pesca ilegal violen el espacio marítimo peruano"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:13:eff359009dc4cbbe:1",
-    "propuesta_ref": "propuesta:sicreo:13:eff359009dc4cbbe",
-    "orden": 1,
-    "descripcion": "Otorgar libertad condicional con grilletes electrónicos y firma mensual en el Juzgado a delincuentes primerizos"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:f38dbac58f600209:1",
-    "propuesta_ref": "propuesta:sicreo:14:f38dbac58f600209",
-    "orden": 1,
-    "descripcion": "Licitación internacional para la privatización e instalación y operación de cámaras de seguridad en los penales y el interior de las comisarías y sus alrededores"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:d1068ae44a863cbc:1",
-    "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
-    "orden": 1,
-    "descripcion": "Construcción de nuevos penales de máxima seguridad"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:33fcea2b1315d581:1",
-    "propuesta_ref": "propuesta:sicreo:15:33fcea2b1315d581",
-    "orden": 1,
-    "descripcion": "Brindar asistencia social a madres en procedimientos de controles, atención de parto y cultura de crianza temprana mediante política de Estado de movilización social"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:1",
-    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
-    "orden": 1,
-    "descripcion": "Crear Zonas Económicas Especiales"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:2",
-    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
-    "orden": 2,
-    "descripcion": "Instalar Institutos Tecnológicos Superiores"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:3",
-    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
-    "orden": 3,
-    "descripcion": "Licitación de Operadores"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:27:9efa3a5864c97e05:4",
-    "propuesta_ref": "propuesta:sicreo:27:9efa3a5864c97e05",
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:4",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
     "orden": 4,
-    "descripcion": "Infraestructura y Atracción de Inversión"
+    "descripcion": "Intervención y mediación en pandillas"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:28:58bdd15900dc6cba:1",
-    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
+    "externalId": "propuesta-accion:propuesta:sicreo:13:fbb30514865dad6f:1",
+    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
     "orden": 1,
-    "descripcion": "Iniciar la construcción del ramal del Sistema Integrado de Transporte de Gas hacia Puno"
+    "descripcion": "Reclutamiento de egresados del servicio militar voluntario"
   },
   {
-    "externalId": "propuesta-accion:propuesta:sicreo:28:58bdd15900dc6cba:2",
-    "propuesta_ref": "propuesta:sicreo:28:58bdd15900dc6cba",
+    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:1",
+    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
+    "orden": 1,
+    "descripcion": "Redistribución de efectivos policiales en las calles"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:2",
+    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
     "orden": 2,
-    "descripcion": "Establecer Zona Económica Especial libre de impuestos"
+    "descripcion": "Modernización tecnológica con simuladores de tiro virtual"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:3",
+    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
+    "orden": 3,
+    "descripcion": "Reducir las escuelas de suboficiales a Centros de Alto Rendimiento Policial"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:1",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 1,
+    "descripcion": "Realizar licitación internacional y plan piloto"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:2",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 2,
+    "descripcion": "Despliegue macrorregional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:3",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 3,
+    "descripcion": "Aumentar arrestos callejeros"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:4",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 4,
+    "descripcion": "Infiltrar bandas organizadas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:a996b403d02e6268:1",
+    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
+    "orden": 1,
+    "descripcion": "Identificación de líderes peligrosos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:a996b403d02e6268:2",
+    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
+    "orden": 2,
+    "descripcion": "Rotación de personal penitenciario"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:3c2a14747f63e2bc:1",
+    "propuesta_ref": "propuesta:sicreo:14:3c2a14747f63e2bc",
+    "orden": 1,
+    "descripcion": "Valorar beneficios penitenciarios según gravedad y conducta"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:b9aebfe3c6cd4f5b:1",
+    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
+    "orden": 1,
+    "descripcion": "Construcción de penales en Chincha, Arequipa, Pucallpa, Cajamarca e Ica"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:adcfd74de50953cf:1",
+    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
+    "orden": 1,
+    "descripcion": "Brindar asistencia social a madres"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:adcfd74de50953cf:2",
+    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
+    "orden": 2,
+    "descripcion": "Coordinación con comedores populares y organizaciones sociales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:1",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 1,
+    "descripcion": "Piloto en 3 regiones"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:2",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 2,
+    "descripcion": "Capacitación de personal"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:3",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 3,
+    "descripcion": "Migración progresiva de datos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:4",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 4,
+    "descripcion": "Implementación nacional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:16:5369c208df150667:1",
+    "propuesta_ref": "propuesta:sicreo:16:5369c208df150667",
+    "orden": 1,
+    "descripcion": "Habilitar plataformas digitales para denunciar falta de medicamentos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:16:67f52f7509ac0ad4:1",
+    "propuesta_ref": "propuesta:sicreo:16:67f52f7509ac0ad4",
+    "orden": 1,
+    "descripcion": "Contratar servicios privados de almacenamiento y distribución"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:16:12ae79f7763b7d78:1",
+    "propuesta_ref": "propuesta:sicreo:16:12ae79f7763b7d78",
+    "orden": 1,
+    "descripcion": "Participación de COFIDE como fiduciario y garante de la inversión pública"
   }
 ]
