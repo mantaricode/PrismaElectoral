@@ -1,5 +1,33 @@
 [
   {
+    "externalId": "propuesta-indicador:propuesta:sicreo:13:fbb30514865dad6f:1",
+    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
+    "nombre": "Captar egresados del servicio militar voluntario",
+    "valor_meta": "40%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:c505f268f553c1c3:1",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "nombre": "Cobertura de cámaras",
+    "valor_meta": "100%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:b9aebfe3c6cd4f5b:1",
+    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
+    "nombre": "Nuevos penales construidos",
+    "valor_meta": "3",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:15:adcfd74de50953cf:1",
+    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
+    "nombre": "Eliminación de anemia infantil",
+    "valor_meta": ">90%",
+    "anio_objetivo": null
+  },
+  {
     "externalId": "propuesta-indicador:propuesta:sicreo:10:84ebaefe5925c61d:1",
     "propuesta_ref": "propuesta:sicreo:10:84ebaefe5925c61d",
     "nombre": "Porcentaje de pobreza",
@@ -32,6 +60,41 @@
     "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
     "nombre": "Nuevos penales construidos",
     "valor_meta": "3",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:18:4af620ae66a02d65:1",
+    "propuesta_ref": "propuesta:sicreo:18:4af620ae66a02d65",
+    "nombre": "Tasa de deserción",
+    "valor_meta": "menor a 2%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:19:f87654ec506a8577:1",
+    "propuesta_ref": "propuesta:sicreo:19:f87654ec506a8577",
+    "nombre": "Juegos Olímpicos Nacionales",
+    "valor_meta": "Realización para el año 2030",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:21:e602d1bc9f559bdd:1",
+    "propuesta_ref": "propuesta:sicreo:21:e602d1bc9f559bdd",
+    "nombre": "Títulos de propiedad COFOPRI",
+    "valor_meta": "500,000 títulos",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:21:e602d1bc9f559bdd:2",
+    "propuesta_ref": "propuesta:sicreo:21:e602d1bc9f559bdd",
+    "nombre": "Municipalidades integradas al SNCP",
+    "valor_meta": "100%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:21:bf873fd5a8ef22ee:1",
+    "propuesta_ref": "propuesta:sicreo:21:bf873fd5a8ef22ee",
+    "nombre": "Inscritos en Registro Nacional de Arrendamiento exonerados",
+    "valor_meta": "100%",
     "anio_objetivo": null
   },
   {
@@ -103,33 +166,5 @@
     "nombre": "Zanjas de infiltración",
     "valor_meta": "50000 kilómetros lineales",
     "anio_objetivo": 2027
-  },
-  {
-    "externalId": "propuesta-indicador:propuesta:sicreo:13:fbb30514865dad6f:1",
-    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
-    "nombre": "Captar egresados del servicio militar voluntario",
-    "valor_meta": "40%",
-    "anio_objetivo": null
-  },
-  {
-    "externalId": "propuesta-indicador:propuesta:sicreo:14:c505f268f553c1c3:1",
-    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
-    "nombre": "Cobertura de cámaras",
-    "valor_meta": "100%",
-    "anio_objetivo": null
-  },
-  {
-    "externalId": "propuesta-indicador:propuesta:sicreo:14:b9aebfe3c6cd4f5b:1",
-    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
-    "nombre": "Nuevos penales construidos",
-    "valor_meta": "3",
-    "anio_objetivo": null
-  },
-  {
-    "externalId": "propuesta-indicador:propuesta:sicreo:15:adcfd74de50953cf:1",
-    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
-    "nombre": "Eliminación de anemia infantil",
-    "valor_meta": ">90%",
-    "anio_objetivo": null
   }
 ]

@@ -1,5 +1,155 @@
 [
   {
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:1",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
+    "orden": 1,
+    "descripcion": "Recuperación e iluminación de espacios públicos en los 20 distritos más peligrosos del país"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:2",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
+    "orden": 2,
+    "descripcion": "Empleabilidad juvenil"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:3",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
+    "orden": 3,
+    "descripcion": "Masificación deportiva y cultural"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:4",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
+    "orden": 4,
+    "descripcion": "Intervención y mediación en pandillas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:13:fbb30514865dad6f:1",
+    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
+    "orden": 1,
+    "descripcion": "Reclutamiento de egresados del servicio militar voluntario"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:1",
+    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
+    "orden": 1,
+    "descripcion": "Redistribución de efectivos policiales en las calles"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:2",
+    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
+    "orden": 2,
+    "descripcion": "Modernización tecnológica con simuladores de tiro virtual"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:3",
+    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
+    "orden": 3,
+    "descripcion": "Reducir las escuelas de suboficiales a Centros de Alto Rendimiento Policial"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:1",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 1,
+    "descripcion": "Realizar licitación internacional y plan piloto"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:2",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 2,
+    "descripcion": "Despliegue macrorregional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:3",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 3,
+    "descripcion": "Aumentar arrestos callejeros"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:4",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "orden": 4,
+    "descripcion": "Infiltrar bandas organizadas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:a996b403d02e6268:1",
+    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
+    "orden": 1,
+    "descripcion": "Identificación de líderes peligrosos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:a996b403d02e6268:2",
+    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
+    "orden": 2,
+    "descripcion": "Rotación de personal penitenciario"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:3c2a14747f63e2bc:1",
+    "propuesta_ref": "propuesta:sicreo:14:3c2a14747f63e2bc",
+    "orden": 1,
+    "descripcion": "Valorar beneficios penitenciarios según gravedad y conducta"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:14:b9aebfe3c6cd4f5b:1",
+    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
+    "orden": 1,
+    "descripcion": "Construcción de penales en Chincha, Arequipa, Pucallpa, Cajamarca e Ica"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:adcfd74de50953cf:1",
+    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
+    "orden": 1,
+    "descripcion": "Brindar asistencia social a madres"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:adcfd74de50953cf:2",
+    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
+    "orden": 2,
+    "descripcion": "Coordinación con comedores populares y organizaciones sociales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:1",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 1,
+    "descripcion": "Piloto en 3 regiones"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:2",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 2,
+    "descripcion": "Capacitación de personal"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:3",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 3,
+    "descripcion": "Migración progresiva de datos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:4",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "orden": 4,
+    "descripcion": "Implementación nacional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:16:5369c208df150667:1",
+    "propuesta_ref": "propuesta:sicreo:16:5369c208df150667",
+    "orden": 1,
+    "descripcion": "Habilitar plataformas digitales para denunciar falta de medicamentos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:16:67f52f7509ac0ad4:1",
+    "propuesta_ref": "propuesta:sicreo:16:67f52f7509ac0ad4",
+    "orden": 1,
+    "descripcion": "Contratar servicios privados de almacenamiento y distribución"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:16:12ae79f7763b7d78:1",
+    "propuesta_ref": "propuesta:sicreo:16:12ae79f7763b7d78",
+    "orden": 1,
+    "descripcion": "Participación de COFIDE como fiduciario y garante de la inversión pública"
+  },
+  {
     "externalId": "propuesta-accion:propuesta:sicreo:6:5d95680fa9b41084:1",
     "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
     "orden": 1,
@@ -46,6 +196,144 @@
     "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
     "orden": 1,
     "descripcion": "Construcción de nuevos penales de máxima seguridad"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:17:cc0e25c11a107692:1",
+    "propuesta_ref": "propuesta:sicreo:17:cc0e25c11a107692",
+    "orden": 1,
+    "descripcion": "Crear las Redes Integradas de Salud entre el sector Público y Privado"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:17:cdd6b900eb915d0b:1",
+    "propuesta_ref": "propuesta:sicreo:17:cdd6b900eb915d0b",
+    "orden": 1,
+    "descripcion": "Implementar el Programa de Bono Educativo"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:17:3675056d67aea511:1",
+    "propuesta_ref": "propuesta:sicreo:17:3675056d67aea511",
+    "orden": 1,
+    "descripcion": "Revisar procesos de selección y designación de maestros, directores y funcionarios"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:18:4af620ae66a02d65:1",
+    "propuesta_ref": "propuesta:sicreo:18:4af620ae66a02d65",
+    "orden": 1,
+    "descripcion": "Transparentar los criterios de selección para COAR y becas de PRONABEC"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:18:4af620ae66a02d65:2",
+    "propuesta_ref": "propuesta:sicreo:18:4af620ae66a02d65",
+    "orden": 2,
+    "descripcion": "Promover, reconocer y premiar la excelencia en las escuelas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:18:6ba106609d7b3533:1",
+    "propuesta_ref": "propuesta:sicreo:18:6ba106609d7b3533",
+    "orden": 1,
+    "descripcion": "Facilitar la incorporación de profesionales STEM, Historia y Lenguaje en la enseñanza pública"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:19:2b27999eeac40975:1",
+    "propuesta_ref": "propuesta:sicreo:19:2b27999eeac40975",
+    "orden": 1,
+    "descripcion": "Formación temprana en Estado de Derecho, Cultura de Paz Social, Identidad Nacional, Peruanidad, Valores Constitucionales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:19:2b27999eeac40975:2",
+    "propuesta_ref": "propuesta:sicreo:19:2b27999eeac40975",
+    "orden": 2,
+    "descripcion": "Fortalecer la educación cívica y democrática"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:19:2b27999eeac40975:3",
+    "propuesta_ref": "propuesta:sicreo:19:2b27999eeac40975",
+    "orden": 3,
+    "descripcion": "Fomentar la participación ciudadana"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:19:f87654ec506a8577:1",
+    "propuesta_ref": "propuesta:sicreo:19:f87654ec506a8577",
+    "orden": 1,
+    "descripcion": "Organizar los Juegos Olímpicos Nacionales con el sector privado"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:19:295cc89d5116e58b:1",
+    "propuesta_ref": "propuesta:sicreo:19:295cc89d5116e58b",
+    "orden": 1,
+    "descripcion": "Impulsar políticas de control territorial mediante instalación de puestos y retenes"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:19:295cc89d5116e58b:2",
+    "propuesta_ref": "propuesta:sicreo:19:295cc89d5116e58b",
+    "orden": 2,
+    "descripcion": "Utilizar cámaras y monitoreo inteligente"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:19:295cc89d5116e58b:3",
+    "propuesta_ref": "propuesta:sicreo:19:295cc89d5116e58b",
+    "orden": 3,
+    "descripcion": "Implementar unidades operativas especializadas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:20:83049e715b7373f6:1",
+    "propuesta_ref": "propuesta:sicreo:20:83049e715b7373f6",
+    "orden": 1,
+    "descripcion": "Extraditar delincuentes extranjeros"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:20:df2e86c6c682d5a5:1",
+    "propuesta_ref": "propuesta:sicreo:20:df2e86c6c682d5a5",
+    "orden": 1,
+    "descripcion": "Prohibir el ingreso al país de personas indocumentadas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:20:254ca4257f5519bb:1",
+    "propuesta_ref": "propuesta:sicreo:20:254ca4257f5519bb",
+    "orden": 1,
+    "descripcion": "Ejecutar inversión pública en desarrollo urbano"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:20:254ca4257f5519bb:2",
+    "propuesta_ref": "propuesta:sicreo:20:254ca4257f5519bb",
+    "orden": 2,
+    "descripcion": "Colaborar con el sector privado para el cierre de brechas de vivienda"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:21:e602d1bc9f559bdd:1",
+    "propuesta_ref": "propuesta:sicreo:21:e602d1bc9f559bdd",
+    "orden": 1,
+    "descripcion": "Implementar política pública de Catastro Nacional y Habilitación Urbana"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:21:e602d1bc9f559bdd:2",
+    "propuesta_ref": "propuesta:sicreo:21:e602d1bc9f559bdd",
+    "orden": 2,
+    "descripcion": "Actualizar y unificar el Catastro"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:21:e602d1bc9f559bdd:3",
+    "propuesta_ref": "propuesta:sicreo:21:e602d1bc9f559bdd",
+    "orden": 3,
+    "descripcion": "Lograr titulación mediante COFOPRI"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:21:17085371c31d2b8e:1",
+    "propuesta_ref": "propuesta:sicreo:21:17085371c31d2b8e",
+    "orden": 1,
+    "descripcion": "Crear una División Especializada en Tráfico Ilegal de Terrenos de la Policía Nacional del Perú"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:21:bf873fd5a8ef22ee:1",
+    "propuesta_ref": "propuesta:sicreo:21:bf873fd5a8ef22ee",
+    "orden": 1,
+    "descripcion": "Exonerar de impuestos los contratos de arrendamiento de casa-habitación"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:sicreo:21:bf873fd5a8ef22ee:2",
+    "propuesta_ref": "propuesta:sicreo:21:bf873fd5a8ef22ee",
+    "orden": 2,
+    "descripcion": "Formalizar el Registro Nacional de Arrendamiento"
   },
   {
     "externalId": "propuesta-accion:propuesta:sicreo:22:ace0bba28bd96245:1",
@@ -250,155 +538,5 @@
     "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
     "orden": 4,
     "descripcion": "Construcción de Qochas"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:1",
-    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
-    "orden": 1,
-    "descripcion": "Recuperación e iluminación de espacios públicos en los 20 distritos más peligrosos del país"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:2",
-    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
-    "orden": 2,
-    "descripcion": "Empleabilidad juvenil"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:3",
-    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
-    "orden": 3,
-    "descripcion": "Masificación deportiva y cultural"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:12:5dea5a3248d1983c:4",
-    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
-    "orden": 4,
-    "descripcion": "Intervención y mediación en pandillas"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:13:fbb30514865dad6f:1",
-    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
-    "orden": 1,
-    "descripcion": "Reclutamiento de egresados del servicio militar voluntario"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:1",
-    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
-    "orden": 1,
-    "descripcion": "Redistribución de efectivos policiales en las calles"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:2",
-    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
-    "orden": 2,
-    "descripcion": "Modernización tecnológica con simuladores de tiro virtual"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:13:99b36635162454f4:3",
-    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
-    "orden": 3,
-    "descripcion": "Reducir las escuelas de suboficiales a Centros de Alto Rendimiento Policial"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:1",
-    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
-    "orden": 1,
-    "descripcion": "Realizar licitación internacional y plan piloto"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:2",
-    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
-    "orden": 2,
-    "descripcion": "Despliegue macrorregional"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:3",
-    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
-    "orden": 3,
-    "descripcion": "Aumentar arrestos callejeros"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:c505f268f553c1c3:4",
-    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
-    "orden": 4,
-    "descripcion": "Infiltrar bandas organizadas"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:a996b403d02e6268:1",
-    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
-    "orden": 1,
-    "descripcion": "Identificación de líderes peligrosos"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:a996b403d02e6268:2",
-    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
-    "orden": 2,
-    "descripcion": "Rotación de personal penitenciario"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:3c2a14747f63e2bc:1",
-    "propuesta_ref": "propuesta:sicreo:14:3c2a14747f63e2bc",
-    "orden": 1,
-    "descripcion": "Valorar beneficios penitenciarios según gravedad y conducta"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:14:b9aebfe3c6cd4f5b:1",
-    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
-    "orden": 1,
-    "descripcion": "Construcción de penales en Chincha, Arequipa, Pucallpa, Cajamarca e Ica"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:adcfd74de50953cf:1",
-    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
-    "orden": 1,
-    "descripcion": "Brindar asistencia social a madres"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:adcfd74de50953cf:2",
-    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
-    "orden": 2,
-    "descripcion": "Coordinación con comedores populares y organizaciones sociales"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:1",
-    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
-    "orden": 1,
-    "descripcion": "Piloto en 3 regiones"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:2",
-    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
-    "orden": 2,
-    "descripcion": "Capacitación de personal"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:3",
-    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
-    "orden": 3,
-    "descripcion": "Migración progresiva de datos"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:15:415742481cb8f399:4",
-    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
-    "orden": 4,
-    "descripcion": "Implementación nacional"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:16:5369c208df150667:1",
-    "propuesta_ref": "propuesta:sicreo:16:5369c208df150667",
-    "orden": 1,
-    "descripcion": "Habilitar plataformas digitales para denunciar falta de medicamentos"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:16:67f52f7509ac0ad4:1",
-    "propuesta_ref": "propuesta:sicreo:16:67f52f7509ac0ad4",
-    "orden": 1,
-    "descripcion": "Contratar servicios privados de almacenamiento y distribución"
-  },
-  {
-    "externalId": "propuesta-accion:propuesta:sicreo:16:12ae79f7763b7d78:1",
-    "propuesta_ref": "propuesta:sicreo:16:12ae79f7763b7d78",
-    "orden": 1,
-    "descripcion": "Participación de COFIDE como fiduciario y garante de la inversión pública"
   }
 ]

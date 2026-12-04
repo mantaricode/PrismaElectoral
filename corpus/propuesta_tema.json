@@ -1,5 +1,77 @@
 [
   {
+    "externalId": "propuesta-tema:propuesta:sicreo:12:5dea5a3248d1983c:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:13:fbb30514865dad6f:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:13:99b36635162454f4:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:14:c505f268f553c1c3:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:14:a996b403d02e6268:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:14:3c2a14747f63e2bc:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:14:3c2a14747f63e2bc",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:14:b9aebfe3c6cd4f5b:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:15:adcfd74de50953cf:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:15:415742481cb8f399:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:16:5369c208df150667:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:16:5369c208df150667",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:16:67f52f7509ac0ad4:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:16:67f52f7509ac0ad4",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:16:12ae79f7763b7d78:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:16:12ae79f7763b7d78",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
     "externalId": "propuesta-tema:propuesta:sicreo:6:5d95680fa9b41084:tema:institucional:7d793c8f31495691",
     "propuesta_ref": "propuesta:sicreo:6:5d95680fa9b41084",
     "tema_ref": "tema:institucional:7d793c8f31495691",
@@ -39,6 +111,90 @@
     "externalId": "propuesta-tema:propuesta:sicreo:14:d1068ae44a863cbc:tema:social:58e0f4f076085329",
     "propuesta_ref": "propuesta:sicreo:14:d1068ae44a863cbc",
     "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:17:cc0e25c11a107692:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:17:cc0e25c11a107692",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:17:cdd6b900eb915d0b:tema:social:1055262e51509b80",
+    "propuesta_ref": "propuesta:sicreo:17:cdd6b900eb915d0b",
+    "tema_ref": "tema:social:1055262e51509b80",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:17:3675056d67aea511:tema:institucional:126b3613ce7d56a7",
+    "propuesta_ref": "propuesta:sicreo:17:3675056d67aea511",
+    "tema_ref": "tema:institucional:126b3613ce7d56a7",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:18:4af620ae66a02d65:tema:social:1055262e51509b80",
+    "propuesta_ref": "propuesta:sicreo:18:4af620ae66a02d65",
+    "tema_ref": "tema:social:1055262e51509b80",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:18:6ba106609d7b3533:tema:social:1055262e51509b80",
+    "propuesta_ref": "propuesta:sicreo:18:6ba106609d7b3533",
+    "tema_ref": "tema:social:1055262e51509b80",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:19:2b27999eeac40975:tema:social:8f20c17d35474770",
+    "propuesta_ref": "propuesta:sicreo:19:2b27999eeac40975",
+    "tema_ref": "tema:social:8f20c17d35474770",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:19:f87654ec506a8577:tema:social:c1bd80f603395ba4",
+    "propuesta_ref": "propuesta:sicreo:19:f87654ec506a8577",
+    "tema_ref": "tema:social:c1bd80f603395ba4",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:19:295cc89d5116e58b:tema:institucional:346285e5db20a2db",
+    "propuesta_ref": "propuesta:sicreo:19:295cc89d5116e58b",
+    "tema_ref": "tema:institucional:346285e5db20a2db",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:20:83049e715b7373f6:tema:institucional:1ea9f394f510e2be",
+    "propuesta_ref": "propuesta:sicreo:20:83049e715b7373f6",
+    "tema_ref": "tema:institucional:1ea9f394f510e2be",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:20:df2e86c6c682d5a5:tema:institucional:91c1a230ed583ffe",
+    "propuesta_ref": "propuesta:sicreo:20:df2e86c6c682d5a5",
+    "tema_ref": "tema:institucional:91c1a230ed583ffe",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:20:254ca4257f5519bb:tema:economica:6980416ddb13cc65",
+    "propuesta_ref": "propuesta:sicreo:20:254ca4257f5519bb",
+    "tema_ref": "tema:economica:6980416ddb13cc65",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:21:e602d1bc9f559bdd:tema:institucional:ca32f856f2d4efea",
+    "propuesta_ref": "propuesta:sicreo:21:e602d1bc9f559bdd",
+    "tema_ref": "tema:institucional:ca32f856f2d4efea",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:21:17085371c31d2b8e:tema:institucional:1ea9f394f510e2be",
+    "propuesta_ref": "propuesta:sicreo:21:17085371c31d2b8e",
+    "tema_ref": "tema:institucional:1ea9f394f510e2be",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:21:bf873fd5a8ef22ee:tema:economica:c379ba670ed96b37",
+    "propuesta_ref": "propuesta:sicreo:21:bf873fd5a8ef22ee",
+    "tema_ref": "tema:economica:c379ba670ed96b37",
     "es_principal": true
   },
   {
@@ -189,78 +345,6 @@
     "externalId": "propuesta-tema:propuesta:sicreo:34:842fca1d8a2264e9:tema:ambiental:13fe4b9ea213dcea",
     "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
     "tema_ref": "tema:ambiental:13fe4b9ea213dcea",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:12:5dea5a3248d1983c:tema:social:58e0f4f076085329",
-    "propuesta_ref": "propuesta:sicreo:12:5dea5a3248d1983c",
-    "tema_ref": "tema:social:58e0f4f076085329",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:13:fbb30514865dad6f:tema:social:58e0f4f076085329",
-    "propuesta_ref": "propuesta:sicreo:13:fbb30514865dad6f",
-    "tema_ref": "tema:social:58e0f4f076085329",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:13:99b36635162454f4:tema:social:58e0f4f076085329",
-    "propuesta_ref": "propuesta:sicreo:13:99b36635162454f4",
-    "tema_ref": "tema:social:58e0f4f076085329",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:14:c505f268f553c1c3:tema:social:58e0f4f076085329",
-    "propuesta_ref": "propuesta:sicreo:14:c505f268f553c1c3",
-    "tema_ref": "tema:social:58e0f4f076085329",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:14:a996b403d02e6268:tema:social:58e0f4f076085329",
-    "propuesta_ref": "propuesta:sicreo:14:a996b403d02e6268",
-    "tema_ref": "tema:social:58e0f4f076085329",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:14:3c2a14747f63e2bc:tema:social:58e0f4f076085329",
-    "propuesta_ref": "propuesta:sicreo:14:3c2a14747f63e2bc",
-    "tema_ref": "tema:social:58e0f4f076085329",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:14:b9aebfe3c6cd4f5b:tema:social:58e0f4f076085329",
-    "propuesta_ref": "propuesta:sicreo:14:b9aebfe3c6cd4f5b",
-    "tema_ref": "tema:social:58e0f4f076085329",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:15:adcfd74de50953cf:tema:social:0c9cccf94070c7d3",
-    "propuesta_ref": "propuesta:sicreo:15:adcfd74de50953cf",
-    "tema_ref": "tema:social:0c9cccf94070c7d3",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:15:415742481cb8f399:tema:social:0c9cccf94070c7d3",
-    "propuesta_ref": "propuesta:sicreo:15:415742481cb8f399",
-    "tema_ref": "tema:social:0c9cccf94070c7d3",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:16:5369c208df150667:tema:social:0c9cccf94070c7d3",
-    "propuesta_ref": "propuesta:sicreo:16:5369c208df150667",
-    "tema_ref": "tema:social:0c9cccf94070c7d3",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:16:67f52f7509ac0ad4:tema:social:0c9cccf94070c7d3",
-    "propuesta_ref": "propuesta:sicreo:16:67f52f7509ac0ad4",
-    "tema_ref": "tema:social:0c9cccf94070c7d3",
-    "es_principal": true
-  },
-  {
-    "externalId": "propuesta-tema:propuesta:sicreo:16:12ae79f7763b7d78:tema:social:0c9cccf94070c7d3",
-    "propuesta_ref": "propuesta:sicreo:16:12ae79f7763b7d78",
-    "tema_ref": "tema:social:0c9cccf94070c7d3",
     "es_principal": true
   }
 ]

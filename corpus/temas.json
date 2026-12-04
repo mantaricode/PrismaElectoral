@@ -153,5 +153,55 @@
     "externalId": "tema:institucional:7804474d515f0db1",
     "dimension": "INSTITUCIONAL",
     "nombre": "Reforma del Estado"
+  },
+  {
+    "externalId": "tema:social:1055262e51509b80",
+    "dimension": "SOCIAL",
+    "nombre": "Educación"
+  },
+  {
+    "externalId": "tema:institucional:126b3613ce7d56a7",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Meritocracia"
+  },
+  {
+    "externalId": "tema:social:8f20c17d35474770",
+    "dimension": "SOCIAL",
+    "nombre": "Educación Cívica"
+  },
+  {
+    "externalId": "tema:social:c1bd80f603395ba4",
+    "dimension": "SOCIAL",
+    "nombre": "Deporte"
+  },
+  {
+    "externalId": "tema:institucional:346285e5db20a2db",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Seguridad y Control Fronterizo"
+  },
+  {
+    "externalId": "tema:institucional:1ea9f394f510e2be",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Seguridad"
+  },
+  {
+    "externalId": "tema:institucional:91c1a230ed583ffe",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Migración"
+  },
+  {
+    "externalId": "tema:economica:6980416ddb13cc65",
+    "dimension": "ECONOMICA",
+    "nombre": "Vivienda y Desarrollo Urbano"
+  },
+  {
+    "externalId": "tema:institucional:ca32f856f2d4efea",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Catastro y Propiedad"
+  },
+  {
+    "externalId": "tema:economica:c379ba670ed96b37",
+    "dimension": "ECONOMICA",
+    "nombre": "Vivienda y Alquileres"
   }
 ]
