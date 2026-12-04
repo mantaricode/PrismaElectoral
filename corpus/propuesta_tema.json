@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:6:4a4945b0fb303dc1:tema:institucional:94d663a9a6a74d55",
+    "propuesta_ref": "propuesta:sicreo:6:4a4945b0fb303dc1",
+    "tema_ref": "tema:institucional:94d663a9a6a74d55",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:10:84ebaefe5925c61d:tema:social:72ca52faaf60ac56",
+    "propuesta_ref": "propuesta:sicreo:10:84ebaefe5925c61d",
+    "tema_ref": "tema:social:72ca52faaf60ac56",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:13:c42ddfb3036c6db6:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:13:c42ddfb3036c6db6",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:14:850a31c4de8fafc8:tema:social:58e0f4f076085329",
+    "propuesta_ref": "propuesta:sicreo:14:850a31c4de8fafc8",
+    "tema_ref": "tema:social:58e0f4f076085329",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:15:cc802c3993cc765d:tema:social:0c9cccf94070c7d3",
+    "propuesta_ref": "propuesta:sicreo:15:cc802c3993cc765d",
+    "tema_ref": "tema:social:0c9cccf94070c7d3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:22:ace0bba28bd96245:tema:economica:aa59f4b88429e98f",
+    "propuesta_ref": "propuesta:sicreo:22:ace0bba28bd96245",
+    "tema_ref": "tema:economica:aa59f4b88429e98f",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:22:a32a2df5b9dd26e3:tema:institucional:768aed9877cc68e2",
+    "propuesta_ref": "propuesta:sicreo:22:a32a2df5b9dd26e3",
+    "tema_ref": "tema:institucional:768aed9877cc68e2",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:23:1c6b1009183cc0d5:tema:economica:8d38e9323b02ef5a",
+    "propuesta_ref": "propuesta:sicreo:23:1c6b1009183cc0d5",
+    "tema_ref": "tema:economica:8d38e9323b02ef5a",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:24:95d4831cf9649ff5:tema:economica:1ce048dac407ae1d",
+    "propuesta_ref": "propuesta:sicreo:24:95d4831cf9649ff5",
+    "tema_ref": "tema:economica:1ce048dac407ae1d",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:24:ed924dad0b9fe252:tema:economica:1ce048dac407ae1d",
+    "propuesta_ref": "propuesta:sicreo:24:ed924dad0b9fe252",
+    "tema_ref": "tema:economica:1ce048dac407ae1d",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:24:cfbcc48936d5b4bd:tema:economica:eda3322a2593f946",
+    "propuesta_ref": "propuesta:sicreo:24:cfbcc48936d5b4bd",
+    "tema_ref": "tema:economica:eda3322a2593f946",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:25:3b60e460b80d322e:tema:economica:a31baa68016d4585",
+    "propuesta_ref": "propuesta:sicreo:25:3b60e460b80d322e",
+    "tema_ref": "tema:economica:a31baa68016d4585",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:25:1ad289703757365b:tema:economica:7a08e7c507779851",
+    "propuesta_ref": "propuesta:sicreo:25:1ad289703757365b",
+    "tema_ref": "tema:economica:7a08e7c507779851",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:25:61af48f4204929ef:tema:institucional:61c1c5928e123456",
+    "propuesta_ref": "propuesta:sicreo:25:61af48f4204929ef",
+    "tema_ref": "tema:institucional:61c1c5928e123456",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:26:6f5049d3b91a6ab3:tema:economica:a4ddb7a40204b78e",
+    "propuesta_ref": "propuesta:sicreo:26:6f5049d3b91a6ab3",
+    "tema_ref": "tema:economica:a4ddb7a40204b78e",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:26:eb5092819eb1efe2:tema:economica:de19bdbc727ffe10",
+    "propuesta_ref": "propuesta:sicreo:26:eb5092819eb1efe2",
+    "tema_ref": "tema:economica:de19bdbc727ffe10",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:26:46fb0b802df419ed:tema:economica:3e10b383a18a745b",
+    "propuesta_ref": "propuesta:sicreo:26:46fb0b802df419ed",
+    "tema_ref": "tema:economica:3e10b383a18a745b",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:31:6c3acfdd58a39c18:tema:institucional:9b37996788d03491",
+    "propuesta_ref": "propuesta:sicreo:31:6c3acfdd58a39c18",
+    "tema_ref": "tema:institucional:9b37996788d03491",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:32:eaea870fa57d3cc2:tema:institucional:a47273d7d377a040",
+    "propuesta_ref": "propuesta:sicreo:32:eaea870fa57d3cc2",
+    "tema_ref": "tema:institucional:a47273d7d377a040",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:32:c5e7b6e94cb3f58c:tema:institucional:b75e04dcbc9328df",
+    "propuesta_ref": "propuesta:sicreo:32:c5e7b6e94cb3f58c",
+    "tema_ref": "tema:institucional:b75e04dcbc9328df",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:32:aa96b86bc6920dc2:tema:institucional:ae7920808980b1d9",
+    "propuesta_ref": "propuesta:sicreo:32:aa96b86bc6920dc2",
+    "tema_ref": "tema:institucional:ae7920808980b1d9",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:32:5e1b851eaff2a816:tema:institucional:cd49d5288cfe5e2b",
+    "propuesta_ref": "propuesta:sicreo:32:5e1b851eaff2a816",
+    "tema_ref": "tema:institucional:cd49d5288cfe5e2b",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:33:bd3222a505a32daa:tema:institucional:11410d885a44e7a3",
+    "propuesta_ref": "propuesta:sicreo:33:bd3222a505a32daa",
+    "tema_ref": "tema:institucional:11410d885a44e7a3",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:33:466c43b2e06617dd:tema:institucional:34437f47d9dcf067",
+    "propuesta_ref": "propuesta:sicreo:33:466c43b2e06617dd",
+    "tema_ref": "tema:institucional:34437f47d9dcf067",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:34:81318058e7c2f26b:tema:ambiental:6d467ceaf2aae772",
+    "propuesta_ref": "propuesta:sicreo:34:81318058e7c2f26b",
+    "tema_ref": "tema:ambiental:6d467ceaf2aae772",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:sicreo:34:842fca1d8a2264e9:tema:ambiental:13fe4b9ea213dcea",
+    "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
+    "tema_ref": "tema:ambiental:13fe4b9ea213dcea",
+    "es_principal": true
+  }
+]

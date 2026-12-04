@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:10:84ebaefe5925c61d:1",
+    "propuesta_ref": "propuesta:sicreo:10:84ebaefe5925c61d",
+    "nombre": "Porcentaje de pobreza",
+    "valor_meta": "29%",
+    "anio_objetivo": 2023
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:13:c42ddfb3036c6db6:1",
+    "propuesta_ref": "propuesta:sicreo:13:c42ddfb3036c6db6",
+    "nombre": "Porcentaje de internos primarios sentenciados por delitos no violentos y con penas menores a 6 años con grilletes electrónicos",
+    "valor_meta": "15%",
+    "anio_objetivo": 2027
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:14:850a31c4de8fafc8:1",
+    "propuesta_ref": "propuesta:sicreo:14:850a31c4de8fafc8",
+    "nombre": "Cobertura de cámaras de seguridad en penales y comisarías",
+    "valor_meta": "100%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:15:cc802c3993cc765d:1",
+    "propuesta_ref": "propuesta:sicreo:15:cc802c3993cc765d",
+    "nombre": "Porcentaje de reducción de anemia infantil",
+    "valor_meta": "Más del 90%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:23:1c6b1009183cc0d5:1",
+    "propuesta_ref": "propuesta:sicreo:23:1c6b1009183cc0d5",
+    "nombre": "Empleos formales nuevos",
+    "valor_meta": "5 millones",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:24:cfbcc48936d5b4bd:1",
+    "propuesta_ref": "propuesta:sicreo:24:cfbcc48936d5b4bd",
+    "nombre": "Nuevas Ha. irrigación",
+    "valor_meta": "200,000",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:31:6c3acfdd58a39c18:1",
+    "propuesta_ref": "propuesta:sicreo:31:6c3acfdd58a39c18",
+    "nombre": "Conexión del Gobierno Digital en tiempo real a bases de datos críticas",
+    "valor_meta": "100%",
+    "anio_objetivo": 2026
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:34:81318058e7c2f26b:1",
+    "propuesta_ref": "propuesta:sicreo:34:81318058e7c2f26b",
+    "nombre": "Reducir la minería ilegal a través del control de insumos químicos",
+    "valor_meta": "50%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:34:842fca1d8a2264e9:1",
+    "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
+    "nombre": "Construcción y puesta en funcionamiento de qochas",
+    "valor_meta": "7500",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:sicreo:34:842fca1d8a2264e9:2",
+    "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
+    "nombre": "Zanjas de infiltración",
+    "valor_meta": "50000 kilómetros lineales",
+    "anio_objetivo": 2027
+  }
+]

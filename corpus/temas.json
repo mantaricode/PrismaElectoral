@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "externalId": "tema:institucional:94d663a9a6a74d55",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Seguridad y Lucha contra el Narcotráfico"
+  },
+  {
+    "externalId": "tema:social:72ca52faaf60ac56",
+    "dimension": "SOCIAL",
+    "nombre": "Pobreza"
+  },
+  {
+    "externalId": "tema:social:58e0f4f076085329",
+    "dimension": "SOCIAL",
+    "nombre": "INSEGURIDAD"
+  },
+  {
+    "externalId": "tema:social:0c9cccf94070c7d3",
+    "dimension": "SOCIAL",
+    "nombre": "SALUD"
+  },
+  {
+    "externalId": "tema:economica:aa59f4b88429e98f",
+    "dimension": "ECONOMICA",
+    "nombre": "Impuestos"
+  },
+  {
+    "externalId": "tema:institucional:768aed9877cc68e2",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Burocracia"
+  },
+  {
+    "externalId": "tema:economica:8d38e9323b02ef5a",
+    "dimension": "ECONOMICA",
+    "nombre": "Empleo"
+  },
+  {
+    "externalId": "tema:economica:1ce048dac407ae1d",
+    "dimension": "ECONOMICA",
+    "nombre": "Laboral"
+  },
+  {
+    "externalId": "tema:economica:eda3322a2593f946",
+    "dimension": "ECONOMICA",
+    "nombre": "Infraestructura"
+  },
+  {
+    "externalId": "tema:economica:a31baa68016d4585",
+    "dimension": "ECONOMICA",
+    "nombre": "Conectividad"
+  },
+  {
+    "externalId": "tema:economica:7a08e7c507779851",
+    "dimension": "ECONOMICA",
+    "nombre": "Comercio"
+  },
+  {
+    "externalId": "tema:institucional:61c1c5928e123456",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Tecnología"
+  },
+  {
+    "externalId": "tema:economica:a4ddb7a40204b78e",
+    "dimension": "ECONOMICA",
+    "nombre": "Empresas Públicas"
+  },
+  {
+    "externalId": "tema:economica:de19bdbc727ffe10",
+    "dimension": "ECONOMICA",
+    "nombre": "Transporte"
+  },
+  {
+    "externalId": "tema:economica:3e10b383a18a745b",
+    "dimension": "ECONOMICA",
+    "nombre": "Agricultura"
+  },
+  {
+    "externalId": "tema:institucional:9b37996788d03491",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Lucha contra la Corrupción"
+  },
+  {
+    "externalId": "tema:institucional:a47273d7d377a040",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Corrupción"
+  },
+  {
+    "externalId": "tema:institucional:b75e04dcbc9328df",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Control gubernamental"
+  },
+  {
+    "externalId": "tema:institucional:ae7920808980b1d9",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Contrataciones estatales"
+  },
+  {
+    "externalId": "tema:institucional:cd49d5288cfe5e2b",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Extinción de dominio"
+  },
+  {
+    "externalId": "tema:institucional:11410d885a44e7a3",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Gobierno digital"
+  },
+  {
+    "externalId": "tema:institucional:34437f47d9dcf067",
+    "dimension": "INSTITUCIONAL",
+    "nombre": "Transformación digital"
+  },
+  {
+    "externalId": "tema:ambiental:6d467ceaf2aae772",
+    "dimension": "AMBIENTAL",
+    "nombre": "Minería ilegal"
+  },
+  {
+    "externalId": "tema:ambiental:13fe4b9ea213dcea",
+    "dimension": "AMBIENTAL",
+    "nombre": "Recursos hídricos"
+  }
+]

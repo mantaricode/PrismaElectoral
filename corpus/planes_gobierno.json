@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "externalId": "plan:sicreo:2026-2031",
+    "partido_ref": "partido:sicreo",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Si Creo.pdf",
+    "total_paginas": 36,
+    "fuente_ref": "fuente:jne-plan-sicreo-2026"
+  }
+]
