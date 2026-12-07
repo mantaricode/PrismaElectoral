@@ -31,7 +31,11 @@ describe('endpoints públicos de catálogos y partidos', () => {
       directors: [],
       sources: [],
     })
-    service.getPartyPlan.mockReset().mockResolvedValue({ plans: [] })
+    service.getPartyPlan.mockReset().mockResolvedValue({
+      plan: null,
+      plan_cargado: false,
+      plans: [],
+    })
     service.getOrganization.mockReset().mockResolvedValue([])
     service.listTopics.mockReset().mockResolvedValue([{ id: 1, dimension: 'SOCIAL', name: 'Educación' }])
     service.listSources.mockReset().mockResolvedValue({
@@ -67,7 +71,7 @@ describe('endpoints públicos de catálogos y partidos', () => {
   it('devuelve plan y propuestas con filtros de dimensión y tema', async () => {
     const response = await request(app).get('/api/parties/2/plan?dimension=SOCIAL&topicId=1')
     expect(response.status).toBe(200)
-    expect(response.body).toEqual({ plans: [] })
+    expect(response.body).toEqual({ plan: null, plan_cargado: false, plans: [] })
     expect(service.getPartyPlan).toHaveBeenCalledWith(2, { dimension: 'SOCIAL', topicId: 1 })
   })
 

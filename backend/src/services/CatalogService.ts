@@ -46,7 +46,12 @@ export class CatalogService {
     if (!await this.repository.partyExists(id)) {
       throw new AppError(404, 'PARTY_NOT_FOUND', 'No se encontró la organización política solicitada.')
     }
-    return { plans: await this.repository.getPartyPlan(id, filters) }
+    const plans = await this.repository.getPartyPlan(id, filters)
+    return {
+      plan: plans[0] ?? null,
+      plan_cargado: plans.length > 0,
+      plans,
+    }
   }
 
   async getOrganization(id: number, filters: OrganizationQuery) {

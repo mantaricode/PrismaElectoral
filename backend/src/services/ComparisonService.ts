@@ -5,10 +5,11 @@ export class ComparisonService {
   constructor(private readonly repository = new CatalogRepository()) {}
 
   async compare(partyIds: number[], topicIds: number[]) {
-    const [parties, topics, proposals] = await Promise.all([
+    const [parties, topics, proposals, proposalStats] = await Promise.all([
       this.repository.getComparisonParties(partyIds),
       this.repository.getComparisonTopics(topicIds),
       this.repository.getVerifiedProposals(partyIds, topicIds),
+      this.repository.getComparisonProposalStats(partyIds, topicIds),
     ])
     if (parties.length !== partyIds.length) {
       throw new AppError(400, 'INVALID_PARTY', 'Una de las organizaciones políticas seleccionadas no está disponible.')
@@ -31,8 +32,20 @@ export class ComparisonService {
             const partyProposals = proposals.filter((proposal) =>
               proposal.partyId === partyId && proposal.topicId === topicId,
             )
+            const stats = proposalStats.find((item) =>
+              item.partyId === partyId && item.topicId === topicId,
+            )
+            const total = stats?.total ?? 0
+            const verificadas = stats?.verificadas ?? partyProposals.length
+            const noVerificadas = stats?.no_verificadas ?? Math.max(0, total - verificadas)
             return {
               party: { id: party.id, name: party.name, acronym: party.acronym },
+              planLoaded: stats?.planLoaded ?? false,
+              total,
+              verificadas,
+              no_verificadas: noVerificadas,
+              excludedUnverifiedCount: noVerificadas,
+              status: verificadas === 0 ? 'sin propuestas verificadas cargadas' : null,
               proposals: partyProposals.map((proposal) => ({
                 id: proposal.proposalId,
                 title: proposal.title,

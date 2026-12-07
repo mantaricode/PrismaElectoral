@@ -17,6 +17,12 @@ describe('comparador público de propuestas', () => {
         name: 'Educación',
         parties: [{
           party: { id: 1, name: 'Partido A', acronym: 'PA' },
+          planLoaded: false,
+          total: 0,
+          verificadas: 0,
+          no_verificadas: 0,
+          excludedUnverifiedCount: 0,
+          status: 'sin propuestas verificadas cargadas',
           proposals: [],
           concretion: { proposalCount: 0, withMeta: 0, withDeadline: 0, withBudget: 0, withIndicators: 0 },
         }],
@@ -35,6 +41,8 @@ describe('comparador público de propuestas', () => {
       withBudget: 0,
       withIndicators: 0,
     })
+    expect(response.body.topics[0].parties[0].status).toBe('sin propuestas verificadas cargadas')
+    expect(JSON.stringify(response.body)).not.toContain('el plan no aborda')
     expect(service.compare).toHaveBeenCalledWith(body.partyIds, body.topicIds)
     expect(JSON.stringify(response.body)).not.toMatch(/ranking|puntaje|score/i)
   })

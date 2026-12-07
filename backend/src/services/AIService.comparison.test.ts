@@ -4,6 +4,7 @@ const repository = vi.hoisted(() => ({
   getComparisonParties: vi.fn(),
   getComparisonTopics: vi.fn(),
   getVerifiedProposals: vi.fn(),
+  getComparisonProposalStats: vi.fn(),
 }))
 vi.mock('../repositories/CatalogRepository.js', () => ({
   CatalogRepository: vi.fn(function CatalogRepositoryMock() { return repository }),
@@ -45,6 +46,10 @@ describe('ComparisonService', () => {
         primaryTopic: true,
         source: null,
       },
+    ])
+    repository.getComparisonProposalStats.mockReset().mockResolvedValue([
+      { partyId: 1, topicId: 5, planLoaded: true, total: 1, verificadas: 1, no_verificadas: 0 },
+      { partyId: 2, topicId: 5, planLoaded: true, total: 0, verificadas: 0, no_verificadas: 0 },
     ])
   })
 

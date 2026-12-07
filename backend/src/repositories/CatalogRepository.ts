@@ -196,6 +196,44 @@ export class CatalogRepository {
       values,
     )
 
+    const [topicStatsRows] = await connection.execute<RowDataPacket[]>(
+      `SELECT plan_set.plan_id, t.tema_id, t.dimension, t.nombre,
+        COUNT(DISTINCT CASE WHEN pt.propuesta_id IS NOT NULL THEN pr.propuesta_id END) AS total,
+        COUNT(DISTINCT CASE WHEN pt.propuesta_id IS NOT NULL AND pr.verificada = TRUE THEN pr.propuesta_id END) AS verificadas,
+        COUNT(DISTINCT CASE WHEN pt.propuesta_id IS NOT NULL AND pr.verificada = FALSE THEN pr.propuesta_id END) AS no_verificadas
+       FROM (
+         SELECT plan_id FROM planes_gobierno WHERE partido_id = ?
+       ) plan_set
+       CROSS JOIN temas t
+       LEFT JOIN propuesta_tema pt ON pt.tema_id = t.tema_id
+       LEFT JOIN propuestas pr ON pr.propuesta_id = pt.propuesta_id
+         AND pr.plan_id = plan_set.plan_id
+       GROUP BY plan_set.plan_id, t.tema_id, t.dimension, t.nombre
+       ORDER BY plan_set.plan_id, t.dimension, t.nombre`,
+      [id],
+    )
+    const topicStatsByPlan = new Map<number, Array<{
+      topicId: number
+      dimension: string
+      topic: string
+      total: number
+      verificadas: number
+      no_verificadas: number
+    }>>()
+    for (const row of topicStatsRows) {
+      const planId = Number(row.plan_id)
+      const stats = topicStatsByPlan.get(planId) ?? []
+      stats.push({
+        topicId: Number(row.tema_id),
+        dimension: row.dimension as string,
+        topic: row.nombre as string,
+        total: Number(row.total),
+        verificadas: Number(row.verificadas),
+        no_verificadas: Number(row.no_verificadas),
+      })
+      topicStatsByPlan.set(planId, stats)
+    }
+
     const proposals = new Map<number, {
       id: number
       planId: number
@@ -296,6 +334,7 @@ export class CatalogRepository {
       pdfUrl: plan.url_pdf as string,
       pageCount: plan.total_paginas === null ? null : Number(plan.total_paginas),
       source: plan.fuente_id === null ? null : sourceFrom(plan),
+      topicStats: topicStatsByPlan.get(Number(plan.plan_id)) ?? [],
       proposals: Array.from(proposals.values())
         .filter((proposal) => proposal.planId === Number(plan.plan_id))
         .map((proposal) => ({
@@ -501,6 +540,37 @@ export class CatalogRepository {
       topicName: row.tema_nombre as string,
       primaryTopic: Boolean(row.es_principal),
       source: row.fuente_id === null ? null : sourceFrom(row),
+    }))
+  }
+
+  async getComparisonProposalStats(partyIds: number[], topicIds: number[]) {
+    if (!partyIds.length || !topicIds.length) return []
+    const partyPlaceholders = partyIds.map(() => '?').join(', ')
+    const topicPlaceholders = topicIds.map(() => '?').join(', ')
+    const [rows] = await executor().execute<RowDataPacket[]>(
+      `SELECT p.partido_id, t.tema_id,
+        COUNT(DISTINCT pg.plan_id) AS plan_count,
+        COUNT(DISTINCT CASE WHEN pt.propuesta_id IS NOT NULL THEN pr.propuesta_id END) AS total,
+        COUNT(DISTINCT CASE WHEN pt.propuesta_id IS NOT NULL AND pr.verificada = TRUE THEN pr.propuesta_id END) AS verificadas,
+        COUNT(DISTINCT CASE WHEN pt.propuesta_id IS NOT NULL AND pr.verificada = FALSE THEN pr.propuesta_id END) AS no_verificadas
+       FROM partidos p
+       CROSS JOIN temas t
+       LEFT JOIN planes_gobierno pg ON pg.partido_id = p.partido_id
+       LEFT JOIN propuestas pr ON pr.plan_id = pg.plan_id
+       LEFT JOIN propuesta_tema pt ON pt.propuesta_id = pr.propuesta_id
+         AND pt.tema_id = t.tema_id
+       WHERE p.partido_id IN (${partyPlaceholders})
+         AND t.tema_id IN (${topicPlaceholders})
+       GROUP BY p.partido_id, t.tema_id`,
+      [...partyIds, ...topicIds],
+    )
+    return rows.map((row) => ({
+      partyId: Number(row.partido_id),
+      topicId: Number(row.tema_id),
+      planLoaded: Number(row.plan_count) > 0,
+      total: Number(row.total),
+      verificadas: Number(row.verificadas),
+      no_verificadas: Number(row.no_verificadas),
     }))
   }
 }

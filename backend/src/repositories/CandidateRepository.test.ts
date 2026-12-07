@@ -79,7 +79,23 @@ describe('CandidateRepository', () => {
         { trayectoria_id: 2, categoria: 'LABORAL', anio_inicio: 2010, anio_fin: null, cargo_o_puesto: 'Docente', institucion: 'Institución', nota: null },
       ], []])
       .mockResolvedValueOnce([[], []])
-      .mockResolvedValueOnce([[], []])
+      .mockResolvedValueOnce([[
+        {
+          caso_id: 9,
+          titulo: 'Caso documentado',
+          resumen_corto: 'Resumen documentado',
+          origen: 'PERIODISTICA',
+          estado_caso: 'INVESTIGACION',
+          fecha_publicacion: '2026-02-01',
+          url_noticia: 'https://example.test/noticia',
+          verificado_en: '2026-02-02',
+          fuente_id: 5,
+          fuente_nombre: 'Medio de prueba',
+          fuente_categoria: 'TERCIARIA',
+          fuente_subtipo: 'NOTICIA',
+          fuente_url_principal: 'https://example.test',
+        },
+      ], []])
       .mockResolvedValueOnce([[], []])
 
     const profile = await new CandidateRepository().getCandidateProfile(14)
@@ -93,11 +109,18 @@ describe('CandidateRepository', () => {
       hojaVida: { fechaNacimiento: '1980-01-02', gradoAcademicoMaximo: 'Universitario' },
       trayectoria: [{ id: 2, cargoOPuesto: 'Docente' }],
       declaraciones: null,
-      casos: [],
+      casos: [{
+        id: 9,
+        estado: 'INVESTIGACION',
+        estadoCaso: 'INVESTIGACION',
+        verificadoEn: '2026-02-02',
+      }],
       videos: [],
     })
     expect(profile).not.toHaveProperty('dni')
     expect(firstQuery).not.toMatch(/\bdni\b/i)
+    const caseQuery = database.execute.mock.calls[4]?.[0] as string
+    expect(caseQuery).toContain('cv.verificado_en IS NOT NULL')
   })
 
   it('devuelve null si el identificador no corresponde a una candidatura de fórmula', async () => {

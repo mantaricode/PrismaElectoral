@@ -125,7 +125,7 @@ export class CandidateRepository {
           ${sourceColumns}
          FROM casos_vinculados cv
          JOIN fuentes f ON f.fuente_id = cv.fuente_id
-         WHERE candidato_id = ?
+         WHERE candidato_id = ? AND cv.verificado_en IS NOT NULL
          ORDER BY fecha_publicacion DESC, caso_id`,
         [id],
       ),
@@ -198,6 +198,7 @@ export class CandidateRepository {
         resumen: item.resumen_corto as string,
         origen: item.origen as string,
         estado: item.estado_caso as string,
+        estadoCaso: item.estado_caso as string,
         fechaPublicacion: dateOnly(item.fecha_publicacion),
         url: item.url_noticia as string,
         verificadoEn: dateOnly(item.verificado_en),

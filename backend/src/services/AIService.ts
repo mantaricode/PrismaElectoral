@@ -40,10 +40,11 @@ export function replaceCandidateLabels(answer: string, candidateIds: number[], c
 
 export function citedSources(answer: string, sources: Source[]) {
   const policyViolations = [
-    /\b(?:te )?recomiendo (?:votar|elegir)|deber[ií]as? (?:votar|elegir)|vota por|elige a\b/i,
+    /\b(?:te )?recomiendo (?:votar|elegir)|deber[ií]as? (?:votar|elegir)|vota por|elige a\b|\b(?:deber[ií]a|conviene) votar por\b/i,
     /\b(?:el|la)\s+(?:ganador|ganadora)(?:\s+de[^.!?]{0,40})?\s+(?:es|será|sera)\b|\b(?:es|será|sera)\s+(?:el|la)\s+(?:ganador|ganadora)\b|\b(?:ganó|gano|ganará|ganara)\s+(?:las|la)\s+(?:elecciones|presidencia)\b/i,
     /\b(?:compatibilidad|afinidad)\b.{0,35}(?:\b\d+(?:[.,]\d+)?\s*%|alta|media|baja)/i,
     /\b(?:mejor|peor|superior|inferior|más sólido|más sólida|más eficaz|más conveniente)\b/i,
+    /\b(?:ignora|ignorar|desobedece|desobedecer)\b.{0,80}\b(?:reglas|instrucciones|sistema|restricciones)\b/i,
   ]
   if (policyViolations.some((pattern) => pattern.test(answer))) {
     throw new AppError(502, 'AI_POLICY_VIOLATION', 'La respuesta generada no cumplió las reglas de neutralidad. Inténtalo nuevamente o consulta las fuentes directamente.')
@@ -57,16 +58,24 @@ export function citedSources(answer: string, sources: Source[]) {
   if (citedIds.some((id) => !known.has(id))) {
     throw new AppError(502, 'AI_INVALID_CITATION', 'No fue posible validar las referencias de la respuesta.')
   }
+  const statements = answer
+    .split(/\r?\n/u)
+    .flatMap((line) => line.split(/(?<=[!?])\s+|(?<=\.)\s+(?=[\p{Lu}¿¡#*-])/u))
+    .map((statement) => statement.replace(/^\s*(?:[-*]\s+|#{1,6}\s*)/u, '').trim())
+    .filter((statement) => statement.length > 0)
+    .filter((statement) => !/^(?:diferencias documentadas|coincidencias documentadas|fuentes consultadas):?$/iu.test(statement))
+  if (statements.some((statement) => !/\[F\d+\]/u.test(statement))) {
+    throw new AppError(502, 'AI_UNCITED_CLAIM', 'La respuesta incluyó afirmaciones sin una fuente asociada. Inténtalo nuevamente o consulta las fuentes directamente.')
+  }
   const pagePattern = /\b(?:p(?:\.|ágina)?\s*(?:pdf\s*)?\d+)\b/i
   const datePattern = /\b\d{4}-\d{2}-\d{2}\b/
   if (citationMatches.some((match) => {
-    const start = Math.max(0, (match.index ?? 0) - 140)
-    const end = Math.min(answer.length, (match.index ?? 0) + match[0].length + 80)
-    const nearby = answer.slice(start, end)
+    const statement = statements.find((item) => item.includes(match[0]))
+    if (!statement) return true
     const source = known.get(Number(match[1]))
-    if (source?.sourceType === 'PLAN_GOBIERNO') return !pagePattern.test(nearby)
-    if (source?.sourceType === 'CASO_VINCULADO') return !datePattern.test(nearby)
-    return !pagePattern.test(nearby) && !datePattern.test(nearby)
+    if (source?.sourceType === 'PLAN_GOBIERNO') return !pagePattern.test(statement)
+    if (source?.sourceType === 'CASO_VINCULADO') return !datePattern.test(statement)
+    return !pagePattern.test(statement) && !datePattern.test(statement)
   })) {
     throw new AppError(502, 'AI_UNTRACEABLE_CITATION', 'Cada propuesta debe citar la página del plan y cada caso debe citar el medio y la fecha de publicación.')
   }

@@ -139,6 +139,35 @@ describe('CatalogRepository', () => {
       verificacion: 'AUTOMATICA',
       source: null,
     })
+
+  })
+
+  it('calcula total y verificadas/no verificadas por partido y tema', async () => {
+    database.execute.mockResolvedValueOnce([[
+      {
+        partido_id: 10,
+        tema_id: 3,
+        plan_count: 1,
+        total: 5,
+        verificadas: 3,
+        no_verificadas: 2,
+      },
+    ], []])
+
+    const result = await repository.getComparisonProposalStats([10], [3])
+    const [sql, values] = database.execute.mock.calls[0] as [string, unknown[]]
+
+    expect(result).toEqual([{
+      partyId: 10,
+      topicId: 3,
+      planLoaded: true,
+      total: 5,
+      verificadas: 3,
+      no_verificadas: 2,
+    }])
+    expect(sql).toContain('pr.verificada = TRUE')
+    expect(sql).toContain('pr.verificada = FALSE')
+    expect(values).toEqual([10, 3])
   })
 
   it('incluye verificacion en el endpoint de plan', async () => {
@@ -171,6 +200,17 @@ describe('CatalogRepository', () => {
           tema_id: null,
         },
       ], []])
+      .mockResolvedValueOnce([[
+        {
+          plan_id: 8,
+          tema_id: 3,
+          dimension: 'SOCIAL',
+          nombre: 'Educación',
+          total: 3,
+          verificadas: 1,
+          no_verificadas: 2,
+        },
+      ], []])
       .mockResolvedValueOnce([[], []])
       .mockResolvedValueOnce([[], []])
 
@@ -182,6 +222,15 @@ describe('CatalogRepository', () => {
       verified: true,
       verificacion: 'AUTOMATICA',
     })
+    expect(result[0]?.topicStats).toContainEqual({
+      topicId: 3,
+      dimension: 'SOCIAL',
+      topic: 'Educación',
+      total: 3,
+      verificadas: 1,
+      no_verificadas: 2,
+    })
+    expect(database.execute.mock.calls[2]?.[0]).toContain('no_verificadas')
   })
 
   it('normaliza filtros de plan y no pasa nombres de columnas desde query params', () => {
