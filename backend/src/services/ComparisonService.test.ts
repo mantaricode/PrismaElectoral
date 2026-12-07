@@ -61,7 +61,11 @@ describe('ComparisonService', () => {
       verificadas: 1,
       no_verificadas: 1,
       excludedUnverifiedCount: 1,
-      proposals: [{ title: 'Propuesta A', verificacion: 'AUTOMATICA' }],
+      proposals: [{
+        title: 'Propuesta A',
+        verificacion: 'AUTOMATICA',
+        plan: { planId: 10 },
+      }],
     })
     expect(partyB).toMatchObject({
       total: 0,

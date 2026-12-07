@@ -62,7 +62,11 @@ export class ComparisonService {
                   ? 'verificada automáticamente contra el PDF'
                   : null,
                 indicatorCount: proposal.indicatorCount,
-                plan: { period: proposal.period, pdfUrl: proposal.planUrl },
+                plan: {
+                  planId: proposal.planId,
+                  period: proposal.period,
+                  pdfUrl: proposal.planUrl,
+                },
                 source: proposal.source,
               })),
               concretion: {
