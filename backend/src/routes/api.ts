@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import { askCandidate, askComparison, askQuestion } from '../controllers/AIController.js'
 import { compareParties } from '../controllers/ComparisonController.js'
+import { getPlanDocument } from '../controllers/PlanDocumentController.js'
 import { getCandidate, listCandidates } from '../controllers/CandidateController.js'
 import {
   getParty,
@@ -27,6 +28,7 @@ apiRouter.get('/candidates/:id', getCandidate)
 apiRouter.get('/parties', listParties)
 apiRouter.get('/parties/:id/plan', getPartyPlan)
 apiRouter.get('/parties/:id/organization', getPartyOrganization)
+apiRouter.get('/documents/planes/:planId', getPlanDocument)
 apiRouter.get('/parties/:id', getParty)
 apiRouter.get('/topics', getTopics)
 apiRouter.get('/sources', listSources)
