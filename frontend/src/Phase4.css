@@ -1,0 +1,791 @@
+.site-header nav {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.site-header nav a {
+  white-space: nowrap;
+}
+
+.site-header nav a.active:after {
+  bottom: 15px;
+}
+
+.phase-page {
+  max-width: 1120px;
+}
+
+.phase-search {
+  display: grid;
+  gap: 7px;
+  max-width: 520px;
+  margin: 20px 0;
+  color: #23354d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.phase-search input,
+.phase-filters select {
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #8794a7;
+  border-radius: 6px;
+  background: #fff;
+  color: #12243a;
+}
+
+.phase-count {
+  color: #47566d;
+  font-size: 12px;
+}
+
+.phase-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.phase-card,
+.phase-panel,
+.phase-comparison-column {
+  min-width: 0;
+  border: 1px solid #dfe4ec;
+  border-radius: 10px;
+  background: #fff;
+  padding: 18px;
+}
+
+.phase-card h2,
+.phase-card h3,
+.phase-panel h2,
+.phase-panel h3 {
+  color: #12243a;
+}
+
+.phase-card p,
+.phase-panel p,
+.phase-comparison-column p {
+  color: #46566d;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.phase-card__portrait {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  background: #f5f6f8;
+  color: #47566d;
+  font-size: 10px;
+  text-align: center;
+}
+
+.phase-card__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.phase-card .eyebrow {
+  margin-bottom: 7px;
+}
+
+.phase-acronym {
+  margin: 0;
+  font-weight: 700;
+}
+
+.phase-button {
+  min-height: 40px;
+  padding: 10px 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.phase-button:focus-visible,
+.phase-text-link:focus-visible,
+.pdf-link:focus-visible,
+.phase-source-actions a:focus-visible {
+  outline: 3px solid #234f87;
+  outline-offset: 3px;
+}
+
+.phase-button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.phase-button--primary {
+  background: #b20d17;
+  color: #fff;
+}
+
+.phase-button--outline {
+  border-color: #9e1820;
+  background: #fff;
+  color: #8e1018;
+}
+
+.phase-card .phase-button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.phase-text-link,
+.phase-source-actions a,
+.phase-panel a {
+  color: #8e1018;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.phase-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 25px 0;
+  color: #3e4e63;
+  font-size: 12px;
+}
+
+.phase-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.phase-profile-header .phase-card__portrait {
+  flex: 0 0 72px;
+  margin: 0;
+}
+
+.phase-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 20px 0 0;
+  overflow-x: auto;
+  border-bottom: 1px solid #cbd3df;
+}
+
+.phase-tabs button {
+  flex: 0 0 auto;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #46566d;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.phase-tabs button.is-active {
+  border-bottom-color: #a50e18;
+  color: #7d0c14;
+}
+
+.phase-panel {
+  margin: 16px 0;
+}
+
+.phase-panel > h2:not(:first-child) {
+  margin-top: 30px;
+}
+
+.party-fields,
+.candidate-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin: 18px 0;
+}
+
+.party-field,
+.candidate-field {
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.party-field dt,
+.candidate-field dt {
+  color: #34445a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.party-field dd,
+.candidate-field dd {
+  margin: 5px 0 0;
+  color: #46566d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.phase-plan-notice {
+  padding: 12px 15px;
+  border-left: 4px solid #8e1018;
+  background: #f6f3f3;
+  color: #4a2d30 !important;
+}
+
+.phase-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.phase-filters label {
+  display: grid;
+  gap: 6px;
+  color: #34445a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.phase-proposal-list {
+  display: grid;
+  gap: 13px;
+}
+
+.proposal-card,
+.comparison-proposal-card,
+.candidate-record {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.proposal-card__header,
+.record-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.proposal-card h3,
+.comparison-proposal-card h5,
+.candidate-record h3 {
+  margin: 3px 0 8px;
+  color: #12243a;
+  font-size: 16px;
+}
+
+.proposal-card h4 {
+  margin-bottom: 5px;
+  color: #34445a;
+  font-size: 13px;
+}
+
+.proposal-card p,
+.proposal-card li,
+.comparison-proposal-card p,
+.comparison-proposal-card li {
+  color: #46566d;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.proposal-card ul {
+  padding-left: 20px;
+}
+
+.verification-label {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 25px;
+  padding: 4px 8px;
+  border: 1px solid #8c7655;
+  border-radius: 4px;
+  background: #fff;
+  color: #59451f;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.proposal-citation,
+.comparison-proposal-card details {
+  margin: 13px 0;
+  color: #34445a;
+  font-size: 12px;
+}
+
+.proposal-citation summary,
+.comparison-proposal-card summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.proposal-citation blockquote,
+.comparison-proposal-card blockquote {
+  margin: 10px 0;
+  padding: 10px 13px;
+  border-left: 3px solid #9e1820;
+  background: #f6f7f9;
+  color: #34445a;
+  line-height: 1.7;
+}
+
+.pdf-link {
+  display: inline-block;
+  color: #8e1018;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.phase-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 9px;
+}
+
+.phase-check-card {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dfe4ec;
+  border-radius: 7px;
+  color: #26364c;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.phase-check-card input {
+  width: 17px;
+  height: 17px;
+  margin: 1px 0 0;
+  accent-color: #94121a;
+}
+
+.phase-check-card small {
+  display: block;
+  margin-top: 3px;
+  color: #56657a;
+}
+
+.comparison-selector fieldset {
+  min-width: 0;
+  margin: 18px 0;
+  padding: 0;
+  border: 0;
+}
+
+.comparison-selector legend {
+  margin-bottom: 10px;
+  color: #12243a;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.inline-notice,
+.phase-empty-message {
+  padding: 15px;
+  border: 1px solid #cbd3df;
+  border-radius: 7px;
+  background: #f6f7f9;
+  color: #27364c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.phase-comparison-results {
+  margin-top: 30px;
+}
+
+.phase-comparison-topic {
+  margin: 20px 0;
+  padding: 17px;
+  border: 1px solid #dfe4ec;
+  border-radius: 9px;
+}
+
+.phase-comparison-topic > h3 {
+  margin: 0 0 15px;
+  color: #12243a;
+  font-size: 19px;
+}
+
+.phase-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.phase-comparison-column h4 {
+  margin: 0 0 12px;
+  color: #12243a;
+  font-size: 15px;
+}
+
+.comparison-concretion {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e8ee;
+  border-bottom: 1px solid #e5e8ee;
+  color: #3d4c61;
+  font-size: 11px;
+}
+
+.comparison-concretion dt,
+.comparison-concretion dd {
+  margin: 0;
+}
+
+.comparison-concretion dd {
+  font-weight: 700;
+}
+
+.comparison-proposal-card {
+  margin-top: 12px;
+  padding: 12px;
+}
+
+.candidate-profile-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.candidate-party-card {
+  padding: 16px;
+  border: 1px solid #dfe4ec;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.candidate-party-card h2 {
+  color: #12243a;
+  font-size: 17px;
+}
+
+.candidate-party-card p {
+  color: #46566d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.candidate-record-list {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 22px;
+}
+
+.case-status {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid #7d8794;
+  border-radius: 4px;
+  color: #28374a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.candidate-declaration-note {
+  margin: 0;
+  align-self: center;
+  color: #46566d;
+  font-size: 11px;
+}
+
+.phase-source-icon {
+  max-width: 48px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.phase-source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.phase-text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.phase-source-detail {
+  margin-top: 20px;
+}
+
+.phase-chat-page {
+  max-width: 900px;
+}
+
+.phase-chat-panel {
+  overflow: hidden;
+  border: 1px solid #dfe4ec;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.phase-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #dfe4ec;
+}
+
+.phase-chat-header h2 {
+  margin: 0;
+  color: #12243a;
+  font-size: 16px;
+}
+
+.phase-chat-content {
+  padding: 18px;
+}
+
+.phase-chat-answer {
+  padding: 15px;
+  border: 1px solid #dfe4ec;
+  border-radius: 8px;
+  background: #f9fafb;
+}
+
+.phase-chat-answer p,
+.phase-chat-answer li {
+  color: #34445a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.phase-chat-answer h3 {
+  color: #12243a;
+  font-size: 15px;
+}
+
+.phase-chat-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.phase-chat-form label {
+  color: #23354d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.phase-chat-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  border: 1px solid #8794a7;
+  border-radius: 6px;
+  color: #12243a;
+  resize: vertical;
+}
+
+.phase-chat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.phase-limit-note {
+  color: #46566d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.phase-home {
+  flex: 1;
+}
+
+.phase-home-hero {
+  padding: clamp(32px, 6vw, 72px) max(calc((100vw - 1060px) / 2), 24px);
+  background: #f4f6f8;
+}
+
+.phase-home-hero .eyebrow {
+  line-height: 1.6;
+}
+
+.phase-home-hero h1 {
+  max-width: 790px;
+  margin: 0;
+  color: #12243a;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.12;
+}
+
+.phase-home-hero > p:not(.eyebrow) {
+  max-width: 690px;
+  color: #46566d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.phase-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.phase-destination-grid,
+.phase-home-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  max-width: 1120px;
+  width: calc(100% - 48px);
+  margin: 22px auto;
+}
+
+.phase-destination-card,
+.phase-home-steps article {
+  padding: 17px;
+  border: 1px solid #dfe4ec;
+  border-radius: 9px;
+  background: #fff;
+  color: #12243a;
+}
+
+.phase-destination-card h2,
+.phase-home-steps h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.phase-destination-card p,
+.phase-home-steps p {
+  color: #46566d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.phase-destination-card span {
+  color: #8e1018;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.phase-home-how {
+  max-width: 1120px;
+  width: calc(100% - 48px);
+  margin: 24px auto 40px;
+}
+
+.phase-home-how > h2 {
+  color: #12243a;
+}
+
+.phase-home-how .phase-home-steps {
+  width: 100%;
+  margin: 12px 0;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    height: auto;
+    min-height: 64px;
+    flex-wrap: wrap;
+    padding: 9px 14px;
+  }
+
+  .site-header nav {
+    order: 2;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 8px;
+    padding: 5px 0 2px;
+  }
+
+  .site-header nav a {
+    padding: 8px 2px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .site-header nav a.active:after {
+    bottom: 2px;
+  }
+
+  .phase-tabs {
+    margin-top: 12px;
+  }
+
+  .party-fields,
+  .candidate-fields,
+  .phase-filters,
+  .candidate-profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-profile-header {
+    align-items: flex-start;
+  }
+
+  .proposal-card__header,
+  .record-heading {
+    flex-direction: column;
+  }
+
+  .phase-chat-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .phase-home-hero {
+    padding: 34px 22px;
+  }
+
+  .phase-destination-grid,
+  .phase-home-steps,
+  .phase-home-how {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase-button {
+    transition: none;
+  }
+}

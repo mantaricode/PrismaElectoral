@@ -1,124 +1,177 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Notice } from '../components/atoms/Notice'
 import { SourceList } from '../components/molecules/SourceList'
-import { FormattedAnswer } from '../components/molecules/FormattedAnswer'
 import { api } from '../services/api'
-import type { AIAnswer, CandidacyProfile } from '../types'
+import type { CandidateProfile } from '../types'
+
+type CandidateTab = 'resumen' | 'trayectoria' | 'antecedentes'
+const noInformation = 'Sin información registrada'
+
+const caseStatusLabels: Record<string, string> = {
+  DENUNCIA: 'Denuncia',
+  INVESTIGACION: 'Investigación',
+  ACUSACION: 'Acusación',
+  SENTENCIA: 'Sentencia',
+  ARCHIVO: 'Archivo',
+  OTRO: 'Otro',
+}
+
+function CandidateField({ label, value }: { label: string; value: string | number | null }) {
+  return <div className="candidate-field">
+    <dt>{label}</dt>
+    <dd>{value ?? noInformation}</dd>
+  </div>
+}
 
 export function CandidateDetailPage() {
   const { id } = useParams()
-  const [activeTab, setActiveTab] = useState<'resumen' | 'propuestas' | 'trayectoria' | 'declaraciones'>('resumen')
-  const [profileResult, setProfileResult] = useState<{
+  const candidateId = id && /^\d+$/.test(id) && Number(id) > 0 ? Number(id) : undefined
+  const [result, setResult] = useState<{
     id: number
-    candidate?: CandidacyProfile
+    candidate?: CandidateProfile
     error?: string
   } | null>(null)
-  const [questionError, setQuestionError] = useState('')
-  const [question, setQuestion] = useState('')
-  const [answer, setAnswer] = useState<AIAnswer | null>(null)
-  const [asking, setAsking] = useState(false)
-  const questionController = useRef<AbortController | null>(null)
-  const candidateId = Number(id)
-  const candidate = profileResult?.id === candidateId ? profileResult.candidate ?? null : null
-  const profileError = profileResult?.id === candidateId ? profileResult.error : undefined
+  const [activeTab, setActiveTab] = useState<CandidateTab>('resumen')
+  const matchingResult = result?.id === candidateId ? result : null
+  const candidate = matchingResult?.candidate ?? null
+  const error = matchingResult?.error
 
   useEffect(() => {
+    if (candidateId === undefined) return
     const controller = new AbortController()
-    if (!id || !/^\d+$/.test(id) || Number(id) < 1) return () => controller.abort()
-    questionController.current?.abort()
-    api.candidate(Number(id), { signal: controller.signal })
-      .then((data) => setProfileResult({ id: Number(id), candidate: data }))
+    api.candidate(candidateId, { signal: controller.signal })
+      .then((data) => setResult({ id: candidateId, candidate: data }))
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
-          setProfileResult({
-            id: Number(id),
+          setResult({
+            id: candidateId,
             error: cause instanceof Error ? cause.message : 'No fue posible cargar el perfil.',
           })
         }
       })
-    return () => {
-      controller.abort()
-      questionController.current?.abort()
-    }
-  }, [id])
+    return () => controller.abort()
+  }, [candidateId])
 
-  async function ask() {
-    if (!id || !question.trim()) return
-    const controller = new AbortController()
-    questionController.current = controller
-    setAsking(true); setQuestionError(''); setAnswer(null)
-    try {
-      setAnswer(await api.askCandidate(Number(id), question.trim(), { signal: controller.signal }))
-      setQuestion('')
-    } catch (cause) {
-      if (!controller.signal.aborted) {
-        setQuestionError(cause instanceof Error ? cause.message : 'No fue posible responder la consulta.')
-      }
-    } finally {
-      if (!controller.signal.aborted) setAsking(false)
-    }
-  }
+  if (candidateId === undefined) return <main className="page-shell"><Notice tone="error">El identificador del candidato no es válido.</Notice><Link to="/candidatos">Volver a candidatos</Link></main>
+  if (error) return <main className="page-shell"><Notice tone="error">{error}</Notice><Link to="/candidatos">Volver a candidatos</Link></main>
+  if (!candidate) return <main className="page-shell"><p className="loading" role="status">Cargando perfil…</p></main>
 
-  if (!id || !/^\d+$/.test(id) || candidateId < 1) return <main className="page-shell"><Notice tone="error">El identificador de la candidatura no es válido.</Notice><Link className="text-link" to="/candidatos">Volver al catálogo</Link></main>
-  if (profileError) return <main className="page-shell"><Notice tone="error">{profileError}</Notice><Link className="text-link" to="/candidatos">Volver al catálogo</Link></main>
-  if (!candidate) return <main className="page-shell"><p className="loading">Cargando perfil…</p></main>
+  const cv = candidate.hojaVida
+  const curriculumFields = [
+    ['Fecha de nacimiento', cv?.fechaNacimiento ?? null],
+    ['Lugar de nacimiento', cv?.lugarNacimiento ?? null],
+    ['Grado académico máximo', cv?.gradoAcademicoMaximo ?? null],
+    ['Educación técnica', cv?.educacionTecnica ?? null],
+    ['Estudios de posgrado', cv?.estudiosPosgrado ?? null],
+    ['Año de declaración', cv?.anioDeclaracion ?? null],
+    ['Ingresos totales', cv?.ingresosTotales ?? null],
+    ['Ingresos públicos', cv?.ingresosPublicos ?? null],
+    ['Ingresos privados', cv?.ingresosPrivados ?? null],
+    ['Valor de inmuebles', cv?.valorInmuebles ?? null],
+    ['Cantidad de inmuebles', cv?.cantidadInmuebles ?? null],
+    ['Valor de muebles', cv?.valorMuebles ?? null],
+    ['Cantidad de vehículos', cv?.cantidadVehiculos ?? null],
+    ['Acciones en empresas', cv?.accionesEmpresas ?? null],
+  ] as const
 
-  return <main className="page-shell">
-    <Link className="back-link" to="/candidatos">Inicio　›　Candidaturas　›　{candidate.fullName}</Link>
-    <header className="profile-header"><p className="eyebrow">{candidate.party.name} · {candidate.cargoPostulado} · {candidate.election.name}</p><h1>{candidate.fullName}</h1><p>Información pública vinculada a fuentes documentales</p></header>
-    <nav className="profile-tabs" aria-label="Secciones del perfil">
-      {([
-        ['resumen', 'Resumen'],
-        ['propuestas', 'Propuestas'],
-        ['trayectoria', 'Trayectoria'],
-        ['declaraciones', 'Declaraciones'],
-      ] as const).map(([tab, label]) => <button key={tab} type="button" className={activeTab === tab ? 'is-active' : ''} aria-current={activeTab === tab ? 'page' : undefined} onClick={() => setActiveTab(tab)}>{label}</button>)}
-    </nav>
-    {activeTab === 'resumen' && <div className="profile-layout">
-      <div>
-        <section className="content-card"><h2>Sobre el candidato</h2><p>{candidate.biography ?? 'Dato no disponible.'}</p></section>
-        <section className="content-card"><h2>Principales propuestas</h2>
-          {!candidate.proposals.length && <p className="muted">No hay propuestas registradas en el corpus. Esto no significa que no existan.</p>}
-          <div className="profile-proposals">{candidate.proposals.slice(0, 3).map((proposal) => <article className="proposal" key={proposal.id}><h3>{proposal.title}</h3><p>{proposal.description}</p><p className="topic-list">{proposal.topics.map((topic) => topic.name).join(' · ')}</p><button className="profile-proposal-link" type="button" onClick={() => setActiveTab('propuestas')}>Ver propuesta →</button></article>)}</div>
-        </section>
-      </div>
-      <aside>
-        <section className="content-card"><h2>Información general</h2><p><strong>Partido político</strong><br />{candidate.party.name}</p>{candidate.party.description && <p>{candidate.party.description}</p>}<SourceList sources={candidate.party.sources ?? []} /></section>
-        <section className="content-card"><h2>Documentos del candidato</h2>
-          {!candidate.plans.length && <p className="muted">No hay documentos registrados en el corpus.</p>}
-          {candidate.plans.map((plan) => <div className="plan-row" key={plan.id}><h3>{plan.title}</h3><SourceList sources={plan.sources} /></div>)}
-          <SourceList sources={candidate.sources ?? []} />
-        </section>
+  return <main className="page-shell phase-page">
+    <Link className="back-link" to="/candidatos">← Volver a candidatos</Link>
+    <header className="profile-header">
+      <p className="eyebrow">{candidate.party.name} · {candidate.cargo}</p>
+      <h1>{candidate.name}</h1>
+      <p>Información individual asociada a fuentes registradas.</p>
+    </header>
+    <section className="candidate-profile-layout">
+      <aside className="candidate-party-card">
+        <div className="phase-card__portrait">
+          {candidate.party.logoUrl
+            ? <img src={candidate.party.logoUrl} alt={`Logo de ${candidate.party.name}`} />
+            : <span aria-hidden="true">Sin logo</span>}
+        </div>
+        <p className="eyebrow">PARTIDO</p>
+        <h2>{candidate.party.name}</h2>
+        <p>{candidate.party.siglas ?? noInformation}</p>
+        <p>{candidate.party.description ?? noInformation}</p>
+        <Link className="phase-text-link" to={`/partidos/${candidate.party.id}`}>Consultar partido</Link>
       </aside>
-    </div>}
-    {activeTab === 'propuestas' && <section className="content-card"><h2>Propuestas de gobierno</h2><p>Propuestas y planes vinculados a los temas disponibles en el catálogo.</p>
-      {!candidate.plans.length && !candidate.proposals.length && <p className="muted">No hay planes o propuestas registradas en el corpus. Esto no significa que no existan.</p>}
-      {candidate.plans.map((plan) => <div className="plan-row" key={plan.id}><h3>{plan.title}</h3><SourceList sources={plan.sources} /></div>)}
-      {candidate.proposals.map((proposal) => <article className="proposal" key={proposal.id}><h3>{proposal.title}</h3><p>{proposal.description}</p><p className="topic-list">{proposal.topics.map((topic) => topic.name).join(' · ')}</p><SourceList sources={proposal.sources} /></article>)}
-    </section>}
-    {activeTab === 'trayectoria' && <section className="content-card"><h2>Trayectoria documentada</h2><p>Antecedentes y registros disponibles en las fuentes incorporadas.</p>
-      {!candidate.antecedents.length && <p className="muted">No hay registros de trayectoria disponibles en el corpus.</p>}
-      {candidate.antecedents.map((entry) => <article className="proposal" key={entry.id}><p className="eyebrow">{entry.recordType} · {entry.eventDate ?? 'Fecha no disponible'}</p><p>{entry.description}</p>{entry.legalStatus && <p><strong>Estado documentado:</strong> {entry.legalStatus}</p>}<SourceList sources={entry.sources} /></article>)}
-      <div className="plan-row"><h2>Conflictos documentales</h2>
-        {!candidate.conflicts.length && <p className="muted">No hay conflictos documentales registrados para esta candidatura y sus entidades relacionadas.</p>}
-        {candidate.conflicts.map((conflict) => <article className="proposal" key={conflict.id}>
-          <p className="eyebrow">{conflict.type} · {conflict.state}</p>
-          <p>{conflict.description}</p>
-          {conflict.resolutionCriteria && <p><strong>Criterio de resolución:</strong> {conflict.resolutionCriteria}</p>}
-          <SourceList sources={conflict.sources.map(({ source }) => source)} />
-        </article>)}
+      <div className="candidate-profile-content">
+        <div className="phase-tabs" role="tablist" aria-label="Secciones del perfil del candidato">
+          {([
+            ['resumen', 'Resumen / Hoja de vida'],
+            ['trayectoria', 'Trayectoria'],
+            ['antecedentes', 'Antecedentes y declaraciones'],
+          ] as const).map(([tab, label]) => <button
+            key={tab}
+            id={`candidate-tab-${tab}`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab}
+            aria-controls="candidate-tab-panel"
+            className={activeTab === tab ? 'is-active' : ''}
+            onClick={() => setActiveTab(tab)}
+          >{label}</button>)}
+        </div>
+        <section id="candidate-tab-panel" className="phase-panel" role="tabpanel" aria-labelledby={`candidate-tab-${activeTab}`}>
+          {activeTab === 'resumen' && <>
+            <h2>Hoja de vida</h2>
+            <dl className="candidate-fields">
+              {curriculumFields.map(([label, value]) => <CandidateField key={label} label={label} value={value} />)}
+            </dl>
+            {cv?.source && <><h3>Fuente de la hoja de vida</h3><SourceList sources={[cv.source]} /></>}
+          </>}
+          {activeTab === 'trayectoria' && <>
+            <h2>Trayectoria</h2>
+            {candidate.trayectoria.length === 0
+              ? <p>{noInformation}</p>
+              : <div className="candidate-record-list">{candidate.trayectoria.map((entry) => <article className="candidate-record" key={entry.id}>
+                <p className="eyebrow">{entry.categoria}</p>
+                <h3>{entry.cargoOPuesto}</h3>
+                <p>{entry.institucion}</p>
+                <p>{entry.anioInicio ?? noInformation} – {entry.anioFin ?? noInformation}</p>
+                <p>{entry.nota ?? noInformation}</p>
+              </article>)}</div>}
+          </>}
+          {activeTab === 'antecedentes' && <>
+            <h2>Declaraciones</h2>
+            {candidate.declaraciones
+              ? <dl className="candidate-fields">
+                <CandidateField label="Sentencias penales" value={candidate.declaraciones.sentenciasPenales} />
+                <CandidateField label="Detalle de sentencias" value={candidate.declaraciones.detalleSentencias} />
+                <CandidateField label="Obligaciones familiares" value={candidate.declaraciones.obligacionesFamiliares} />
+                <CandidateField label="Detalle de obligaciones" value={candidate.declaraciones.detalleObligaciones} />
+                <CandidateField label="Anotaciones del JEE" value={candidate.declaraciones.anotacionesJee} />
+                <CandidateField label="Observaciones de patrimonio" value={candidate.declaraciones.observacionesPatrimonio} />
+                <CandidateField label="Fecha de verificación" value={candidate.declaraciones.verificadoEn} />
+              </dl>
+              : <p>{noInformation}</p>}
+            {candidate.declaraciones && <p className="candidate-declaration-note">Declarado por el candidato en su hoja de vida</p>}
+            {candidate.declaraciones?.source && <SourceList sources={[candidate.declaraciones.source]} />}
+            <h2>Casos vinculados</h2>
+            {candidate.casos.length === 0
+              ? <p>No hay casos vinculados verificados cargados.</p>
+              : <div className="candidate-record-list">{candidate.casos.map((item) => <article className="candidate-record" key={item.id}>
+                <header className="record-heading">
+                  <h3>{item.titulo}</h3>
+                  <span className="case-status">{caseStatusLabels[item.estadoCaso] ?? item.estadoCaso}</span>
+                </header>
+                <p>{item.resumen}</p>
+                <p>{item.origen} · {item.fechaPublicacion ?? noInformation} · Verificado: {item.verificadoEn ?? noInformation}</p>
+                <p><strong>Fuente:</strong> {item.source.name}</p>
+                <a href={item.source.url} target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>
+              </article>)}</div>}
+            <h2>Videos y cobertura</h2>
+            {candidate.videos.length === 0
+              ? <p>{noInformation}</p>
+              : <div className="candidate-record-list">{candidate.videos.map((video) => <article className="candidate-record" key={video.id}>
+                <h3>{video.titulo}</h3>
+                <p>{video.resumenContexto}</p>
+                <p>{video.fechaPublicacion ?? noInformation} · {video.source.name}</p>
+                <a href={`https://www.youtube.com/watch?v=${encodeURIComponent(video.youtubeId)}`} target="_blank" rel="noopener noreferrer">Ver video ↗</a>
+              </article>)}</div>}
+          </>}
+        </section>
       </div>
-    </section>}
-    {activeTab === 'declaraciones' && <section className="content-card"><h2>Declaraciones y antecedentes</h2><p>Registros de declaraciones disponibles en el corpus documental.</p>
-      {candidate.antecedents.filter((entry) => entry.recordType.toLocaleLowerCase().includes('declar')).length === 0 && <p className="muted">No hay declaraciones registradas en el corpus. La ausencia de registros no implica que no existan.</p>}
-      {candidate.antecedents.filter((entry) => entry.recordType.toLocaleLowerCase().includes('declar')).map((entry) => <article className="proposal" key={entry.id}><p className="eyebrow">{entry.recordType} · {entry.eventDate ?? 'Fecha no disponible'}</p><p>{entry.description}</p>{entry.legalStatus && <p><strong>Estado documentado:</strong> {entry.legalStatus}</p>}<SourceList sources={entry.sources} /></article>)}
-    </section>}
-    {activeTab === 'resumen' && <section className="content-card question-card"><p className="eyebrow">CONSULTA DOCUMENTAL</p><h2>¿Qué quieres conocer?</h2><p>Las respuestas se limitan a la información recuperada del corpus y muestran sus fuentes.</p>
-      <label className="question-input"><span className="sr-only">Escribe una pregunta sobre la candidatura</span><textarea value={question} maxLength={1000} onChange={(event) => setQuestion(event.target.value)} placeholder="Escribe una pregunta sobre la información documentada…" /></label>
-      <button className="button button--primary" disabled={asking || !question.trim()} onClick={ask}>{asking ? 'Consultando…' : 'Consultar información'}</button>
-      {questionError && <Notice tone="error">{questionError}</Notice>}
-      {answer && <div className="answer"><h3>Respuesta basada en fuentes</h3><FormattedAnswer text={answer.answer} citationPrefix="profile" /><div className="source-heading"><h3>Fuentes consultadas</h3><p>Las etiquetas F del texto identifican el documento que respalda cada afirmación.</p></div><SourceList sources={answer.sources} citationPrefix="profile" /></div>}
-    </section>}
+    </section>
   </main>
 }

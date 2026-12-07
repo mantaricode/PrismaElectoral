@@ -1,18 +1,27 @@
 import { Link } from 'react-router-dom'
 
-const steps = [
-  { icon: '♧', title: 'Selecciona candidatos', text: 'Explora sus perfiles y elige hasta dos candidaturas para revisar su información.' },
-  { icon: '⌕', title: 'Elige los temas', text: 'Selecciona los asuntos que te interesan, como educación, salud, economía o seguridad.' },
-  { icon: '▦', title: 'Analiza la información', text: 'Consulta propuestas y comparaciones descriptivas vinculadas a documentos.' },
-  { icon: '▤', title: 'Resuelve tus dudas', text: 'Haz preguntas sobre la información disponible y revisa las fuentes citadas.' },
-]
-
 export function HowItWorksPage() {
-  return <main className="page-shell info-page">
-    <section className="page-banner"><p className="eyebrow">CONOCE LA PLATAFORMA</p><h1>¿Cómo <em>funciona?</em></h1><p>Prisma Electoral te ayuda a informarte, comparar y analizar propuestas con fuentes oficiales.</p></section>
-    <div className="section-heading"><h2>Sigue estos pasos</h2><p>Una guía sencilla para explorar información electoral documentada.</p></div>
-    <section className="how-grid">{steps.map((step, index) => <article className="how-card" key={step.title}><span className="step-number">{index + 1}</span><span className="feature-icon">{step.icon}</span><h2>{step.title}</h2><p>{step.text}</p></article>)}</section>
-    <section className="trust-panel"><span className="feature-icon">▤</span><div><h2>Información confiable y transparente</h2><p>El contenido se basa en fuentes públicas incorporadas al catálogo. Puedes revisar las referencias y consultar los documentos originales.</p></div><Link className="text-link" to="/fuentes">Conocer las fuentes →</Link></section>
-    <div className="center-action"><Link className="button button--primary" to="/candidatos">Explorar candidatos →</Link><Link className="button button--secondary" to="/consultas">Hacer una consulta</Link></div>
+  return <main className="page-shell phase-page">
+    <header className="page-heading">
+      <p className="eyebrow">INFORMACIÓN Y MÉTODO</p>
+      <h1>Cómo funciona</h1>
+      <p>La plataforma organiza información pública sobre candidatos, organizaciones y planes de gobierno.</p>
+    </header>
+    <section className="phase-panel">
+      <h2>Qué hace la IA</h2>
+      <p>La IA apoya la extracción y explicación de información que aparece en las fuentes incorporadas. Las respuestas deben vincular sus afirmaciones con el documento y la página del plan, o con el medio y la fecha cuando se refieren a un caso.</p>
+      <p>La herramienta no recomienda votos, no asigna puntajes y no ordena partidos.</p>
+    </section>
+    <section className="phase-panel">
+      <h2>Cómo se verifican los datos</h2>
+      <p>Las propuestas extraídas se contrastan automáticamente con el PDF mediante sus citas y páginas. Cada propuesta muestra el tipo de verificación registrado.</p>
+      <p>La extracción puede no incluir todas las propuestas del plan; por eso se ofrece el documento para consulta directa.</p>
+    </section>
+    <section className="phase-panel">
+      <h2>Límites de la información</h2>
+      <p>La plataforma solo presenta datos incorporados al catálogo. Un campo vacío se muestra como información no registrada; no permite concluir que el dato o la propuesta no existan.</p>
+      <p>Las fuentes pueden requerir lectura contextual y revisión adicional. La decisión de voto siempre corresponde a la persona usuaria.</p>
+    </section>
+    <Link className="phase-text-link" to="/fuentes">Consultar el directorio de fuentes</Link>
   </main>
 }

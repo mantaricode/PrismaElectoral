@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { Header } from './components/organisms/Header'
 import { CandidateDetailPage } from './pages/CandidateDetailPage'
 import { CandidatesPage } from './pages/CandidatesPage'
@@ -9,6 +9,7 @@ import { SourcesPage } from './pages/SourcesPage'
 import { ChatPage } from './pages/ChatPage'
 import { PartiesPage, PartyDetailPage } from './pages/PartiesPage'
 import './App.css'
+import './Phase4.css'
 
 function App() {
   return <BrowserRouter><div className="app-shell"><Header /><Routes>
@@ -22,7 +23,7 @@ function App() {
     <Route path="/fuentes" element={<SourcesPage />} />
     <Route path="/consultas" element={<ChatPage />} />
     <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes><footer className="site-footer"><span>© 2026 Prisma Electoral</span><span>Información pública · Fuentes verificables · Visión neutral</span></footer></div></BrowserRouter>
+  </Routes><footer className="site-footer"><span>Prisma Electoral · Simulación académica</span><Link to="/como-funciona">Cómo funciona</Link></footer></div></BrowserRouter>
 }
 
 export default App

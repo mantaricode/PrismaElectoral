@@ -1,59 +1,63 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { EmptyState } from '../components/atoms/EmptyState'
 import { Notice } from '../components/atoms/Notice'
-import { SourceList } from '../components/molecules/SourceList'
+import { PlanProposalCard } from '../components/molecules/PlanProposalCard'
 import { api } from '../services/api'
-import {
-  partyRegistrationStatuses,
-  type PaginatedResponse,
-  type PartyCatalogItem,
-  type PartyRegistrationStatus,
-  type PoliticalParty,
+import type {
+  OrganizationMember,
+  PartyCargo,
+  PartyDetail,
+  PartyPlanResponse,
+  PartySummary,
+  Topic,
+  TopicDimension,
 } from '../types'
 
+const noInformation = 'Sin información registrada'
 const pageSize = 20
-const statusLabels: Record<PartyRegistrationStatus, string> = {
-  INSCRITO: 'Inscrito',
-  EN_PROCESO: 'En proceso',
-  CANCELADO: 'Cancelado',
-  NO_VERIFICADO: 'No verificado',
-  OTRO: 'Otro',
+const emptyTopics: Topic[] = []
+const emptyMembers: OrganizationMember[] = []
+const dimensions: TopicDimension[] = ['SOCIAL', 'ECONOMICA', 'INSTITUCIONAL', 'AMBIENTAL']
+const cargos: Array<{ value: PartyCargo; label: string }> = [
+  { value: 'PRESIDENTE', label: 'Presidente' },
+  { value: 'VICEPRESIDENTE_1', label: 'Primera vicepresidencia' },
+  { value: 'VICEPRESIDENTE_2', label: 'Segunda vicepresidencia' },
+  { value: 'SENADOR', label: 'Senador' },
+  { value: 'DIPUTADO', label: 'Diputado' },
+  { value: 'PARLAMENTARIO_ANDINO', label: 'Parlamento Andino' },
+]
+
+type PartyTab = 'history' | 'plan' | 'organization'
+
+function InfoField({ label, value }: { label: string; value: string | number | null }) {
+  return <div className="party-field">
+    <dt>{label}</dt>
+    <dd>{value ?? noInformation}</dd>
+  </div>
 }
 
-function partyStatusFromInput(value: string): PartyRegistrationStatus | '' {
-  return partyRegistrationStatuses.find((status) => status === value) ?? ''
-}
-
-function activityFromInput(value: string): '' | 'true' | 'false' {
-  return value === 'true' || value === 'false' ? value : ''
-}
-
-const emptyCatalog: PaginatedResponse<PartyCatalogItem> = {
-  data: [],
-  pagination: { page: 1, limit: pageSize, total: 0, totalPages: 0 },
+function partyListUrl(page: number, search: string) {
+  return { page, limit: pageSize, search: search.trim() || undefined }
 }
 
 export function PartiesPage() {
-  const [catalog, setCatalog] = useState(emptyCatalog)
+  const [parties, setParties] = useState<PartySummary[]>([])
   const [search, setSearch] = useState('')
-  const [registrationStatus, setRegistrationStatus] = useState<PartyRegistrationStatus | ''>('')
-  const [activeFilter, setActiveFilter] = useState<'' | 'true' | 'false'>('')
   const [page, setPage] = useState(1)
+  const [total, setTotal] = useState(0)
+  const [totalPages, setTotalPages] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const filters = useMemo(() => ({
-    page,
-    limit: pageSize,
-    search: search.trim() || undefined,
-    estado_registro: registrationStatus || undefined,
-    activo: activeFilter === '' ? undefined : activeFilter === 'true',
-  }), [activeFilter, page, registrationStatus, search])
-
   useEffect(() => {
     const controller = new AbortController()
-    api.parties(filters, { signal: controller.signal })
-      .then(setCatalog)
+    api.parties(partyListUrl(page, search), { signal: controller.signal })
+      .then((response) => {
+        setParties([...response.data].sort((a, b) => a.name.localeCompare(b.name, 'es')))
+        setTotal(response.pagination.total)
+        setTotalPages(response.pagination.totalPages)
+      })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
           setError(cause instanceof Error ? cause.message : 'No fue posible cargar el catálogo de partidos.')
@@ -63,68 +67,54 @@ export function PartiesPage() {
         if (!controller.signal.aborted) setLoading(false)
       })
     return () => controller.abort()
-  }, [filters])
+  }, [page, search])
 
-  function updateFilters(update: () => void) {
-    setLoading(true)
-    setError('')
-    setPage(1)
-    update()
-  }
-
-  function changePage(nextPage: number) {
-    setLoading(true)
-    setError('')
-    setPage(nextPage)
-  }
-
-  return <main className="page-shell info-page">
-    <section className="page-banner">
+  return <main className="page-shell phase-page">
+    <header className="page-heading">
       <p className="eyebrow">ORGANIZACIONES POLÍTICAS</p>
-      <h1>Partidos <em>políticos</em></h1>
-      <p>Consulta la información de registro disponible en el catálogo, sin recomendaciones ni valoraciones.</p>
-    </section>
-    <div className="catalog-filters">
-      <label className="catalog-filter"><span>Buscar por nombre o siglas</span>
-        <input value={search} maxLength={500} onChange={(event) => updateFilters(() => setSearch(event.target.value))} placeholder="Nombre o siglas" />
-      </label>
-      <label className="catalog-filter"><span>Estado de registro</span>
-        <select value={registrationStatus} onChange={(event) => updateFilters(() => setRegistrationStatus(partyStatusFromInput(event.target.value)))}>
-          <option value="">Todos los estados</option>
-          {partyRegistrationStatuses.map((status) => <option key={status} value={status}>{statusLabels[status]}</option>)}
-        </select>
-      </label>
-      <label className="catalog-filter"><span>Actividad</span>
-        <select value={activeFilter} onChange={(event) => updateFilters(() => setActiveFilter(activityFromInput(event.target.value)))}>
-          <option value="">Todos</option>
-          <option value="true">Activos</option>
-          <option value="false">Inactivos</option>
-        </select>
-      </label>
-    </div>
-    <p className="catalog-count">{loading ? 'Cargando catálogo…' : `${catalog.pagination.total} partidos encontrados`}</p>
+      <h1>Partidos</h1>
+      <p>Consulta la información disponible de cada organización política, sus propuestas y sus listas.</p>
+    </header>
+    <label className="phase-search">
+      <span>Buscar por nombre o siglas</span>
+      <input
+        value={search}
+        onChange={(event) => {
+          setLoading(true)
+          setError('')
+          setSearch(event.target.value)
+          setPage(1)
+        }}
+        placeholder="Nombre o siglas"
+        maxLength={100}
+      />
+    </label>
+    <p className="phase-count" aria-live="polite">{loading ? 'Cargando catálogo…' : `${total} partidos`}</p>
     {error && <Notice tone="error">{error}</Notice>}
-    {(search || registrationStatus || activeFilter) && <button className="text-link filter-reset" type="button" onClick={() => updateFilters(() => { setSearch(''); setRegistrationStatus(''); setActiveFilter('') })}>Restablecer filtros</button>}
-    {loading && <p className="loading">Cargando partidos políticos…</p>}
-    {!loading && !error && catalog.data.length === 0 && <section className="empty-state">
-      <span className="empty-icon">◌</span>
-      <h2>{search || registrationStatus || activeFilter ? 'No hay resultados para estos filtros' : 'Aún no hay partidos registrados'}</h2>
-      <p>{search || registrationStatus || activeFilter ? 'Prueba otros términos o restablece los filtros.' : 'Los partidos aparecerán aquí cuando haya información verificada en el catálogo.'}</p>
-    </section>}
-    {!loading && !error && catalog.data.length > 0 && <section className="candidate-grid party-grid" aria-label="Catálogo de partidos">
-      {catalog.data.map((party) => <article className="candidate-card party-card" key={party.id}>
-        <div className="candidate-avatar">{party.logoUrl ? <img src={party.logoUrl} alt="" /> : <span aria-hidden="true">◉</span>}</div>
-        <p className="eyebrow">{party.acronym ?? 'PARTIDO POLÍTICO'}</p>
+    {loading && <p className="loading" role="status">Cargando partidos…</p>}
+    {!loading && !error && parties.length === 0 && <EmptyState
+      title={search ? 'No hay resultados para la búsqueda' : 'Aún no hay partidos cargados'}
+      description={search ? 'Prueba con otro nombre o sigla.' : 'Las organizaciones aparecerán aquí cuando se incorpore información al catálogo.'}
+    />}
+    {!loading && !error && parties.length > 0 && <section className="phase-card-grid" aria-label="Catálogo de partidos">
+      {parties.map((party) => <article className="phase-card" key={party.id}>
+        <div className="phase-card__portrait">
+          {party.logoUrl ? <img src={party.logoUrl} alt={`Logo de ${party.name}`} /> : <span aria-hidden="true">Sin logo</span>}
+        </div>
         <h2>{party.name}</h2>
-        <p className="party-status">{statusLabels[party.registrationStatus]} · {party.active ? 'Activo' : 'Inactivo'}</p>
-        <p className="candidate-bio">{party.description ?? 'Descripción no disponible.'}</p>
-        <Link className="text-link" to={`/partidos/${party.id}`}>Consultar partido →</Link>
+        <p className="phase-acronym">{party.acronym ?? noInformation}</p>
+        <p>{party.shortDescription ?? noInformation}</p>
+        <Link className="phase-button phase-button--outline" to={`/partidos/${party.id}`}>Consultar</Link>
       </article>)}
     </section>}
-    {!loading && !error && catalog.pagination.totalPages > 1 && <nav className="catalog-pagination" aria-label="Paginación del catálogo de partidos">
-      <button className="button button--secondary" type="button" disabled={page <= 1} onClick={() => changePage(page - 1)}>Anterior</button>
-      <span>Página {catalog.pagination.page} de {catalog.pagination.totalPages}</span>
-      <button className="button button--secondary" type="button" disabled={page >= catalog.pagination.totalPages} onClick={() => changePage(page + 1)}>Siguiente</button>
+    {!loading && !error && totalPages > 1 && <nav className="phase-pagination" aria-label="Paginación de partidos">
+      <button className="phase-button phase-button--outline" type="button" disabled={page <= 1} onClick={() => {
+        setLoading(true); setError(''); setPage((current) => current - 1)
+      }}>Anterior</button>
+      <span>Página {page} de {totalPages}</span>
+      <button className="phase-button phase-button--outline" type="button" disabled={page >= totalPages} onClick={() => {
+        setLoading(true); setError(''); setPage((current) => current + 1)
+      }}>Siguiente</button>
     </nav>}
   </main>
 }
@@ -132,44 +122,205 @@ export function PartiesPage() {
 export function PartyDetailPage() {
   const { id } = useParams()
   const partyId = id && /^\d+$/.test(id) && Number(id) > 0 ? Number(id) : undefined
-  const [result, setResult] = useState<{ id: number; party?: PoliticalParty; error?: string } | null>(null)
-  const matchingResult = result?.id === partyId ? result : null
-  const party = matchingResult?.party
-  const error = matchingResult?.error
+  const [loadResult, setLoadResult] = useState<{
+    id: number
+    party?: PartyDetail
+    planResult?: PartyPlanResponse
+    topics?: Topic[]
+    members?: OrganizationMember[]
+    error?: string
+  } | null>(null)
+  const [activeTab, setActiveTab] = useState<PartyTab>('history')
+  const [dimension, setDimension] = useState<TopicDimension | ''>('')
+  const [topicId, setTopicId] = useState('')
+  const [cargo, setCargo] = useState<PartyCargo | ''>('')
+  const [districtId, setDistrictId] = useState('')
+  const matchingResult = loadResult?.id === partyId ? loadResult : null
+  const party = matchingResult?.party ?? null
+  const planResult = matchingResult?.planResult ?? null
+  const topics = matchingResult?.topics ?? emptyTopics
+  const members = matchingResult?.members ?? emptyMembers
+  const loading = partyId !== undefined && matchingResult === null
+  const error = matchingResult?.error ?? ''
 
   useEffect(() => {
     if (partyId === undefined) return
     const controller = new AbortController()
-    api.party(partyId, { signal: controller.signal })
-      .then((data) => setResult({ id: partyId, party: data }))
+    Promise.all([
+      api.party(partyId, { signal: controller.signal }),
+      api.partyPlan(partyId, {}, { signal: controller.signal }),
+      api.topics({ signal: controller.signal }),
+      api.organization(partyId, {}, { signal: controller.signal }),
+    ])
+      .then(([partyResult, plan, topicList, organization]) => {
+        setLoadResult({
+          id: partyId,
+          party: partyResult,
+          planResult: plan,
+          topics: topicList,
+          members: organization,
+        })
+      })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
-          setResult({
+          setLoadResult({
             id: partyId,
-            error: cause instanceof Error ? cause.message : 'No fue posible cargar el partido.',
+            error: cause instanceof Error ? cause.message : 'No fue posible cargar la ficha del partido.',
           })
         }
       })
     return () => controller.abort()
   }, [partyId])
 
-  if (partyId === undefined) return <main className="page-shell"><Notice tone="error">El identificador del partido no es válido.</Notice><Link className="text-link" to="/partidos">Volver al catálogo</Link></main>
-  if (error) return <main className="page-shell"><Notice tone="error">{error}</Notice><Link className="text-link" to="/partidos">Volver al catálogo</Link></main>
-  if (!party) return <main className="page-shell"><p className="loading">Cargando partido…</p></main>
+  const availableTopics = useMemo(
+    () => topics.filter((topic) => !dimension || topic.dimension === dimension),
+    [dimension, topics],
+  )
+  const plan = planResult?.plan ?? null
+  const proposals = useMemo(() => plan?.proposals.filter((proposal) => (
+    (!dimension || proposal.topics.some((topic) => topic.dimension === dimension)) &&
+    (!topicId || proposal.topics.some((topic) => topic.id === Number(topicId)))
+  )) ?? [], [dimension, plan, topicId])
+  const districts = useMemo(() => {
+    const seen = new Map<number, string>()
+    for (const member of members) seen.set(member.district.id, member.district.name)
+    return Array.from(seen, ([district, name]) => ({ id: district, name }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'es'))
+  }, [members])
+  const visibleMembers = members.filter((member) => (
+    (!cargo || member.cargo === cargo) &&
+    (!districtId || member.district.id === Number(districtId))
+  ))
 
-  return <main className="page-shell">
+  if (partyId === undefined) return <main className="page-shell"><Notice tone="error">El identificador del partido no es válido.</Notice><Link to="/partidos">Volver a partidos</Link></main>
+  if (loading) return <main className="page-shell"><p className="loading" role="status">Cargando partido…</p></main>
+  if (error || !party) return <main className="page-shell"><Notice tone="error">{error || 'No se encontró el partido.'}</Notice><Link to="/partidos">Volver a partidos</Link></main>
+
+  return <main className="page-shell phase-page">
     <Link className="back-link" to="/partidos">← Volver a partidos</Link>
-    <header className="profile-header">
-      <p className="eyebrow">{party.acronym ?? 'PARTIDO POLÍTICO'}</p>
-      <h1>{party.name}</h1>
-      <p>{party.registrationStatus ? statusLabels[party.registrationStatus] : 'Estado de registro no disponible'} · {party.active === false ? 'Inactivo' : 'Activo'}</p>
+    <header className="profile-header phase-profile-header">
+      <div className="phase-card__portrait">
+        {party.logoUrl ? <img src={party.logoUrl} alt={`Logo de ${party.name}`} /> : <span aria-hidden="true">Sin logo</span>}
+      </div>
+      <div>
+        <p className="eyebrow">{party.acronym ?? noInformation}</p>
+        <h1>{party.name}</h1>
+      </div>
     </header>
-    <section className="content-card">
-      <h2>Información general</h2>
-      <p>{party.description ?? 'Descripción no disponible.'}</p>
-      {party.website && <p><a className="text-link" href={party.website} target="_blank" rel="noreferrer">Sitio web oficial ↗</a></p>}
-      <h3>Fuentes vinculadas</h3>
-      <SourceList sources={party.sources ?? []} />
+    <div className="phase-tabs" role="tablist" aria-label="Secciones de la ficha del partido">
+      {([
+        ['history', 'Historia e ideología'],
+        ['plan', 'Plan de gobierno'],
+        ['organization', 'Candidatos y organización'],
+      ] as const).map(([tab, label]) => <button
+        key={tab}
+        id={`party-tab-${tab}`}
+        type="button"
+        role="tab"
+        aria-selected={activeTab === tab}
+        aria-controls="party-tab-panel"
+        className={activeTab === tab ? 'is-active' : ''}
+        onClick={() => setActiveTab(tab)}
+      >{label}</button>)}
+    </div>
+    <section id="party-tab-panel" className="phase-panel" role="tabpanel" aria-labelledby={`party-tab-${activeTab}`}>
+      {activeTab === 'history' && <>
+        <h2>Historia e ideología</h2>
+        <dl className="party-fields">
+          <InfoField label="Descripción" value={party.shortDescription} />
+          <InfoField label="Fecha de fundación" value={party.foundingDate} />
+          <InfoField label="Liderazgo registrado" value={party.presidentLeader} />
+          <InfoField label="Sede principal" value={party.headquarters} />
+          <InfoField label="Afiliación registrada" value={party.affiliateCount} />
+          <InfoField label="Origen" value={party.history.origin} />
+          <InfoField label="Trayectoria" value={party.history.trajectory} />
+          <InfoField label="Escenario 2026" value={party.history.scenario2026} />
+          <InfoField label="Síntesis ideológica" value={party.ideology.summary} />
+          <InfoField label="Posición registrada" value={party.ideology.position} />
+        </dl>
+        <h3>Etiquetas ideológicas registradas</h3>
+        {party.ideology.labels.length === 0
+          ? <p>{noInformation}</p>
+          : <ul>{party.ideology.labels.map((item) => <li key={item.order}>{item.label}</li>)}</ul>}
+        {party.ideology.source && <p>
+          Fuente: {party.ideology.source.name}{' '}
+          <a href={party.ideology.source.url} target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>
+        </p>}
+        <h3>Fuentes vinculadas</h3>
+        {party.sources.length === 0
+          ? <p>{noInformation}</p>
+          : <ul>{party.sources.map((item, index) => <li key={`${item.title}-${index}`}>
+            <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> · {item.source.name}
+          </li>)}</ul>}
+      </>}
+      {activeTab === 'plan' && <>
+        <h2>Plan de gobierno</h2>
+        {!planResult?.plan_cargado || !plan
+          ? <p>Plan de gobierno aún no cargado</p>
+          : <>
+            <p><strong>Periodo:</strong> {plan.period}</p>
+            <p className="phase-plan-notice">Propuestas extraídas automáticamente del PDF; puede haber propuestas del plan que no estén incluidas.</p>
+            <div className="phase-filters">
+              <label>
+                <span>Filtrar por dimensión</span>
+                <select value={dimension} onChange={(event) => {
+                  setDimension(event.target.value as TopicDimension | '')
+                  setTopicId('')
+                }}>
+                  <option value="">Todas las dimensiones</option>
+                  {dimensions.map((item) => <option key={item} value={item}>{item}</option>)}
+                </select>
+              </label>
+              <label>
+                <span>Filtrar por tema</span>
+                <select value={topicId} onChange={(event) => setTopicId(event.target.value)}>
+                  <option value="">Todos los temas</option>
+                  {availableTopics.map((topic) => <option key={topic.id} value={topic.id}>{topic.name}</option>)}
+                </select>
+              </label>
+            </div>
+            {proposals.length === 0
+              ? <EmptyState title="No hay propuestas para estos filtros" description="Cambia la dimensión o el tema seleccionado." />
+              : <div className="phase-proposal-list">{proposals.map((proposal) => <PlanProposalCard
+                key={proposal.id}
+                proposal={proposal}
+                planId={plan.id}
+              />)}</div>}
+          </>}
+      </>}
+      {activeTab === 'organization' && <>
+        <h2>Candidatos y organización</h2>
+        <div className="phase-filters">
+          <label>
+            <span>Filtrar por cargo</span>
+            <select value={cargo} onChange={(event) => setCargo(event.target.value as PartyCargo | '')}>
+              <option value="">Todos los cargos</option>
+              {cargos.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Filtrar por distrito</span>
+            <select value={districtId} onChange={(event) => setDistrictId(event.target.value)}>
+              <option value="">Todos los distritos</option>
+              {districts.map((district) => <option key={district.id} value={district.id}>{district.name}</option>)}
+            </select>
+          </label>
+        </div>
+        {visibleMembers.length === 0
+          ? <p>No hay candidatos ni integrantes de organización cargados para estos filtros.</p>
+          : <div className="phase-card-grid">{visibleMembers.map((member) => <article className="phase-card" key={member.candidateId}>
+            <div className="phase-card__portrait">
+              {member.photoUrl ? <img src={member.photoUrl} alt="" /> : <span aria-hidden="true">Sin foto</span>}
+            </div>
+            <h3>{member.name}</h3>
+            <p>{cargos.find((item) => item.value === member.cargo)?.label ?? member.cargo}</p>
+            <p>Número de lista: {member.listNumber}</p>
+            <p>Distrito: {member.district.name}</p>
+            {member.externalBiographyUrl
+              ? <a href={member.externalBiographyUrl} target="_blank" rel="noopener noreferrer">Consultar hoja de vida externa ↗</a>
+              : <p>{noInformation}</p>}
+          </article>)}</div>}
+      </>}
     </section>
   </main>
 }

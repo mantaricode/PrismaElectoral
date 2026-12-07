@@ -1,14 +1,25 @@
 import type {
-  AIAnswer, Candidacy, CandidacyProfile, DocumentaryConflict, PaginatedResponse,
-  PartyCatalogFilters, PartyCatalogItem, PoliticalParty, SourceCatalogFilters,
-  SourceCatalogItem, SourceDetail, Topic,
+  AIAnswer,
+  CandidateProfile,
+  CandidateSummary,
+  ComparisonResult,
+  OrganizationFilters,
+  OrganizationMember,
+  PaginatedResponse,
+  PartyCatalogFilters,
+  PartyDetail,
+  PartyPlanFilters,
+  PartyPlanResponse,
+  PartySummary,
+  SourceCatalogFilters,
+  SourceCatalogItem,
+  SourceDetail,
+  Topic,
 } from '../types'
 
-const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001'
-const API_BASE_URL = `${configuredBaseUrl.replace(/\/+$/, '')}/api`
+const API_BASE_URL = resolveApiBaseUrl(import.meta.env.VITE_API_BASE_URL)
 const DEFAULT_TIMEOUT_MS = 15_000
 const AI_TIMEOUT_MS = 100_000
-const COMPARISON_TIMEOUT_MS = 190_000
 
 type RequestOptions = {
   signal?: AbortSignal
@@ -26,16 +37,19 @@ export class ApiRequestError extends Error {
   public readonly status: number
   public readonly code: string
 
-  constructor(
-    message: string,
-    status: number,
-    code: string,
-  ) {
+  constructor(message: string, status: number, code: string) {
     super(message)
     this.name = 'ApiRequestError'
     this.status = status
     this.code = code
   }
+}
+
+export function resolveApiBaseUrl(configuredUrl: string | undefined) {
+  const normalized = configuredUrl?.trim()
+  return normalized
+    ? `${normalized.replace(/\/+$/, '')}/api`
+    : '/api'
 }
 
 function isApiErrorBody(body: unknown): body is ApiErrorBody {
@@ -137,49 +151,58 @@ function get<T>(path: string, options?: RequestOptions) {
   return request<T>(path, { method: 'GET' }, options)
 }
 
-function post<T>(path: string, body: unknown, options?: RequestOptions) {
+function post<T>(path: string, body: unknown, options: RequestOptions = {}) {
   return request<T>(path, {
     method: 'POST',
     body: JSON.stringify(body),
-  }, { timeoutMs: AI_TIMEOUT_MS, ...options })
+  }, options)
 }
 
-function queryString(params: Record<string, string | number | boolean | undefined>) {
+function queryString(params: object) {
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(params)) {
-    if (value !== undefined && value !== '') query.set(key, String(value))
+    if ((typeof value === 'string' && value !== '') || typeof value === 'number') {
+      query.set(key, String(value))
+    }
   }
   const serialized = query.toString()
   return serialized ? `?${serialized}` : ''
 }
 
+export function planDocumentUrl(planId: number, page: number) {
+  return `${API_BASE_URL}/documents/planes/${planId}#page=${page}`
+}
+
 export const api = {
-  candidates: (search = '', options?: RequestOptions) => {
-    const query = search.trim() ? `?search=${encodeURIComponent(search.trim())}` : ''
-    return get<Candidacy[]>(`/candidates${query}`, options)
-  },
-  presidentialCandidates: (options?: RequestOptions) =>
-    get<Candidacy[]>('/candidates/presidential', options),
-  candidate: async (id: number, options?: RequestOptions): Promise<CandidacyProfile> => {
-    const [profile, conflicts] = await Promise.all([
-      get<Omit<CandidacyProfile, 'conflicts'>>(`/candidates/${id}`, options),
-      get< DocumentaryConflict[] >(`/candidates/${id}/conflicts`, options),
-    ])
-    return { ...profile, conflicts }
-  },
+  candidates: (search = '', options?: RequestOptions) =>
+    get<CandidateSummary[]>(`/candidates${queryString({ search: search.trim() || undefined })}`, options),
+  candidate: (id: number, options?: RequestOptions) =>
+    get<CandidateProfile>(`/candidates/${id}`, options),
   parties: (filters: PartyCatalogFilters = {}, options?: RequestOptions) =>
-    get<PaginatedResponse<PartyCatalogItem>>(`/parties${queryString({ ...filters })}`, options),
-  party: (id: number, options?: RequestOptions) => get<PoliticalParty>(`/parties/${id}`, options),
+    get<PaginatedResponse<PartySummary>>(`/parties${queryString({ ...filters })}`, options),
+  allParties: async (options?: RequestOptions) => {
+    const first = await get<PaginatedResponse<PartySummary>>('/parties?page=1&limit=100', options)
+    if (first.pagination.totalPages <= 1) return first.data
+    const remaining = await Promise.all(Array.from(
+      { length: first.pagination.totalPages - 1 },
+      (_, index) => get<PaginatedResponse<PartySummary>>(
+        `/parties?page=${index + 2}&limit=100`,
+        options,
+      ),
+    ))
+    return [...first.data, ...remaining.flatMap((page) => page.data)]
+  },
+  party: (id: number, options?: RequestOptions) => get<PartyDetail>(`/parties/${id}`, options),
+  partyPlan: (id: number, filters: PartyPlanFilters = {}, options?: RequestOptions) =>
+    get<PartyPlanResponse>(`/parties/${id}/plan${queryString(filters)}`, options),
+  organization: (id: number, filters: OrganizationFilters = {}, options?: RequestOptions) =>
+    get<OrganizationMember[]>(`/parties/${id}/organization${queryString(filters)}`, options),
   topics: (options?: RequestOptions) => get<Topic[]>('/topics', options),
   sources: (filters: SourceCatalogFilters = {}, options?: RequestOptions) =>
-    get<PaginatedResponse<SourceCatalogItem>>(`/sources${queryString({ ...filters })}`, options),
+    get<PaginatedResponse<SourceCatalogItem>>(`/sources${queryString(filters)}`, options),
   source: (id: number, options?: RequestOptions) => get<SourceDetail>(`/sources/${id}`, options),
-  compare: (candidateIds: number[], topicIds: number[], options?: RequestOptions) =>
-    post<AIAnswer>('/comparisons', { candidateIds, topicIds }, { timeoutMs: COMPARISON_TIMEOUT_MS, ...options }),
-  askCandidate: (id: number, question: string, options?: RequestOptions) =>
-    post<AIAnswer>(`/ai/candidates/${id}/questions`, { question }, options),
-  askQuestion: (question: string, options?: RequestOptions) =>
-    post<AIAnswer>('/ai/questions', { question }, options),
-  askComparison: (candidateIds: number[], topicIds: number[], question: string, options?: RequestOptions) =>
-    post<AIAnswer>('/ai/comparisons/questions', { candidateIds, topicIds, question }, options),
+  compareParties: (partyIds: number[], topicIds: number[], options?: RequestOptions) =>
+    post<ComparisonResult>('/comparisons', { partyIds, topicIds }, options),
+  askQuestion: (question: string, options: RequestOptions = {}) =>
+    post<AIAnswer>('/ai/questions', { question }, { timeoutMs: AI_TIMEOUT_MS, ...options }),
 }

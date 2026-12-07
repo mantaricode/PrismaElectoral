@@ -1,3 +1,18 @@
+# PrismaElectoral frontend
+
+The interface uses the backend API. Set `VITE_API_BASE_URL` to the backend origin when building or running with a separate API host. When unset, requests use the same-origin `/api` path; the Vite development server proxies it to `http://localhost:3001`.
+
+Run the frontend from the repository root:
+
+```powershell
+npm --prefix frontend run dev
+npm --prefix frontend test
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
+
+The main routes are `/`, `/candidatos`, `/partidos`, `/comparar`, `/fuentes`, and `/consultas`. `/como-funciona` describes data verification and the limits of the AI. Plan PDF links use `/api/documents/planes/:planId#page=N`.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
