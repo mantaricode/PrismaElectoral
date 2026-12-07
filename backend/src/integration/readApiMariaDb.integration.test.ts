@@ -72,6 +72,11 @@ describe.skipIf(!enabled)('API de lectura integrada con MariaDB', () => {
         'INSERT INTO partidos (nombre_oficial, siglas, descripcion_corta) VALUES (?, ?, ?)',
         [`${tag} Partido B`, `${suffix.slice(-8)}B`, null],
       )
+      const partyWithoutPlan = await insertId(
+        connection,
+        'INSERT INTO partidos (nombre_oficial, siglas, descripcion_corta) VALUES (?, ?, ?)',
+        [`${tag} Sin plan`, `${suffix.slice(-8)}C`, 'Partido de prueba sin plan'],
+      )
       await connection.execute(
         'INSERT INTO partido_ideologia (partido_id, orden, etiqueta) VALUES (?, ?, ?)',
         [partyA, 1, 'Etiqueta de prueba'],
@@ -152,8 +157,8 @@ describe.skipIf(!enabled)('API de lectura integrada con MariaDB', () => {
       await connection.execute(
         `INSERT INTO casos_vinculados (
           candidato_id, fuente_id, titulo, resumen_corto, origen, estado_caso,
-          fecha_publicacion, url_noticia
-        ) VALUES (?, ?, ?, ?, 'OFICIAL', 'INVESTIGACION', '2026-01-15', ?)`,
+          fecha_publicacion, url_noticia, verificado_en
+        ) VALUES (?, ?, ?, ?, 'OFICIAL', 'INVESTIGACION', '2026-01-15', ?, '2026-01-17')`,
         [presidentA, sourceId, 'Caso de prueba', 'Resumen de prueba', 'https://example.test/case'],
       )
       await connection.execute(
@@ -206,6 +211,10 @@ describe.skipIf(!enabled)('API de lectura integrada con MariaDB', () => {
         [proposalId, 'Indicador de prueba', '10', 2030],
       )
       expect(planB).toBeGreaterThan(0)
+
+      const emptyPlan = await request(app).get(`/api/parties/${partyWithoutPlan}/plan`)
+      expect(emptyPlan.status).toBe(200)
+      expect(emptyPlan.body).toEqual({ plan: null, plan_cargado: false, plans: [] })
 
       const candidates = await request(app).get(`/api/candidates?search=${encodeURIComponent(tag)}`)
       expect(candidates.status).toBe(200)
