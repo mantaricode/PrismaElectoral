@@ -8,5 +8,15 @@
     "url_principal": "https://plataformaelectoral.jne.gob.pe/",
     "url_icono": null,
     "en_directorio": true
+  },
+  {
+    "externalId": "fuente:wikipedia",
+    "nombre": "Wikipedia",
+    "categoria": "TERCIARIA",
+    "subtipo": "Enciclopedia",
+    "descripcion_uso": null,
+    "url_principal": "https://es.wikipedia.org",
+    "url_icono": null,
+    "en_directorio": true
   }
 ]

@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "externalId": "partido-fuente:sicreo:wikipedia",
+    "partido_ref": "partido:sicreo",
+    "fuente_ref": "fuente:wikipedia",
+    "titulo": "Artículo de Wikipedia sobre el partido",
+    "url": "https://es.wikipedia.org"
+  },
+  {
+    "externalId": "partido-fuente:peru-libre:wikipedia",
+    "partido_ref": "partido:peru-libre",
+    "fuente_ref": "fuente:wikipedia",
+    "titulo": "Artículo de Wikipedia sobre el partido",
+    "url": "https://es.wikipedia.org"
+  }
+]
