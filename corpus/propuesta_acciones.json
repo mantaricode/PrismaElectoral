@@ -538,5 +538,611 @@
     "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
     "orden": 4,
     "descripcion": "Construcción de Qochas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:4:a7f27bd8fe30f43e:1",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "orden": 1,
+    "descripcion": "Garantizar acceso universal, gratuito y de calidad a educacion, salud, agua potable y saneamiento."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:5:11896466368ec734:1",
+    "propuesta_ref": "propuesta:peru-libre:5:11896466368ec734",
+    "orden": 1,
+    "descripcion": "Modernizar integralmente la infraestructura educativa publica, garantizando conectividad digital universal y condiciones dignas de aprendizaje en todo el territorio nacional."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:7:9107cee31e3b11c2:1",
+    "propuesta_ref": "propuesta:peru-libre:7:9107cee31e3b11c2",
+    "orden": 1,
+    "descripcion": "Construccion y puesta en funcionamiento de 100 Hospitales Docentes Especializados y 1,000 centros de salud publicos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:7:4365a2a018275a7c:1",
+    "propuesta_ref": "propuesta:peru-libre:7:4365a2a018275a7c",
+    "orden": 1,
+    "descripcion": "Alcanzar como minimo 3 camas hospitalarias por cada 1,000 habitantes en todas las regiones del pais"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:7:68e3d6c82b29cb78:1",
+    "propuesta_ref": "propuesta:peru-libre:7:68e3d6c82b29cb78",
+    "orden": 1,
+    "descripcion": "Lograr como minimo 34 médicos por cada 10,000 habitantes, con distribución equitativa entre regiones"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:8:09b83a35c5e5310c:1",
+    "propuesta_ref": "propuesta:peru-libre:8:09b83a35c5e5310c",
+    "orden": 1,
+    "descripcion": "Implementar el programa Médicos de la Familia a nivel nacional, priorizando zonas rurales, periurbanas y amazonicas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:9:0f4d298130564e82:1",
+    "propuesta_ref": "propuesta:peru-libre:9:0f4d298130564e82",
+    "orden": 1,
+    "descripcion": "Reducir la mortalidad materna a menos de 30 muertes por cada 100,000 nacidos vivos, priorizando regiones con mayor riesgo"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:10:4e650dc2f4ee4cf1:1",
+    "propuesta_ref": "propuesta:peru-libre:10:4e650dc2f4ee4cf1",
+    "orden": 1,
+    "descripcion": "Reducir la mortalidad infantil a menos de 10 muertes por cada 1,000 nacidos vivos al 2031"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:11:4e81db9f085eaefb:1",
+    "propuesta_ref": "propuesta:peru-libre:11:4e81db9f085eaefb",
+    "orden": 1,
+    "descripcion": "Crear y poner en funcionamiento entre 40 y 50 universidades publicas regionales, fortaleciendo la descentralización educativa"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:12:cb916fdc00fbfb8d:1",
+    "propuesta_ref": "propuesta:peru-libre:12:cb916fdc00fbfb8d",
+    "orden": 1,
+    "descripcion": "Fortalecer la educacion tecnico-productiva publica"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:12:d3d08b7bd0b5fa63:1",
+    "propuesta_ref": "propuesta:peru-libre:12:d3d08b7bd0b5fa63",
+    "orden": 1,
+    "descripcion": "Reducir la migracion juvenil por motivos educativos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:13:ea0c4a5bf1e64f36:1",
+    "propuesta_ref": "propuesta:peru-libre:13:ea0c4a5bf1e64f36",
+    "orden": 1,
+    "descripcion": "Reducir la pobreza extrema"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:13:176cc651acda6f63:1",
+    "propuesta_ref": "propuesta:peru-libre:13:176cc651acda6f63",
+    "orden": 1,
+    "descripcion": "Reducir de manera sostenida la pobreza total"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:13:897106fe04ee0a04:1",
+    "propuesta_ref": "propuesta:peru-libre:13:897106fe04ee0a04",
+    "orden": 1,
+    "descripcion": "Disminuir significativamente la desigualdad social"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:13:cf7d28c0bd4a9d77:1",
+    "propuesta_ref": "propuesta:peru-libre:13:cf7d28c0bd4a9d77",
+    "orden": 1,
+    "descripcion": "Ampliar la cobertura efectiva de los programas de proteccion social"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:14:e75ffa0efb8fc285:1",
+    "propuesta_ref": "propuesta:peru-libre:14:e75ffa0efb8fc285",
+    "orden": 1,
+    "descripcion": "Reducir la tasa de informalidad laboral"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:14:98c1af39f885d36a:1",
+    "propuesta_ref": "propuesta:peru-libre:14:98c1af39f885d36a",
+    "orden": 1,
+    "descripcion": "Incrementar de manera sustantiva la capacidad inspectiva del Estado"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:14:ec04c30409b433eb:1",
+    "propuesta_ref": "propuesta:peru-libre:14:ec04c30409b433eb",
+    "orden": 1,
+    "descripcion": "Incorporar progresivamente a trabajadores a la formalidad laboral"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:15:0a0893bc9c674e26:1",
+    "propuesta_ref": "propuesta:peru-libre:15:0a0893bc9c674e26",
+    "orden": 1,
+    "descripcion": "Aprobar una Nueva Ley General del Trabajo"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:15:b7bb3b2426278e4c:1",
+    "propuesta_ref": "propuesta:peru-libre:15:b7bb3b2426278e4c",
+    "orden": 1,
+    "descripcion": "Incrementar de manera sostenida el numero y la cobertura de convenios colectivos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:15:bbd06be8eb24fa70:1",
+    "propuesta_ref": "propuesta:peru-libre:15:bbd06be8eb24fa70",
+    "orden": 1,
+    "descripcion": "Fortalecer la proteccion efectiva de los derechos laborales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:16:068eb13fec413a06:1",
+    "propuesta_ref": "propuesta:peru-libre:16:068eb13fec413a06",
+    "orden": 1,
+    "descripcion": "Garantizar condiciones legales y materiales para el ejercicio pleno de la libertad sindical"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:16:d979ae043b3db74f:1",
+    "propuesta_ref": "propuesta:peru-libre:16:d979ae043b3db74f",
+    "orden": 1,
+    "descripcion": "Garantizar que la totalidad de adultos mayores cuenten con una pension o ingreso basico garantizado"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:16:3ef4ea34db8d3f34:1",
+    "propuesta_ref": "propuesta:peru-libre:16:3ef4ea34db8d3f34",
+    "orden": 1,
+    "descripcion": "Elevar progresivamente el monto de las pensiones"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:16:62725081f35b9ef3:1",
+    "propuesta_ref": "propuesta:peru-libre:16:62725081f35b9ef3",
+    "orden": 1,
+    "descripcion": "Reducir sustancialmente la exclusion previsional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:17:82ba2a1822a1bc42:1",
+    "propuesta_ref": "propuesta:peru-libre:17:82ba2a1822a1bc42",
+    "orden": 1,
+    "descripcion": "Otorgar 500,000 títulos de propiedad urbana al 2030, priorizando asentamientos humanos y barrios populares históricamente excluidos."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:18:80c922a05906dbb1:1",
+    "propuesta_ref": "propuesta:peru-libre:18:80c922a05906dbb1",
+    "orden": 1,
+    "descripcion": "Garantizar la cobertura total de los hogares en pobreza extrema por el sistema de protección social, asegurando atención integral y sostenida."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:19:aa61d0360036ebda:1",
+    "propuesta_ref": "propuesta:peru-libre:19:aa61d0360036ebda",
+    "orden": 1,
+    "descripcion": "Reducir de manera progresiva la brecha salarial de género hasta niveles residuales al 2030, garantizando igual remuneración por trabajo de igual valor."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:20:255bfa42e3d04f9a:1",
+    "propuesta_ref": "propuesta:peru-libre:20:255bfa42e3d04f9a",
+    "orden": 1,
+    "descripcion": "Incrementar de manera sustantiva las vacantes en universidades públicas, avanzando hacia un aumento de al menos 50 % a nivel nacional."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:22:0f8a81e3ba883a0a:1",
+    "propuesta_ref": "propuesta:peru-libre:22:0f8a81e3ba883a0a",
+    "orden": 1,
+    "descripcion": "Descentralizar efectivamente el poder político, económico y fiscal"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:22:0f8a81e3ba883a0a:2",
+    "propuesta_ref": "propuesta:peru-libre:22:0f8a81e3ba883a0a",
+    "orden": 2,
+    "descripcion": "Incrementar el porcentaje de presupuesto anual otorgado a los gobiernos subnacionales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:23:387a5cf9f3e7e815:1",
+    "propuesta_ref": "propuesta:peru-libre:23:387a5cf9f3e7e815",
+    "orden": 1,
+    "descripcion": "Desmontar el marco legal neoliberal de la Constitución de 1993"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:23:387a5cf9f3e7e815:2",
+    "propuesta_ref": "propuesta:peru-libre:23:387a5cf9f3e7e815",
+    "orden": 2,
+    "descripcion": "Recuperar la capacidad soberana del Estado para planificar, intervenir, nacionalizar sectores estratégicos y redistribuir la riqueza"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:23:08160e7a00561d7f:1",
+    "propuesta_ref": "propuesta:peru-libre:23:08160e7a00561d7f",
+    "orden": 1,
+    "descripcion": "Erradicar la corrupción estructural del Estado"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:23:08160e7a00561d7f:2",
+    "propuesta_ref": "propuesta:peru-libre:23:08160e7a00561d7f",
+    "orden": 2,
+    "descripcion": "Fortalecer la independencia del sistema de justicia, el control y la fiscalización ciudadana"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:24:90565d7a0851abb0:1",
+    "propuesta_ref": "propuesta:peru-libre:24:90565d7a0851abb0",
+    "orden": 1,
+    "descripcion": "Reconocer constitucionalmente al Perú como un Estado plurinacional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:24:90565d7a0851abb0:2",
+    "propuesta_ref": "propuesta:peru-libre:24:90565d7a0851abb0",
+    "orden": 2,
+    "descripcion": "Garantizar los derechos políticos, territoriales, culturales y de justicia comunal de los pueblos originarios"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:24:a43c071b9396be21:1",
+    "propuesta_ref": "propuesta:peru-libre:24:a43c071b9396be21",
+    "orden": 1,
+    "descripcion": "Transformar integralmente la administración pública"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:24:a43c071b9396be21:2",
+    "propuesta_ref": "propuesta:peru-libre:24:a43c071b9396be21",
+    "orden": 2,
+    "descripcion": "Erradicar prácticas clientelares y privilegios estableciendo criterios objetivos de idoneidad, ética y responsabilidad pública"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:25:1a5bdacfe40ca794:1",
+    "propuesta_ref": "propuesta:peru-libre:25:1a5bdacfe40ca794",
+    "orden": 1,
+    "descripcion": "Reducir estructuralmente la violencia y la criminalidad"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:25:1a5bdacfe40ca794:2",
+    "propuesta_ref": "propuesta:peru-libre:25:1a5bdacfe40ca794",
+    "orden": 2,
+    "descripcion": "Implementar programas integrales de prevención social del delito en todos los distritos de alta conflictividad"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:26:e8d9ee6d92483fc9:1",
+    "propuesta_ref": "propuesta:peru-libre:26:e8d9ee6d92483fc9",
+    "orden": 1,
+    "descripcion": "Desarticular integral y sostenidamente las organizaciones criminales y las economías ilegales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:26:e8d9ee6d92483fc9:2",
+    "propuesta_ref": "propuesta:peru-libre:26:e8d9ee6d92483fc9",
+    "orden": 2,
+    "descripcion": "Recuperar el control territorial y estratégico del Estado"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:27:add987b1e39a99b6:1",
+    "propuesta_ref": "propuesta:peru-libre:27:add987b1e39a99b6",
+    "orden": 1,
+    "descripcion": "Incrementar progresivamente el número de efectivos policiales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:29:c0d5264b19e9fd11:1",
+    "propuesta_ref": "propuesta:peru-libre:29:c0d5264b19e9fd11",
+    "orden": 1,
+    "descripcion": "Implementar comandos integrados de seguridad en la totalidad de distritos con alta criminalidad"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:30:490b66d6973e0402:1",
+    "propuesta_ref": "propuesta:peru-libre:30:490b66d6973e0402",
+    "orden": 1,
+    "descripcion": "Incrementar de manera sostenida la percepción de seguridad ciudadana"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:34:decad08f26387346:1",
+    "propuesta_ref": "propuesta:peru-libre:34:decad08f26387346",
+    "orden": 1,
+    "descripcion": "Implementar sistemas públicos integrados de videovigilancia en la totalidad de distritos críticos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:36:d5e84519fc4b8248:1",
+    "propuesta_ref": "propuesta:peru-libre:36:d5e84519fc4b8248",
+    "orden": 1,
+    "descripcion": "Consolidar una política exterior soberana y no alineada"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:38:c4ace4055ec3e3af:1",
+    "propuesta_ref": "propuesta:peru-libre:38:c4ace4055ec3e3af",
+    "orden": 1,
+    "descripcion": "Réincorporacion pléna dél Péru a ÚNASÚR"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:38:a0d5c2725c59eee3:1",
+    "propuesta_ref": "propuesta:peru-libre:38:a0d5c2725c59eee3",
+    "orden": 1,
+    "descripcion": "Ejércér lidérazgo activo y propositivo én CELAC y CAN"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:38:47b4768239011a29:1",
+    "propuesta_ref": "propuesta:peru-libre:38:47b4768239011a29",
+    "orden": 1,
+    "descripcion": "Impulsar al ménos 5 iniciativas régionalés éstratégicas lidéradas por él Péru"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:39:8a507c7035ea4cde:1",
+    "propuesta_ref": "propuesta:peru-libre:39:8a507c7035ea4cde",
+    "orden": 1,
+    "descripcion": "Apértura dé al ménos 10 nuévas misionés diplomatica s"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:40:9a71953eb31c7110:1",
+    "propuesta_ref": "propuesta:peru-libre:40:9a71953eb31c7110",
+    "orden": 1,
+    "descripcion": "Aprobacion dé la Léy dé Néutralidad Militar dél Estado Péruano"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:40:9b4629c1474cda8b:1",
+    "propuesta_ref": "propuesta:peru-libre:40:9b4629c1474cda8b",
+    "orden": 1,
+    "descripcion": "Auditorí a intégral y sobérana dé los Tratados dé Libré Comércio y acuérdos éstratégicos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:41:ffca4e461cee4001:1",
+    "propuesta_ref": "propuesta:peru-libre:41:ffca4e461cee4001",
+    "orden": 1,
+    "descripcion": "Créacion dé la Diréccio n dé Diplomacia Plurinacion al én él Ministério dé Rélacionés Extériorés"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:42:019401824ed02b38:1",
+    "propuesta_ref": "propuesta:peru-libre:42:019401824ed02b38",
+    "orden": 1,
+    "descripcion": "Suscripción de más de 200 convenios culturales, educativos y científicos internacionales"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:43:44936d85e521fa0d:1",
+    "propuesta_ref": "propuesta:peru-libre:43:44936d85e521fa0d",
+    "orden": 1,
+    "descripcion": "Implementación anual del Festival Internacional de Culturas Andino-Amazónicas"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:44:f06b7a4ca09b7d4b:1",
+    "propuesta_ref": "propuesta:peru-libre:44:f06b7a4ca09b7d4b",
+    "orden": 1,
+    "descripcion": "Implementación del Programa Misiones Solidarias Perú"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:45:e00a5ceea535c2ba:1",
+    "propuesta_ref": "propuesta:peru-libre:45:e00a5ceea535c2ba",
+    "orden": 1,
+    "descripcion": "Incrementar la participación de la industria manufacturera al 20% del PBI nacional al 2030"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:46:d602d5c18778b070:1",
+    "propuesta_ref": "propuesta:peru-libre:46:d602d5c18778b070",
+    "orden": 1,
+    "descripcion": "Desarrollar al menos cinco cadenas productivas industriales estratégicas nacionales con liderazgo del Estado"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:46:7ecd6971f0a68276:1",
+    "propuesta_ref": "propuesta:peru-libre:46:7ecd6971f0a68276",
+    "orden": 1,
+    "descripcion": "Implementar mercados mayoristas operativos en todas las regiones"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:46:a5ff88599a696d92:1",
+    "propuesta_ref": "propuesta:peru-libre:46:a5ff88599a696d92",
+    "orden": 1,
+    "descripcion": "Incrementar el volumen agrícola comercializado internamente"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:47:2201a571e2dc28c2:1",
+    "propuesta_ref": "propuesta:peru-libre:47:2201a571e2dc28c2",
+    "orden": 1,
+    "descripcion": "Modérnizar y tecnificar la agricultura nacional médianté asistencia técnica estatal, investigacion, acceso a tecnología y crédito publico"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:47:6d863e2e0eada8d6:1",
+    "propuesta_ref": "propuesta:peru-libre:47:6d863e2e0eada8d6",
+    "orden": 1,
+    "descripcion": "Désarrollar él turismo nacional y regional como actividad estratégica de desarrollo, empléo e identidad cultural, promoviendo circuitos turísticos descentralizados y turismo sostenible con participacion comunitaria"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:48:9687146176f0859b:1",
+    "propuesta_ref": "propuesta:peru-libre:48:9687146176f0859b",
+    "orden": 1,
+    "descripcion": "Fortalécér la produccion ganadera nacional médianté crianza tecnificada, apoyo estatal y organizacion comunitaria, reduciendo la dependencia de importaciones y garantizando seguridad alimentaria"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:48:cc148263f6758be1:1",
+    "propuesta_ref": "propuesta:peru-libre:48:cc148263f6758be1",
+    "orden": 1,
+    "descripcion": "Formalizar progrésivaménte él émpléo y la produccion, garantizando derechos laborales, fortaleciendo la industria nacional y ampliando la base tributaria sin precarizar el trabajo"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:49:299f77a9888f633d:1",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "orden": 1,
+    "descripcion": "Transformar él sistéma tributario en un instrumento de justicia fiscal y redistribucion de la riqueza, haciendo qué los sectores de mayores ingresos y rentas extraordinarias contribuyan de manera efectiva al financiamiento del desarrollo nacional, eliminando privilegios tributarios injustificados"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:49:299f77a9888f633d:2",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "orden": 2,
+    "descripcion": "Elévar la présion tributaria al 20 % del PBI al 2031, médianté una reforma tributaria progresiva"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:49:299f77a9888f633d:3",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "orden": 3,
+    "descripcion": "Incréméntar sosténidaménté la recaudacion tributaria, priorizando impuestos directos a grandes rentas y patrimonios"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:49:299f77a9888f633d:4",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "orden": 4,
+    "descripcion": "Eliminar progresivaménté las exoneraciones tributarias injustificadas, especialménté aquéllas qué benefician a grandes grupos económicos"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:49:299f77a9888f633d:5",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "orden": 5,
+    "descripcion": "Auméntar la participacion de los impuestos directos en la recaudacion total, fortaleciendo la progresividad del sistema fiscal"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:50:71cce41115afd1cb:1",
+    "propuesta_ref": "propuesta:peru-libre:50:71cce41115afd1cb",
+    "orden": 1,
+    "descripcion": "Désarrollar infraestructura hídrica multiproposito bajo liderazgo del Estado, orientada al riego agricola, generacion energetica y control de inundaciones, para garantizar seguridad alimentaria, soberania energetica y desarrollo productivo nacional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:50:3bd3c4fd8a485fd0:1",
+    "propuesta_ref": "propuesta:peru-libre:50:3bd3c4fd8a485fd0",
+    "orden": 1,
+    "descripcion": "Récupérar la sobéranía énérgética nacional, priorizando él abastecimiento intérno, él control éstatal dé los récursos éstratégicos y él accéso univérsal a énérgí a aséquiblé para la poblacion"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:51:58d8f406d678c193:1",
+    "propuesta_ref": "propuesta:peru-libre:51:58d8f406d678c193",
+    "orden": 1,
+    "descripcion": "Impulsar la transicion energetica soberana, diversificando la matriz energetica con fuentes renovables y fortaleciendo el rol planificador del Estado en el sector energetico"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:51:e6ac8bb1c6b88d6c:1",
+    "propuesta_ref": "propuesta:peru-libre:51:e6ac8bb1c6b88d6c",
+    "orden": 1,
+    "descripcion": "Impulsar la industrializacion nacional descentralizada, con innovacion tecnologica y liderazgo del Estado, para generar valor agregado, empleo digno y soberania productiva"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:51:ca98525b41ca2d75:1",
+    "propuesta_ref": "propuesta:peru-libre:51:ca98525b41ca2d75",
+    "orden": 1,
+    "descripcion": "Désarrollar industrias estratégicas nacionales, bajo conduccion estatal, para sustituir importaciones, fortalecer la soberania productiva y generar empleo nacional"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:52:d49fab864fd1fe43:1",
+    "propuesta_ref": "propuesta:peru-libre:52:d49fab864fd1fe43",
+    "orden": 1,
+    "descripcion": "Concluir el Gasoducto Sur Peruano antes del 2030"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:52:cf521592a42bb007:1",
+    "propuesta_ref": "propuesta:peru-libre:52:cf521592a42bb007",
+    "orden": 1,
+    "descripcion": "Elevar la inversión en I+D al 1 % del PBI al 2031"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:55:7c840a9d78a63710:1",
+    "propuesta_ref": "propuesta:peru-libre:55:7c840a9d78a63710",
+    "orden": 1,
+    "descripcion": "Alcanzar la deforestacion neta cero en la Amazonia al 2030"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:57:0305e2db1447fbb4:1",
+    "propuesta_ref": "propuesta:peru-libre:57:0305e2db1447fbb4",
+    "orden": 1,
+    "descripcion": "Ampliar progresivamente las Áreas Naturales Protegidas hasta cubrir aproximadamente el 30 % del territorio nacional, fortaleciendo su gestión y control efectivo."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:57:1044937f71084c95:1",
+    "propuesta_ref": "propuesta:peru-libre:57:1044937f71084c95",
+    "orden": 1,
+    "descripcion": "Implementar planes de conservación en ecosistemas estratégicos y de alta biodiversidad, priorizando aquellos en mayor riesgo."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:57:f81649d44d41844c:1",
+    "propuesta_ref": "propuesta:peru-libre:57:f81649d44d41844c",
+    "orden": 1,
+    "descripcion": "Incrementar la protección efectiva de especies amenazadas, articulando conservación científica, control estatal y participación comunitaria."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:58:39e28f9632d7fdb7:1",
+    "propuesta_ref": "propuesta:peru-libre:58:39e28f9632d7fdb7",
+    "orden": 1,
+    "descripcion": "Proteger de manera efectiva las principales lagunas y glaciares del país, priorizando aquéllas que abastecen a poblaciones, agricultura y ecosistemas estratégicos."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:58:1a9fbdaf0abc6a65:1",
+    "propuesta_ref": "propuesta:peru-libre:58:1a9fbdaf0abc6a65",
+    "orden": 1,
+    "descripcion": "Implementar planes integrales de gestión de cuencas en todo el territorio nacional, fortaleciendo la rectoría del Estado sobre el agua."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:58:c465b4c47230d1c4:1",
+    "propuesta_ref": "propuesta:peru-libre:58:c465b4c47230d1c4",
+    "orden": 1,
+    "descripcion": "Garantizar el acceso sostenible y seguro al agua potable para la población, reduciendo brechas territoriales y sociales."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:59:4e0fd79dd6b2215a:1",
+    "propuesta_ref": "propuesta:peru-libre:59:4e0fd79dd6b2215a",
+    "orden": 1,
+    "descripcion": "Garantizar el tratamiento total de las aguas residuales urbanas en las principales ciudades del país, priorizando aquéllas con mayor población y carga contaminante."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:59:35664bf65ea974ac:1",
+    "propuesta_ref": "propuesta:peru-libre:59:35664bf65ea974ac",
+    "orden": 1,
+    "descripcion": "Ampliar y modernizar la infraestructura publica de tratamiento de aguas residuales, asegurando operacion sostenible y control estatal."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:60:8269fffc211c8843:1",
+    "propuesta_ref": "propuesta:peru-libre:60:8269fffc211c8843",
+    "orden": 1,
+    "descripcion": "Reducir de manera significativa los niveles de PM2.5 en las principales ciudades del país, priorizando Lima y las grandes areas urbanas."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:60:145f48f8969a1dba:1",
+    "propuesta_ref": "propuesta:peru-libre:60:145f48f8969a1dba",
+    "orden": 1,
+    "descripcion": "Implementar sistemas de monitoreo de calidad del aire en todas las ciudades principales, con informacion publica y control estatal."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:61:3b58946b4d0077af:1",
+    "propuesta_ref": "propuesta:peru-libre:61:3b58946b4d0077af",
+    "orden": 1,
+    "descripcion": "Avanzar en la reconversion progresiva del transporte urbano hacia tecnologías limpias y transporte publico masivo, reduciendo emisiones contaminantes."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:61:57820dd54fd4aafc:1",
+    "propuesta_ref": "propuesta:peru-libre:61:57820dd54fd4aafc",
+    "orden": 1,
+    "descripcion": "Eliminar progresivamente los botaderos de residuos a nivel nacional, avanzando hacia su erradicacion total antes del 2030."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:62:93957b5564e52407:1",
+    "propuesta_ref": "propuesta:peru-libre:62:93957b5564e52407",
+    "orden": 1,
+    "descripcion": "Alcanzar una participacion sustantiva dé énérgí as rénovablés én la matriz éléctrica nacional, avanzando hacia al ménos 40 % dé généracion éléctrica rénovablé al 2031."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:63:ac094ef8819ea390:1",
+    "propuesta_ref": "propuesta:peru-libre:63:ac094ef8819ea390",
+    "orden": 1,
+    "descripcion": "Incréméntar la capacidad instalada dé énérgí as rénovablés, priorizando proyéctos solarés, éo licos, hidroéléctricos dé péquéna éscala y énérgí as limpias déscéntralizad as."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:63:7bfa8d363ebd064f:1",
+    "propuesta_ref": "propuesta:peru-libre:63:7bfa8d363ebd064f",
+    "orden": 1,
+    "descripcion": "Fortalécér él rol dél Estado én la planificacion y conduccion dé la transicion énérgética, réduciéndo la dépéndéncia dé combustiblés fosilés."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:63:13ef890818edc13f:1",
+    "propuesta_ref": "propuesta:peru-libre:63:13ef890818edc13f",
+    "orden": 1,
+    "descripcion": "Garantizar accéso univérsal a énérgí a limpia y aséquiblé, éspécialménté én zonas ruralés y amazonicas, como parté dél dérécho al désarrollo"
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:64:e4837a998f49c8c7:1",
+    "propuesta_ref": "propuesta:peru-libre:64:e4837a998f49c8c7",
+    "orden": 1,
+    "descripcion": "Impléméntar Zonas Economicas Ecologicas vinculantés én todo él térritorio nacional, articuladas a los planés dé désarrollo régional y nacional."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:64:84415ccf14b126fa:1",
+    "propuesta_ref": "propuesta:peru-libre:64:84415ccf14b126fa",
+    "orden": 1,
+    "descripcion": "Réducir progrésivamé nté los conflictos socioambiénta lés, médianté planificacion prévéntiva y décision publica sobérana sobré él térritorio."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:64:e6b6019e9c25bcaf:1",
+    "propuesta_ref": "propuesta:peru-libre:64:e6b6019e9c25bcaf",
+    "orden": 1,
+    "descripcion": "Garantizar qué los proyéctos dé invérsion sé adécuén al ordénamiénto térritorial, priorizando la protéccio n ambiéntal, social y cultural."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:65:db8c9691e4cd0f3f:1",
+    "propuesta_ref": "propuesta:peru-libre:65:db8c9691e4cd0f3f",
+    "orden": 1,
+    "descripcion": "Capacitar progrésivamé nté al pérsonal docénté én énfoqué ambiéntal, garantizando calidad y pértinéncia pédagogica."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:65:1641103a09642ee0:1",
+    "propuesta_ref": "propuesta:peru-libre:65:1641103a09642ee0",
+    "orden": 1,
+    "descripcion": "Impléméntar programas comunitarios dé éducacion y participacion ambiéntal én todo él térritorio nacional, con énfasis én zonas dé mayor vulnérabilidad ambiéntal."
+  },
+  {
+    "externalId": "propuesta-accion:propuesta:peru-libre:65:2eeaf7f038911ada:1",
+    "propuesta_ref": "propuesta:peru-libre:65:2eeaf7f038911ada",
+    "orden": 1,
+    "descripcion": "Fortalécér la conciéncia ambiéntal y la participacion organizada dé la ciudadaní a, como basé dé la protéccio n dél patrimonio natural y él"
   }
 ]

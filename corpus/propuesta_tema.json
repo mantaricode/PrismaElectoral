@@ -346,5 +346,611 @@
     "propuesta_ref": "propuesta:sicreo:34:842fca1d8a2264e9",
     "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
     "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:4:a7f27bd8fe30f43e:tema:catalogo:vivienda-agua-saneamiento",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:4:a7f27bd8fe30f43e:tema:catalogo:salud",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "tema_ref": "tema:catalogo:salud",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:4:a7f27bd8fe30f43e:tema:catalogo:educacion",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "tema_ref": "tema:catalogo:educacion",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:5:11896466368ec734:tema:catalogo:educacion",
+    "propuesta_ref": "propuesta:peru-libre:5:11896466368ec734",
+    "tema_ref": "tema:catalogo:educacion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:5:11896466368ec734:tema:catalogo:vivienda-agua-saneamiento",
+    "propuesta_ref": "propuesta:peru-libre:5:11896466368ec734",
+    "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:7:9107cee31e3b11c2:tema:catalogo:salud",
+    "propuesta_ref": "propuesta:peru-libre:7:9107cee31e3b11c2",
+    "tema_ref": "tema:catalogo:salud",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:7:4365a2a018275a7c:tema:catalogo:salud",
+    "propuesta_ref": "propuesta:peru-libre:7:4365a2a018275a7c",
+    "tema_ref": "tema:catalogo:salud",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:7:68e3d6c82b29cb78:tema:catalogo:salud",
+    "propuesta_ref": "propuesta:peru-libre:7:68e3d6c82b29cb78",
+    "tema_ref": "tema:catalogo:salud",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:8:09b83a35c5e5310c:tema:catalogo:salud",
+    "propuesta_ref": "propuesta:peru-libre:8:09b83a35c5e5310c",
+    "tema_ref": "tema:catalogo:salud",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:9:0f4d298130564e82:tema:catalogo:salud",
+    "propuesta_ref": "propuesta:peru-libre:9:0f4d298130564e82",
+    "tema_ref": "tema:catalogo:salud",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:10:4e650dc2f4ee4cf1:tema:catalogo:salud",
+    "propuesta_ref": "propuesta:peru-libre:10:4e650dc2f4ee4cf1",
+    "tema_ref": "tema:catalogo:salud",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:11:4e81db9f085eaefb:tema:catalogo:educacion",
+    "propuesta_ref": "propuesta:peru-libre:11:4e81db9f085eaefb",
+    "tema_ref": "tema:catalogo:educacion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:12:cb916fdc00fbfb8d:tema:catalogo:educacion",
+    "propuesta_ref": "propuesta:peru-libre:12:cb916fdc00fbfb8d",
+    "tema_ref": "tema:catalogo:educacion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:12:d3d08b7bd0b5fa63:tema:catalogo:educacion",
+    "propuesta_ref": "propuesta:peru-libre:12:d3d08b7bd0b5fa63",
+    "tema_ref": "tema:catalogo:educacion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:13:ea0c4a5bf1e64f36:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:13:ea0c4a5bf1e64f36",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:13:176cc651acda6f63:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:13:176cc651acda6f63",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:13:897106fe04ee0a04:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:13:897106fe04ee0a04",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:13:cf7d28c0bd4a9d77:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:13:cf7d28c0bd4a9d77",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:14:e75ffa0efb8fc285:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:14:e75ffa0efb8fc285",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:14:98c1af39f885d36a:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:14:98c1af39f885d36a",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:14:ec04c30409b433eb:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:14:ec04c30409b433eb",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:15:0a0893bc9c674e26:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:15:0a0893bc9c674e26",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:15:b7bb3b2426278e4c:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:15:b7bb3b2426278e4c",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:15:bbd06be8eb24fa70:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:15:bbd06be8eb24fa70",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:16:068eb13fec413a06:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:16:068eb13fec413a06",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:16:d979ae043b3db74f:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:16:d979ae043b3db74f",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:16:3ef4ea34db8d3f34:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:16:3ef4ea34db8d3f34",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:16:62725081f35b9ef3:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:16:62725081f35b9ef3",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:17:82ba2a1822a1bc42:tema:catalogo:vivienda-agua-saneamiento",
+    "propuesta_ref": "propuesta:peru-libre:17:82ba2a1822a1bc42",
+    "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:17:82ba2a1822a1bc42:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:17:82ba2a1822a1bc42",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:18:80c922a05906dbb1:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:18:80c922a05906dbb1",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:19:aa61d0360036ebda:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:19:aa61d0360036ebda",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:20:255bfa42e3d04f9a:tema:catalogo:educacion",
+    "propuesta_ref": "propuesta:peru-libre:20:255bfa42e3d04f9a",
+    "tema_ref": "tema:catalogo:educacion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:22:0f8a81e3ba883a0a:tema:catalogo:reforma-estado-justicia",
+    "propuesta_ref": "propuesta:peru-libre:22:0f8a81e3ba883a0a",
+    "tema_ref": "tema:catalogo:reforma-estado-justicia",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:23:387a5cf9f3e7e815:tema:catalogo:reforma-estado-justicia",
+    "propuesta_ref": "propuesta:peru-libre:23:387a5cf9f3e7e815",
+    "tema_ref": "tema:catalogo:reforma-estado-justicia",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:23:08160e7a00561d7f:tema:catalogo:lucha-corrupcion",
+    "propuesta_ref": "propuesta:peru-libre:23:08160e7a00561d7f",
+    "tema_ref": "tema:catalogo:lucha-corrupcion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:24:90565d7a0851abb0:tema:catalogo:reforma-estado-justicia",
+    "propuesta_ref": "propuesta:peru-libre:24:90565d7a0851abb0",
+    "tema_ref": "tema:catalogo:reforma-estado-justicia",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:24:a43c071b9396be21:tema:catalogo:reforma-estado-justicia",
+    "propuesta_ref": "propuesta:peru-libre:24:a43c071b9396be21",
+    "tema_ref": "tema:catalogo:reforma-estado-justicia",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:25:1a5bdacfe40ca794:tema:catalogo:seguridad-ciudadana",
+    "propuesta_ref": "propuesta:peru-libre:25:1a5bdacfe40ca794",
+    "tema_ref": "tema:catalogo:seguridad-ciudadana",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:26:e8d9ee6d92483fc9:tema:catalogo:seguridad-ciudadana",
+    "propuesta_ref": "propuesta:peru-libre:26:e8d9ee6d92483fc9",
+    "tema_ref": "tema:catalogo:seguridad-ciudadana",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:27:add987b1e39a99b6:tema:catalogo:seguridad-ciudadana",
+    "propuesta_ref": "propuesta:peru-libre:27:add987b1e39a99b6",
+    "tema_ref": "tema:catalogo:seguridad-ciudadana",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:29:c0d5264b19e9fd11:tema:catalogo:seguridad-ciudadana",
+    "propuesta_ref": "propuesta:peru-libre:29:c0d5264b19e9fd11",
+    "tema_ref": "tema:catalogo:seguridad-ciudadana",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:30:490b66d6973e0402:tema:catalogo:seguridad-ciudadana",
+    "propuesta_ref": "propuesta:peru-libre:30:490b66d6973e0402",
+    "tema_ref": "tema:catalogo:seguridad-ciudadana",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:34:decad08f26387346:tema:catalogo:seguridad-ciudadana",
+    "propuesta_ref": "propuesta:peru-libre:34:decad08f26387346",
+    "tema_ref": "tema:catalogo:seguridad-ciudadana",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:36:d5e84519fc4b8248:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:36:d5e84519fc4b8248",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:38:c4ace4055ec3e3af:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:38:c4ace4055ec3e3af",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:38:a0d5c2725c59eee3:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:38:a0d5c2725c59eee3",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:38:47b4768239011a29:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:38:47b4768239011a29",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:39:8a507c7035ea4cde:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:39:8a507c7035ea4cde",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:40:9a71953eb31c7110:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:40:9a71953eb31c7110",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:40:9b4629c1474cda8b:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:40:9b4629c1474cda8b",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:41:ffca4e461cee4001:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:41:ffca4e461cee4001",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:42:019401824ed02b38:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:42:019401824ed02b38",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:43:44936d85e521fa0d:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:43:44936d85e521fa0d",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:44:f06b7a4ca09b7d4b:tema:catalogo:defensa-relaciones-exteriores",
+    "propuesta_ref": "propuesta:peru-libre:44:f06b7a4ca09b7d4b",
+    "tema_ref": "tema:catalogo:defensa-relaciones-exteriores",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:45:e00a5ceea535c2ba:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:45:e00a5ceea535c2ba",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:46:d602d5c18778b070:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:46:d602d5c18778b070",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:46:7ecd6971f0a68276:tema:catalogo:agricultura-desarrollo-rural",
+    "propuesta_ref": "propuesta:peru-libre:46:7ecd6971f0a68276",
+    "tema_ref": "tema:catalogo:agricultura-desarrollo-rural",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:46:a5ff88599a696d92:tema:catalogo:agricultura-desarrollo-rural",
+    "propuesta_ref": "propuesta:peru-libre:46:a5ff88599a696d92",
+    "tema_ref": "tema:catalogo:agricultura-desarrollo-rural",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:47:2201a571e2dc28c2:tema:catalogo:agricultura-desarrollo-rural",
+    "propuesta_ref": "propuesta:peru-libre:47:2201a571e2dc28c2",
+    "tema_ref": "tema:catalogo:agricultura-desarrollo-rural",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:47:6d863e2e0eada8d6:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:47:6d863e2e0eada8d6",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:48:9687146176f0859b:tema:catalogo:agricultura-desarrollo-rural",
+    "propuesta_ref": "propuesta:peru-libre:48:9687146176f0859b",
+    "tema_ref": "tema:catalogo:agricultura-desarrollo-rural",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:48:cc148263f6758be1:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:48:cc148263f6758be1",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:49:299f77a9888f633d:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:50:71cce41115afd1cb:tema:catalogo:infraestructura-transporte",
+    "propuesta_ref": "propuesta:peru-libre:50:71cce41115afd1cb",
+    "tema_ref": "tema:catalogo:infraestructura-transporte",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:50:3bd3c4fd8a485fd0:tema:catalogo:energia-mineria",
+    "propuesta_ref": "propuesta:peru-libre:50:3bd3c4fd8a485fd0",
+    "tema_ref": "tema:catalogo:energia-mineria",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:51:58d8f406d678c193:tema:catalogo:energia-mineria",
+    "propuesta_ref": "propuesta:peru-libre:51:58d8f406d678c193",
+    "tema_ref": "tema:catalogo:energia-mineria",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:51:e6ac8bb1c6b88d6c:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:51:e6ac8bb1c6b88d6c",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:51:ca98525b41ca2d75:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:51:ca98525b41ca2d75",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:52:d49fab864fd1fe43:tema:catalogo:infraestructura-transporte",
+    "propuesta_ref": "propuesta:peru-libre:52:d49fab864fd1fe43",
+    "tema_ref": "tema:catalogo:infraestructura-transporte",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:52:d49fab864fd1fe43:tema:catalogo:energia-mineria",
+    "propuesta_ref": "propuesta:peru-libre:52:d49fab864fd1fe43",
+    "tema_ref": "tema:catalogo:energia-mineria",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:52:cf521592a42bb007:tema:catalogo:economia-empleo",
+    "propuesta_ref": "propuesta:peru-libre:52:cf521592a42bb007",
+    "tema_ref": "tema:catalogo:economia-empleo",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:55:7c840a9d78a63710:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:55:7c840a9d78a63710",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:57:0305e2db1447fbb4:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:57:0305e2db1447fbb4",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:57:1044937f71084c95:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:57:1044937f71084c95",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:57:f81649d44d41844c:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:57:f81649d44d41844c",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:58:39e28f9632d7fdb7:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:58:39e28f9632d7fdb7",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:58:1a9fbdaf0abc6a65:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:58:1a9fbdaf0abc6a65",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:58:c465b4c47230d1c4:tema:catalogo:vivienda-agua-saneamiento",
+    "propuesta_ref": "propuesta:peru-libre:58:c465b4c47230d1c4",
+    "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:59:4e0fd79dd6b2215a:tema:catalogo:vivienda-agua-saneamiento",
+    "propuesta_ref": "propuesta:peru-libre:59:4e0fd79dd6b2215a",
+    "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:59:35664bf65ea974ac:tema:catalogo:vivienda-agua-saneamiento",
+    "propuesta_ref": "propuesta:peru-libre:59:35664bf65ea974ac",
+    "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:60:8269fffc211c8843:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:60:8269fffc211c8843",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:60:145f48f8969a1dba:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:60:145f48f8969a1dba",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:61:3b58946b4d0077af:tema:catalogo:infraestructura-transporte",
+    "propuesta_ref": "propuesta:peru-libre:61:3b58946b4d0077af",
+    "tema_ref": "tema:catalogo:infraestructura-transporte",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:61:57820dd54fd4aafc:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:61:57820dd54fd4aafc",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:62:93957b5564e52407:tema:catalogo:energia-mineria",
+    "propuesta_ref": "propuesta:peru-libre:62:93957b5564e52407",
+    "tema_ref": "tema:catalogo:energia-mineria",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:62:93957b5564e52407:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:62:93957b5564e52407",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:63:ac094ef8819ea390:tema:catalogo:energia-mineria",
+    "propuesta_ref": "propuesta:peru-libre:63:ac094ef8819ea390",
+    "tema_ref": "tema:catalogo:energia-mineria",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:63:ac094ef8819ea390:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:63:ac094ef8819ea390",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:63:7bfa8d363ebd064f:tema:catalogo:energia-mineria",
+    "propuesta_ref": "propuesta:peru-libre:63:7bfa8d363ebd064f",
+    "tema_ref": "tema:catalogo:energia-mineria",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:63:7bfa8d363ebd064f:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:63:7bfa8d363ebd064f",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:63:13ef890818edc13f:tema:catalogo:energia-mineria",
+    "propuesta_ref": "propuesta:peru-libre:63:13ef890818edc13f",
+    "tema_ref": "tema:catalogo:energia-mineria",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:63:13ef890818edc13f:tema:catalogo:vivienda-agua-saneamiento",
+    "propuesta_ref": "propuesta:peru-libre:63:13ef890818edc13f",
+    "tema_ref": "tema:catalogo:vivienda-agua-saneamiento",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:64:e4837a998f49c8c7:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:64:e4837a998f49c8c7",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:64:84415ccf14b126fa:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:64:84415ccf14b126fa",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:64:e6b6019e9c25bcaf:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:64:e6b6019e9c25bcaf",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:65:db8c9691e4cd0f3f:tema:catalogo:educacion",
+    "propuesta_ref": "propuesta:peru-libre:65:db8c9691e4cd0f3f",
+    "tema_ref": "tema:catalogo:educacion",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:65:db8c9691e4cd0f3f:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:65:db8c9691e4cd0f3f",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:65:1641103a09642ee0:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:65:1641103a09642ee0",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:65:1641103a09642ee0:tema:catalogo:proteccion-social-inclusion",
+    "propuesta_ref": "propuesta:peru-libre:65:1641103a09642ee0",
+    "tema_ref": "tema:catalogo:proteccion-social-inclusion",
+    "es_principal": false
+  },
+  {
+    "externalId": "propuesta-tema:propuesta:peru-libre:65:2eeaf7f038911ada:tema:catalogo:medio-ambiente-cambio-climatico",
+    "propuesta_ref": "propuesta:peru-libre:65:2eeaf7f038911ada",
+    "tema_ref": "tema:catalogo:medio-ambiente-cambio-climatico",
+    "es_principal": true
   }
 ]

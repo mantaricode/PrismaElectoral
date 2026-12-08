@@ -6,5 +6,13 @@
     "url_pdf": "documents/planes/Plan de Gobierno - Si Creo.pdf",
     "total_paginas": 36,
     "fuente_ref": "fuente:jne-plan-sicreo-2026"
+  },
+  {
+    "externalId": "plan:peru-libre:2026-2031",
+    "partido_ref": "partido:peru-libre",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Perú Libre.pdf",
+    "total_paginas": 66,
+    "fuente_ref": "fuente:jne-plan-peru-libre-2026"
   }
 ]

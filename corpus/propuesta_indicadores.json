@@ -166,5 +166,782 @@
     "nombre": "Zanjas de infiltración",
     "valor_meta": "50000 kilómetros lineales",
     "anio_objetivo": 2027
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:4:a7f27bd8fe30f43e:1",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "nombre": "Cobértura dé accéso a agua potable (%)",
+    "valor_meta": "100 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:4:a7f27bd8fe30f43e:2",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "nombre": "Cobértura dé saneamiénto basico (%)",
+    "valor_meta": "100 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:4:a7f27bd8fe30f43e:3",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "nombre": "Cobértura éféctiva dé servicios dé salud (%)",
+    "valor_meta": "≥ 95 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:4:a7f27bd8fe30f43e:4",
+    "propuesta_ref": "propuesta:peru-libre:4:a7f27bd8fe30f43e",
+    "nombre": "Tasa dé analfabétismo (%)",
+    "valor_meta": "0 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:5:11896466368ec734:1",
+    "propuesta_ref": "propuesta:peru-libre:5:11896466368ec734",
+    "nombre": "Porcéntajé dé institucionés éducativas con infraéstructur a adécuada",
+    "valor_meta": "0 %",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:5:11896466368ec734:2",
+    "propuesta_ref": "propuesta:peru-libre:5:11896466368ec734",
+    "nombre": "Porcéntajé dé éscuélas publicas con accéso a Intérnét",
+    "valor_meta": "100 %",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:5:11896466368ec734:3",
+    "propuesta_ref": "propuesta:peru-libre:5:11896466368ec734",
+    "nombre": "Porcéntajé dé éscuélas con sérvicios basicos complétos",
+    "valor_meta": "100 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:7:9107cee31e3b11c2:1",
+    "propuesta_ref": "propuesta:peru-libre:7:9107cee31e3b11c2",
+    "nombre": "Hospitales Docentes Especializados y centros de salud públicos",
+    "valor_meta": "100 Hospitales y 1,000 centros de salud",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:7:4365a2a018275a7c:1",
+    "propuesta_ref": "propuesta:peru-libre:7:4365a2a018275a7c",
+    "nombre": "Camas hospitalarias por 1,000 habitantes",
+    "valor_meta": "3",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:7:68e3d6c82b29cb78:1",
+    "propuesta_ref": "propuesta:peru-libre:7:68e3d6c82b29cb78",
+    "nombre": "Médicos por 10,000 habitantes",
+    "valor_meta": "34",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:9:0f4d298130564e82:1",
+    "propuesta_ref": "propuesta:peru-libre:9:0f4d298130564e82",
+    "nombre": "Tasa de mortalidad materna por cada 100,000 nacidos vivos",
+    "valor_meta": "menos de 30",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:10:4e650dc2f4ee4cf1:1",
+    "propuesta_ref": "propuesta:peru-libre:10:4e650dc2f4ee4cf1",
+    "nombre": "Tasa de mortalidad infantil por cada 1,000 nacidos vivos",
+    "valor_meta": "menos de 10",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:11:4e81db9f085eaefb:1",
+    "propuesta_ref": "propuesta:peru-libre:11:4e81db9f085eaefb",
+    "nombre": "Número de universidades publicas regionales en funcionamiento",
+    "valor_meta": "entre 40 y 50",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:13:ea0c4a5bf1e64f36:1",
+    "propuesta_ref": "propuesta:peru-libre:13:ea0c4a5bf1e64f36",
+    "nombre": "Tasa de pobreza extrema de la poblacion",
+    "valor_meta": "niveles residuales",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:13:176cc651acda6f63:1",
+    "propuesta_ref": "propuesta:peru-libre:13:176cc651acda6f63",
+    "nombre": "Tasa de pobreza total de la poblacion",
+    "valor_meta": "menos del 10 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:13:897106fe04ee0a04:1",
+    "propuesta_ref": "propuesta:peru-libre:13:897106fe04ee0a04",
+    "nombre": "Indice de desigualdad de ingresos (coeficiente de Gini)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:13:cf7d28c0bd4a9d77:1",
+    "propuesta_ref": "propuesta:peru-libre:13:cf7d28c0bd4a9d77",
+    "nombre": "Cobertura de programas de proteccion social",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:14:e75ffa0efb8fc285:1",
+    "propuesta_ref": "propuesta:peru-libre:14:e75ffa0efb8fc285",
+    "nombre": "Tasa de informalidad laboral de la poblacion ocupada",
+    "valor_meta": "50 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:14:98c1af39f885d36a:1",
+    "propuesta_ref": "propuesta:peru-libre:14:98c1af39f885d36a",
+    "nombre": "Numero de inspecciones laborales realizadas anualmente",
+    "valor_meta": "Triplicar",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:14:ec04c30409b433eb:1",
+    "propuesta_ref": "propuesta:peru-libre:14:ec04c30409b433eb",
+    "nombre": "Numero de trabajadores incorporados a la formalidad laboral",
+    "valor_meta": "Millones de trabajadores",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:15:b7bb3b2426278e4c:1",
+    "propuesta_ref": "propuesta:peru-libre:15:b7bb3b2426278e4c",
+    "nombre": "Numero de convenios colectivos vigentes a nivel nacional",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:15:b7bb3b2426278e4c:2",
+    "propuesta_ref": "propuesta:peru-libre:15:b7bb3b2426278e4c",
+    "nombre": "Cobertura de la negociacion colectiva sobre la poblacion trabajadora",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:15:bbd06be8eb24fa70:1",
+    "propuesta_ref": "propuesta:peru-libre:15:bbd06be8eb24fa70",
+    "nombre": "Indice de cumplimiento de derechos laborales",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:16:068eb13fec413a06:1",
+    "propuesta_ref": "propuesta:peru-libre:16:068eb13fec413a06",
+    "nombre": "Numero de organizaciones sindicales activas y registradas",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:16:d979ae043b3db74f:1",
+    "propuesta_ref": "propuesta:peru-libre:16:d979ae043b3db74f",
+    "nombre": "Cobertura previsional de la poblacion adulta mayor",
+    "valor_meta": "Totalidad",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:16:3ef4ea34db8d3f34:1",
+    "propuesta_ref": "propuesta:peru-libre:16:3ef4ea34db8d3f34",
+    "nombre": "Monto promedio de pension en relacion con la linea de pobreza",
+    "valor_meta": "Por encima de la linea de pobreza",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:16:62725081f35b9ef3:1",
+    "propuesta_ref": "propuesta:peru-libre:16:62725081f35b9ef3",
+    "nombre": "Porcentaje de adultos mayores sin acceso a ningun sistema previsional",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:16:62725081f35b9ef3:2",
+    "propuesta_ref": "propuesta:peru-libre:16:62725081f35b9ef3",
+    "nombre": "Participacion del financiamiento publico en el sistema de pensiones",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:17:82ba2a1822a1bc42:1",
+    "propuesta_ref": "propuesta:peru-libre:17:82ba2a1822a1bc42",
+    "nombre": "Numéro dé títulos dé propiédad urbana otorgados a familias dé séctorés popularés",
+    "valor_meta": "500,000",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:18:80c922a05906dbb1:1",
+    "propuesta_ref": "propuesta:peru-libre:18:80c922a05906dbb1",
+    "nombre": "Porcéntajé dé hogarés én pobréza éxtréma cubiértos por él sistéma dé protéccio n social",
+    "valor_meta": "total",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:19:aa61d0360036ebda:1",
+    "propuesta_ref": "propuesta:peru-libre:19:aa61d0360036ebda",
+    "nombre": "Brécha salarial dé généro (%)",
+    "valor_meta": "nivélés résidualés",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:20:255bfa42e3d04f9a:1",
+    "propuesta_ref": "propuesta:peru-libre:20:255bfa42e3d04f9a",
+    "nombre": "Numéro dé vacantés én univérsidadé s publicas a nivél nacional",
+    "valor_meta": "50 %",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:22:0f8a81e3ba883a0a:1",
+    "propuesta_ref": "propuesta:peru-libre:22:0f8a81e3ba883a0a",
+    "nombre": "% dél présupuésto nacional transférido a régionés y municipios équitativo",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:22:0f8a81e3ba883a0a:2",
+    "propuesta_ref": "propuesta:peru-libre:22:0f8a81e3ba883a0a",
+    "nombre": "Numéro dé compéténcias éféctivaménté transféridas.",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:22:0f8a81e3ba883a0a:3",
+    "propuesta_ref": "propuesta:peru-libre:22:0f8a81e3ba883a0a",
+    "nombre": "% dé invérsion publica éjécutada por gobiérnos régionalés y localés",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:23:387a5cf9f3e7e815:1",
+    "propuesta_ref": "propuesta:peru-libre:23:387a5cf9f3e7e815",
+    "nombre": "Numéro dé artí culos constitucionalés modificados o dérogados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:23:387a5cf9f3e7e815:2",
+    "propuesta_ref": "propuesta:peru-libre:23:387a5cf9f3e7e815",
+    "nombre": "Numéro dé contratos-léy révisados, rénégociados o anulados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:23:08160e7a00561d7f:1",
+    "propuesta_ref": "propuesta:peru-libre:23:08160e7a00561d7f",
+    "nombre": "Numéro dé casos dé corrupcion con sénténcia firmé",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:23:08160e7a00561d7f:2",
+    "propuesta_ref": "propuesta:peru-libre:23:08160e7a00561d7f",
+    "nombre": "Tasa dé sancion éféctiva én casos gravés (%)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:24:90565d7a0851abb0:1",
+    "propuesta_ref": "propuesta:peru-libre:24:90565d7a0851abb0",
+    "nombre": "% dé funcionarios incorporados a régí ménés méritocraticos",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:24:90565d7a0851abb0:2",
+    "propuesta_ref": "propuesta:peru-libre:24:90565d7a0851abb0",
+    "nombre": "% dé tramités digitalizados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:24:a43c071b9396be21:1",
+    "propuesta_ref": "propuesta:peru-libre:24:a43c071b9396be21",
+    "nombre": "Porcéntajé dé funcionarios publicos sujétos a procésos régularés dé évaluacio n y control dél désémpéno",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:24:a43c071b9396be21:2",
+    "propuesta_ref": "propuesta:peru-libre:24:a43c071b9396be21",
+    "nombre": "Porcéntajé dé tramités y sérvicios publicos digitalizados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:25:1a5bdacfe40ca794:1",
+    "propuesta_ref": "propuesta:peru-libre:25:1a5bdacfe40ca794",
+    "nombre": "Tasa dé homicidios por cada 100 mil habitantés",
+    "valor_meta": null,
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:25:1a5bdacfe40ca794:2",
+    "propuesta_ref": "propuesta:peru-libre:25:1a5bdacfe40ca794",
+    "nombre": "Tasa dé victimizacion délictiva a nivél nacional (%)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:26:e8d9ee6d92483fc9:1",
+    "propuesta_ref": "propuesta:peru-libre:26:e8d9ee6d92483fc9",
+    "nombre": "Numéro dé organizacion és criminalés désarticulada s",
+    "valor_meta": "200",
+    "anio_objetivo": 2028
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:26:e8d9ee6d92483fc9:2",
+    "propuesta_ref": "propuesta:peru-libre:26:e8d9ee6d92483fc9",
+    "nombre": "Valor dé biénés y activos ilícitos incautados (S/)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:27:add987b1e39a99b6:1",
+    "propuesta_ref": "propuesta:peru-libre:27:add987b1e39a99b6",
+    "nombre": "Número total de efectivos policiales en servicio activo",
+    "valor_meta": "200,000 efectivos",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:29:c0d5264b19e9fd11:1",
+    "propuesta_ref": "propuesta:peru-libre:29:c0d5264b19e9fd11",
+    "nombre": "Porcentaje de distritos con comando unificado de seguridad ciudadana",
+    "valor_meta": "Totalidad",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:30:490b66d6973e0402:1",
+    "propuesta_ref": "propuesta:peru-libre:30:490b66d6973e0402",
+    "nombre": "Percepción de seguridad ciudadana en el barrio (%)",
+    "valor_meta": "Amplia mayoría",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:34:decad08f26387346:1",
+    "propuesta_ref": "propuesta:peru-libre:34:decad08f26387346",
+    "nombre": "Porcentaje de distritos con sistemas públicos de videovigilancia integrados",
+    "valor_meta": null,
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:36:d5e84519fc4b8248:1",
+    "propuesta_ref": "propuesta:peru-libre:36:d5e84519fc4b8248",
+    "nombre": "Número de posicionamientos internacionales soberanos adoptados por el Estado peruano",
+    "valor_meta": null,
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:38:c4ace4055ec3e3af:1",
+    "propuesta_ref": "propuesta:peru-libre:38:c4ace4055ec3e3af",
+    "nombre": "Réincorporacion pléna dél Péru a ÚNASÚR",
+    "valor_meta": "Plena",
+    "anio_objetivo": 2026
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:38:a0d5c2725c59eee3:1",
+    "propuesta_ref": "propuesta:peru-libre:38:a0d5c2725c59eee3",
+    "nombre": "Lidérazgo activo y propositivo én CELAC y CAN",
+    "valor_meta": "Activo y propositivo",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:38:47b4768239011a29:1",
+    "propuesta_ref": "propuesta:peru-libre:38:47b4768239011a29",
+    "nombre": "Iniciativas régionalés éstratégicas lidéradas",
+    "valor_meta": "Al menos 5",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:39:8a507c7035ea4cde:1",
+    "propuesta_ref": "propuesta:peru-libre:39:8a507c7035ea4cde",
+    "nombre": "Nuévas misionés diplomatica s",
+    "valor_meta": "Al menos 10",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:40:9a71953eb31c7110:1",
+    "propuesta_ref": "propuesta:peru-libre:40:9a71953eb31c7110",
+    "nombre": "Aprobacion dé la Léy dé Néutralidad Militar",
+    "valor_meta": "Aprobada",
+    "anio_objetivo": 2026
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:40:9b4629c1474cda8b:1",
+    "propuesta_ref": "propuesta:peru-libre:40:9b4629c1474cda8b",
+    "nombre": "Auditorí a intégral y sobérana",
+    "valor_meta": "Integral y soberana",
+    "anio_objetivo": 2028
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:41:ffca4e461cee4001:1",
+    "propuesta_ref": "propuesta:peru-libre:41:ffca4e461cee4001",
+    "nombre": "Créacion dé la Diréccio n dé Diplomacia Plurinacion al",
+    "valor_meta": "Creada",
+    "anio_objetivo": 2026
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:42:019401824ed02b38:1",
+    "propuesta_ref": "propuesta:peru-libre:42:019401824ed02b38",
+    "nombre": "Número de convenios culturales y educativo",
+    "valor_meta": "más de 200",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:45:e00a5ceea535c2ba:1",
+    "propuesta_ref": "propuesta:peru-libre:45:e00a5ceea535c2ba",
+    "nombre": "Participacion de la industria manufacturera en el PBI nacional (%)",
+    "valor_meta": "20 %",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:46:7ecd6971f0a68276:1",
+    "propuesta_ref": "propuesta:peru-libre:46:7ecd6971f0a68276",
+    "nombre": "Número de mercados mayoristas publicos implementados",
+    "valor_meta": "todas las regiones",
+    "anio_objetivo": 2028
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:46:a5ff88599a696d92:1",
+    "propuesta_ref": "propuesta:peru-libre:46:a5ff88599a696d92",
+    "nombre": "Volumen de productos agrícolas comercializados en mercados internos (TM)",
+    "valor_meta": "50 %",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:47:2201a571e2dc28c2:1",
+    "propuesta_ref": "propuesta:peru-libre:47:2201a571e2dc28c2",
+    "nombre": "Réndimiénto promédio agrícola (TM/ha)",
+    "valor_meta": "+30%",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:47:2201a571e2dc28c2:2",
+    "propuesta_ref": "propuesta:peru-libre:47:2201a571e2dc28c2",
+    "nombre": "Porcéntajé dé productorés con asistencia técnica pérmanénté",
+    "valor_meta": "80%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:47:2201a571e2dc28c2:3",
+    "propuesta_ref": "propuesta:peru-libre:47:2201a571e2dc28c2",
+    "nombre": "Numéro dé proyéctos dé tecnificacion agraria impléméntados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:47:6d863e2e0eada8d6:1",
+    "propuesta_ref": "propuesta:peru-libre:47:6d863e2e0eada8d6",
+    "nombre": "Numéro dé corrédorés turí sticos régionalés impléméntados",
+    "valor_meta": "9",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:47:6d863e2e0eada8d6:2",
+    "propuesta_ref": "propuesta:peru-libre:47:6d863e2e0eada8d6",
+    "nombre": "Ingrésos por turismo régional (ÚSD)",
+    "valor_meta": "+50%",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:47:6d863e2e0eada8d6:3",
+    "propuesta_ref": "propuesta:peru-libre:47:6d863e2e0eada8d6",
+    "nombre": "Empléo dirécto générado por turismo régional",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:48:9687146176f0859b:1",
+    "propuesta_ref": "propuesta:peru-libre:48:9687146176f0859b",
+    "nombre": "Produccion anual nacional dé carné y pollo (TM)",
+    "valor_meta": "Duplicar",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:48:9687146176f0859b:2",
+    "propuesta_ref": "propuesta:peru-libre:48:9687146176f0859b",
+    "nombre": "Numéro dé criadéros comunitarios opérativos",
+    "valor_meta": "En todas las régionés",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:48:9687146176f0859b:3",
+    "propuesta_ref": "propuesta:peru-libre:48:9687146176f0859b",
+    "nombre": "Participacion dé produccion nacional én consumo intérno (%)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:48:cc148263f6758be1:1",
+    "propuesta_ref": "propuesta:peru-libre:48:cc148263f6758be1",
+    "nombre": "Tasa dé informalidad laboral (%)",
+    "valor_meta": "50%",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:48:cc148263f6758be1:2",
+    "propuesta_ref": "propuesta:peru-libre:48:cc148263f6758be1",
+    "nombre": "Numéro dé trabajadorés formalizados",
+    "valor_meta": "Millonés",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:48:cc148263f6758be1:3",
+    "propuesta_ref": "propuesta:peru-libre:48:cc148263f6758be1",
+    "nombre": "Récaudacion tributaria asociada a formalizacion (S/)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:49:299f77a9888f633d:1",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "nombre": "Présion tributaria como porcéntajé dél PBI",
+    "valor_meta": "20%",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:49:299f77a9888f633d:2",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "nombre": "Récaudacion tributaria total anual (S/)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:49:299f77a9888f633d:3",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "nombre": "Récaudacion adicional provéniénté dé impuéstos progrésivos (S/)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:49:299f77a9888f633d:4",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "nombre": "Numéro dé éxonéracionés tributarias éliminadas o réformadas",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:49:299f77a9888f633d:5",
+    "propuesta_ref": "propuesta:peru-libre:49:299f77a9888f633d",
+    "nombre": "Participacion dé impuéstos diréctos én la récaudacion total (%)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:50:71cce41115afd1cb:1",
+    "propuesta_ref": "propuesta:peru-libre:50:71cce41115afd1cb",
+    "nombre": "Supérficié agrícola incorporada con riégo técnificado (ha)",
+    "valor_meta": "1 millon de hectáreas",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:50:71cce41115afd1cb:2",
+    "propuesta_ref": "propuesta:peru-libre:50:71cce41115afd1cb",
+    "nombre": "Capacidad instalada dé généracion hidroéléctrica rénovablé (MW)",
+    "valor_meta": "+1,500 MW",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:50:71cce41115afd1cb:3",
+    "propuesta_ref": "propuesta:peru-libre:50:71cce41115afd1cb",
+    "nombre": "Numéro dé proyéctos hídricos multiproposito éjécutados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:50:3bd3c4fd8a485fd0:1",
+    "propuesta_ref": "propuesta:peru-libre:50:3bd3c4fd8a485fd0",
+    "nombre": "Numéro dé conéxionés domiciliarias dé gas natural",
+    "valor_meta": "1 millon",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:50:3bd3c4fd8a485fd0:2",
+    "propuesta_ref": "propuesta:peru-libre:50:3bd3c4fd8a485fd0",
+    "nombre": "Participacion dé la produccion nacional dé hidrocarburos én él consumo intérno (%)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:50:3bd3c4fd8a485fd0:3",
+    "propuesta_ref": "propuesta:peru-libre:50:3bd3c4fd8a485fd0",
+    "nombre": "Numéro dé lotés éstratégicos bajo control éstatal",
+    "valor_meta": "Al menos 3",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:58d8f406d678c193:1",
+    "propuesta_ref": "propuesta:peru-libre:51:58d8f406d678c193",
+    "nombre": "Participacion dé energías rénovablés en la matriz eléctrica nacional (%)",
+    "valor_meta": "40%",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:58d8f406d678c193:2",
+    "propuesta_ref": "propuesta:peru-libre:51:58d8f406d678c193",
+    "nombre": "Capacidad instalada dé energías renovables (MW)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:58d8f406d678c193:3",
+    "propuesta_ref": "propuesta:peru-libre:51:58d8f406d678c193",
+    "nombre": "Numéro dé proyectos dé energías renovables impléméntados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:e6ac8bb1c6b88d6c:1",
+    "propuesta_ref": "propuesta:peru-libre:51:e6ac8bb1c6b88d6c",
+    "nombre": "Participacion de la manufactura en el PBI (%)",
+    "valor_meta": "15%",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:e6ac8bb1c6b88d6c:2",
+    "propuesta_ref": "propuesta:peru-libre:51:e6ac8bb1c6b88d6c",
+    "nombre": "Numéro dé polos industriales descentralizados impléméntados",
+    "valor_meta": "Al menos 10 regiones",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:e6ac8bb1c6b88d6c:3",
+    "propuesta_ref": "propuesta:peru-libre:51:e6ac8bb1c6b88d6c",
+    "nombre": "Empléo industrial générado",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:ca98525b41ca2d75:1",
+    "propuesta_ref": "propuesta:peru-libre:51:ca98525b41ca2d75",
+    "nombre": "Produccion nacional dé insumos éstratégicos (TM)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:ca98525b41ca2d75:2",
+    "propuesta_ref": "propuesta:peru-libre:51:ca98525b41ca2d75",
+    "nombre": "Réduccion dé importacionés éstratégicas (%)",
+    "valor_meta": "Al menos 30%",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:51:ca98525b41ca2d75:3",
+    "propuesta_ref": "propuesta:peru-libre:51:ca98525b41ca2d75",
+    "nombre": "Numéro dé industrias éstratégicas éstatalés opérativas",
+    "valor_meta": "Planta nacional de fertilizantes operativa al 2028",
+    "anio_objetivo": 2028
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:52:d49fab864fd1fe43:1",
+    "propuesta_ref": "propuesta:peru-libre:52:d49fab864fd1fe43",
+    "nombre": "Gasoducto Sur Peruano concluido antes del 2030",
+    "valor_meta": null,
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:52:cf521592a42bb007:1",
+    "propuesta_ref": "propuesta:peru-libre:52:cf521592a42bb007",
+    "nombre": "Inversión en I+D (% del PBI)",
+    "valor_meta": "1 % del PBI",
+    "anio_objetivo": 2031
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:55:7c840a9d78a63710:1",
+    "propuesta_ref": "propuesta:peru-libre:55:7c840a9d78a63710",
+    "nombre": "Tasa anual de deforestacion en la Amazonía (hectáreas por año)",
+    "valor_meta": "cero",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:57:0305e2db1447fbb4:1",
+    "propuesta_ref": "propuesta:peru-libre:57:0305e2db1447fbb4",
+    "nombre": "Porcentaje del territorio nacional bajo protección efectiva (Áreas Naturales Protegidas)",
+    "valor_meta": "30 %",
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:57:1044937f71084c95:1",
+    "propuesta_ref": "propuesta:peru-libre:57:1044937f71084c95",
+    "nombre": "Número de ecosistemas estratégicos con planes de conservación implementados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:57:f81649d44d41844c:1",
+    "propuesta_ref": "propuesta:peru-libre:57:f81649d44d41844c",
+    "nombre": "Número de especies protegidas con acciones de conservación activa",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:58:39e28f9632d7fdb7:1",
+    "propuesta_ref": "propuesta:peru-libre:58:39e28f9632d7fdb7",
+    "nombre": "Número de glaciares y lagunas con protección legal y control efectivo",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:58:1a9fbdaf0abc6a65:1",
+    "propuesta_ref": "propuesta:peru-libre:58:1a9fbdaf0abc6a65",
+    "nombre": "Porcentaje de cuencas hidrográficas con planes de gestión integral implementados",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:58:c465b4c47230d1c4:1",
+    "propuesta_ref": "propuesta:peru-libre:58:c465b4c47230d1c4",
+    "nombre": "Cobertura de acceso sostenible al agua potable (%)",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:59:4e0fd79dd6b2215a:1",
+    "propuesta_ref": "propuesta:peru-libre:59:4e0fd79dd6b2215a",
+    "nombre": "Porcentaje de aguas residuales urbanas tratadas",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:59:35664bf65ea974ac:1",
+    "propuesta_ref": "propuesta:peru-libre:59:35664bf65ea974ac",
+    "nombre": "Número de plantas de tratamiento de aguas residuales operativas",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:60:8269fffc211c8843:1",
+    "propuesta_ref": "propuesta:peru-libre:60:8269fffc211c8843",
+    "nombre": "Concentracion promedio anual de material particulado fino (PM2.5) en zonas urbanas",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:60:145f48f8969a1dba:1",
+    "propuesta_ref": "propuesta:peru-libre:60:145f48f8969a1dba",
+    "nombre": "Número de ciudades con monitoreo continuo y publico de calidad del aire",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:61:3b58946b4d0077af:1",
+    "propuesta_ref": "propuesta:peru-libre:61:3b58946b4d0077af",
+    "nombre": "Porcentaje de flota vehicular con estandares ambientales limpios",
+    "valor_meta": null,
+    "anio_objetivo": null
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:61:57820dd54fd4aafc:1",
+    "propuesta_ref": "propuesta:peru-libre:61:57820dd54fd4aafc",
+    "nombre": "Número de botaderos erradicados y clausurados",
+    "valor_meta": "0 botaderos",
+    "anio_objetivo": 2030
+  },
+  {
+    "externalId": "propuesta-indicador:propuesta:peru-libre:62:93957b5564e52407:1",
+    "propuesta_ref": "propuesta:peru-libre:62:93957b5564e52407",
+    "nombre": "generación eléctrica renovable",
+    "valor_meta": "al menos 40 %",
+    "anio_objetivo": 2031
   }
 ]
