@@ -11,6 +11,7 @@
     "test": "vitest run",
     "import:corpus": "tsx scripts/import-corpus.ts",
     "check:ai": "tsx scripts/check-ai.ts",
+    "backup:database": "tsx scripts/backup-database.ts",
     "extract:plan": "tsx scripts/extraer-plan.ts",
     "promote:plan": "tsx scripts/promote-plan-draft.ts",
     "extract:party": "tsx scripts/extraer-partido.ts",
