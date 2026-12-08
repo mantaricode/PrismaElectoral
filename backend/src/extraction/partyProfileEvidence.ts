@@ -85,6 +85,71 @@ const sentenceStarters = new Set([
   'una',
 ])
 
+const nonContentWords = new Set([
+  'a',
+  'al',
+  'ante',
+  'aunque',
+  'bajo',
+  'cabe',
+  'con',
+  'contra',
+  'como',
+  'cuando',
+  'de',
+  'del',
+  'desde',
+  'donde',
+  'durante',
+  'e',
+  'el',
+  'ella',
+  'en',
+  'entre',
+  'excepto',
+  'hacia',
+  'hasta',
+  'la',
+  'las',
+  'lo',
+  'los',
+  'mas',
+  'mediante',
+  'menos',
+  'mientras',
+  'ni',
+  'o',
+  'para',
+  'por',
+  'porque',
+  'pues',
+  'que',
+  'salvo',
+  'segun',
+  'sin',
+  'sino',
+  'so',
+  'sobre',
+  'tras',
+  'u',
+  'un',
+  'una',
+  'unas',
+  'uno',
+  'unos',
+  'versus',
+  'via',
+  'y',
+])
+
+const lexicalCoverageFields = new Set([
+  'descripcion_corta',
+  'historia_origen',
+  'historia_trayectoria',
+  'historia_escenario',
+  'ideologia_sintesis',
+])
+
 const spanishMonths = [
   'enero',
   'febrero',
@@ -109,6 +174,29 @@ export type PartyProfileEvidence = {
 export function findPartyProfileValorativeTerms(value: string) {
   const words = normalizeCitationText(value).match(/[\p{L}\p{N}]+/gu) ?? []
   return [...new Set(words.filter((word) => normalizedValorativeTerms.has(word)))]
+}
+
+export function partyProfileLexicalCoverage(value: string, citation: string) {
+  const contentWords = normalizeCitationText(value)
+    .match(/[\p{L}]+/gu)
+    ?.filter((word) => !nonContentWords.has(word)) ?? []
+  if (contentWords.length === 0) return 1
+
+  const citedWords = new Set(normalizeCitationText(citation).match(/[\p{L}]+/gu) ?? [])
+  const supportedWords = contentWords.filter((word) => citedWords.has(word)).length
+  return supportedWords / contentWords.length
+}
+
+export function verifyPartyProfileLexicalCoverage(
+  field: string,
+  evidence: PartyProfileEvidence,
+  minimumCoverage = 0.85,
+): string | null {
+  if (evidence.valor === null) return null
+  if (evidence.cita === null) return 'Falta la cita para comprobar la cobertura léxica.'
+  const coverage = partyProfileLexicalCoverage(evidence.valor, evidence.cita)
+  if (coverage >= minimumCoverage) return null
+  return `Cobertura léxica insuficiente en ${field}: ${(coverage * 100).toFixed(1)} %; mínimo ${minimumCoverage * 100} %.`
 }
 
 function isValidIsoDate(value: string) {
@@ -210,6 +298,10 @@ export function verifyPartyProfileEvidence(
   if (field === 'posicion_espectro' &&
       !citationAppearsOnPage(evidence.valor, evidence.cita)) {
     return 'La posición del espectro no aparece literalmente en la cita.'
+  }
+
+  if (lexicalCoverageFields.has(field)) {
+    return verifyPartyProfileLexicalCoverage(field, evidence)
   }
 
   return null

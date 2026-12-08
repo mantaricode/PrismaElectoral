@@ -8,7 +8,7 @@
     "lider_presidente": "Carlos Espá",
     "sede_principal": null,
     "membresia_afiliados": null,
-    "descripcion_corta": "Partido político peruano fundado en 2022 por Carlos Espá, con orientación de derecha y posturas liberales y conservadoras.",
+    "descripcion_corta": null,
     "historia_origen": null,
     "historia_trayectoria": "El partido logró su inscripción formal en el ROP del Jurado Nacional de Elecciones el 18 de marzo de 2024.",
     "historia_escenario": null,
@@ -31,6 +31,6 @@
     "historia_escenario": null,
     "posicion_espectro": null,
     "fuente_espectro_ref": null,
-    "ideologia_sintesis": "Marxista-leninista, mariateguista y socialista."
+    "ideologia_sintesis": null
   }
 ]

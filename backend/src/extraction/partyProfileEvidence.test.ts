@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { findPartyProfileValorativeTerms, verifyPartyProfileEvidence } from './partyProfileEvidence.js'
+import {
+  findPartyProfileValorativeTerms,
+  partyProfileLexicalCoverage,
+  verifyPartyProfileEvidence,
+  verifyPartyProfileLexicalCoverage,
+} from './partyProfileEvidence.js'
 import { markPageText } from './pdfText.js'
 
 const quote = 'Partido Político SíCreo registró su inscripción el diecinueve de marzo de dos mil veinticuatro.'
@@ -66,5 +71,51 @@ describe('verificación de evidencia del perfil partidario', () => {
       'mejor',
     ])
     expect(findPartyProfileValorativeTerms('Propone mejorar los servicios.')).toEqual([])
+  })
+
+  it('normaliza mayúsculas y tildes al comprobar palabras de contenido', () => {
+    expect(partyProfileLexicalCoverage(
+      'La organización pública propone inversión para la educación.',
+      'ORGANIZACION publica propone inversion para EDUCACION.',
+    )).toBe(1)
+  })
+
+  it('rechaza la descripción actual de SíCreo por quedar bajo el 85 % léxico', () => {
+    const description = 'Partido político peruano fundado en 2022 por Carlos Espá, con orientación de derecha y posturas liberales y conservadoras.'
+    const citation = 'El Partido SíCreo es un partido político peruano de derecha. Fue fundado el 8 de julio de 2022 por el hoy canciller del Perú, Carlos Espá.'
+    const descriptionPages = [markPageText(
+      `${citation} ${'La publicación también registra datos de la organización partidaria. '.repeat(2)}`,
+      1,
+    )]
+
+    expect(partyProfileLexicalCoverage(description, citation)).toBeCloseTo(7 / 11)
+    expect(verifyPartyProfileLexicalCoverage('descripcion_corta', {
+      valor: description,
+      pagina: 1,
+      cita: citation,
+    })).toContain('63.6 %; mínimo 85 %')
+    expect(verifyPartyProfileEvidence('descripcion_corta', {
+      valor: description,
+      pagina: 1,
+      cita: citation,
+    }, descriptionPages)).toContain('63.6 %; mínimo 85 %')
+  })
+
+  it('acepta los hitos y la síntesis si al menos el 85 % de sus palabras aparece en la cita', () => {
+    const origin = 'Fue fundado el 13 de agosto de 2008 como Movimiento Político Regional Perú Libre en Huancayo, Junín, por Vladimir Cerrón.'
+    const originCitation = 'El 13 de agosto de 2008, Perú Libre fue fundado como «Movimiento Político Regional Perú Libre» en Huancayo, Junín, por Vladimir Cerrón.'
+    const ideology = 'Marxista-leninista, mariateguista y socialista.'
+    const ideologyCitation = 'Perú Libre se ha definido a sí mismo como un partido marxista-leninista mariateguista, aunque sus militantes no se identifican como comunistas, sino como socialistas.'
+
+    expect(verifyPartyProfileLexicalCoverage('historia_origen', {
+      valor: origin,
+      pagina: 1,
+      cita: originCitation,
+    })).toBeNull()
+    expect(verifyPartyProfileLexicalCoverage('ideologia_sintesis', {
+      valor: ideology,
+      pagina: 2,
+      cita: ideologyCitation,
+    })).toContain('75.0 %; mínimo 85 %')
   })
 })
