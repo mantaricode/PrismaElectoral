@@ -123,7 +123,7 @@ async function main() {
       ? 0
       : Math.min(theoreticalMaxCalls, MAX_PARTY_CALLS_PER_EXTRACTION),
     identidadPartido: {
-      partidoId,
+      partidoId: partyId,
       nombreObjetivo: identity.nombreObjetivo,
       mencionesObjetivo: identity.mencionesObjetivo,
       mencionesOtrosPartidos: identity.mencionesOtrosPartidos,
