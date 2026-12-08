@@ -3,6 +3,8 @@ import { ComparisonAvailability } from '../components/molecules/ComparisonAvaila
 import { Notice } from '../components/atoms/Notice'
 import { VerificationLabel } from '../components/atoms/VerificationLabel'
 import { PlanPdfLink } from '../components/molecules/PlanPdfLink'
+import { ComparisonMetrics } from '../components/molecules/ComparisonMetrics'
+import { ComparisonMethodNotes } from '../components/molecules/ComparisonMethodNotes'
 import { api } from '../services/api'
 import type {
   ComparisonResult,
@@ -138,18 +140,13 @@ export function ComparePage() {
       </ComparisonAvailability>}
     {result && <section className="phase-comparison-results" aria-live="polite">
       <h2>Resultados documentales</h2>
+      <ComparisonMethodNotes />
       {result.topics.map((topic) => <section className="phase-comparison-topic" key={topic.id}>
         <h3>{topic.name}</h3>
         <div className="phase-comparison-grid">
           {topic.parties.map((party) => <article className="phase-comparison-column" key={party.party.id}>
             <h4>{party.party.name}</h4>
-            <dl className="comparison-concretion">
-              <dt>Propuestas con este tema principal</dt><dd>{party.concretion.proposalCount}</dd>
-              <dt>Con meta</dt><dd>{party.concretion.withMeta}</dd>
-              <dt>Con plazo</dt><dd>{party.concretion.withDeadline}</dd>
-              <dt>Con presupuesto</dt><dd>{party.concretion.withBudget}</dd>
-              <dt>Con indicadores</dt><dd>{party.concretion.withIndicators}</dd>
-            </dl>
+            <ComparisonMetrics concretion={party.concretion} />
             {party.excludedUnverifiedCount > 0 && <p>{party.excludedUnverifiedCount} propuestas no verificadas excluidas.</p>}
             {party.proposals.length === 0
               ? <p className="phase-empty-message">Sin propuestas verificadas cargadas con este tema principal</p>
@@ -173,7 +170,7 @@ function ComparisonProposal({ proposal }: { proposal: PartyComparisonProposal })
     <h5>{proposal.title}</h5>
     <p>{proposal.summary}</p>
     {proposal.metaText && <p><strong>Meta:</strong> {proposal.metaText}</p>}
-    <p>Plazo: {proposal.hasDeadline ? 'Registrado' : 'Sin información registrada'} · Presupuesto: {proposal.hasBudget ? 'Registrado' : 'Sin información registrada'}</p>
+    <p>Plazo: {proposal.hasDeadline ? 'consta en la cita' : 'No consta en la cita'} · Presupuesto: {proposal.hasBudget ? 'consta en la cita' : 'No consta en la cita'}</p>
     <p>Indicadores: {proposal.indicatorCount}</p>
     <details>
       <summary>Ver cita del plan</summary>
