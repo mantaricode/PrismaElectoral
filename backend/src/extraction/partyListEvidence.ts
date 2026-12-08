@@ -1,5 +1,6 @@
 import {
   citationAppearsOnPage,
+  cleanWikipediaReferenceMarkers,
   normalizeCitationText,
   type ExtractedPage,
 } from './pdfText.js'
@@ -39,20 +40,21 @@ export function verifyPartyIdeologySequence(
     return { valid: false, reason: 'La primera etiqueta no incluye valor, página y cita.' }
   }
   const page = pages.find((candidate) => candidate.page === firstEvidence.pagina)
+  const cleanedCitation = cleanWikipediaReferenceMarkers(firstEvidence.cita)
   if (!page || page.possibleScan ||
-      !citationAppearsOnPage(firstEvidence.cita, page.text)) {
+      !citationAppearsOnPage(cleanedCitation, cleanWikipediaReferenceMarkers(page.text))) {
     return { valid: false, reason: 'La cita de las etiquetas no aparece en una página verificable.' }
   }
   if (labels.some(({ etiqueta }) =>
     etiqueta.valor === null ||
     etiqueta.cita !== firstEvidence.cita ||
     etiqueta.pagina !== firstEvidence.pagina ||
-    !firstEvidence.cita!.includes(etiqueta.valor)
+    !cleanedCitation.includes(cleanWikipediaReferenceMarkers(etiqueta.valor))
   )) {
     return { valid: false, reason: 'Cada etiqueta debe aparecer literalmente en la misma cita y página.' }
   }
 
-  const normalizedCitation = normalizeCitationText(firstEvidence.cita)
+  const normalizedCitation = normalizeCitationText(cleanedCitation)
   const headingPosition = normalizedCitation.indexOf('ideologia')
   if (headingPosition < 0) {
     return { valid: false, reason: 'La cita no identifica el encabezado de la lista ideológica.' }
@@ -60,7 +62,7 @@ export function verifyPartyIdeologySequence(
   let cursor = headingPosition + 'ideologia'.length
   for (const { etiqueta } of labels) {
     const label = etiqueta.valor!
-    const normalizedLabel = normalizeCitationText(label)
+    const normalizedLabel = normalizeCitationText(cleanWikipediaReferenceMarkers(label))
     const start = normalizedCitation.indexOf(normalizedLabel, cursor)
     if (start < 0 || !isAdjacentText(normalizedCitation.slice(cursor, start))) {
       return {

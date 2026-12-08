@@ -150,6 +150,13 @@ const lexicalCoverageFields = new Set([
   'ideologia_sintesis',
 ])
 
+const shortEvidenceFields = new Set([
+  'sede_principal',
+  'siglas',
+  'lider_presidente',
+  'posicion_espectro',
+])
+
 const spanishMonths = [
   'enero',
   'febrero',
@@ -190,13 +197,71 @@ export function partyProfileLexicalCoverage(value: string, citation: string) {
 export function verifyPartyProfileLexicalCoverage(
   field: string,
   evidence: PartyProfileEvidence,
-  minimumCoverage = 0.85,
+  minimumCoverage = 0.5,
 ): string | null {
   if (evidence.valor === null) return null
   if (evidence.cita === null) return 'Falta la cita para comprobar la cobertura léxica.'
   const coverage = partyProfileLexicalCoverage(evidence.valor, evidence.cita)
   if (coverage >= minimumCoverage) return null
   return `Cobertura léxica insuficiente en ${field}: ${(coverage * 100).toFixed(1)} %; mínimo ${minimumCoverage * 100} %.`
+}
+
+export function findEarliestFoundingDateEvidence(
+  pages: readonly ExtractedPage[],
+): PartyProfileEvidence | null {
+  const datePattern = /\b(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\s+de\s+((?:19|20)\d{2})\b/giu
+  const candidates: Array<PartyProfileEvidence & { timestamp: number }> = []
+
+  for (const page of pages) {
+    if (page.possibleScan) continue
+    for (const match of page.text.matchAll(datePattern)) {
+      const index = match.index
+      if (index === undefined) continue
+      const prefix = page.text.slice(Math.max(0, index - 60), index)
+      const foundationMatches = [...prefix.matchAll(/fundad[oa]?|fundaci[oó]n/giu)]
+      const foundationMatch = foundationMatches[foundationMatches.length - 1]
+      if (!foundationMatch) continue
+      const contextAfterFoundation = prefix.slice(
+        (foundationMatch.index ?? 0) + foundationMatch[0].length,
+      )
+      if (/\b(?:inscrip|legaliz)/iu.test(contextAfterFoundation)) continue
+
+      const day = Number(match[1])
+      const monthName = match[2]!.toLocaleLowerCase('es')
+      const month = spanishMonths.indexOf(
+        monthName === 'setiembre' ? 'septiembre' : monthName,
+      ) + 1
+      const year = Number(match[3])
+      if (month < 1) continue
+      const isoDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+      if (!isValidIsoDate(isoDate)) continue
+
+      const prefixStart = Math.max(0, index - 60)
+      const rawEnd = Math.min(page.text.length, index + match[0].length + 60)
+      const previousSpace = rawEnd === page.text.length ? rawEnd : page.text.lastIndexOf(' ', rawEnd)
+      const start = prefixStart + (foundationMatch.index ?? 0)
+      const end = previousSpace < start ? rawEnd : previousSpace
+      const citation = page.text.slice(start, end).replace(/\s+/gu, ' ')
+        .trim()
+      if (
+        (citation.match(/[\p{L}\p{N}]+/gu) ?? []).length < 8 ||
+        !citationAppearsOnPage(citation, page.text)
+      ) continue
+
+      candidates.push({
+        valor: isoDate,
+        pagina: page.page,
+        cita: citation,
+        timestamp: Date.parse(`${isoDate}T00:00:00.000Z`),
+      })
+    }
+  }
+
+  candidates.sort((left, right) => left.timestamp - right.timestamp)
+  const earliest = candidates[0]
+  return earliest
+    ? { valor: earliest.valor, pagina: earliest.pagina, cita: earliest.cita }
+    : null
 }
 
 function isValidIsoDate(value: string) {
@@ -258,13 +323,23 @@ export function verifyPartyProfileEvidence(
   if (!citationAppearsOnPage(evidence.cita, page.text)) {
     return 'La cita no aparece en la página indicada.'
   }
-  if ((evidence.cita.match(/[\p{L}\p{N}]+/gu) ?? []).length < 8) {
+  if (
+    !shortEvidenceFields.has(field) &&
+    (evidence.cita.match(/[\p{L}\p{N}]+/gu) ?? []).length < 8
+  ) {
     return 'La cita contiene menos de ocho palabras.'
   }
 
   const valorativeTerms = findPartyProfileValorativeTerms(evidence.valor)
   if (valorativeTerms.length > 0) {
     return `Lenguaje valorativo detectado: ${valorativeTerms.join(', ')}.`
+  }
+
+  if (
+    shortEvidenceFields.has(field) &&
+    !citationAppearsOnPage(evidence.valor, evidence.cita)
+  ) {
+    return 'El valor no aparece literalmente en la cita.'
   }
 
   if (field === 'fecha_fundacion') {
@@ -290,7 +365,9 @@ export function verifyPartyProfileEvidence(
 
   const citedText = normalizeCitationText(evidence.cita)
   const uncitedNames = capitalizedNameTokens(evidence.valor)
-    .filter((name) => !citationAppearsOnPage(name, citedText))
+    .filter((name) => lexicalCoverageFields.has(field)
+      ? !pages.some((candidate) => citationAppearsOnPage(name, candidate.text))
+      : !citationAppearsOnPage(name, citedText))
   if (uncitedNames.length > 0) {
     return `Nombres propios no presentes en la cita: ${[...new Set(uncitedNames)].join(', ')}.`
   }

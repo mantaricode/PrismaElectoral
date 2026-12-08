@@ -20,7 +20,7 @@ describe('verificación de etiquetas ideológicas y directivos', () => {
   })
 
   it('rechaza etiquetas que omiten una posición o tienen separadores no puntuacionales', () => {
-    const citation = 'Ideología Antineoliberalismo 2 Conservadurismo 3 Mariateguismo 4 Antifujimorismo'
+    const citation = 'Ideología Antineoliberalismo Conservadurismo etiqueta omitida Mariateguismo Antifujimorismo'
     const pages = [markPageText(`${citation} ${'La fuente contiene el perfil y otros datos del partido. '.repeat(2)}`, 1)]
 
     expect(verifyPartyIdeologySequence([
@@ -32,6 +32,18 @@ describe('verificación de etiquetas ideológicas y directivos', () => {
       valid: false,
       reason: expect.stringContaining('consecutivas'),
     })
+  })
+
+  it('ignora referencias de Wikipedia al comprobar las etiquetas consecutivas', () => {
+    const citation = 'Ideología Antineoliberalismo 2 Conservadurismo 3 Mariateguismo 4 Antifujimorismo[5]'
+    const pages = [markPageText(`${citation} Posición centro. ${'La fuente contiene el perfil y otros datos del partido. '.repeat(2)}`, 1)]
+
+    expect(verifyPartyIdeologySequence([
+      label('Antineoliberalismo', citation),
+      label('Conservadurismo', citation),
+      label('Mariateguismo', citation),
+      label('Antifujimorismo', citation),
+    ], pages)).toEqual({ valid: true, reason: null })
   })
 
   it('rechaza si la cita individual no contiene literalmente el valor o no comparte página', () => {

@@ -11,9 +11,27 @@ export type ExtractedPage = {
   possibleScan: boolean
 }
 
+export function cleanWikipediaReferenceMarkers(value: string) {
+  let cleaned = value
+    .replace(/\[\s*(?:(?:nota|note)\s*)?\d+\s*\]/giu, ' ')
+    .replace(/[\u00B9\u00B2\u00B3\u2070-\u2079]+/gu, '')
+    .replace(/(?<=\p{L})\d{1,2}\b/gu, '')
+    .replace(/(?<=[.!?])\s+\d{1,2}(?:\s+\d{1,2})*(?=\s+\p{Lu})/gu, ' ')
+    .replace(/(?<=\p{L})\s+\d{1,2}(?:\s+\d{1,2})*(?=[.,;:]?\s+\p{Lu})/gu, ' ')
+
+  cleaned = cleaned.replace(
+    /(\bideolog[ií]a\b)([\s\S]*?)(?=\b(?:posici[oó]n|sede|pa[ií]s|colores|membres[ií]a|historia)\b|$)/giu,
+    (_match, heading: string, labels: string) => `${heading}${labels.replace(/\b\d{1,2}\b/gu, ' ')}`,
+  )
+
+  return cleaned.replace(/\s+/gu, ' ').trim()
+}
+
 export function normalizeCitationText(value: string) {
   return value
     .replace(/-\s*\r?\n\s*/g, '')
+    .replace(/\[\s*(?:(?:nota|note)\s*)?\d+\s*\]/giu, ' ')
+    .replace(/[\u00B9\u00B2\u00B3\u2070-\u2079]+/gu, '')
     .replace(/[\r\n\t]+/g, ' ')
     .replace(/\s+/g, ' ')
     .normalize('NFD')
