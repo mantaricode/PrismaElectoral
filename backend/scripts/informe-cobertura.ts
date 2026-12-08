@@ -1,11 +1,14 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import type { z } from 'zod'
 import { collectionSchemas } from '../src/importer/v2Schemas.js'
 import { writeJson } from '../src/extraction/extractionSupport.js'
 
 const corpusDirectory = fileURLToPath(new URL('../../corpus/', import.meta.url))
 
+async function readCollection(name: 'partidos'): Promise<z.infer<typeof collectionSchemas.partidos>>
+async function readCollection(name: 'planes_gobierno'): Promise<z.infer<typeof collectionSchemas.planes_gobierno>>
 async function readCollection(name: 'partidos' | 'planes_gobierno') {
   const file = resolve(corpusDirectory, `${name}.json`)
   const raw: unknown = JSON.parse(await readFile(file, 'utf8'))
