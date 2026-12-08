@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "externalId": "partido-directivo:sicreo:1:carlos-espa",
+    "partido_ref": "partido:sicreo",
+    "cargo": "Presidente",
+    "nombre": "Carlos Espá",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:sicreo:2:fernando-espa",
+    "partido_ref": "partido:sicreo",
+    "cargo": "Vicepresidente",
+    "nombre": "Fernando Espá",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:sicreo:3:ignacio-franklin-arana-bullon",
+    "partido_ref": "partido:sicreo",
+    "cargo": "comunicador",
+    "nombre": "Ignacio Franklin Arana Bullón",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:sicreo:4:melitza-melania-yanzich-villagracia",
+    "partido_ref": "partido:sicreo",
+    "cargo": "administradora",
+    "nombre": "Melitza Melania Yanzich Villagracia",
+    "orden": 4
+  },
+  {
+    "externalId": "partido-directivo:peru-libre:1:waldemar-cerron",
+    "partido_ref": "partido:peru-libre",
+    "cargo": "Secretario/a general",
+    "nombre": "Waldemar Cerrón",
+    "orden": 1
+  }
+]

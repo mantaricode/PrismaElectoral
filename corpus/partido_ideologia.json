@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "externalId": "partido-ideologia:sicreo:neoliberalismo",
+    "partido_ref": "partido:sicreo",
+    "orden": 1,
+    "etiqueta": "Neoliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:sicreo:conservadurismo-fiscal",
+    "partido_ref": "partido:sicreo",
+    "orden": 2,
+    "etiqueta": "Conservadurismo fiscal"
+  },
+  {
+    "externalId": "partido-ideologia:sicreo:nacionalismo-liberal",
+    "partido_ref": "partido:sicreo",
+    "orden": 3,
+    "etiqueta": "Nacionalismo liberal"
+  },
+  {
+    "externalId": "partido-ideologia:sicreo:populismo-de-derecha",
+    "partido_ref": "partido:sicreo",
+    "orden": 4,
+    "etiqueta": "Populismo de derecha"
+  }
+]
