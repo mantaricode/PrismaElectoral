@@ -1,18 +1,32 @@
 import { z } from 'zod'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { extractPdfPages, LOW_TEXT_THRESHOLD } from '../src/extraction/pdfText.js'
+import { inspectPartyIdentity } from '../src/extraction/partyIdentity.js'
 import {
   createRunDirectory,
   groupPages,
+  planPreflight,
   resolvePartyDocument,
   scanReport,
   slug,
   toDocumentRelativePath,
   writeJson,
 } from '../src/extraction/extractionSupport.js'
-import { requestValidatedJson } from '../src/extraction/aiJson.js'
+import {
+  MAX_BLOCK_REQUESTS,
+  PLAN_REQUEST_RETRY_BUDGET,
+  requestValidatedJson,
+} from '../src/extraction/aiJson.js'
 import { isPageEvidenceSupported, pageEvidence } from '../src/extraction/pageEvidence.js'
+
+const corpusDirectory = fileURLToPath(new URL('../../corpus/', import.meta.url))
+const knownPartiesSchema = z.array(z.object({
+  externalId: z.string(),
+  nombre_oficial: z.string(),
+}))
+const MAX_PARTY_CALLS_PER_EXTRACTION = 15
 
 const textEvidence = pageEvidence(z.string().max(65_535))
 const nullableTextEvidence = textEvidence
@@ -42,13 +56,27 @@ const partyResponseSchema = z.object({
 
 function parseArgs(args: string[]) {
   const parsed = new Map<string, string>()
-  for (let index = 0; index < args.length; index += 2) {
+  let confirmed = false
+  for (let index = 0; index < args.length;) {
     const key = args[index]
+    if (key === '--yes') {
+      if (confirmed) throw new Error('No repitas la opción --yes.')
+      confirmed = true
+      index += 1
+      continue
+    }
     const value = args[index + 1]
-    if (!key?.startsWith('--') || !value || parsed.has(key)) {
-      throw new Error('Uso: npm run extract:party -- --party-id partido:slug [--pdf <archivo.pdf>] [--model nombre]')
+    if (
+      !key?.startsWith('--') ||
+      !['--pdf', '--party-id', '--model'].includes(key) ||
+      !value ||
+      value.startsWith('--') ||
+      parsed.has(key)
+    ) {
+      throw new Error('Uso: npm run extract:party -- --party-id partido:slug [--pdf <archivo.pdf>] [--model nombre] [--yes]')
     }
     parsed.set(key, value)
+    index += 2
   }
   const pdf = parsed.get('--pdf')
   const partyId = parsed.get('--party-id')
@@ -57,7 +85,7 @@ function parseArgs(args: string[]) {
     throw new Error('Se requiere --party-id partido:slug; --pdf es opcional y debe estar dentro de corpus/documents/partidos/.')
   }
   if (parsed.has('--model') && !model) throw new Error('--model no puede estar vacío.')
-  return { pdf, partyId, model }
+  return { pdf, partyId, model, confirmed }
 }
 
 function verifyEvidence(
@@ -68,10 +96,49 @@ function verifyEvidence(
 }
 
 async function main() {
-  const { pdf, partyId, model } = parseArgs(process.argv.slice(2))
+  const { pdf, partyId, model, confirmed } = parseArgs(process.argv.slice(2))
   const document = await resolvePartyDocument('partidos', partyId, pdf)
   const pages = await extractPdfPages(document.path)
   const scan = scanReport(pages, document.fileName)
+  const knownParties = knownPartiesSchema.parse(
+    JSON.parse(await readFile(resolve(corpusDirectory, 'partidos.json'), 'utf8')),
+  )
+  const identity = inspectPartyIdentity(pages, partyId, knownParties)
+  const groups = groupPages(pages)
+  const metrics = planPreflight(pages, document.fileName, MAX_BLOCK_REQUESTS)
+  const theoreticalMaxCalls = groups.length * MAX_BLOCK_REQUESTS
+  const identityValid = identity.mencionesObjetivo.length > 0 &&
+    identity.mencionesOtrosPartidos.length === 0
+  const preflight = {
+    archivoResuelto: document.fileName,
+    totalPaginas: metrics.totalPages,
+    paginasSinTexto: metrics.possibleScanCount,
+    paginasSinTextoDetalle: metrics.possibleScanPages,
+    umbralParada: 'Detener si las páginas sin texto superan el 20 %.',
+    bloques: metrics.bloques,
+    presupuestoMaximoPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
+    llamadasMaximasTeoricas: theoreticalMaxCalls,
+    limiteGlobalPorPartido: MAX_PARTY_CALLS_PER_EXTRACTION,
+    llamadasMaximas: scan.stopped
+      ? 0
+      : Math.min(theoreticalMaxCalls, MAX_PARTY_CALLS_PER_EXTRACTION),
+    identidadPartido: {
+      partidoId,
+      nombreObjetivo: identity.nombreObjetivo,
+      mencionesObjetivo: identity.mencionesObjetivo,
+      mencionesOtrosPartidos: identity.mencionesOtrosPartidos,
+      correcta: identityValid,
+    },
+    extraccionIniciada: false,
+    confirmacionRequerida: !confirmed,
+  }
+  console.log(JSON.stringify(preflight, null, 2))
+  if (scan.stopped || !identityValid) {
+    process.exitCode = 2
+    return
+  }
+  if (!confirmed) return
+
   const runDirectory = createRunDirectory(partyId)
   await mkdir(runDirectory, { recursive: true })
   await writeJson(resolve(runDirectory, 'paginas-extraidas.json'), pages)
@@ -92,12 +159,18 @@ async function main() {
 
   const answers: Array<z.infer<typeof partyResponseSchema>> = []
   const rejected: Array<Record<string, unknown>> = []
-  const groups = groupPages(pages)
+  let callsStarted = 0
   for (const [index, group] of groups.entries()) {
     try {
       const answer = await requestValidatedJson({
         schema: partyResponseSchema,
         model,
+        onRequest: () => {
+          if (callsStarted >= MAX_PARTY_CALLS_PER_EXTRACTION) {
+            throw new Error(`Se alcanzó el límite global de ${MAX_PARTY_CALLS_PER_EXTRACTION} llamadas para este partido.`)
+          }
+          callsStarted += 1
+        },
         rawLogPath: resolve(runDirectory, 'respuestas-ia.jsonl'),
         auditContext: { archivo: document.fileName, bloque: index + 1, paginas: group.map(({ page }) => page).join(',') },
         systemPrompt: [

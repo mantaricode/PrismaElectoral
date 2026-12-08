@@ -12,6 +12,17 @@ export type PartyIdentityEvidence = {
   nota: string | null
 }
 
+export type PartyIdentityInspection = {
+  nombreObjetivo: string
+  mencionesObjetivo: Array<{ pagina: number; contexto: string }>
+  mencionesOtrosPartidos: Array<{
+    externalId: string
+    nombre: string
+    pagina: number
+    contexto: string
+  }>
+}
+
 function normalizeIdentityText(value: string) {
   return value
     .normalize('NFD')
@@ -49,40 +60,54 @@ function findMentions(pages: readonly ExtractedPage[], variants: readonly string
   return mentions
 }
 
+export function inspectPartyIdentity(
+  pages: readonly ExtractedPage[],
+  partyId: string,
+  knownParties: readonly KnownParty[],
+): PartyIdentityInspection {
+  const targetParty = knownParties.find(({ externalId }) => externalId === partyId)
+  const nombreObjetivo = targetParty?.nombre_oficial ??
+    partyId.replace(/^partido:/u, '').replace(/[-_]+/gu, ' ')
+  const mencionesObjetivo = findMentions(pages, partyNameVariants(nombreObjetivo))
+  const mencionesOtrosPartidos = knownParties
+    .filter(({ externalId }) => externalId !== partyId)
+    .flatMap((party) => findMentions(pages, partyNameVariants(party.nombre_oficial))
+      .map((mention) => ({
+        ...mention,
+        externalId: party.externalId,
+        nombre: party.nombre_oficial,
+      })))
+
+  return { nombreObjetivo, mencionesObjetivo, mencionesOtrosPartidos }
+}
+
 export function validatePlanPartyIdentity(
   pages: readonly ExtractedPage[],
   partyId: string,
   knownParties: readonly KnownParty[],
   confirmParty: boolean,
 ): PartyIdentityEvidence {
-  const targetParty = knownParties.find(({ externalId }) => externalId === partyId)
-  const targetName = targetParty?.nombre_oficial ??
-    partyId.replace(/^partido:/u, '').replace(/[-_]+/gu, ' ')
-  const mentions = findMentions(pages, partyNameVariants(targetName))
-  const otherPartyMentions = knownParties
-    .filter(({ externalId }) => externalId !== partyId)
-    .flatMap((party) => findMentions(pages, partyNameVariants(party.nombre_oficial))
-      .map((mention) => ({ ...mention, nombre: party.nombre_oficial })))
+  const inspection = inspectPartyIdentity(pages, partyId, knownParties)
 
-  if (otherPartyMentions.length > 0) {
-    const details = otherPartyMentions
+  if (inspection.mencionesOtrosPartidos.length > 0) {
+    const details = inspection.mencionesOtrosPartidos
       .map(({ nombre, pagina }) => `${nombre} en página ${pagina}`)
       .join(', ')
     throw new Error(`El documento menciona otro partido distinto: ${details}.`)
   }
 
-  if (mentions.length > 0) {
+  if (inspection.mencionesObjetivo.length > 0) {
     return {
       estado: 'identificado_textualmente',
       partidoId: partyId,
-      menciones: mentions,
+      menciones: inspection.mencionesObjetivo,
       nota: null,
     }
   }
 
   if (!confirmParty) {
     throw new Error(
-      `No se encontró una mención textual de ${targetName}; confirma la identidad con --confirm-party.`,
+      `No se encontró una mención textual de ${inspection.nombreObjetivo}; confirma la identidad con --confirm-party.`,
     )
   }
 

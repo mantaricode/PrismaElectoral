@@ -4,6 +4,7 @@ import { pageEvidence, isPageEvidenceSupported } from './pageEvidence.js'
 import { citationAppearsOnPage, markPageText, shouldStopForPossibleScans } from './pdfText.js'
 import { groupPages, planPreflight, scanReport, verifyQuoteOnPage } from './extractionSupport.js'
 import { parseBlockSelection } from './planResume.js'
+import { MAX_BLOCK_REQUESTS, PLAN_REQUEST_RETRY_BUDGET } from './aiJson.js'
 
 describe('evidencia y texto extraído por página', () => {
   it('normaliza tildes, mayúsculas, guiones de final de línea y espacios solo al comparar', () => {
@@ -74,6 +75,22 @@ describe('evidencia y texto extraído por página', () => {
       bloques: 2,
       llamadasMaximas: 6,
       paginasNumeradasPor: 'posición en el visor PDF, empezando en 1',
+    })
+  })
+
+  it('incluye en el preflight los reintentos de saturación y validación', () => {
+    const pages = Array.from({ length: 6 }, (_, index) =>
+      markPageText(`Page ${index + 1} ${'x'.repeat(100)}`, index + 1))
+
+    expect(PLAN_REQUEST_RETRY_BUDGET).toMatchObject({
+      initialCalls: 1,
+      serviceUnavailable503Retries: 3,
+      validationRetries: 2,
+      maxCallsPerRequest: 6,
+    })
+    expect(planPreflight(pages, 'partido.pdf', MAX_BLOCK_REQUESTS)).toMatchObject({
+      bloques: 2,
+      llamadasMaximas: 12,
     })
   })
 
