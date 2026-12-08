@@ -18,14 +18,14 @@
     "partido_ref": "partido:sicreo",
     "cargo": "comunicador",
     "nombre": "Ignacio Franklin Arana Bullón",
-    "orden": 3
+    "orden": 4
   },
   {
     "externalId": "partido-directivo:sicreo:4:melitza-melania-yanzich-villagracia",
     "partido_ref": "partido:sicreo",
-    "cargo": "administradora",
+    "cargo": "Secretario/a general",
     "nombre": "Melitza Melania Yanzich Villagracia",
-    "orden": 4
+    "orden": 3
   },
   {
     "externalId": "partido-directivo:peru-libre:1:waldemar-cerron",
