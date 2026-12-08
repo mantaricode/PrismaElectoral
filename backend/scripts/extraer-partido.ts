@@ -20,14 +20,18 @@ import {
   type PartyProfileEvidence,
 } from '../src/extraction/partyProfileEvidence.js'
 import { parsePartyProfileResponse } from '../src/extraction/partyProfileResponseParser.js'
+import {
+  verifyPartyDirector,
+  verifyPartyIdeologySequence,
+} from '../src/extraction/partyListEvidence.js'
 
 const corpusDirectory = fileURLToPath(new URL('../../corpus/', import.meta.url))
 const corpusPartyRecordsSchema = z.array(z.object({
   externalId: z.string(),
   nombre_oficial: z.string(),
 }).passthrough())
-const MAX_PARTY_CALLS_PER_EXTRACTION = 3
-const MAX_PARTY_CALLS_PER_REQUEST = 3
+const MAX_PARTY_CALLS_PER_EXTRACTION = 2
+const MAX_PARTY_CALLS_PER_REQUEST = 2
 
 const partyEvidenceSchema = z.object({
   valor: z.string().nullable(),
@@ -85,11 +89,18 @@ const profileFields = [
 function parseArgs(args: string[]) {
   const parsed = new Map<string, string>()
   let confirmed = false
+  let listsOnly = false
   for (let index = 0; index < args.length;) {
     const key = args[index]
     if (key === '--yes') {
       if (confirmed) throw new Error('No repitas la opción --yes.')
       confirmed = true
+      index += 1
+      continue
+    }
+    if (key === '--lists-only') {
+      if (listsOnly) throw new Error('No repitas la opción --lists-only.')
+      listsOnly = true
       index += 1
       continue
     }
@@ -101,7 +112,7 @@ function parseArgs(args: string[]) {
       value.startsWith('--') ||
       parsed.has(key)
     ) {
-      throw new Error('Uso: npm run extract:party -- --party-id partido:slug [--pdf <archivo.pdf>] [--model nombre] [--yes]')
+      throw new Error('Uso: npm run extract:party -- --party-id partido:slug [--pdf <archivo.pdf>] [--model nombre] [--lists-only] [--yes]')
     }
     parsed.set(key, value)
     index += 2
@@ -113,7 +124,7 @@ function parseArgs(args: string[]) {
     throw new Error('Se requiere --party-id partido:slug; --pdf es opcional y debe estar dentro de corpus/documents/partidos/.')
   }
   if (parsed.has('--model') && !model) throw new Error('--model no puede estar vacío.')
-  return { pdf, partyId, model, confirmed }
+  return { pdf, partyId, model, confirmed, listsOnly }
 }
 
 function validateOrNull(
@@ -146,7 +157,7 @@ function validateOrNull(
 }
 
 async function main() {
-  const { pdf, partyId, model, confirmed } = parseArgs(process.argv.slice(2))
+  const { pdf, partyId, model, confirmed, listsOnly } = parseArgs(process.argv.slice(2))
   const document = await resolvePartyDocument('partidos', partyId, pdf)
   const pages = await extractPdfPages(document.path)
   const scan = scanReport(pages, document.fileName)
@@ -158,9 +169,15 @@ async function main() {
     nombre_oficial,
   }))
   const identity = inspectPartyIdentity(pages, partyId, knownParties)
-  const groups = groupPages(pages)
+  const groups = listsOnly
+    ? [pages.filter((page) => page.page === 1 && !page.possibleScan)]
+    : groupPages(pages)
+  if (listsOnly && groups[0]?.length !== 1) {
+    throw new Error('El modo --lists-only requiere texto verificable en la página 1.')
+  }
   const metrics = planPreflight(pages, document.fileName, MAX_PARTY_CALLS_PER_REQUEST)
-  const theoreticalMaxCalls = groups.length * MAX_PARTY_CALLS_PER_REQUEST
+  const maxCallsPerRequest = listsOnly ? 1 : MAX_PARTY_CALLS_PER_REQUEST
+  const theoreticalMaxCalls = groups.length * maxCallsPerRequest
   const identityValid = identity.mencionesObjetivo.length > 0 &&
     identity.mencionesOtrosPartidos.length === 0
   const preflight = {
@@ -169,13 +186,13 @@ async function main() {
     paginasSinTexto: metrics.possibleScanCount,
     paginasSinTextoDetalle: metrics.possibleScanPages,
     umbralParada: 'Detener si las páginas sin texto superan el 20 %.',
-    bloques: metrics.bloques,
+    bloques: groups.length,
     presupuestoMaximoPorSolicitud: {
       initialCalls: 1,
-      retrySlots: MAX_PARTY_CALLS_PER_REQUEST - 1,
+      retrySlots: maxCallsPerRequest - 1,
       serviceUnavailable503RetryLimit: 3,
       validationRetryLimit: 2,
-      maxCallsPerRequest: MAX_PARTY_CALLS_PER_REQUEST,
+      maxCallsPerRequest,
     },
     llamadasMaximasTeoricas: theoreticalMaxCalls,
     limiteGlobalPorPartido: MAX_PARTY_CALLS_PER_EXTRACTION,
@@ -222,7 +239,7 @@ async function main() {
         schema: partyResponseSchema,
         model,
         parseContent: parsePartyProfileResponse,
-        maxCalls: Math.min(MAX_PARTY_CALLS_PER_REQUEST, remainingCalls),
+        maxCalls: Math.min(maxCallsPerRequest, remainingCalls),
         onRequest: () => {
           if (callsStarted >= MAX_PARTY_CALLS_PER_EXTRACTION) {
             throw new Error(`Se alcanzó el límite global de ${MAX_PARTY_CALLS_PER_EXTRACTION} llamadas para este partido.`)
@@ -245,6 +262,12 @@ async function main() {
           'Devuelve como máximo cuatro etiquetas ideológicas expresas en el PDF y solo directivos que aparezcan en él.',
           `No uses estos términos valorativos en ningún valor: ${PARTY_PROFILE_VALORATIVE_TERMS.join(', ')}.`,
           'Devuelve ideologias como una lista de objetos con la clave etiqueta; cada directivo debe tener cargo, nombre y orden. Cada evidencia no nula es un objeto con valor, pagina y cita; un campo ausente o sin respaldo puede ser null.',
+          ...(listsOnly ? [
+            'En este modo extrae únicamente las ideologías y directivos de la ficha del partido; no incluyas candidatos de listas parlamentarias.',
+            'Devuelve exactamente las primeras cuatro etiquetas que aparecen bajo el encabezado Ideología, en el mismo orden y sin saltar ninguna.',
+            'Las cuatro etiquetas deben compartir una cita literal y página; dentro de esa cita el encabezado Ideología debe preceder a las etiquetas y entre ellas solo puede haber espacios o puntuación. Si no puedes respaldar las cuatro consecutivas, devuelve ideologias como una lista vacía.',
+            'Para cada directivo incluye cargo y nombre con citas literales de la página, de al menos ocho palabras cada una; si falta evidencia verificable, omite ese directivo.',
+          ] : []),
           'Ejemplo ficticio de la estructura (todos sus datos son inventados y no deben copiarse):',
           partyResponseExample,
           'Responde únicamente con ese objeto JSON, sin envoltorios. Mantén los campos en la raíz del objeto.',
@@ -292,17 +315,19 @@ async function main() {
         index + 1,
         rejected,
       )
-      verifiedAnswer.ideologias = answer.ideologias.flatMap((item, itemIndex) => {
-        const etiqueta = validateOrNull(
-          `ideologias.${itemIndex}.etiqueta`,
-          item.etiqueta,
-          pages,
-          allowedPages,
-          index + 1,
-          rejected,
-        )
-        return etiqueta.valor === null ? [] : [{ etiqueta }]
-      })
+      if (!listsOnly) {
+        verifiedAnswer.ideologias = answer.ideologias.flatMap((item, itemIndex) => {
+          const etiqueta = validateOrNull(
+            `ideologias.${itemIndex}.etiqueta`,
+            item.etiqueta,
+            pages,
+            allowedPages,
+            index + 1,
+            rejected,
+          )
+          return etiqueta.valor === null ? [] : [{ etiqueta }]
+        })
+      }
       verifiedAnswer.directivos = answer.directivos.flatMap((item, itemIndex) => {
         const cargo = validateOrNull(
           `directivos.${itemIndex}.cargo`,
@@ -338,6 +363,87 @@ async function main() {
       process.exitCode = 1
       return
     }
+  }
+
+  if (listsOnly) {
+    const partySlug = partyId.slice('partido:'.length)
+    const labelCandidates = answers.flatMap((answer) => answer.ideologias)
+    const ideologyCheck = verifyPartyIdeologySequence(labelCandidates, pages)
+    const ideologyRecords = ideologyCheck.valid
+      ? labelCandidates.map(({ etiqueta }, index) => ({
+        externalId: `partido-ideologia:${partySlug}:${slug(String(etiqueta.valor))}`,
+        partido_ref: partyId,
+        orden: index + 1,
+        etiqueta: etiqueta.valor,
+      }))
+      : []
+    if (!ideologyCheck.valid) {
+      rejected.push({
+        campo: 'ideologias',
+        motivo: ideologyCheck.reason,
+      })
+    }
+
+    const directorEvidence = answers.flatMap((answer) => answer.directivos)
+    const directors = new Map<string, Record<string, unknown>>()
+    const verifiedDirectors: Array<Record<string, unknown>> = []
+    for (const [index, director] of directorEvidence.entries()) {
+      const verification = verifyPartyDirector(director, pages)
+      if (!verification.valid ||
+          director.cargo.valor === null ||
+          director.nombre.valor === null) {
+        rejected.push({
+          campo: `directivos.${index}`,
+          cargo: director.cargo.valor,
+          nombre: director.nombre.valor,
+          motivo: verification.reason ?? 'Falta cargo o nombre verificable.',
+        })
+        continue
+      }
+      const order = director.orden ?? index + 1
+      const externalId = `partido-directivo:${partySlug}:${order}:${slug(director.nombre.valor)}`
+      directors.set(externalId, {
+        externalId,
+        partido_ref: partyId,
+        cargo: director.cargo.valor,
+        nombre: director.nombre.valor,
+        orden: order,
+      })
+      verifiedDirectors.push({
+        cargo: director.cargo,
+        nombre: director.nombre,
+        orden: order,
+      })
+    }
+
+    const directorRecords = [...directors.values()]
+    for (const [index, item] of directorRecords.entries()) item.orden = index + 1
+    await writeJson(resolve(runDirectory, 'partido_ideologia.json'), ideologyRecords)
+    await writeJson(resolve(runDirectory, 'partido_directivos.json'), directorRecords)
+    const report = {
+      archivo: document.fileName,
+      origenDocumento: 'WIKIPEDIA',
+      etiquetasIdeologicas: ideologyRecords.map((item, index) => ({
+        ...item,
+        evidencia: labelCandidates[index]?.etiqueta ?? null,
+      })),
+      secuenciaIdeologicaVerificada: ideologyCheck,
+      directivos: verifiedDirectors,
+      llamadasRealizadas: callsStarted,
+      rechazos: rejected,
+      outputGenerated: true,
+    }
+    await writeJson(resolve(runDirectory, 'informe-revision.json'), report)
+    await writeJson(resolve(runDirectory, 'informe-rechazos.json'), rejected)
+    console.log(JSON.stringify({
+      archivo: document.fileName,
+      etiquetasRegistradas: ideologyRecords.map(({ etiqueta }) => etiqueta),
+      directivosRegistrados: directorRecords.map(({ cargo, nombre }) => ({ cargo, nombre })),
+      motivoEtiquetasOmitidas: ideologyCheck.valid ? null : ideologyCheck.reason,
+      llamadasRealizadas: callsStarted,
+      directorioBorrador: runDirectory,
+    }, null, 2))
+    return
   }
 
   const records = new Map<string, {
