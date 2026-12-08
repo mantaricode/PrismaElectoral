@@ -5,32 +5,32 @@
     "siglas": null,
     "url_logo": null,
     "fecha_fundacion": null,
-    "lider_presidente": null,
+    "lider_presidente": "Carlos Espá",
     "sede_principal": null,
     "membresia_afiliados": null,
-    "descripcion_corta": null,
+    "descripcion_corta": "Partido político peruano fundado en 2022 por Carlos Espá, con orientación de derecha y posturas liberales y conservadoras.",
     "historia_origen": null,
-    "historia_trayectoria": null,
+    "historia_trayectoria": "El partido logró su inscripción formal en el ROP del Jurado Nacional de Elecciones el 18 de marzo de 2024.",
     "historia_escenario": null,
     "posicion_espectro": null,
     "fuente_espectro_ref": null,
-    "ideologia_sintesis": null
+    "ideologia_sintesis": "Neoliberalismo, conservadurismo fiscal, nacionalismo liberal y republicanismo."
   },
   {
     "externalId": "partido:peru-libre",
     "nombre_oficial": "Partido Político Nacional Perú Libre",
-    "siglas": null,
+    "siglas": "PL",
     "url_logo": null,
     "fecha_fundacion": null,
-    "lider_presidente": null,
-    "sede_principal": null,
+    "lider_presidente": "Vladimir Cerrón",
+    "sede_principal": "Casa Sal y Rosas : Av. Brasil 170, Breña , Lima",
     "membresia_afiliados": null,
     "descripcion_corta": null,
-    "historia_origen": null,
+    "historia_origen": "Fue fundado el 13 de agosto de 2008 como Movimiento Político Regional Perú Libre en Huancayo, Junín, por Vladimir Cerrón.",
     "historia_trayectoria": null,
     "historia_escenario": null,
     "posicion_espectro": null,
     "fuente_espectro_ref": null,
-    "ideologia_sintesis": null
+    "ideologia_sintesis": "Marxista-leninista, mariateguista y socialista."
   }
 ]
