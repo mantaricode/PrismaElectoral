@@ -220,6 +220,37 @@
   margin: 18px 0;
 }
 
+.party-history-content {
+  display: grid;
+  gap: 20px;
+}
+
+.party-history-block h3 {
+  margin: 0;
+}
+
+.party-history-block h4 {
+  margin: 14px 0 8px;
+  color: #34445a;
+  font-size: 13px;
+}
+
+.party-ideology-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.party-ideology-badge {
+  padding: 5px 9px;
+  border: 1px solid #d5dce7;
+  border-radius: 999px;
+  background: #f5f7fa;
+  color: #34445a;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
 .party-field,
 .candidate-field {
   min-width: 0;

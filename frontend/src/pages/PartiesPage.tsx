@@ -4,6 +4,8 @@ import { EmptyState } from '../components/atoms/EmptyState'
 import { Notice } from '../components/atoms/Notice'
 import { PlanProposalCard } from '../components/molecules/PlanProposalCard'
 import { PartyCardDescription } from '../components/molecules/PartyCardDescription'
+import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
+import { PartyHistorySection } from '../components/molecules/PartyHistorySection'
 import { PartyWikipediaNotice } from '../components/molecules/PartyWikipediaNotice'
 import { api } from '../services/api'
 import type {
@@ -31,13 +33,6 @@ const cargos: Array<{ value: PartyCargo; label: string }> = [
 ]
 
 type PartyTab = 'history' | 'plan' | 'organization'
-
-function InfoField({ label, value }: { label: string; value: string | number | null }) {
-  return <div className="party-field">
-    <dt>{label}</dt>
-    <dd>{value ?? noInformation}</dd>
-  </div>
-}
 
 function partyListUrl(page: number, search: string) {
   return { page, limit: pageSize, search: search.trim() || undefined }
@@ -200,15 +195,7 @@ export function PartyDetailPage() {
 
   return <main className="page-shell phase-page">
     <Link className="back-link" to="/partidos">← Volver a partidos</Link>
-    <header className="profile-header phase-profile-header">
-      <div className="phase-card__portrait">
-        {party.logoUrl ? <img src={party.logoUrl} alt={`Logo de ${party.name}`} /> : <span aria-hidden="true">Sin logo</span>}
-      </div>
-      <div>
-        <p className="eyebrow">{party.acronym ?? noInformation}</p>
-        <h1>{party.name}</h1>
-      </div>
-    </header>
+    <PartyDetailHeading party={party} />
     <div className="phase-tabs" role="tablist" aria-label="Secciones de la ficha del partido">
       {([
         ['history', 'Historia e ideología'],
@@ -229,22 +216,7 @@ export function PartyDetailPage() {
       {activeTab === 'history' && <>
         <h2>Historia e ideología</h2>
         <PartyWikipediaNotice />
-        <dl className="party-fields">
-          <InfoField label="Descripción" value={party.shortDescription} />
-          <InfoField label="Fecha de fundación" value={party.foundingDate} />
-          <InfoField label="Liderazgo registrado" value={party.presidentLeader} />
-          <InfoField label="Sede principal" value={party.headquarters} />
-          <InfoField label="Afiliación registrada" value={party.affiliateCount} />
-          <InfoField label="Origen" value={party.history.origin} />
-          <InfoField label="Trayectoria" value={party.history.trajectory} />
-          <InfoField label="Escenario 2026" value={party.history.scenario2026} />
-          <InfoField label="Síntesis ideológica" value={party.ideology.summary} />
-          <InfoField label="Posición registrada" value={party.ideology.position} />
-        </dl>
-        <h3>Etiquetas ideológicas registradas</h3>
-        {party.ideology.labels.length === 0
-          ? <p>{noInformation}</p>
-          : <ul>{party.ideology.labels.map((item) => <li key={item.order}>{item.label}</li>)}</ul>}
+        <PartyHistorySection party={party} />
         {party.ideology.source && <p>
           Fuente: {party.ideology.source.name}{' '}
           <a href={party.ideology.source.url} target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>
