@@ -68,4 +68,36 @@ describe('parser tolerante de respuestas del perfil partidario', () => {
     expect(parsed.ideologias).toEqual([{ etiqueta: evidence }])
     expect(parsed.nullReasons.siglas).toBe('El modelo devolvió null para este campo.')
   })
+
+  it('aplica una cita compartida explícita a las etiquetas y directivos', () => {
+    const citation = 'Ideología Neoliberalismo Conservadurismo fiscal Nacionalismo liberal Populismo de derecha'
+    const directorCitation = 'Partido SíCreo Presidente Carlos Espá Vicepresidente Fernando Espá Secretario general Melitza Yanzich'
+    const parsed = parsePartyProfileResponse(JSON.stringify({
+      ideologias: [
+        { etiqueta: 'Neoliberalismo', evidencia: { pagina: 1, cita: citation } },
+        { etiqueta: 'Conservadurismo fiscal', evidencia: { pagina: 1, cita: citation } },
+        { etiqueta: 'Nacionalismo liberal', evidencia: { pagina: 1, cita: citation } },
+        { etiqueta: 'Populismo de derecha', evidencia: { pagina: 1, cita: citation } },
+      ],
+      directivos: [{
+        cargo: 'Presidente',
+        nombre: 'Carlos Espá',
+        orden: 1,
+        evidencia: { valor: 'Carlos Espá', pagina: 1, cita: directorCitation },
+      }],
+    }))
+
+    expect(parsed.ideologias.map(({ etiqueta }) => etiqueta)).toEqual([
+      { valor: 'Neoliberalismo', pagina: 1, cita: citation },
+      { valor: 'Conservadurismo fiscal', pagina: 1, cita: citation },
+      { valor: 'Nacionalismo liberal', pagina: 1, cita: citation },
+      { valor: 'Populismo de derecha', pagina: 1, cita: citation },
+    ])
+    expect(parsed.directivos).toEqual([{
+      cargo: { valor: 'Presidente', pagina: 1, cita: directorCitation },
+      nombre: { valor: 'Carlos Espá', pagina: 1, cita: directorCitation },
+      orden: 1,
+    }])
+    expect(parsed.ignoredKeys).toEqual([])
+  })
 })

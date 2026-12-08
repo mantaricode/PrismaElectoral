@@ -94,6 +94,24 @@ function normalizeEvidence(
   }
 }
 
+function normalizeValueWithSharedEvidence(
+  field: string,
+  value: unknown,
+  sharedEvidence: unknown,
+  ignoredKeys: string[],
+  nullReasons: Record<string, string>,
+): PartyProfileEvidence {
+  if (!isRecord(sharedEvidence)) {
+    nullReasons[field] = 'Falta una cita compartida para este valor.'
+    return emptyEvidence()
+  }
+  return normalizeEvidence(field, {
+    valor: value,
+    pagina: sharedEvidence.pagina,
+    cita: sharedEvidence.cita,
+  }, ignoredKeys, nullReasons)
+}
+
 export function parsePartyProfileResponse(content: string): ParsedPartyProfileResponse {
   const decoded = parseJsonContent(content)
   if (!isRecord(decoded)) {
@@ -132,7 +150,15 @@ export function parsePartyProfileResponse(content: string): ParsedPartyProfileRe
   } else if (Array.isArray(source.ideologias)) {
     source.ideologias.forEach((item, index) => {
       const evidence = isRecord(item) && Object.hasOwn(item, 'etiqueta')
-        ? item.etiqueta
+        ? typeof item.etiqueta === 'string'
+          ? normalizeValueWithSharedEvidence(
+            `ideologias.${index}.etiqueta`,
+            item.etiqueta,
+            item.evidencia,
+            ignoredKeys,
+            nullReasons,
+          )
+          : item.etiqueta
         : item
       const etiqueta = normalizeEvidence(
         `ideologias.${index}.etiqueta`,
@@ -157,22 +183,27 @@ export function parsePartyProfileResponse(content: string): ParsedPartyProfileRe
         return
       }
       for (const key of Object.keys(item)) {
-        if (!['cargo', 'nombre', 'orden'].includes(key)) {
+        if (!['cargo', 'nombre', 'orden', 'evidencia'].includes(key)) {
           ignoredKeys.push(`directivos.${index}.${key}`)
         }
       }
-      const cargo = normalizeEvidence(
-        `directivos.${index}.cargo`,
-        item.cargo,
-        ignoredKeys,
-        nullReasons,
-      )
-      const nombre = normalizeEvidence(
-        `directivos.${index}.nombre`,
-        item.nombre,
-        ignoredKeys,
-        nullReasons,
-      )
+      const normalizeDirectorField = (field: 'cargo' | 'nombre') =>
+        typeof item[field] === 'string' && isRecord(item.evidencia)
+          ? normalizeValueWithSharedEvidence(
+            `directivos.${index}.${field}`,
+            item[field],
+            item.evidencia,
+            ignoredKeys,
+            nullReasons,
+          )
+          : normalizeEvidence(
+            `directivos.${index}.${field}`,
+            item[field],
+            ignoredKeys,
+            nullReasons,
+          )
+      const cargo = normalizeDirectorField('cargo')
+      const nombre = normalizeDirectorField('nombre')
       const orden = typeof item.orden === 'number' && Number.isInteger(item.orden)
         ? item.orden
         : null

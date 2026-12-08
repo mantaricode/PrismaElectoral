@@ -73,6 +73,20 @@ const partyResponseExample = JSON.stringify({
   directivos: [],
 }, null, 2)
 
+const partyListsResponseExample = JSON.stringify({
+  ideologias: [
+    { etiqueta: { valor: 'EJEMPLO FICTICIO UNO', pagina: 999, cita: 'Documento ficticio enumera Ideología EJEMPLO FICTICIO UNO EJEMPLO FICTICIO DOS EJEMPLO FICTICIO TRES EJEMPLO FICTICIO CUATRO.' } },
+    { etiqueta: { valor: 'EJEMPLO FICTICIO DOS', pagina: 999, cita: 'Documento ficticio enumera Ideología EJEMPLO FICTICIO UNO EJEMPLO FICTICIO DOS EJEMPLO FICTICIO TRES EJEMPLO FICTICIO CUATRO.' } },
+    { etiqueta: { valor: 'EJEMPLO FICTICIO TRES', pagina: 999, cita: 'Documento ficticio enumera Ideología EJEMPLO FICTICIO UNO EJEMPLO FICTICIO DOS EJEMPLO FICTICIO TRES EJEMPLO FICTICIO CUATRO.' } },
+    { etiqueta: { valor: 'EJEMPLO FICTICIO CUATRO', pagina: 999, cita: 'Documento ficticio enumera Ideología EJEMPLO FICTICIO UNO EJEMPLO FICTICIO DOS EJEMPLO FICTICIO TRES EJEMPLO FICTICIO CUATRO.' } },
+  ],
+  directivos: [{
+    cargo: { valor: 'EJEMPLO FICTICIO', pagina: 999, cita: 'Documento ficticio identifica a EJEMPLO FICTICIO como directivo responsable.' },
+    nombre: { valor: 'EJEMPLO FICTICIO', pagina: 999, cita: 'Documento ficticio identifica a EJEMPLO FICTICIO como directivo responsable.' },
+    orden: 1,
+  }],
+}, null, 2)
+
 const profileFields = [
   'siglas',
   'fecha_fundacion',
@@ -264,9 +278,12 @@ async function main() {
           'Devuelve ideologias como una lista de objetos con la clave etiqueta; cada directivo debe tener cargo, nombre y orden. Cada evidencia no nula es un objeto con valor, pagina y cita; un campo ausente o sin respaldo puede ser null.',
           ...(listsOnly ? [
             'En este modo extrae únicamente las ideologías y directivos de la ficha del partido; no incluyas candidatos de listas parlamentarias.',
+            'En --lists-only devuelve exactamente solo las claves ideologias y directivos, usando para cada etiqueta y cargo/nombre un objeto valor, pagina y cita. No uses campos de perfil.',
             'Devuelve exactamente las primeras cuatro etiquetas que aparecen bajo el encabezado Ideología, en el mismo orden y sin saltar ninguna.',
             'Las cuatro etiquetas deben compartir una cita literal y página; dentro de esa cita el encabezado Ideología debe preceder a las etiquetas y entre ellas solo puede haber espacios o puntuación. Si no puedes respaldar las cuatro consecutivas, devuelve ideologias como una lista vacía.',
             'Para cada directivo incluye cargo y nombre con citas literales de la página, de al menos ocho palabras cada una; si falta evidencia verificable, omite ese directivo.',
+            'Usa exactamente esta estructura ilustrativa ficticia, reemplazando todos los valores ficticios por datos y citas del PDF:',
+            partyListsResponseExample,
           ] : []),
           'Ejemplo ficticio de la estructura (todos sus datos son inventados y no deben copiarse):',
           partyResponseExample,
@@ -294,27 +311,32 @@ async function main() {
         })
       }
       for (const [field, reason] of Object.entries(answer.nullReasons)) {
+        if (listsOnly && !field.startsWith('ideologias') && !field.startsWith('directivos')) {
+          continue
+        }
         nullReasons.set(field, reason)
         rejected.push({ bloque: index + 1, campo: field, motivo: reason })
       }
-      for (const field of profileFields) {
-        verifiedAnswer.fields[field] = validateOrNull(
-          field,
-          answer.fields[field]!,
+      if (!listsOnly) {
+        for (const field of profileFields) {
+          verifiedAnswer.fields[field] = validateOrNull(
+            field,
+            answer.fields[field]!,
+            pages,
+            allowedPages,
+            index + 1,
+            rejected,
+          )
+        }
+        verifiedAnswer.fields.anio_fundacion_detectado = validateOrNull(
+          'anio_fundacion_detectado',
+          answer.fields.anio_fundacion_detectado!,
           pages,
           allowedPages,
           index + 1,
           rejected,
         )
       }
-      verifiedAnswer.fields.anio_fundacion_detectado = validateOrNull(
-        'anio_fundacion_detectado',
-        answer.fields.anio_fundacion_detectado!,
-        pages,
-        allowedPages,
-        index + 1,
-        rejected,
-      )
       if (!listsOnly) {
         verifiedAnswer.ideologias = answer.ideologias.flatMap((item, itemIndex) => {
           const etiqueta = validateOrNull(
