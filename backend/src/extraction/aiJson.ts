@@ -23,6 +23,7 @@ export type JsonCallOptions<T> = {
   userPrompt: string
   parseContent?: (content: string) => unknown
   expectedFormat?: string
+  maxCalls?: number
   onRequest?: () => void
   rawLogPath: string
   auditContext: Record<string, string | number>
@@ -68,6 +69,10 @@ export async function requestValidatedJson<T>(
   await mkdir(dirname(options.rawLogPath), { recursive: true })
 
   const model = options.model ?? config.AI_MODEL
+  const maxCalls = options.maxCalls ?? MAX_BLOCK_REQUESTS
+  if (!Number.isInteger(maxCalls) || maxCalls < 1 || maxCalls > MAX_BLOCK_REQUESTS) {
+    throw new Error(`maxCalls debe ser un entero entre 1 y ${MAX_BLOCK_REQUESTS}.`)
+  }
   const fetchRequest = runtime.fetch ?? fetch
   const sleep = runtime.wait ?? wait
   let feedback: string | undefined
@@ -76,7 +81,7 @@ export async function requestValidatedJson<T>(
   let serviceUnavailableRetries = 0
   let transientRetries = 0
 
-  for (let attempt = 1; attempt <= MAX_BLOCK_REQUESTS; attempt += 1) {
+  for (let attempt = 1; attempt <= maxCalls; attempt += 1) {
     options.onRequest?.()
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), config.AI_REQUEST_TIMEOUT)
@@ -109,7 +114,7 @@ export async function requestValidatedJson<T>(
         : 'Fallo de red al contactar al proveedor.'
       await logTransportError(options, model, attempt, message)
       lastIssues = [message]
-      if (attempt < MAX_BLOCK_REQUESTS) {
+      if (attempt < maxCalls) {
         await sleep(Math.min(attempt, 2) * 1000)
         continue
       }
@@ -130,14 +135,14 @@ export async function requestValidatedJson<T>(
     if (!response.ok) {
       lastIssues = [`El proveedor respondió HTTP ${response.status}.`]
       if (response.status === 503 && serviceUnavailableRetries < HTTP_503_BACKOFF_MS.length &&
-          attempt < MAX_BLOCK_REQUESTS) {
+          attempt < maxCalls) {
         const delay = HTTP_503_BACKOFF_MS[serviceUnavailableRetries]!
         serviceUnavailableRetries += 1
         await sleep(delay)
         continue
       }
       if ((response.status >= 500 || response.status === 429) &&
-          attempt < MAX_BLOCK_REQUESTS && transientRetries < 2) {
+          attempt < maxCalls && transientRetries < 2) {
         transientRetries += 1
         await sleep(transientRetries * 1000)
         continue
@@ -204,10 +209,10 @@ export async function requestValidatedJson<T>(
       throw new Error(`Respuesta rechazada tras ${MAX_JSON_ATTEMPTS} validaciones: ${lastIssues.join('; ')}`)
     }
     feedback = validationFeedback(lastIssues, options.expectedFormat)
-    if (attempt < MAX_BLOCK_REQUESTS) {
+    if (attempt < maxCalls) {
       await sleep(Math.min(validationFailures, 2) * 1000)
     }
   }
 
-  throw new Error(`Respuesta rechazada tras ${MAX_BLOCK_REQUESTS} llamadas: ${lastIssues.join('; ')}`)
+  throw new Error(`Respuesta rechazada tras ${maxCalls} llamadas: ${lastIssues.join('; ')}`)
 }

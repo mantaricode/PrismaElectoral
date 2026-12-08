@@ -34,7 +34,7 @@ function extractBalancedJson(value: string, start: number) {
   return null
 }
 
-function parseJsonContent(content: string): unknown {
+export function parseJsonContent(content: string): unknown {
   const cleaned = content
     .replace(/```(?:json)?/giu, '')
     .trim()

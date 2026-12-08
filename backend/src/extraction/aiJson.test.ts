@@ -213,4 +213,23 @@ describe('solicitudes JSON para extracción de planes', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
     await rm(directory, { recursive: true, force: true })
   })
+
+  it('respeta el máximo menor de llamadas solicitado por una extracción', async () => {
+    const fetchMock = vi.fn<typeof fetch>()
+      .mockImplementation(async () => new Response('busy', { status: 503 }))
+    const directory = await mkdtemp(join(tmpdir(), 'party-json-call-limit-'))
+
+    await expect(requestValidatedJson({
+      schema: responseSchema,
+      systemPrompt: 'system',
+      userPrompt: 'user',
+      maxCalls: 3,
+      rawLogPath: join(directory, 'responses.jsonl'),
+      auditContext: { bloque: 1 },
+    }, { fetch: fetchMock, wait: vi.fn().mockResolvedValue(undefined) }))
+      .rejects.toThrow('El proveedor de IA respondió HTTP 503.')
+
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    await rm(directory, { recursive: true, force: true })
+  })
 })
