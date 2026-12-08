@@ -182,6 +182,14 @@ export interface PartyComparisonProposal {
   source: CatalogSource | null
 }
 
+export interface PartyComparisonRelatedProposal extends PartyComparisonProposal {
+  temaPrincipal: {
+    id: number
+    dimension: TopicDimension
+    nombre: string
+  } | null
+}
+
 export interface ComparisonParty {
   party: Pick<PartySummary, 'id' | 'name' | 'acronym'>
   planLoaded: boolean
@@ -191,6 +199,7 @@ export interface ComparisonParty {
   excludedUnverifiedCount: number
   status: string | null
   proposals: PartyComparisonProposal[]
+  relacionadas: PartyComparisonRelatedProposal[]
   concretion: {
     proposalCount: number
     withMeta: number

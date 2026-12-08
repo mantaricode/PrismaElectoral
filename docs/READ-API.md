@@ -203,7 +203,7 @@ Solicitud:
 { "partyIds": [5, 6], "topicIds": [2] }
 ```
 
-`POST /api/comparisons` presenta, por tema y partido, las propuestas verificadas y los conteos; no genera puntajes, rankings ni conclusiones valorativas.
+`POST /api/comparisons` cuenta y devuelve en `proposals` solo las propuestas verificadas cuyo tema principal coincide con el tema consultado. `relacionadas` reúne las propuestas verificadas vinculadas al tema consultado cuyo tema principal es otro; cada una incluye `temaPrincipal`. Los totales y el perfil de concreción corresponden solo al tema principal. La ruta no genera puntajes, rankings ni conclusiones valorativas.
 
 ```json
 {
@@ -213,6 +213,10 @@ Solicitud:
     "name": "(tema importado)",
     "parties": [{
       "party": { "id": 5, "name": "(partido importado)", "acronym": null },
+      "total": 1,
+      "verificadas": 1,
+      "no_verificadas": 0,
+      "excludedUnverifiedCount": 0,
       "proposals": [{
         "id": 21,
         "title": "(título importado)",
@@ -226,6 +230,18 @@ Solicitud:
         "indicatorCount": 1,
         "plan": { "period": "2026-2031", "pdfUrl": "(URL del PDF)" },
         "source": null
+      }],
+      "relacionadas": [{
+        "id": 22,
+        "title": "(título relacionado)",
+        "summary": "(resumen importado)",
+        "citation": "(cita del plan)",
+        "pdfStartPage": 14,
+        "temaPrincipal": {
+          "id": 4,
+          "dimension": "ECONOMICA",
+          "nombre": "(tema principal del catálogo)"
+        }
       }],
       "concretion": {
         "proposalCount": 1,

@@ -7,6 +7,7 @@ import { api } from '../services/api'
 import type {
   ComparisonResult,
   PartyComparisonProposal,
+  PartyComparisonRelatedProposal,
   PartySummary,
   Topic,
 } from '../types'
@@ -143,7 +144,7 @@ export function ComparePage() {
           {topic.parties.map((party) => <article className="phase-comparison-column" key={party.party.id}>
             <h4>{party.party.name}</h4>
             <dl className="comparison-concretion">
-              <dt>Propuestas verificadas</dt><dd>{party.concretion.proposalCount}</dd>
+              <dt>Propuestas con este tema principal</dt><dd>{party.concretion.proposalCount}</dd>
               <dt>Con meta</dt><dd>{party.concretion.withMeta}</dd>
               <dt>Con plazo</dt><dd>{party.concretion.withDeadline}</dd>
               <dt>Con presupuesto</dt><dd>{party.concretion.withBudget}</dd>
@@ -151,8 +152,14 @@ export function ComparePage() {
             </dl>
             {party.excludedUnverifiedCount > 0 && <p>{party.excludedUnverifiedCount} propuestas no verificadas excluidas.</p>}
             {party.proposals.length === 0
-              ? <p className="phase-empty-message">Sin propuestas verificadas cargadas sobre este tema</p>
+              ? <p className="phase-empty-message">Sin propuestas verificadas cargadas con este tema principal</p>
               : party.proposals.map((proposal) => <ComparisonProposal key={proposal.id} proposal={proposal} />)}
+            {party.relacionadas.length > 0 && <section className="comparison-related">
+              <h5>También relacionadas</h5>
+              {party.relacionadas.map((proposal) => (
+                <ComparisonRelatedProposal key={proposal.id} proposal={proposal} />
+              ))}
+            </section>}
           </article>)}
         </div>
       </section>)}
@@ -168,6 +175,20 @@ function ComparisonProposal({ proposal }: { proposal: PartyComparisonProposal })
     {proposal.metaText && <p><strong>Meta:</strong> {proposal.metaText}</p>}
     <p>Plazo: {proposal.hasDeadline ? 'Registrado' : 'Sin información registrada'} · Presupuesto: {proposal.hasBudget ? 'Registrado' : 'Sin información registrada'}</p>
     <p>Indicadores: {proposal.indicatorCount}</p>
+    <details>
+      <summary>Ver cita del plan</summary>
+      <blockquote>{proposal.citation}</blockquote>
+    </details>
+    <PlanPdfLink planId={proposal.plan.planId} page={proposal.pdfStartPage} />
+  </article>
+}
+
+function ComparisonRelatedProposal({ proposal }: { proposal: PartyComparisonRelatedProposal }) {
+  return <article className="comparison-proposal-card">
+    <VerificationLabel method={proposal.verificacion} />
+    <p><strong>Tema principal:</strong> {proposal.temaPrincipal?.nombre ?? 'Sin información registrada'}</p>
+    <h5>{proposal.title}</h5>
+    <p>{proposal.summary}</p>
     <details>
       <summary>Ver cita del plan</summary>
       <blockquote>{proposal.citation}</blockquote>

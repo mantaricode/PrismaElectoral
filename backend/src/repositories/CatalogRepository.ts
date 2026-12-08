@@ -496,6 +496,9 @@ export class CatalogRepository {
         pr.tiene_plazo, pr.tiene_presupuesto, pr.tiene_responsable,
         pr.verificacion,
         t.tema_id, t.dimension, t.nombre AS tema_nombre,
+        tema_principal.tema_id AS tema_principal_id,
+        tema_principal.dimension AS tema_principal_dimension,
+        tema_principal.nombre AS tema_principal_nombre,
         pt.es_principal,
         COALESCE(ind.indicador_count, 0) AS indicador_count,
         f.fuente_id AS fuente_id, f.nombre AS fuente_nombre,
@@ -507,6 +510,9 @@ export class CatalogRepository {
        JOIN partidos p ON p.partido_id = pg.partido_id
        JOIN propuesta_tema pt ON pt.propuesta_id = pr.propuesta_id
        JOIN temas t ON t.tema_id = pt.tema_id
+       LEFT JOIN propuesta_tema pt_principal
+         ON pt_principal.propuesta_id = pr.propuesta_id AND pt_principal.es_principal = TRUE
+       LEFT JOIN temas tema_principal ON tema_principal.tema_id = pt_principal.tema_id
        LEFT JOIN (
          SELECT propuesta_id, COUNT(*) AS indicador_count
          FROM propuesta_indicadores GROUP BY propuesta_id
@@ -539,6 +545,11 @@ export class CatalogRepository {
       dimension: row.dimension as string,
       topicName: row.tema_nombre as string,
       primaryTopic: Boolean(row.es_principal),
+      temaPrincipal: row.tema_principal_id === null ? null : {
+        id: Number(row.tema_principal_id),
+        dimension: row.tema_principal_dimension as string,
+        nombre: row.tema_principal_nombre as string,
+      },
       source: row.fuente_id === null ? null : sourceFrom(row),
     }))
   }
@@ -558,7 +569,7 @@ export class CatalogRepository {
        LEFT JOIN planes_gobierno pg ON pg.partido_id = p.partido_id
        LEFT JOIN propuestas pr ON pr.plan_id = pg.plan_id
        LEFT JOIN propuesta_tema pt ON pt.propuesta_id = pr.propuesta_id
-         AND pt.tema_id = t.tema_id
+         AND pt.tema_id = t.tema_id AND pt.es_principal = TRUE
        WHERE p.partido_id IN (${partyPlaceholders})
          AND t.tema_id IN (${topicPlaceholders})
        GROUP BY p.partido_id, t.tema_id`,

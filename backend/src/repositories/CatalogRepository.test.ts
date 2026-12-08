@@ -119,6 +119,9 @@ describe('CatalogRepository', () => {
         tema_id: 3,
         dimension: 'SOCIAL',
         tema_nombre: 'Educación',
+        tema_principal_id: 3,
+        tema_principal_dimension: 'SOCIAL',
+        tema_principal_nombre: 'Educación',
         es_principal: 1,
         indicador_count: 2,
         fuente_id: null,
@@ -137,6 +140,7 @@ describe('CatalogRepository', () => {
       hasMeta: true,
       indicatorCount: 2,
       verificacion: 'AUTOMATICA',
+      temaPrincipal: { id: 3, dimension: 'SOCIAL', nombre: 'Educación' },
       source: null,
     })
 
@@ -167,6 +171,7 @@ describe('CatalogRepository', () => {
     }])
     expect(sql).toContain('pr.verificada = TRUE')
     expect(sql).toContain('pr.verificada = FALSE')
+    expect(sql).toContain('pt.es_principal = TRUE')
     expect(values).toEqual([10, 3])
   })
 

@@ -43,6 +43,7 @@ describe('ComparisonService', () => {
       dimension: 'SOCIAL',
       topicName: 'Educación',
       primaryTopic: true,
+      temaPrincipal: { id: 5, dimension: 'SOCIAL', nombre: 'Educación' },
       source: null,
     }])
     repository.getComparisonProposalStats.mockReset().mockResolvedValue([
@@ -66,6 +67,7 @@ describe('ComparisonService', () => {
         verificacion: 'AUTOMATICA',
         plan: { planId: 10 },
       }],
+      relacionadas: [],
     })
     expect(partyB).toMatchObject({
       total: 0,
@@ -75,5 +77,72 @@ describe('ComparisonService', () => {
       proposals: [],
     })
     expect(JSON.stringify(result)).not.toContain('el plan no aborda')
+  })
+
+  it('separa como relacionadas las propuestas cuyo tema seleccionado no es el principal', async () => {
+    repository.getVerifiedProposals.mockResolvedValueOnce([
+      {
+        partyId: 1,
+        planId: 10,
+        period: '2026-2031',
+        planUrl: 'documents/planes/plan.pdf',
+        proposalId: 20,
+        title: 'Propuesta principal',
+        summary: 'Resumen documentado.',
+        citation: 'Cita textual.',
+        pdfStartPage: 12,
+        metaText: null,
+        hasMeta: true,
+        hasDeadline: false,
+        hasBudget: false,
+        hasResponsible: false,
+        verificacion: 'AUTOMATICA',
+        indicatorCount: 1,
+        topicId: 5,
+        dimension: 'SOCIAL',
+        topicName: 'Educación',
+        primaryTopic: true,
+        temaPrincipal: { id: 5, dimension: 'SOCIAL', nombre: 'Educación' },
+        source: null,
+      },
+      {
+        partyId: 1,
+        planId: 10,
+        period: '2026-2031',
+        planUrl: 'documents/planes/plan.pdf',
+        proposalId: 21,
+        title: 'Propuesta de varios temas',
+        summary: 'Resumen relacionado.',
+        citation: 'Cita textual relacionada.',
+        pdfStartPage: 14,
+        metaText: null,
+        hasMeta: false,
+        hasDeadline: false,
+        hasBudget: false,
+        hasResponsible: false,
+        verificacion: 'AUTOMATICA',
+        indicatorCount: 0,
+        topicId: 5,
+        dimension: 'SOCIAL',
+        topicName: 'Educación',
+        primaryTopic: false,
+        temaPrincipal: { id: 7, dimension: 'ECONOMICA', nombre: 'Economía y empleo' },
+        source: null,
+      },
+    ])
+    repository.getComparisonProposalStats.mockResolvedValueOnce([
+      { partyId: 1, topicId: 5, planLoaded: true, total: 1, verificadas: 1, no_verificadas: 0 },
+      { partyId: 2, topicId: 5, planLoaded: true, total: 0, verificadas: 0, no_verificadas: 0 },
+    ])
+
+    const result = await new ComparisonService().compare([1, 2], [5])
+    const partyA = result.topics[0]!.parties[0]!
+
+    expect(partyA.proposals.map((proposal) => proposal.title)).toEqual(['Propuesta principal'])
+    expect(partyA.relacionadas).toMatchObject([{
+      title: 'Propuesta de varios temas',
+      temaPrincipal: { id: 7, nombre: 'Economía y empleo' },
+    }])
+    expect(partyA.concretion.proposalCount).toBe(1)
   })
 })
