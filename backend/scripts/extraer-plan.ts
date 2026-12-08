@@ -29,6 +29,7 @@ import {
   planProposalsResponseSchema,
 } from '../src/extraction/planPrompt.js'
 import { catalogTopicByName } from '../src/importer/topicCatalog.js'
+import { createPlanDraftTopicRecords } from '../src/extraction/planDraftTopics.js'
 import { parsePlanProposalsResponse } from '../src/extraction/planResponseParser.js'
 import { mergePlanProposals } from '../src/extraction/planProposalMerge.js'
 import {
@@ -583,7 +584,9 @@ async function main() {
   })
 
   const partySlug = partyId.slice('partido:'.length)
-  const topicRecords = new Map<string, Record<string, unknown>>()
+  const topicRecords = new Map(
+    createPlanDraftTopicRecords().map((topic) => [topic.externalId, topic]),
+  )
   const proposalRecords: Record<string, unknown>[] = []
   const topicRelations: Record<string, unknown>[] = []
   const actionRecords: Record<string, unknown>[] = []
