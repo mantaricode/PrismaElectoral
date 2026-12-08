@@ -15,5 +15,22 @@
     "posicion_espectro": null,
     "fuente_espectro_ref": null,
     "ideologia_sintesis": null
+  },
+  {
+    "externalId": "partido:peru-libre",
+    "nombre_oficial": "Partido Político Nacional Perú Libre",
+    "siglas": null,
+    "url_logo": null,
+    "fecha_fundacion": null,
+    "lider_presidente": null,
+    "sede_principal": null,
+    "membresia_afiliados": null,
+    "descripcion_corta": null,
+    "historia_origen": null,
+    "historia_trayectoria": null,
+    "historia_escenario": null,
+    "posicion_espectro": null,
+    "fuente_espectro_ref": null,
+    "ideologia_sintesis": null
   }
 ]
