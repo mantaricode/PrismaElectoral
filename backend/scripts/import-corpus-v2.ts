@@ -118,7 +118,7 @@ async function main() {
     console.error(`Importación revertida: ${error instanceof Error ? error.message : 'error desconocido'}`)
     process.exitCode = 1
   } finally {
-    if (mode === 'apply') await closePool()
+    if (mode === 'apply' || mode === 'dry-run') await closePool()
   }
 }
 
