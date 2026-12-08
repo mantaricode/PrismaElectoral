@@ -1,6 +1,6 @@
 import { createHash, randomInt } from 'node:crypto'
-import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
-import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { mkdir, readFile, readdir, realpath, writeFile } from 'node:fs/promises'
+import { basename, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   citationAppearsOnPage,
@@ -12,6 +12,54 @@ const backendDirectory = fileURLToPath(new URL('../../', import.meta.url))
 export const workDirectory = resolve(backendDirectory, '.work/pdf-extraction')
 
 export type DocumentKind = 'planes' | 'partidos' | 'hojas-de-vida'
+type PartyDocumentKind = Extract<DocumentKind, 'planes' | 'partidos'>
+
+function normalizePartyDocumentName(value: string) {
+  return value
+    .replace(/\.pdf$/iu, '')
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, '')
+}
+
+function partyDocumentStem(fileName: string, kind: PartyDocumentKind) {
+  const stem = normalizePartyDocumentName(fileName)
+  const prefix = kind === 'planes' ? 'plandegobierno' : 'partido'
+  return stem.startsWith(prefix) ? stem.slice(prefix.length) : stem
+}
+
+export function matchPartyDocumentNames(
+  fileNames: readonly string[],
+  partyId: string,
+  kind: PartyDocumentKind,
+) {
+  const slugValue = partyId.replace(/^partido:/u, '')
+  const expected = normalizePartyDocumentName(slugValue)
+  return fileNames.filter((fileName) =>
+    extname(fileName).toLocaleLowerCase('es') === '.pdf' &&
+    partyDocumentStem(fileName, kind) === expected,
+  )
+}
+
+export function selectPartyDocumentName(
+  fileNames: readonly string[],
+  partyId: string,
+  kind: PartyDocumentKind,
+) {
+  const pdfNames = fileNames.filter((fileName) =>
+    extname(fileName).toLocaleLowerCase('es') === '.pdf',
+  )
+  const matches = matchPartyDocumentNames(pdfNames, partyId, kind)
+  const options = pdfNames.length > 0 ? pdfNames.join(', ') : '(ningún PDF)'
+  if (matches.length !== 1) {
+    const reason = matches.length === 0
+      ? `No se encontró un PDF para ${partyId}.`
+      : `Hay más de un PDF coincidente para ${partyId}: ${matches.join(', ')}.`
+    throw new Error(`${reason} Opciones disponibles: ${options}.`)
+  }
+  return matches[0]!
+}
 
 export function slug(value: string) {
   const result = value.normalize('NFD')
@@ -46,6 +94,22 @@ export async function assertDocumentPath(kind: DocumentKind, inputPath: string) 
     throw new Error(`El PDF resuelve fuera de corpus/documents/${kind}/.`)
   }
   return { path: realTarget, fileName: basename(realTarget) }
+}
+
+export async function resolvePartyDocument(
+  kind: PartyDocumentKind,
+  partyId: string,
+  inputPath?: string,
+) {
+  if (inputPath) return assertDocumentPath(kind, inputPath)
+
+  const documentDirectory = resolve(backendDirectory, '..', 'corpus', 'documents', kind)
+  const entries = await readdir(documentDirectory, { withFileTypes: true })
+  const pdfNames = entries
+    .filter((entry) => entry.isFile() && extname(entry.name).toLocaleLowerCase('es') === '.pdf')
+    .map((entry) => entry.name)
+  const fileName = selectPartyDocumentName(pdfNames, partyId, kind)
+  return assertDocumentPath(kind, resolve(documentDirectory, fileName))
 }
 
 export function createRunDirectory(label: string) {

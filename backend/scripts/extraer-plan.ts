@@ -6,12 +6,12 @@ import { config } from '../src/config.js'
 import { extractPdfPages, LOW_TEXT_THRESHOLD } from '../src/extraction/pdfText.js'
 import { validatePlanPartyIdentity } from '../src/extraction/partyIdentity.js'
 import {
-  assertDocumentPath,
   createStablePlanRunDirectory,
   groupPages,
   planPreflight,
   planBlockCachePath,
   randomReviewSample,
+  resolvePartyDocument,
   slug,
   stableId,
   toDocumentRelativePath,
@@ -118,8 +118,8 @@ function parseArgs(args: string[]) {
   const blocks = parsed.get('--blocks')
   const maxCallsValue = parsed.get('--max-calls')
   const maxCalls = maxCallsValue === undefined ? undefined : Number(maxCallsValue)
-  if (!pdf || !partyId || !/^partido:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(partyId)) {
-    throw new Error('Se requieren --pdf dentro de corpus/documents/planes/ y --party-id partido:slug.')
+  if (!partyId || !/^partido:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(partyId)) {
+    throw new Error('Se requiere --party-id partido:slug; --pdf es opcional y debe estar dentro de corpus/documents/planes/.')
   }
   if (sourceId && !/^fuente:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(sourceId)) {
     throw new Error('--source-id debe usar un identificador externo fuente:slug.')
@@ -210,7 +210,7 @@ async function loadBlockCache(
 async function main() {
   const { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed } =
     parseArgs(process.argv.slice(2))
-  const document = await assertDocumentPath('planes', pdf)
+  const document = await resolvePartyDocument('planes', partyId, pdf)
   const pages = await extractPdfPages(document.path)
   const knownParties = knownPartiesSchema.parse(
     JSON.parse(await readFile(resolve(corpusDirectory, 'partidos.json'), 'utf8')),

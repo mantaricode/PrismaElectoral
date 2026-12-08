@@ -3,9 +3,9 @@ import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { extractPdfPages, LOW_TEXT_THRESHOLD } from '../src/extraction/pdfText.js'
 import {
-  assertDocumentPath,
   createRunDirectory,
   groupPages,
+  resolvePartyDocument,
   scanReport,
   slug,
   toDocumentRelativePath,
@@ -46,16 +46,18 @@ function parseArgs(args: string[]) {
     const key = args[index]
     const value = args[index + 1]
     if (!key?.startsWith('--') || !value || parsed.has(key)) {
-      throw new Error('Uso: npm run extract:party -- --pdf <archivo.pdf> --party-id partido:slug')
+      throw new Error('Uso: npm run extract:party -- --party-id partido:slug [--pdf <archivo.pdf>] [--model nombre]')
     }
     parsed.set(key, value)
   }
   const pdf = parsed.get('--pdf')
   const partyId = parsed.get('--party-id')
-  if (!pdf || !partyId || !/^partido:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(partyId)) {
-    throw new Error('Se requieren --pdf dentro de corpus/documents/partidos/ y --party-id partido:slug.')
+  const model = parsed.get('--model')?.trim()
+  if (!partyId || !/^partido:[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(partyId)) {
+    throw new Error('Se requiere --party-id partido:slug; --pdf es opcional y debe estar dentro de corpus/documents/partidos/.')
   }
-  return { pdf, partyId }
+  if (parsed.has('--model') && !model) throw new Error('--model no puede estar vacío.')
+  return { pdf, partyId, model }
 }
 
 function verifyEvidence(
@@ -66,8 +68,8 @@ function verifyEvidence(
 }
 
 async function main() {
-  const { pdf, partyId } = parseArgs(process.argv.slice(2))
-  const document = await assertDocumentPath('partidos', pdf)
+  const { pdf, partyId, model } = parseArgs(process.argv.slice(2))
+  const document = await resolvePartyDocument('partidos', partyId, pdf)
   const pages = await extractPdfPages(document.path)
   const scan = scanReport(pages, document.fileName)
   const runDirectory = createRunDirectory(partyId)
@@ -95,6 +97,7 @@ async function main() {
     try {
       const answer = await requestValidatedJson({
         schema: partyResponseSchema,
+        model,
         rawLogPath: resolve(runDirectory, 'respuestas-ia.jsonl'),
         auditContext: { archivo: document.fileName, bloque: index + 1, paginas: group.map(({ page }) => page).join(',') },
         systemPrompt: [
