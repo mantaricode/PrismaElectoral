@@ -585,7 +585,7 @@ export function promoteApprovedPlanDraft(
       proposalsAfterDeduplication: reconciliation.winners.length,
       duplicateProposalsDiscarded: distinctProposalDuplicates.length,
       sameIdSourceCopiesMerged: sameIdSourceCopies,
-      deduplicationRule: 'Título normalizado idéntico en cualquier página; o, en la misma página, similitud de título >= 0.80 o similitud de cita >= 0.90. Se prefiere verificada, luego cita más larga y finalmente origen más reciente.',
+      deduplicationRule: 'Solo en el mismo plan y página: título normalizado idéntico, cita normalizada idéntica o una cita normalizada contenida en la otra. Se prefiere verificada, luego cita más larga y finalmente origen más reciente.',
       proposalLedger,
       duplicates: reconciliation.duplicates.map(({ discarded, selected, discardedOrigin, selectedOrigin }) => ({
         tipo: discarded.externalId === selected.externalId

@@ -3,6 +3,7 @@ import { normalizeCitationText } from './pdfText.js'
 export type ReconciliationCandidate<T extends {
   cita_textual: string
   pagina_pdf_inicio: number
+  plan_ref: string
   titulo_corto: string
 }> = {
   proposal: T
@@ -16,37 +17,33 @@ function normalizedTitle(value: string) {
     .trim()
 }
 
-function similarity(left: string, right: string) {
-  const leftCharacters = Array.from(left)
-  const rightCharacters = Array.from(right)
-  if (leftCharacters.length + rightCharacters.length === 0) return 1
-  const previous = new Uint32Array(rightCharacters.length + 1)
-  let priorRow = previous
-  for (const leftCharacter of leftCharacters) {
-    const current = new Uint32Array(rightCharacters.length + 1)
-    for (let index = 1; index <= rightCharacters.length; index += 1) {
-      current[index] = leftCharacter === rightCharacters[index - 1]
-        ? priorRow[index - 1]! + 1
-        : Math.max(priorRow[index]!, current[index - 1]!)
-    }
-    priorRow = current
-  }
-  const common = priorRow[rightCharacters.length]!
-  return 2 * common / (leftCharacters.length + rightCharacters.length)
-}
-
 export function areDuplicatePlanProposals(
-  left: ReconciliationCandidate<{ cita_textual: string; pagina_pdf_inicio: number; titulo_corto: string }>['proposal'],
-  right: ReconciliationCandidate<{ cita_textual: string; pagina_pdf_inicio: number; titulo_corto: string }>['proposal'],
+  left: ReconciliationCandidate<{
+    cita_textual: string
+    pagina_pdf_inicio: number
+    plan_ref: string
+    titulo_corto: string
+  }>['proposal'],
+  right: ReconciliationCandidate<{
+    cita_textual: string
+    pagina_pdf_inicio: number
+    plan_ref: string
+    titulo_corto: string
+  }>['proposal'],
 ) {
-  if (normalizedTitle(left.titulo_corto) === normalizedTitle(right.titulo_corto)) return true
-  if (left.pagina_pdf_inicio !== right.pagina_pdf_inicio) return false
+  if (
+    left.plan_ref !== right.plan_ref ||
+    left.pagina_pdf_inicio !== right.pagina_pdf_inicio
+  ) return false
 
+  if (normalizedTitle(left.titulo_corto) === normalizedTitle(right.titulo_corto)) return true
   const leftCitation = normalizeCitationText(left.cita_textual)
   const rightCitation = normalizeCitationText(right.cita_textual)
-  return leftCitation === rightCitation ||
-    similarity(normalizedTitle(left.titulo_corto), normalizedTitle(right.titulo_corto)) >= 0.8 ||
-    similarity(leftCitation, rightCitation) >= 0.9
+  return leftCitation.length > 0 &&
+    rightCitation.length > 0 &&
+    (leftCitation === rightCitation ||
+      leftCitation.includes(rightCitation) ||
+      rightCitation.includes(leftCitation))
 }
 
 const originPriority: Record<ReconciliationCandidate<never>['origin'], number> = {
@@ -60,6 +57,7 @@ const originPriority: Record<ReconciliationCandidate<never>['origin'], number> =
 function compareCandidates<T extends {
   cita_textual: string
   pagina_pdf_inicio: number
+  plan_ref: string
   titulo_corto: string
 }>(
   left: ReconciliationCandidate<T>,
@@ -75,6 +73,7 @@ function compareCandidates<T extends {
 export function deduplicatePlanProposals<T extends {
   cita_textual: string
   pagina_pdf_inicio: number
+  plan_ref: string
   titulo_corto: string
 }>(
   candidates: readonly ReconciliationCandidate<T>[],
