@@ -1,13 +1,16 @@
-import { simulateImport, type CorpusImporterV2 } from './corpusImporterV2.js'
+import type { CorpusImporterV2 } from './corpusImporterV2.js'
 import { pendingCandidateMessage, validateCorpusData } from './v2Schemas.js'
 import type { CorpusData } from './v2Schemas.js'
 
 export type CorpusMode = 'validate' | 'dry-run' | 'apply'
+type CorpusRunner = Pick<CorpusImporterV2, 'apply'> & {
+  dryRun?: CorpusImporterV2['dryRun']
+}
 
 export async function runCorpusMode(
   mode: CorpusMode,
   raw: Record<string, unknown>,
-  importer: Pick<CorpusImporterV2, 'apply'>,
+  importer: CorpusRunner,
 ) {
   const validation = validateCorpusData(raw)
   if (validation.errors.length > 0) {
@@ -42,8 +45,23 @@ export async function runCorpusMode(
     }
   }
   if (mode === 'dry-run') {
+    if (!importer.dryRun) {
+      throw new Error('El modo dry-run requiere una comprobación de unicidad de solo lectura.')
+    }
+    const simulation = await importer.dryRun(validation.data)
+    if (simulation.uniqueConflicts.length > 0) {
+      return {
+        status: 'FAILED' as const,
+        writesPerformed: false,
+        validation,
+        pendingCandidates,
+        uniqueConflicts: simulation.uniqueConflicts,
+        errors: simulation.uniqueConflicts.map(({ table, index, externalId }) =>
+          `Choque de clave única en ${table}.${index} para ${externalId}.`),
+      }
+    }
     return {
-      ...simulateImport(validation.data),
+      ...simulation,
       writesPerformed: false,
       validation,
       pendingCandidates,

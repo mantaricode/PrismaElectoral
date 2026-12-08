@@ -70,6 +70,13 @@ async function main() {
         if (!pool) throw new Error('La conexión a MariaDB no está configurada.')
         return new CorpusImporterV2(pool).apply(data)
       },
+      dryRun: async (data) => {
+        if (config.DB_NAME !== 'prisma_electoral_bd') {
+          throw new Error('DB_NAME debe ser prisma_electoral_bd para ejecutar el importador.')
+        }
+        if (!pool) throw new Error('La conexión a MariaDB no está configurada.')
+        return new CorpusImporterV2(pool).dryRun(data)
+      },
     })
     if (result.status === 'FAILED') {
       console.log(JSON.stringify({
@@ -77,6 +84,7 @@ async function main() {
         status: result.status,
         writesPerformed: false,
         errors: result.errors,
+        uniqueConflicts: 'uniqueConflicts' in result ? result.uniqueConflicts : [],
         pendientesRevision: result.validation.pendingCandidates,
       }, null, 2))
       process.exitCode = 1

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { runCorpusMode } from './runCorpusMode.js'
+import { simulateImport } from './corpusImporterV2.js'
 import { collectionSchemas, validateCorpusData, type CollectionName } from './v2Schemas.js'
 import { topicCatalog } from './topicCatalog.js'
 
@@ -27,6 +28,14 @@ function formulaCorpus(verificado = false) {
     numero_lista: 0,
   }]
   return raw
+}
+
+function simulatedDryRun(data: Parameters<typeof simulateImport>[0]) {
+  return {
+    ...simulateImport(data),
+    uniqueConstraintsChecked: 0,
+    uniqueConflicts: [],
+  }
 }
 
 describe('esquemas e importación del corpus nuevo', () => {
@@ -89,7 +98,10 @@ describe('esquemas e importación del corpus nuevo', () => {
     const apply = vi.fn()
 
     const validation = await runCorpusMode('validate', raw, { apply })
-    const dryRun = await runCorpusMode('dry-run', raw, { apply })
+    const dryRun = await runCorpusMode('dry-run', raw, {
+      apply,
+      dryRun: async (data) => simulatedDryRun(data),
+    })
 
     expect(validation.status).toBe('VALID')
     expect(validation.pendingCandidates).toEqual([
@@ -258,10 +270,39 @@ describe('esquemas e importación del corpus nuevo', () => {
     }]
     const apply = vi.fn()
 
-    const result = await runCorpusMode('dry-run', raw, { apply })
+    const result = await runCorpusMode('dry-run', raw, {
+      apply,
+      dryRun: async (data) => simulatedDryRun(data),
+    })
 
     expect(result.status).toBe('SIMULATED')
     expect(result.writesPerformed).toBe(false)
+    expect(apply).not.toHaveBeenCalled()
+  })
+
+  it('bloquea dry-run cuando detecta una clave única ocupada en la base', async () => {
+    const raw = emptyCorpus()
+    const apply = vi.fn()
+    const result = await runCorpusMode('dry-run', raw, {
+      apply,
+      dryRun: async (data) => ({
+        ...simulatedDryRun(data),
+        uniqueConflicts: [{
+          collection: 'fuentes',
+          table: 'fuentes',
+          index: 'uq_fuente_nombre',
+          columns: ['nombre'],
+          externalId: 'fuente:duplicada',
+          existingKey: { fuente_id: 5 },
+        }],
+      }),
+    })
+
+    expect(result.status).toBe('FAILED')
+    if (result.status !== 'FAILED') throw new Error('El choque debía bloquear el dry-run.')
+    expect(result.errors).toEqual([
+      'Choque de clave única en fuentes.uq_fuente_nombre para fuente:duplicada.',
+    ])
     expect(apply).not.toHaveBeenCalled()
   })
 })

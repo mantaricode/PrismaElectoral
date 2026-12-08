@@ -11,6 +11,10 @@ import {
   importOrder,
   tableSpecs,
 } from './v2Schemas.js'
+import {
+  inspectExistingUniqueConflicts,
+  type UniqueConflictCheck,
+} from './uniqueConflictCheck.js'
 
 type ImportCounts = Record<CollectionName, number>
 type ImportResult = {
@@ -299,6 +303,16 @@ export function simulateImport(data: CorpusData): ImportResult {
 
 export class CorpusImporterV2 {
   constructor(private readonly provider: ConnectionProvider) {}
+
+  async dryRun(data: CorpusData): Promise<ImportResult & UniqueConflictCheck> {
+    const connection = await this.provider.getConnection()
+    try {
+      const uniqueCheck = await inspectExistingUniqueConflicts(connection, data)
+      return { ...simulateImport(data), ...uniqueCheck }
+    } finally {
+      connection.release()
+    }
+  }
 
   async apply(data: CorpusData): Promise<ImportResult> {
     const pendingCandidates = getPendingCandidates(data)
