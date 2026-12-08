@@ -1,0 +1,95 @@
+import type { ExtractedPage } from './pdfText.js'
+
+export type KnownParty = {
+  externalId: string
+  nombre_oficial: string
+}
+
+export type PartyIdentityEvidence = {
+  estado: 'identificado_textualmente' | 'identificado_por_el_usuario'
+  partidoId: string
+  menciones: Array<{ pagina: number; contexto: string }>
+  nota: string | null
+}
+
+function normalizeIdentityText(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLocaleLowerCase('es')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .replace(/\s+/gu, ' ')
+}
+
+function partyNameVariants(name: string) {
+  const normalized = normalizeIdentityText(name)
+  const core = normalized.replace(
+    /^(?:(?:partido|movimiento)\s+)?(?:politico\s+)?(?:nacional\s+)?/u,
+    '',
+  ).trim()
+  return [...new Set([normalized, core].filter((variant) => variant.length > 0))]
+}
+
+function findMentions(pages: readonly ExtractedPage[], variants: readonly string[]) {
+  const mentions: Array<{ pagina: number; contexto: string }> = []
+  for (const page of pages) {
+    const text = normalizeIdentityText(page.text)
+    for (const variant of variants) {
+      const index = text.indexOf(variant)
+      if (index >= 0) {
+        mentions.push({
+          pagina: page.page,
+          contexto: text.slice(Math.max(0, index - 80), index + variant.length + 80),
+        })
+        break
+      }
+    }
+  }
+  return mentions
+}
+
+export function validatePlanPartyIdentity(
+  pages: readonly ExtractedPage[],
+  partyId: string,
+  knownParties: readonly KnownParty[],
+  confirmParty: boolean,
+): PartyIdentityEvidence {
+  const targetParty = knownParties.find(({ externalId }) => externalId === partyId)
+  const targetName = targetParty?.nombre_oficial ??
+    partyId.replace(/^partido:/u, '').replace(/[-_]+/gu, ' ')
+  const mentions = findMentions(pages, partyNameVariants(targetName))
+  const otherPartyMentions = knownParties
+    .filter(({ externalId }) => externalId !== partyId)
+    .flatMap((party) => findMentions(pages, partyNameVariants(party.nombre_oficial))
+      .map((mention) => ({ ...mention, nombre: party.nombre_oficial })))
+
+  if (otherPartyMentions.length > 0) {
+    const details = otherPartyMentions
+      .map(({ nombre, pagina }) => `${nombre} en página ${pagina}`)
+      .join(', ')
+    throw new Error(`El documento menciona otro partido distinto: ${details}.`)
+  }
+
+  if (mentions.length > 0) {
+    return {
+      estado: 'identificado_textualmente',
+      partidoId: partyId,
+      menciones: mentions,
+      nota: null,
+    }
+  }
+
+  if (!confirmParty) {
+    throw new Error(
+      `No se encontró una mención textual de ${targetName}; confirma la identidad con --confirm-party.`,
+    )
+  }
+
+  return {
+    estado: 'identificado_por_el_usuario',
+    partidoId: partyId,
+    menciones: [],
+    nota: 'identificado por el usuario; sin mención textual del partido',
+  }
+}

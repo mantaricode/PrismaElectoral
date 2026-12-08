@@ -1,8 +1,10 @@
 import { z } from 'zod'
 import { mkdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { config } from '../src/config.js'
 import { extractPdfPages, LOW_TEXT_THRESHOLD } from '../src/extraction/pdfText.js'
+import { validatePlanPartyIdentity } from '../src/extraction/partyIdentity.js'
 import {
   assertDocumentPath,
   createStablePlanRunDirectory,
@@ -69,17 +71,29 @@ const EXPECTED_PLAN_RESPONSE_FORMAT = JSON.stringify({
 })
 
 const responseSchema = planProposalsResponseSchema
+const knownPartiesSchema = z.array(z.object({
+  externalId: z.string(),
+  nombre_oficial: z.string(),
+}))
+const corpusDirectory = fileURLToPath(new URL('../../corpus/', import.meta.url))
 
 type ProposalDraft = z.infer<typeof planProposalSchema>
 
 function parseArgs(args: string[]) {
   const parsed = new Map<string, string>()
   let confirmed = false
+  let partyConfirmed = false
   for (let index = 0; index < args.length;) {
     const key = args[index]
     if (key === '--yes') {
       if (confirmed) throw new Error('No repitas la opción --yes.')
       confirmed = true
+      index += 1
+      continue
+    }
+    if (key === '--confirm-party') {
+      if (partyConfirmed) throw new Error('No repitas la opción --confirm-party.')
+      partyConfirmed = true
       index += 1
       continue
     }
@@ -91,7 +105,7 @@ function parseArgs(args: string[]) {
       value.startsWith('--') ||
       parsed.has(key)
     ) {
-      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug [--source-id fuente:slug] [--model nombre] [--blocks 1,3] [--max-calls entero] [--yes]')
+      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug [--source-id fuente:slug] [--model nombre] [--blocks 1,3] [--max-calls entero] [--confirm-party] [--yes]')
     }
     parsed.set(key, value)
     index += 2
@@ -113,7 +127,7 @@ function parseArgs(args: string[]) {
   if (maxCalls !== undefined && (!Number.isSafeInteger(maxCalls) || maxCalls < 1)) {
     throw new Error('--max-calls debe ser un entero positivo.')
   }
-  return { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed }
+  return { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed }
 }
 
 async function countLoggedCalls(path: string) {
@@ -193,10 +207,19 @@ async function loadBlockCache(
 }
 
 async function main() {
-  const { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed } =
+  const { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed } =
     parseArgs(process.argv.slice(2))
   const document = await assertDocumentPath('planes', pdf)
   const pages = await extractPdfPages(document.path)
+  const knownParties = knownPartiesSchema.parse(
+    JSON.parse(await readFile(resolve(corpusDirectory, 'partidos.json'), 'utf8')),
+  )
+  const partyIdentity = validatePlanPartyIdentity(
+    pages,
+    partyId,
+    knownParties,
+    partyConfirmed,
+  )
   const periodEvidence = findPlanPeriod(pages)
   const pageGroups = groupPages(pages)
   const selectedBlockNumbers = parseBlockSelection(blocks, pageGroups.length)
@@ -278,6 +301,7 @@ async function main() {
     fecha: new Date().toISOString(),
     versionPrompt: PLAN_PROMPT_VERSION,
     periodoFuente: periodEvidence,
+    identidadPartido: partyIdentity,
     limiteLlamadas: maxCalls ?? null,
     bloquesSeleccionados: selectedBlocks,
     bloquesCacheadosSeleccionados: selectedBlocks
@@ -316,6 +340,7 @@ async function main() {
     llamadasRealizadasEnEstaEjecucion: 0,
     presupuestoMaximoPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
     periodoFuente: periodEvidence,
+    identidadPartido: partyIdentity,
   }
   await mkdir(runDirectory, { recursive: true })
   await writeJson(resolve(runDirectory, 'paginas-extraidas.json'), pages)
