@@ -59,13 +59,13 @@ export interface PartySummary {
   id: number
   name: string
   acronym: string | null
+  presidentLeader: string | null
   shortDescription: string | null
   logoUrl: string | null
 }
 
 export interface PartyDetail extends PartySummary {
   foundingDate: string | null
-  presidentLeader: string | null
   headquarters: string | null
   affiliateCount: number | null
   history: {

@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import { EmptyState } from '../components/atoms/EmptyState'
 import { Notice } from '../components/atoms/Notice'
 import { PlanProposalCard } from '../components/molecules/PlanProposalCard'
+import { PartyCardDescription } from '../components/molecules/PartyCardDescription'
+import { PartyWikipediaNotice } from '../components/molecules/PartyWikipediaNotice'
 import { api } from '../services/api'
 import type {
   OrganizationMember,
@@ -103,7 +105,7 @@ export function PartiesPage() {
         </div>
         <h2>{party.name}</h2>
         <p className="phase-acronym">{party.acronym ?? noInformation}</p>
-        <p>{party.shortDescription ?? noInformation}</p>
+        <PartyCardDescription party={party} />
         <Link className="phase-button phase-button--outline" to={`/partidos/${party.id}`}>Consultar</Link>
       </article>)}
     </section>}
@@ -226,6 +228,7 @@ export function PartyDetailPage() {
     <section id="party-tab-panel" className="phase-panel" role="tabpanel" aria-labelledby={`party-tab-${activeTab}`}>
       {activeTab === 'history' && <>
         <h2>Historia e ideología</h2>
+        <PartyWikipediaNotice />
         <dl className="party-fields">
           <InfoField label="Descripción" value={party.shortDescription} />
           <InfoField label="Fecha de fundación" value={party.foundingDate} />

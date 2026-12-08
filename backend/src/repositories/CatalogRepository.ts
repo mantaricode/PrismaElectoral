@@ -49,7 +49,7 @@ export class CatalogRepository {
       values,
     )
     const [rows] = await connection.execute<RowDataPacket[]>(
-      `SELECT partido_id, nombre_oficial, siglas, descripcion_corta, url_logo
+      `SELECT partido_id, nombre_oficial, siglas, lider_presidente, descripcion_corta, url_logo
        FROM partidos${where}
        ORDER BY nombre_oficial COLLATE utf8mb4_unicode_ci, partido_id
        LIMIT ? OFFSET ?`,
@@ -60,6 +60,7 @@ export class CatalogRepository {
         id: Number(row.partido_id),
         name: row.nombre_oficial as string,
         acronym: row.siglas as string | null,
+        presidentLeader: row.lider_presidente as string | null,
         shortDescription: row.descripcion_corta as string | null,
         logoUrl: row.url_logo as string | null,
       })),

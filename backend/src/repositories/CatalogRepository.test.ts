@@ -25,6 +25,7 @@ describe('CatalogRepository', () => {
           partido_id: 3,
           nombre_oficial: 'Partido de prueba',
           siglas: 'PDP',
+          lider_presidente: 'Líder de prueba',
           descripcion_corta: null,
           url_logo: null,
         },
@@ -34,6 +35,8 @@ describe('CatalogRepository', () => {
     const [sql, values] = database.execute.mock.calls[1] as [string, unknown[]]
 
     expect(result.data).toMatchObject([{ id: 3, name: 'Partido de prueba', acronym: 'PDP' }])
+    expect(result.data[0]?.presidentLeader).toBe('Líder de prueba')
+    expect(sql).toContain('lider_presidente')
     expect(sql).toContain('FROM partidos')
     expect(sql).toContain('ORDER BY nombre_oficial')
     expect(sql).not.toContain('partidos_politicos')

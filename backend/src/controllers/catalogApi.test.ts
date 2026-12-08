@@ -20,7 +20,14 @@ import { app } from '../app.js'
 describe('endpoints públicos de catálogos y partidos', () => {
   beforeEach(() => {
     service.listParties.mockReset().mockImplementation((filters) => Promise.resolve({
-      data: [{ id: 2, name: 'Partido de prueba', acronym: 'PDP', shortDescription: null, logoUrl: null }],
+      data: [{
+        id: 2,
+        name: 'Partido de prueba',
+        acronym: 'PDP',
+        presidentLeader: null,
+        shortDescription: null,
+        logoUrl: null,
+      }],
       pagination: { page: filters.page, limit: filters.limit, total: 1, totalPages: 1 },
     }))
     service.getParty.mockReset().mockResolvedValue({
