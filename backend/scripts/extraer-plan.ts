@@ -31,6 +31,7 @@ import {
 import { catalogTopicByName } from '../src/importer/topicCatalog.js'
 import { createPlanDraftTopicRecords } from '../src/extraction/planDraftTopics.js'
 import { parsePlanProposalsResponse } from '../src/extraction/planResponseParser.js'
+import { inspectBatchPartyIdentity } from '../src/extraction/planBatch.js'
 import { mergePlanProposals } from '../src/extraction/planProposalMerge.js'
 import {
   maxRequestsWithRecursiveSplits,
@@ -84,6 +85,7 @@ function parseArgs(args: string[]) {
   const parsed = new Map<string, string>()
   let confirmed = false
   let partyConfirmed = false
+  let batchIdentity = false
   for (let index = 0; index < args.length;) {
     const key = args[index]
     if (key === '--yes') {
@@ -98,6 +100,12 @@ function parseArgs(args: string[]) {
       index += 1
       continue
     }
+    if (key === '--batch-identity') {
+      if (batchIdentity) throw new Error('No repitas la opción --batch-identity.')
+      batchIdentity = true
+      index += 1
+      continue
+    }
     const value = args[index + 1]
     if (
       !key?.startsWith('--') ||
@@ -106,7 +114,7 @@ function parseArgs(args: string[]) {
       value.startsWith('--') ||
       parsed.has(key)
     ) {
-      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug [--source-id fuente:slug] [--model nombre] [--blocks 1,3] [--max-calls entero] [--confirm-party] [--yes]')
+      throw new Error('Uso: npm run extract:plan -- --pdf <archivo.pdf> --party-id partido:slug [--source-id fuente:slug] [--model nombre] [--blocks 1,3] [--max-calls entero] [--confirm-party | --batch-identity] [--yes]')
     }
     parsed.set(key, value)
     index += 2
@@ -128,7 +136,10 @@ function parseArgs(args: string[]) {
   if (maxCalls !== undefined && (!Number.isSafeInteger(maxCalls) || maxCalls < 1)) {
     throw new Error('--max-calls debe ser un entero positivo.')
   }
-  return { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed }
+  if (batchIdentity && partyConfirmed) {
+    throw new Error('--batch-identity y --confirm-party no se pueden usar juntos.')
+  }
+  return { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed, batchIdentity }
 }
 
 async function countLoggedCalls(path: string) {
@@ -208,19 +219,30 @@ async function loadBlockCache(
 }
 
 async function main() {
-  const { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed } =
+  const { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed, batchIdentity } =
     parseArgs(process.argv.slice(2))
   const document = await resolvePartyDocument('planes', partyId, pdf)
   const pages = await extractPdfPages(document.path)
   const knownParties = knownPartiesSchema.parse(
     JSON.parse(await readFile(resolve(corpusDirectory, 'partidos.json'), 'utf8')),
   )
-  const partyIdentity = validatePlanPartyIdentity(
-    pages,
-    partyId,
-    knownParties,
-    partyConfirmed,
-  )
+  const batchIdentityInspection = batchIdentity
+    ? inspectBatchPartyIdentity(pages, partyId, knownParties)
+    : null
+  if (batchIdentityInspection && !batchIdentityInspection.accepted) {
+    throw new Error(batchIdentityInspection.reason ?? 'La identidad textual del partido no pasó la revisión de lote.')
+  }
+  const partyIdentity = batchIdentityInspection
+    ? {
+      estado: 'identificado_textualmente' as const,
+      partidoId: partyId,
+      menciones: batchIdentityInspection.mentionedPages.map((pagina) => ({
+        pagina,
+        contexto: `${batchIdentityInspection.targetMentions} menciones fuera de carátula`,
+      })),
+      nota: null,
+    }
+    : validatePlanPartyIdentity(pages, partyId, knownParties, partyConfirmed)
   const periodEvidence = findPlanPeriod(pages)
   const pageGroups = groupPages(pages)
   const selectedBlockNumbers = parseBlockSelection(blocks, pageGroups.length)
@@ -304,6 +326,7 @@ async function main() {
     periodoFuente: periodEvidence,
     identidadPartido: partyIdentity,
     limiteLlamadas: maxCalls ?? null,
+    directorioBorrador: runDirectory,
     bloquesSeleccionados: selectedBlocks,
     bloquesCacheadosSeleccionados: selectedBlocks
       .filter(({ cacheDisponible }) => cacheDisponible)

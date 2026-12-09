@@ -13,6 +13,7 @@
     "check:ai": "tsx scripts/check-ai.ts",
     "backup:database": "tsx scripts/backup-database.ts",
     "extract:plan": "tsx scripts/extraer-plan.ts",
+    "extract:plans": "tsx scripts/extraer-planes-lote.ts",
     "promote:plan": "tsx scripts/promote-plan-draft.ts",
     "extract:party": "tsx scripts/extraer-partido.ts",
     "extract:cv": "tsx scripts/extraer-hoja-vida.ts",

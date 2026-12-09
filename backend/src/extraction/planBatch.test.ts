@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest'
+import {
+  evaluatePlanQualityGate,
+  inspectBatchPartyIdentity,
+  matchPlanParty,
+} from './planBatch.js'
+import { markPageText } from './pdfText.js'
+
+const parties = [
+  { externalId: 'partido:sicreo', nombre_oficial: 'Partido Político SíCreo' },
+  { externalId: 'partido:peru-libre', nombre_oficial: 'Partido Político Nacional Perú Libre' },
+  { externalId: 'partido:partido-civico-obras', nombre_oficial: 'Partido Cívico Obras' },
+  { externalId: 'partido:partido-democrata-verde', nombre_oficial: 'Partido Demócrata Verde' },
+]
+
+describe('helpers de lote de planes', () => {
+  it('mapea nombres normalizados con tildes y separadores diferentes', () => {
+    expect(matchPlanParty('Plan de Gobierno - Si Creo.pdf', parties).map(({ party }) => party.externalId))
+      .toEqual(['partido:sicreo'])
+    expect(matchPlanParty('Plan de Gobierno - OBRAS.pdf', parties).map(({ party }) => party.externalId))
+      .toEqual(['partido:partido-civico-obras'])
+    expect(matchPlanParty('Plan de Gobierno - Democrata Verde.pdf', parties).map(({ party }) => party.externalId))
+      .toEqual(['partido:partido-democrata-verde'])
+  })
+
+  it('busca identidad en el texto del plan y no cuenta la carátula', () => {
+    const pages = [
+      markPageText('Plan de Gobierno Partido Perú Libre', 1),
+      markPageText(`Contenido de Perú Libre. ${'Plan presentado por Partido Perú Libre. '.repeat(2)}`, 2),
+      markPageText('Sección de propuestas para el país.', 3),
+    ]
+    expect(inspectBatchPartyIdentity(pages, 'partido:peru-libre', parties)).toMatchObject({
+      targetMentions: 3,
+      accepted: true,
+    })
+    expect(inspectBatchPartyIdentity(
+      [pages[0]!, markPageText('Contenido sin el nombre asignado.', 2)],
+      'partido:peru-libre',
+      parties,
+    )).toMatchObject({ targetMentions: 0, accepted: false })
+  })
+
+  it('reconoce el nombre corto registrado antes del descriptor partidario', () => {
+    const extendedParties = [
+      ...parties,
+      {
+        externalId: 'partido:primero-la-gente',
+        nombre_oficial: 'Primero La Gente - Comunidad, Ecología, Libertad y Progreso',
+      },
+    ]
+    const inspection = inspectBatchPartyIdentity(
+      [
+        markPageText('Primero La Gente', 1),
+        markPageText('Primero la Gente presenta sus propuestas para el país.', 2),
+      ],
+      'partido:primero-la-gente',
+      extendedParties,
+    )
+
+    expect(inspection).toMatchObject({ targetMentions: 1, accepted: true })
+  })
+
+  it('aplica las cuatro condiciones de calidad del plan', () => {
+    const report = {
+      cantidadPropuestasRechazadas: 2,
+      propuestasExtraidas: 10,
+      propuestasVerificadasAutomaticamente: 8,
+      totalPaginas: 40,
+      paginasSinTexto: 0,
+      paginasSinPropuestasDetalle: [
+        { estado: 'POSIBLE OMISIÓN' },
+        { estado: 'SIN INDICIO' },
+      ],
+      periodoFuente: { periodo: '2026-2031' },
+    }
+    expect(evaluatePlanQualityGate(report).status).toBe('PASSED')
+    expect(evaluatePlanQualityGate({
+      ...report,
+      propuestasVerificadasAutomaticamente: 7,
+      periodoFuente: { periodo: null },
+    }).failures).toEqual(['verifiedProposals', 'periodDetected'])
+    expect(evaluatePlanQualityGate({
+      ...report,
+      cantidadPropuestasRechazadas: 4,
+      paginasSinPropuestasDetalle: Array.from(
+        { length: 11 },
+        () => ({ estado: 'POSIBLE OMISIÓN' }),
+      ),
+    }).failures).toEqual(['rejectionRatio', 'possibleOmissionRatio'])
+  })
+})
