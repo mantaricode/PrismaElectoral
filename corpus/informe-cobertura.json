@@ -1,7 +1,348 @@
 {
-  "generatedAt": "2026-12-02T14:44:00.756Z",
-  "totalPartidos": 0,
-  "conPlan": [],
-  "pendientesPlan": [],
-  "observacion": "El corpus nuevo aún no contiene partidos."
+  "generatedAt": "2026-12-09T05:51:36.771Z",
+  "totalPartidos": 26,
+  "conPlan": [
+    {
+      "externalId": "partido:sicreo",
+      "nombre_oficial": "Partido Político SíCreo"
+    },
+    {
+      "externalId": "partido:peru-libre",
+      "nombre_oficial": "Partido Político Nacional Perú Libre"
+    }
+  ],
+  "pendientesPlan": [
+    {
+      "externalId": "partido:ahora-nacion",
+      "nombre_oficial": "Ahora Nación"
+    },
+    {
+      "externalId": "partido:alianza-para-el-progreso",
+      "nombre_oficial": "Alianza para el Progreso"
+    },
+    {
+      "externalId": "partido:apra",
+      "nombre_oficial": "Partido Aprista Peruano"
+    },
+    {
+      "externalId": "partido:avanza-pais",
+      "nombre_oficial": "Avanza País - Partido de Integración Social"
+    },
+    {
+      "externalId": "partido:partido-del-buen-gobierno",
+      "nombre_oficial": "Partido del Buen Gobierno"
+    },
+    {
+      "externalId": "partido:partido-civico-obras",
+      "nombre_oficial": "Partido Cívico Obras"
+    },
+    {
+      "externalId": "partido:partido-democrata-verde",
+      "nombre_oficial": "Partido Demócrata Verde"
+    },
+    {
+      "externalId": "partido:frente-de-la-esperanza-2021",
+      "nombre_oficial": "Frente de la Esperanza 2021"
+    },
+    {
+      "externalId": "partido:fuerza-popular",
+      "nombre_oficial": "Fuerza Popular"
+    },
+    {
+      "externalId": "partido:juntos-por-el-peru",
+      "nombre_oficial": "Juntos por el Perú"
+    },
+    {
+      "externalId": "partido:libertad-popular",
+      "nombre_oficial": "Libertad Popular"
+    },
+    {
+      "externalId": "partido:partido-morado",
+      "nombre_oficial": "Partido Morado"
+    },
+    {
+      "externalId": "partido:pais-para-todos",
+      "nombre_oficial": "País para Todos"
+    },
+    {
+      "externalId": "partido:partido-patriotico-del-peru",
+      "nombre_oficial": "Partido Patriótico del Perú"
+    },
+    {
+      "externalId": "partido:peru-accion",
+      "nombre_oficial": "Perú Acción"
+    },
+    {
+      "externalId": "partido:peru-moderno",
+      "nombre_oficial": "Perú Moderno"
+    },
+    {
+      "externalId": "partido:peru-primero",
+      "nombre_oficial": "Perú Primero"
+    },
+    {
+      "externalId": "partido:podemos-peru",
+      "nombre_oficial": "Podemos Perú"
+    },
+    {
+      "externalId": "partido:primero-la-gente",
+      "nombre_oficial": "Primero La Gente - Comunidad, Ecología, Libertad y Progreso"
+    },
+    {
+      "externalId": "partido:progresemos",
+      "nombre_oficial": "Progresemos"
+    },
+    {
+      "externalId": "partido:renovacion-popular",
+      "nombre_oficial": "Renovación Popular"
+    },
+    {
+      "externalId": "partido:salvemos-al-peru",
+      "nombre_oficial": "Salvemos al Perú"
+    },
+    {
+      "externalId": "partido:somos-peru",
+      "nombre_oficial": "Partido Democrático Somos Perú"
+    },
+    {
+      "externalId": "partido:un-camino-diferente",
+      "nombre_oficial": "Un Camino Diferente"
+    }
+  ],
+  "cobertura": [
+    {
+      "externalId": "partido:sicreo",
+      "nombre_oficial": "Partido Político SíCreo",
+      "plan": true,
+      "propuestas": 58,
+      "verificadas": 58,
+      "estadoCompuerta": "PASSED",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:peru-libre",
+      "nombre_oficial": "Partido Político Nacional Perú Libre",
+      "plan": true,
+      "propuestas": 90,
+      "verificadas": 90,
+      "estadoCompuerta": "PASSED",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:ahora-nacion",
+      "nombre_oficial": "Ahora Nación",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:alianza-para-el-progreso",
+      "nombre_oficial": "Alianza para el Progreso",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:apra",
+      "nombre_oficial": "Partido Aprista Peruano",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:avanza-pais",
+      "nombre_oficial": "Avanza País - Partido de Integración Social",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:partido-del-buen-gobierno",
+      "nombre_oficial": "Partido del Buen Gobierno",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:partido-civico-obras",
+      "nombre_oficial": "Partido Cívico Obras",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:partido-democrata-verde",
+      "nombre_oficial": "Partido Demócrata Verde",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:frente-de-la-esperanza-2021",
+      "nombre_oficial": "Frente de la Esperanza 2021",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:fuerza-popular",
+      "nombre_oficial": "Fuerza Popular",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:juntos-por-el-peru",
+      "nombre_oficial": "Juntos por el Perú",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:libertad-popular",
+      "nombre_oficial": "Libertad Popular",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:partido-morado",
+      "nombre_oficial": "Partido Morado",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:pais-para-todos",
+      "nombre_oficial": "País para Todos",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:partido-patriotico-del-peru",
+      "nombre_oficial": "Partido Patriótico del Perú",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:peru-accion",
+      "nombre_oficial": "Perú Acción",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:peru-moderno",
+      "nombre_oficial": "Perú Moderno",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:peru-primero",
+      "nombre_oficial": "Perú Primero",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:podemos-peru",
+      "nombre_oficial": "Podemos Perú",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:primero-la-gente",
+      "nombre_oficial": "Primero La Gente - Comunidad, Ecología, Libertad y Progreso",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:progresemos",
+      "nombre_oficial": "Progresemos",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:renovacion-popular",
+      "nombre_oficial": "Renovación Popular",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:salvemos-al-peru",
+      "nombre_oficial": "Salvemos al Perú",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:somos-peru",
+      "nombre_oficial": "Partido Democrático Somos Perú",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    },
+    {
+      "externalId": "partido:un-camino-diferente",
+      "nombre_oficial": "Un Camino Diferente",
+      "plan": false,
+      "propuestas": 0,
+      "verificadas": 0,
+      "estadoCompuerta": "SIN PLAN",
+      "motivosCompuerta": []
+    }
+  ]
 }
