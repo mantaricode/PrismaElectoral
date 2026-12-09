@@ -7,6 +7,7 @@ import { PartyCardDescription } from '../components/molecules/PartyCardDescripti
 import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
 import { PartyHistorySection } from '../components/molecules/PartyHistorySection'
 import { PartyWikipediaNotice } from '../components/molecules/PartyWikipediaNotice'
+import { PlanCoverageNotice } from '../components/molecules/PlanCoverageNotice'
 import { api } from '../services/api'
 import type {
   OrganizationMember,
@@ -46,6 +47,8 @@ export function PartiesPage() {
   const [totalPages, setTotalPages] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
+  const [coverageError, setCoverageError] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -65,6 +68,23 @@ export function PartiesPage() {
       })
     return () => controller.abort()
   }, [page, search])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    api.partyPlanCoverage({ signal: controller.signal })
+      .then((planCoverage) => {
+        setCoverage({
+          loadedPlanCount: planCoverage.loadedPlanCount,
+          totalPartyCount: planCoverage.totalPartyCount,
+        })
+      })
+      .catch((cause: unknown) => {
+        if (!controller.signal.aborted) {
+          setCoverageError(cause instanceof Error ? cause.message : 'No fue posible cargar la cobertura de planes.')
+        }
+      })
+    return () => controller.abort()
+  }, [])
 
   return <main className="page-shell phase-page">
     <header className="page-heading">
@@ -87,7 +107,9 @@ export function PartiesPage() {
       />
     </label>
     <p className="phase-count" aria-live="polite">{loading ? 'Cargando catálogo…' : `${total} partidos`}</p>
+    {coverage && <PlanCoverageNotice {...coverage} />}
     {error && <Notice tone="error">{error}</Notice>}
+    {coverageError && <Notice tone="error">{coverageError}</Notice>}
     {loading && <p className="loading" role="status">Cargando partidos…</p>}
     {!loading && !error && parties.length === 0 && <EmptyState
       title={search ? 'No hay resultados para la búsqueda' : 'Aún no hay partidos cargados'}
@@ -132,6 +154,7 @@ export function PartyDetailPage() {
   const [topicId, setTopicId] = useState('')
   const [cargo, setCargo] = useState<PartyCargo | ''>('')
   const [districtId, setDistrictId] = useState('')
+  const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
   const matchingResult = loadResult?.id === partyId ? loadResult : null
   const party = matchingResult?.party ?? null
   const planResult = matchingResult?.planResult ?? null
@@ -148,14 +171,19 @@ export function PartyDetailPage() {
       api.partyPlan(partyId, {}, { signal: controller.signal }),
       api.topics({ signal: controller.signal }),
       api.organization(partyId, {}, { signal: controller.signal }),
+      api.partyPlanCoverage({ signal: controller.signal }),
     ])
-      .then(([partyResult, plan, topicList, organization]) => {
+      .then(([partyResult, plan, topicList, organization, planCoverage]) => {
         setLoadResult({
           id: partyId,
           party: partyResult,
           planResult: plan,
           topics: topicList,
           members: organization,
+        })
+        setCoverage({
+          loadedPlanCount: planCoverage.loadedPlanCount,
+          totalPartyCount: planCoverage.totalPartyCount,
         })
       })
       .catch((cause: unknown) => {
@@ -196,6 +224,7 @@ export function PartyDetailPage() {
   return <main className="page-shell phase-page">
     <Link className="back-link" to="/partidos">← Volver a partidos</Link>
     <PartyDetailHeading party={party} />
+    {coverage && <PlanCoverageNotice {...coverage} />}
     <div className="phase-tabs" role="tablist" aria-label="Secciones de la ficha del partido">
       {([
         ['history', 'Historia e ideología'],

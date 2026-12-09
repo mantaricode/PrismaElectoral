@@ -8,6 +8,7 @@ import type {
   PaginatedResponse,
   PartyCatalogFilters,
   PartyDetail,
+  PartyPlanCoverage,
   PartyPlanFilters,
   PartyPlanResponse,
   PartySummary,
@@ -191,6 +192,20 @@ export const api = {
       ),
     ))
     return [...first.data, ...remaining.flatMap((page) => page.data)]
+  },
+  partyPlanCoverage: async (options?: RequestOptions): Promise<PartyPlanCoverage> => {
+    const parties = await api.allParties(options)
+    const plans = await Promise.all(parties.map(async (party) => {
+      const response = await api.partyPlan(party.id, {}, options)
+      return response.plan_cargado ? party.id : null
+    }))
+    const loadedPartyIds = plans.filter((id): id is number => id !== null)
+    return {
+      parties,
+      loadedPartyIds,
+      loadedPlanCount: loadedPartyIds.length,
+      totalPartyCount: parties.length,
+    }
   },
   party: (id: number, options?: RequestOptions) => get<PartyDetail>(`/parties/${id}`, options),
   partyPlan: (id: number, filters: PartyPlanFilters = {}, options?: RequestOptions) =>

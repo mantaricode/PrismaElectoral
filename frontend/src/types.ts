@@ -64,6 +64,13 @@ export interface PartySummary {
   logoUrl: string | null
 }
 
+export interface PartyPlanCoverage {
+  parties: PartySummary[]
+  loadedPartyIds: number[]
+  loadedPlanCount: number
+  totalPartyCount: number
+}
+
 export interface PartyDetail extends PartySummary {
   foundingDate: string | null
   headquarters: string | null

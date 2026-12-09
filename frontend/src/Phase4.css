@@ -41,6 +41,16 @@
   font-size: 12px;
 }
 
+.phase-plan-coverage {
+  padding: 11px 14px;
+  border: 1px solid #cbd3df;
+  border-radius: 7px;
+  background: #f6f7f9;
+  color: #27364c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .phase-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));

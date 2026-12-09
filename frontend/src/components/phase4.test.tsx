@@ -6,6 +6,7 @@ import { ComparisonAvailability } from './molecules/ComparisonAvailability'
 import { ComparisonMetrics } from './molecules/ComparisonMetrics'
 import { ComparisonMethodNotes } from './molecules/ComparisonMethodNotes'
 import { PlanPdfLink } from './molecules/PlanPdfLink'
+import { PlanCoverageNotice } from './molecules/PlanCoverageNotice'
 import { resolveApiBaseUrl } from '../services/api'
 
 describe('componentes de la Fase 4', () => {
@@ -33,6 +34,14 @@ describe('componentes de la Fase 4', () => {
 
     expect(markup).toContain('El comparador necesita al menos 2 partidos con plan cargado')
     expect(markup).not.toContain('Comparar')
+  })
+
+  it('muestra la cobertura de planes con los conteos recibidos', () => {
+    const markup = renderToStaticMarkup(
+      <PlanCoverageNotice loadedPlanCount={2} totalPartyCount={26} />,
+    )
+
+    expect(markup).toContain('Planes de gobierno cargados: 2 de 26 partidos')
   })
 
   it('explica qué miden las métricas de concreción', () => {

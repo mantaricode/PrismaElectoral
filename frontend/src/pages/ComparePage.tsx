@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ComparisonAvailability } from '../components/molecules/ComparisonAvailability'
+import { PlanCoverageNotice } from '../components/molecules/PlanCoverageNotice'
 import { Notice } from '../components/atoms/Notice'
 import { VerificationLabel } from '../components/atoms/VerificationLabel'
 import { PlanPdfLink } from '../components/molecules/PlanPdfLink'
@@ -18,6 +19,7 @@ export function ComparePage() {
   const [parties, setParties] = useState<PartySummary[]>([])
   const [topics, setTopics] = useState<Topic[]>([])
   const [loadedPartyIds, setLoadedPartyIds] = useState<number[]>([])
+  const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
   const [selectedPartyIds, setSelectedPartyIds] = useState<number[]>([])
   const [selectedTopicIds, setSelectedTopicIds] = useState<number[]>([])
   const [result, setResult] = useState<ComparisonResult | null>(null)
@@ -27,16 +29,16 @@ export function ComparePage() {
 
   useEffect(() => {
     const controller = new AbortController()
-    Promise.all([api.allParties({ signal: controller.signal }), api.topics({ signal: controller.signal })])
-      .then(async ([partyList, topicList]) => {
-        const plans = await Promise.all(partyList.map(async (party) => {
-          const response = await api.partyPlan(party.id, {}, { signal: controller.signal })
-          return response.plan_cargado ? party.id : null
-        }))
+    Promise.all([api.partyPlanCoverage({ signal: controller.signal }), api.topics({ signal: controller.signal })])
+      .then(([planCoverage, topicList]) => {
         if (controller.signal.aborted) return
-        setParties(partyList.sort((a, b) => a.name.localeCompare(b.name, 'es')))
+        setParties(planCoverage.parties.sort((a, b) => a.name.localeCompare(b.name, 'es')))
         setTopics(topicList)
-        setLoadedPartyIds(plans.filter((id): id is number => id !== null))
+        setLoadedPartyIds(planCoverage.loadedPartyIds)
+        setCoverage({
+          loadedPlanCount: planCoverage.loadedPlanCount,
+          totalPartyCount: planCoverage.totalPartyCount,
+        })
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
@@ -101,7 +103,9 @@ export function ComparePage() {
     {error && <Notice tone="error">{error}</Notice>}
     {loading
       ? <p className="loading" role="status">Cargando partidos y temas…</p>
-      : <ComparisonAvailability loadedPlanCount={eligibleParties.length}>
+      : <>
+        {coverage && <PlanCoverageNotice {...coverage} />}
+        <ComparisonAvailability loadedPlanCount={eligibleParties.length}>
         <section className="comparison-selector">
           <fieldset>
             <legend>Selecciona 2 o 3 partidos con plan cargado</legend>
@@ -137,7 +141,8 @@ export function ComparePage() {
             onClick={() => void compare()}
           >{comparing ? 'Cargando comparación…' : 'Comparar propuestas'}</button>
         </section>
-      </ComparisonAvailability>}
+        </ComparisonAvailability>
+      </>}
     {result && <section className="phase-comparison-results" aria-live="polite">
       <h2>Resultados documentales</h2>
       <ComparisonMethodNotes />
