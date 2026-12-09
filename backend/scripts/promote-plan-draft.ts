@@ -264,6 +264,13 @@ async function writePromotedCorpus(
 async function main() {
   const args = parseArgs(process.argv.slice(2))
   const draftDirectory = await resolveDraftDirectory(args.draft)
+  let batchRunExists = false
+  try {
+    const rawRun = await readJson(resolve(draftDirectory, 'batch-run.json'))
+    batchRunExists = isRecord(rawRun)
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error
+  }
   try {
     const rawGate = await readJson(resolve(draftDirectory, 'batch-compuerta.json'))
     if (!isRecord(rawGate) || rawGate.status !== 'PASSED') {
@@ -272,6 +279,9 @@ async function main() {
   } catch (error) {
     if (error instanceof Error && error.message.includes('compuerta')) throw error
     if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error
+    if (batchRunExists) {
+      throw new Error('El lote no escribió una compuerta aprobada; el borrador no se puede promover.')
+    }
   }
   const legacyDirectory = args.legacyDraft
     ? await resolveDraftDirectory(args.legacyDraft)

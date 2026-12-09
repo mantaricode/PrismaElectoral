@@ -22,7 +22,10 @@ import { readPlanBlockCache } from '../src/extraction/planResume.js'
 import {
   evaluatePlanQualityGate,
   inspectBatchPartyIdentity,
+  maxPlanCallLimit,
   matchPlanParty,
+  orderSelectedBatchPlans,
+  remainingPlanCallLimit,
   type BatchParty,
 } from '../src/extraction/planBatch.js'
 
@@ -80,9 +83,6 @@ function parseArgs(args: string[]): Options {
   if (confirmed && (approvedPartyIds.length === 0 || maxCalls === null)) {
     throw new Error('--yes requiere --party-ids explícitos y --max-calls.')
   }
-  if (approvedPartyIds.length > 0 && !confirmed) {
-    throw new Error('--party-ids solo se ejecuta con --yes; sin --yes el modo es preflight y no llama a la IA.')
-  }
   const model = values.get('--model')?.trim() || modelDefault
   if (!model) throw new Error('--model no puede estar vacío.')
   return { approvedPartyIds, maxCalls, model, confirmed }
@@ -103,6 +103,20 @@ async function countLoggedCalls(path: string) {
   }
 }
 
+async function newLogHas503(path: string, previousCount: number) {
+  try {
+    const lines = (await readFile(path, 'utf8')).split(/\r?\n/u).filter(Boolean)
+    return lines.slice(previousCount).some((line) => {
+      const entry: unknown = JSON.parse(line)
+      return typeof entry === 'object' && entry !== null && 'status' in entry &&
+        entry.status === 503
+    })
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false
+    throw error
+  }
+}
+
 function runExtractor(args: string[]) {
   const tsxCli = resolve(backendDirectory, 'node_modules', 'tsx', 'dist', 'cli.mjs')
   const script = resolve(backendDirectory, 'scripts', 'extraer-plan.ts')
@@ -119,6 +133,36 @@ function runExtractor(args: string[]) {
     child.once('error', reject)
     child.once('close', (exitCode) => resolveRun({ exitCode, stdout, stderr }))
   })
+}
+
+function runNpmScript(scriptName: string) {
+  const npmExecPath = process.env.npm_execpath
+  const command = npmExecPath ? process.execPath : 'npm'
+  const args = npmExecPath
+    ? [npmExecPath, 'run', scriptName]
+    : ['run', scriptName]
+  return new Promise<{ exitCode: number | null; stdout: string; stderr: string }>((resolveRun, reject) => {
+    const child = spawn(command, args, {
+      cwd: backendDirectory,
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    let stdout = ''
+    let stderr = ''
+    child.stdout.setEncoding('utf8').on('data', (chunk: string) => { stdout += chunk })
+    child.stderr.setEncoding('utf8').on('data', (chunk: string) => { stderr += chunk })
+    child.once('error', reject)
+    child.once('close', (exitCode) => resolveRun({ exitCode, stdout, stderr }))
+  })
+}
+
+async function refreshCoverageReport() {
+  const result = await runNpmScript('corpus:coverage')
+  if (result.exitCode !== 0) {
+    throw new Error(
+      `No se pudo actualizar el informe de cobertura (código ${String(result.exitCode)}): ${result.stderr.trim()}`,
+    )
+  }
 }
 
 async function inspectDocuments(parties: readonly BatchParty[], model: string) {
@@ -170,6 +214,9 @@ async function inspectDocuments(parties: readonly BatchParty[], model: string) {
         model,
         PLAN_PROMPT_VERSION,
       )
+      const previouslyUsedCalls = await countLoggedCalls(
+        resolve(stable.directory, 'respuestas-ia.jsonl'),
+      )
       let cachedBlocks = 0
       for (const [index, group] of pageGroups.entries()) {
         const cached = await readPlanBlockCache<unknown>(
@@ -185,16 +232,12 @@ async function inspectDocuments(parties: readonly BatchParty[], model: string) {
         if (cached) cachedBlocks += 1
       }
       const rawMaximum = (pageGroups.length - cachedBlocks) * maxCallsPerBlock
-      const maxCalls = preflight.stopped ? 0 : Math.min(40, rawMaximum)
-      let period: string | null = null
-      let periodError: string | null = null
-      try {
-        period = findPlanPeriod(pages).periodo
-      } catch (error) {
-        periodError = error instanceof Error ? error.message : String(error)
-      }
       const identity = inspectBatchPartyIdentity(pages, party.externalId, parties)
+      const periodEvidence = findPlanPeriod(pages)
       const noAi = excludedPartyIds.has(party.externalId)
+      const perPlanCallLimit = maxPlanCallLimit(pageGroups.length)
+      const remainingPlanCalls = remainingPlanCallLimit(pageGroups.length, previouslyUsedCalls)
+      const maxCalls = preflight.stopped ? 0 : Math.min(remainingPlanCalls, rawMaximum)
       records.push({
         fileName,
         path: document.path,
@@ -210,10 +253,16 @@ async function inspectDocuments(parties: readonly BatchParty[], model: string) {
         maxRequestsPerBlock: maxCallsPerBlock,
         cachedBlocks,
         uncachedBlocks: pageGroups.length - cachedBlocks,
+        previouslyUsedCalls,
         uncappedCalls: rawMaximum,
         maxCalls,
-        period,
-        periodError,
+        perPlanCallLimit,
+        remainingPlanCalls,
+        period: periodEvidence.periodo,
+        periodRule: periodEvidence.regla,
+        periodNoExplicit: periodEvidence.periodoNoExplicito,
+        periodConflict: periodEvidence.conflicto,
+        periodRanges: periodEvidence.rangosEnConflicto,
         identity,
         excludedFromAdditionalBatch: noAi,
         status: noAi
@@ -282,6 +331,15 @@ async function persistBatchRun(
   )
   await writeJson(resolve(stable.directory, 'batch-run.json'), {
     updatedAt: new Date().toISOString(),
+    pdfSha256: stable.digest,
+    blocks: record.blocks,
+    pageCount: record.pageCount,
+    pagesWithoutText: record.lowTextPages,
+    period: record.period,
+    periodRule: record.periodRule,
+    periodNoExplicit: record.periodNoExplicit,
+    periodConflict: record.periodConflict,
+    periodRanges: record.periodRanges,
     ...result,
   })
 }
@@ -305,6 +363,10 @@ async function main() {
   const selected = selectedIds
     ? candidates.filter((record) => selectedIds.has(String(record.partyId)))
     : candidates
+  const orderedSelected = orderSelectedBatchPlans(
+    selected,
+    options.approvedPartyIds,
+  )
   const estimatedCalls = selected.reduce((sum, record) => sum + Number(record.maxCalls ?? 0), 0)
   if (!options.confirmed) {
     console.log(JSON.stringify({
@@ -315,7 +377,7 @@ async function main() {
       planesSeleccionados: selected.length,
       llamadasMaximasEstimadas: Math.min(estimatedCalls, options.maxCalls ?? estimatedCalls),
       limiteGlobalSolicitado: options.maxCalls,
-      maxLlamadasPorPlan: 40,
+      topeLlamadasPorPlan: 'max(40, 2 × bloques)',
       desgloseReintentosPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
       planes: inventory.records.map(({ path: _path, ...record }) => record),
       partidosSinPdf: inventory.partiesWithoutPdf,
@@ -326,28 +388,43 @@ async function main() {
 
   let globalCalls = 0
   const results: Array<Record<string, unknown>> = []
-  for (const record of selected) {
+  let consecutive503Failures = 0
+  let pausedFor503 = false
+  let stoppedForGlobalBudget = false
+  for (const [index, record] of orderedSelected.entries()) {
     const remaining = options.maxCalls! - globalCalls
     if (remaining <= 0) {
-      const result = { partyId: record.partyId, status: 'APARTADO: presupuesto global agotado' }
-      results.push(result)
-      await persistBatchRun(record, options.model, result)
-      continue
+      stoppedForGlobalBudget = true
+      for (const pending of orderedSelected.slice(index)) {
+        const result = {
+          partyId: pending.partyId,
+          status: 'NO INICIADO: presupuesto global agotado',
+          callsUsed: 0,
+        }
+        results.push(result)
+        await persistBatchRun(pending, options.model, result)
+        await refreshCoverageReport()
+      }
+      break
     }
-    const callLimit = Math.min(40, remaining, Number(record.maxCalls ?? 0))
+    const perPlanLimit = maxPlanCallLimit(Number(record.blocks ?? 0))
+    const callLimit = Math.min(perPlanLimit, remaining, Number(record.maxCalls ?? 0))
     if (callLimit <= 0) {
       const result = {
         partyId: record.partyId,
         status: 'COMPLETADO DESDE CACHÉ O SIN LLAMADAS PENDIENTES',
+        callsUsed: 0,
       }
       results.push(result)
       await persistBatchRun(record, options.model, result)
+      await refreshCoverageReport()
       continue
     }
     let logPath: string | null = null
     let beforeCalls: number | null = null
     let callsUsed = 0
     let callsAccounted = false
+    let failureDue503 = false
     try {
       const stable = await createStablePlanRunDirectory(
         String(record.partyId),
@@ -369,6 +446,8 @@ async function main() {
       callsUsed = Math.max(0, callsAfter - beforeCalls)
       globalCalls += callsUsed
       callsAccounted = true
+      failureDue503 = child.exitCode !== 0 &&
+        await newLogHas503(logPath, beforeCalls)
       const after = await generateQualityReport(record, options.model)
       if (!after) {
         const result = {
@@ -381,29 +460,39 @@ async function main() {
         }
         results.push(result)
         await persistBatchRun(record, options.model, result)
-        continue
+      } else {
+        const gate = child.exitCode === 0
+          ? after.gate
+          : {
+            ...after.gate,
+            status: 'FAILED' as const,
+            failures: [...new Set([...after.gate.failures, 'extractionIncomplete'])],
+          }
+        const gateFile = resolve(after.stable.directory, 'batch-compuerta.json')
+        await writeJson(gateFile, { ...gate, partyId: record.partyId, callsUsed })
+        const result = {
+          partyId: record.partyId,
+          status: child.exitCode === 0 && gate.status === 'PASSED'
+            ? 'COMPLETADO Y APTO PARA REVISIÓN'
+            : gate.status === 'FAILED'
+              ? 'FALLÓ COMPUERTA DE CALIDAD; NO PROMOVER'
+              : 'EXTRACCIÓN INCOMPLETA; NO PROMOVER',
+          callsUsed,
+          gate,
+          draftDirectory: after.stable.directory,
+          stderr: child.stderr,
+        }
+        results.push(result)
+        await persistBatchRun(record, options.model, result)
       }
-      const gateFile = resolve(after.stable.directory, 'batch-compuerta.json')
-      await writeJson(gateFile, { ...after.gate, partyId: record.partyId, callsUsed })
-      const result = {
-        partyId: record.partyId,
-        status: child.exitCode === 0 && after.gate.status === 'PASSED'
-          ? 'COMPLETADO Y APTO PARA REVISIÓN'
-          : after.gate.status === 'FAILED'
-            ? 'FALLÓ COMPUERTA DE CALIDAD; NO PROMOVER'
-            : 'EXTRACCIÓN INCOMPLETA; NO PROMOVER',
-        callsUsed,
-        gate: after.gate,
-        draftDirectory: after.stable.directory,
-        stderr: child.stderr,
-      }
-      results.push(result)
-      await persistBatchRun(record, options.model, result)
     } catch (error) {
-      if (!callsAccounted && logPath && beforeCalls !== null) {
-        const callsAfter = await countLoggedCalls(logPath)
-        callsUsed = Math.max(0, callsAfter - beforeCalls)
-        globalCalls += callsUsed
+      if (logPath && beforeCalls !== null) {
+        if (!callsAccounted) {
+          const callsAfter = await countLoggedCalls(logPath)
+          callsUsed = Math.max(0, callsAfter - beforeCalls)
+          globalCalls += callsUsed
+        }
+        failureDue503 = failureDue503 || await newLogHas503(logPath, beforeCalls)
       }
       const result = {
         partyId: record.partyId,
@@ -414,11 +503,19 @@ async function main() {
       results.push(result)
       await persistBatchRun(record, options.model, result)
     }
+    consecutive503Failures = failureDue503 ? consecutive503Failures + 1 : 0
+    await refreshCoverageReport()
+    if (consecutive503Failures >= 5) {
+      pausedFor503 = true
+      break
+    }
   }
   console.log(JSON.stringify({
     mode: 'LOTE',
     llamadasRealizadas: globalCalls,
     limiteGlobal: options.maxCalls,
+    pausadoPorCincoFallos503: pausedFor503,
+    presupuestoGlobalAgotado: stoppedForGlobalBudget,
     resultados: results,
   }, null, 2))
 }

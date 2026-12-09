@@ -5,6 +5,35 @@ export type BatchParty = {
   nombre_oficial: string
 }
 
+export function maxPlanCallLimit(blockCount: number) {
+  if (!Number.isSafeInteger(blockCount) || blockCount < 0) {
+    throw new Error('El número de bloques debe ser un entero no negativo.')
+  }
+  return Math.max(40, 2 * blockCount)
+}
+
+export function remainingPlanCallLimit(blockCount: number, callsAlreadyUsed: number) {
+  if (!Number.isSafeInteger(callsAlreadyUsed) || callsAlreadyUsed < 0) {
+    throw new Error('Las llamadas ya usadas deben ser un entero no negativo.')
+  }
+  return Math.max(0, maxPlanCallLimit(blockCount) - callsAlreadyUsed)
+}
+
+export function orderSelectedBatchPlans<T extends { partyId?: unknown; blocks?: unknown }>(
+  plans: readonly T[],
+  approvedPartyIds: readonly string[],
+) {
+  const order = new Map(approvedPartyIds.map((partyId, index) => [partyId, index]))
+  return [...plans].sort((left, right) => {
+    if (order.size > 0) {
+      return (order.get(String(left.partyId)) ?? Number.MAX_SAFE_INTEGER) -
+        (order.get(String(right.partyId)) ?? Number.MAX_SAFE_INTEGER)
+    }
+    return Number(left.blocks) - Number(right.blocks) ||
+      String(left.partyId).localeCompare(String(right.partyId), 'es')
+  })
+}
+
 function normalizedWords(value: string) {
   return value
     .replace(/plan\s+(?:de\s+)?gobierno/giu, ' ')
@@ -129,19 +158,25 @@ export type PlanQualityInput = {
   totalPaginas?: number
   paginasSinTexto?: number
   paginasSinPropuestasDetalle?: Array<{ estado?: string }>
-  periodoFuente?: { periodo?: string | null } | null
+  periodoFuente?: {
+    periodo?: string | null
+    periodoNoExplicito?: boolean
+  } | null
 }
 
 export function evaluatePlanQualityGate(report: PlanQualityInput) {
   const extracted = report.propuestasExtraidas ?? 0
   const rejected = report.cantidadPropuestasRechazadas ?? 0
   const verified = report.propuestasVerificadasAutomaticamente ?? 0
-  const contentPages = Math.max(0, (report.totalPaginas ?? 0) - (report.paginasSinTexto ?? 0))
-  const possibleOmissions = report.paginasSinPropuestasDetalle
+  const totalPages = report.totalPaginas ?? 0
+  const noTextPages = report.paginasSinTexto ?? 0
+  const pagesWithPossibleOmissions = report.paginasSinPropuestasDetalle
     ?.filter(({ estado }) => estado === 'POSIBLE OMISIÓN').length ?? 0
+  const possibleOmissions = pagesWithPossibleOmissions + noTextPages
   const rejectionRatio = extracted === 0 ? 1 : rejected / extracted
-  const omissionRatio = contentPages === 0 ? 1 : possibleOmissions / contentPages
-  const hasPeriod = Boolean(report.periodoFuente?.periodo)
+  const omissionRatio = totalPages === 0 ? 1 : possibleOmissions / totalPages
+  const hasPeriod = Boolean(report.periodoFuente?.periodo) ||
+    report.periodoFuente?.periodoNoExplicito === true
   const checks = {
     rejectionRatio: {
       passed: rejectionRatio <= 0.3,
@@ -158,7 +193,9 @@ export function evaluatePlanQualityGate(report: PlanQualityInput) {
       actual: omissionRatio,
       maximum: 0.25,
       numerator: possibleOmissions,
-      denominator: contentPages,
+      possibleOmissionPages: pagesWithPossibleOmissions,
+      noTextPages,
+      denominator: totalPages,
     },
     periodDetected: {
       passed: hasPeriod,

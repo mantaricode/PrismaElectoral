@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
   evaluatePlanQualityGate,
   inspectBatchPartyIdentity,
+  maxPlanCallLimit,
   matchPlanParty,
+  orderSelectedBatchPlans,
+  remainingPlanCallLimit,
 } from './planBatch.js'
 import { markPageText } from './pdfText.js'
 
@@ -14,6 +17,31 @@ const parties = [
 ]
 
 describe('helpers de lote de planes', () => {
+  it('limita llamadas por plan a max(40, 2 × bloques)', () => {
+    expect(maxPlanCallLimit(10)).toBe(40)
+    expect(maxPlanCallLimit(26)).toBe(52)
+    expect(remainingPlanCallLimit(21, 15)).toBe(27)
+    expect(remainingPlanCallLimit(21, 50)).toBe(0)
+  })
+
+  it('respeta el orden autorizado del lote', () => {
+    const plans = [
+      { partyId: 'partido:ahora-nacion', blocks: 26 },
+      { partyId: 'partido:apra', blocks: 21 },
+      { partyId: 'partido:salvemos-al-peru', blocks: 21 },
+    ]
+
+    expect(orderSelectedBatchPlans(plans, [
+      'partido:apra',
+      'partido:salvemos-al-peru',
+      'partido:ahora-nacion',
+    ]).map(({ partyId }) => partyId)).toEqual([
+      'partido:apra',
+      'partido:salvemos-al-peru',
+      'partido:ahora-nacion',
+    ])
+  })
+
   it('mapea nombres normalizados con tildes y separadores diferentes', () => {
     expect(matchPlanParty('Plan de Gobierno - Si Creo.pdf', parties).map(({ party }) => party.externalId))
       .toEqual(['partido:sicreo'])
@@ -87,5 +115,14 @@ describe('helpers de lote de planes', () => {
         () => ({ estado: 'POSIBLE OMISIÓN' }),
       ),
     }).failures).toEqual(['rejectionRatio', 'possibleOmissionRatio'])
+    expect(evaluatePlanQualityGate({
+      ...report,
+      paginasSinTexto: 1,
+      paginasSinPropuestasDetalle: Array.from(
+        { length: 9 },
+        () => ({ estado: 'POSIBLE OMISIÓN' }),
+      ),
+      periodoFuente: { periodo: '2026', periodoNoExplicito: true },
+    }).status).toBe('PASSED')
   })
 })

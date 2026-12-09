@@ -1,10 +1,13 @@
 import type { ExtractedPage } from './pdfText.js'
 
 export type PlanPeriodEvidence = {
-  periodo: '2026-2031' | '2026'
-  pagina: number
-  cita: string
-  regla: 'rango_explicito_2026_2031' | 'fallback_elecciones_generales_2026'
+  periodo: string
+  pagina: number | null
+  cita: string | null
+  regla: 'rango_explicito' | 'periodo_no_explicito'
+  periodoNoExplicito: boolean
+  conflicto: boolean
+  rangosEnConflicto: Array<{ periodo: string; frecuencia: number; paginas: number[] }>
   otrasReferenciasDeRango: Array<{ pagina: number; periodo: string; contexto: string }>
 }
 
@@ -23,70 +26,97 @@ function quoteContext(text: string, matchIndex: number, matchLength: number) {
 }
 
 export function findPlanPeriod(pages: readonly ExtractedPage[]): PlanPeriodEvidence {
-  const foundRanges: Array<{ page: number; index: number; length: number; period: string; text: string }> = []
-  const rangePattern = /\b2026\s*(?:-|–|—|\bal\b|\ba\b)\s*(20\d{2})\b/giu
+  const foundRanges: Array<{
+    page: number
+    index: number
+    length: number
+    literal: string
+    canonical: string
+    context: string
+    text: string
+  }> = []
+  const rangePattern = /\b(20\d{2})\s*(?:-|–|—|\bal\b|\ba\b)\s*(20\d{2})\b/giu
 
   for (const page of pages) {
     const text = normalizeSearchText(page.text)
     for (const match of text.matchAll(rangePattern)) {
+      const index = match.index ?? 0
+      const length = match[0].length
+      const context = text.slice(Math.max(0, index - 100), index + length + 100)
       foundRanges.push({
         page: page.page,
-        index: match.index ?? 0,
-        length: match[0].length,
-        period: `2026-${match[1]}`,
+        index,
+        length,
+        literal: match[0],
+        canonical: `${match[1]}-${match[2]}`,
+        context,
         text,
       })
     }
   }
 
-  const targetRanges = foundRanges.filter(({ period }) => period === '2026-2031')
-  const otherRanges = foundRanges.filter(({ period }) => period !== '2026-2031')
-  const planContextRanges = otherRanges.filter(({ text, index, length }) => {
-    const context = text.slice(Math.max(0, index - 100), index + length + 100)
-    return /\b(?:periodo|per[ií]odo|vigencia)\b/iu.test(context) &&
-      /\b(?:plan(?:es)?\s+de\s+gobierno|propuestas?\s+de\s+gobierno)\b/iu.test(context)
-  })
-
-  if (targetRanges.length > 0) {
-    if (planContextRanges.length > 0) {
-      throw new Error(
-        `Se encontraron rangos de periodo incompatibles para el plan: ${planContextRanges.map(({ page, period }) => `${period} en página ${page}`).join(', ')}.`,
-      )
+  if (foundRanges.length > 0) {
+    const groups = new Map<string, typeof foundRanges>()
+    for (const range of foundRanges) {
+      const group = groups.get(range.canonical) ?? []
+      group.push(range)
+      groups.set(range.canonical, group)
     }
-    const evidence = targetRanges[0]!
+    const rankedGroups = [...groups.entries()].sort(([leftPeriod, leftRanges], [rightPeriod, rightRanges]) => {
+      const byFrequency = rightRanges.length - leftRanges.length
+      if (byFrequency !== 0) return byFrequency
+      const leftContextCount = leftRanges.filter(({ context }) =>
+        /\b(?:plan(?:es)?\s+de\s+gobierno|propuestas?\s+de\s+gobierno|periodo|per[ií]odo|vigencia)\b/iu.test(context),
+      ).length
+      const rightContextCount = rightRanges.filter(({ context }) =>
+        /\b(?:plan(?:es)?\s+de\s+gobierno|propuestas?\s+de\s+gobierno|periodo|per[ií]odo|vigencia)\b/iu.test(context),
+      ).length
+      return rightContextCount - leftContextCount ||
+        leftRanges[0]!.page - rightRanges[0]!.page ||
+        leftRanges[0]!.index - rightRanges[0]!.index ||
+        leftPeriod.localeCompare(rightPeriod)
+    })
+    const [selectedPeriod, selectedRanges] = rankedGroups[0]!
+    const evidence = selectedRanges[0]!
     return {
-      periodo: '2026-2031',
+      periodo: selectedPeriod,
       pagina: evidence.page,
       cita: quoteContext(evidence.text, evidence.index, evidence.length),
-      regla: 'rango_explicito_2026_2031',
-      otrasReferenciasDeRango: otherRanges.map(({ page, period, text, index, length }) => ({
-        pagina: page,
-        periodo: period,
-        contexto: quoteContext(text, index, length),
+      regla: 'rango_explicito',
+      periodoNoExplicito: false,
+      conflicto: rankedGroups.length > 1,
+      rangosEnConflicto: rankedGroups.map(([periodo, ranges]) => ({
+        periodo,
+        frecuencia: ranges.length,
+        paginas: [...new Set(ranges.map(({ page }) => page))],
       })),
+      otrasReferenciasDeRango: foundRanges
+        .filter(({ canonical }) => canonical !== selectedPeriod)
+        .map(({ page, literal, text, index, length }) => ({
+          pagina: page,
+          periodo: literal,
+          contexto: quoteContext(text, index, length),
+        })),
     }
-  }
-
-  if (otherRanges.length > 0) {
-    throw new Error(
-      `Se encontraron rangos explícitos distintos de 2026-2031: ${otherRanges.map(({ page, period }) => `${period} en página ${page}`).join(', ')}.`,
-    )
   }
 
   const cover = pages.find(({ page }) => page === 1)
+  let coverCitation: string | null = null
   if (cover) {
     const text = normalizeSearchText(cover.text)
     const match = /\bELECCIONES\s+GENERALES\s+2026\b/iu.exec(text)
     if (match) {
-      return {
-        periodo: '2026',
-        pagina: 1,
-        cita: quoteContext(text, match.index, match[0].length),
-        regla: 'fallback_elecciones_generales_2026',
-        otrasReferenciasDeRango: [],
-      }
+      coverCitation = quoteContext(text, match.index, match[0].length)
     }
   }
-
-  throw new Error('No se encontró un rango explícito ni la evidencia de carátula “Elecciones Generales 2026”.')
+  return {
+    periodo: '2026',
+    pagina: coverCitation ? 1 : null,
+    cita: coverCitation,
+    regla: 'periodo_no_explicito',
+    periodoNoExplicito: true,
+    conflicto: false,
+    rangosEnConflicto: [],
+    otrasReferenciasDeRango: [],
+  }
 }
