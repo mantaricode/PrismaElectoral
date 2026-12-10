@@ -645,7 +645,7 @@
 .phase-check-card {
   min-width: 0;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   padding: 12px;
   border: 1px solid #dfe4ec;
@@ -654,6 +654,29 @@
   font-size: 12px;
   line-height: 1.5;
   cursor: pointer;
+}
+
+.phase-check-card__logo {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid #dfe4ec;
+  border-radius: 6px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.phase-check-card__logo--empty {
+  display: grid;
+  place-items: center;
+  color: #56657a;
+  font-size: 8px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.phase-check-card__label {
+  min-width: 0;
 }
 
 .phase-check-card input {

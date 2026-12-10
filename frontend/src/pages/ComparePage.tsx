@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ComparisonAvailability } from '../components/molecules/ComparisonAvailability'
-import { PlanCoverageNotice } from '../components/molecules/PlanCoverageNotice'
 import { Notice } from '../components/atoms/Notice'
 import { VerificationLabel } from '../components/atoms/VerificationLabel'
 import { PlanPdfLink } from '../components/molecules/PlanPdfLink'
@@ -21,7 +20,6 @@ export function ComparePage() {
   const [parties, setParties] = useState<PartySummary[]>([])
   const [topics, setTopics] = useState<Topic[]>([])
   const [loadedPartyIds, setLoadedPartyIds] = useState<number[]>([])
-  const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
   const [selectedPartyIds, setSelectedPartyIds] = useState<number[]>([])
   const [selectedTopicIds, setSelectedTopicIds] = useState<number[]>([])
   const [result, setResult] = useState<ComparisonResult | null>(null)
@@ -38,10 +36,6 @@ export function ComparePage() {
         setParties(planCoverage.parties.sort((a, b) => a.name.localeCompare(b.name, 'es')))
         setTopics(topicList)
         setLoadedPartyIds(planCoverage.loadedPartyIds)
-        setCoverage({
-          loadedPlanCount: planCoverage.loadedPlanCount,
-          totalPartyCount: planCoverage.totalPartyCount,
-        })
       })
       .catch((cause: unknown) => {
         if (!controller.signal.aborted) {
@@ -110,7 +104,6 @@ export function ComparePage() {
     {loading
       ? <p className="loading" role="status">Cargando partidos y temas…</p>
       : <>
-        {coverage && <PlanCoverageNotice {...coverage} />}
         <ComparisonAvailability loadedPlanCount={eligibleParties.length}>
         <section className="comparison-selector">
           <fieldset>
@@ -123,7 +116,10 @@ export function ComparePage() {
                   disabled={!selectedPartyIds.includes(party.id) && selectedPartyIds.length === 3}
                   onChange={() => toggleParty(party.id)}
                 />
-                <span>{party.name}{party.acronym ? ` (${party.acronym})` : ''}</span>
+                {party.logoUrl
+                  ? <img className="phase-check-card__logo" src={party.logoUrl} alt="" />
+                  : <span className="phase-check-card__logo phase-check-card__logo--empty" aria-hidden="true">Sin logo</span>}
+                <span className="phase-check-card__label">{party.name}{party.acronym ? ` (${party.acronym})` : ''}</span>
               </label>)}
             </div>
           </fieldset>
