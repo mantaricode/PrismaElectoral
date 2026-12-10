@@ -90,6 +90,38 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(result.data.partidos).toEqual([])
   })
 
+  it('limita el alcance listas a distritos, candidatos y postulaciones', () => {
+    const raw = emptyCorpus()
+    raw.candidatos = [{
+      externalId: 'candidato:uno',
+      nombres_completos: 'Persona de prueba',
+      verificado: true,
+    }]
+    raw.distritos_electorales = [{
+      externalId: 'distrito:nivel-nacional',
+      nombre: 'Nivel Nacional',
+    }]
+    raw.postulaciones = [{
+      externalId: 'postulacion:formula-uno',
+      candidato_ref: 'candidato:uno',
+      partido_ref: 'partido:uno',
+      cargo: 'PRESIDENTE',
+      distrito_ref: 'distrito:nivel-nacional',
+      numero_lista: 0,
+    }]
+    raw.candidato_hoja_vida = 'no cargar esta colección'
+
+    const result = validateCorpusData(raw, 'listas')
+
+    expect(collectionsForScope('listas')).toEqual([
+      'distritos_electorales',
+      'candidatos',
+      'postulaciones',
+    ])
+    expect(result.errors).toEqual([])
+    expect(result.data.candidato_hoja_vida).toEqual([])
+  })
+
   it('trunca campos VARCHAR antes de validar y convierte RENUNCIA en RETIRADA', () => {
     const raw = emptyCorpus()
     const longUrl = `https://example.test/${'x'.repeat(600)}`

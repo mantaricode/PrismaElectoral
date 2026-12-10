@@ -343,7 +343,7 @@ export const importOrder: CollectionName[] = [
   'videos_cobertura',
 ]
 
-export type CorpusScope = 'all' | 'planes' | 'candidatos'
+export type CorpusScope = 'all' | 'planes' | 'candidatos' | 'listas'
 
 export const planScopeCollections = [
   'fuentes',
@@ -368,9 +368,16 @@ export const candidateScopeCollections = [
   'candidato_declaraciones',
 ] as const satisfies readonly CollectionName[]
 
+export const candidateListScopeCollections = [
+  'distritos_electorales',
+  'candidatos',
+  'postulaciones',
+] as const satisfies readonly CollectionName[]
+
 export function collectionsForScope(scope: CorpusScope = 'all'): readonly CollectionName[] {
   if (scope === 'planes') return planScopeCollections
   if (scope === 'candidatos') return candidateScopeCollections
+  if (scope === 'listas') return candidateListScopeCollections
   return importOrder
 }
 

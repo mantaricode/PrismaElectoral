@@ -30,7 +30,7 @@ function parseOptions(args: string[]): ImportOptions {
       seen.has(option!)
     ) {
       throw new Error(
-        'Uso: npm run import:corpus -- [--mode validate|dry-run|apply] [--scope planes|candidatos]',
+        'Uso: npm run import:corpus -- [--mode validate|dry-run|apply] [--scope planes|candidatos|listas]',
       )
     }
     seen.add(option!)
@@ -41,8 +41,8 @@ function parseOptions(args: string[]): ImportOptions {
       }
       mode = value
     } else {
-      if (value !== 'planes' && value !== 'candidatos') {
-        throw new Error('Alcance inválido. Usa --scope planes o --scope candidatos.')
+      if (value !== 'planes' && value !== 'candidatos' && value !== 'listas') {
+        throw new Error('Alcance inválido. Usa --scope planes, --scope candidatos o --scope listas.')
       }
       scope = value
     }

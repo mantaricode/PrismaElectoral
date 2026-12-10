@@ -125,6 +125,7 @@ npm run import:corpus -- --mode apply
 - `validate` valida estructura, valores, referencias e IDs externos sin conectarse a MariaDB.
 - `dry-run` simula el plan y muestra conteos; no escribe en la base.
 - `apply` verifica candidatos antes de obtener conexión y luego inserta/actualiza todas las tablas en una transacción. Un error revierte el lote. `corpus_import_map` conserva la relación de IDs externos a internos y hace repetibles las ejecuciones.
+- Para importar solo `distritos_electorales.json`, `candidatos.json` y `postulaciones.json`, usa `--scope listas`; no carga los archivos de hoja de vida ni modifica otras colecciones.
 
 Ejecuta una vez `database/corpus_import_map.sql` después de crear el esquema. `planes_gobierno.periodo`, `postulaciones.distrito_id` y `postulaciones.numero_lista` son obligatorios en el JSON; no se infieren desde defaults.
 
