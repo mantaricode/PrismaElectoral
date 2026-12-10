@@ -372,12 +372,19 @@ export class CatalogRepository {
     }
     const [rows] = await executor().execute<RowDataPacket[]>(
       `SELECT c.candidato_id, c.nombres_completos, c.url_foto, po.cargo,
+        po.estado_inscripcion,
         po.numero_lista, po.url_hoja_vida, d.distrito_id, d.nombre AS distrito_nombre
        FROM postulaciones po
        JOIN candidatos c ON c.candidato_id = po.candidato_id
        JOIN distritos_electorales d ON d.distrito_id = po.distrito_id
        WHERE ${conditions.join(' AND ')}
-       ORDER BY po.cargo, d.nombre COLLATE utf8mb4_unicode_ci, po.numero_lista, c.nombres_completos`,
+       ORDER BY CASE po.cargo
+           WHEN 'PRESIDENTE' THEN 1
+           WHEN 'VICEPRESIDENTE_1' THEN 2
+           WHEN 'VICEPRESIDENTE_2' THEN 3
+           ELSE 4
+         END,
+         d.nombre COLLATE utf8mb4_unicode_ci, po.numero_lista, c.nombres_completos`,
       values,
     )
     return rows.map((row) => ({
@@ -385,6 +392,7 @@ export class CatalogRepository {
       name: row.nombres_completos as string,
       photoUrl: row.url_foto as string | null,
       cargo: row.cargo as string,
+      estadoInscripcion: row.estado_inscripcion as string,
       listNumber: Number(row.numero_lista),
       externalBiographyUrl: row.url_hoja_vida as string | null,
       district: { id: Number(row.distrito_id), name: row.distrito_nombre as string },

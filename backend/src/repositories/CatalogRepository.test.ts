@@ -74,6 +74,7 @@ describe('CatalogRepository', () => {
         nombres_completos: 'Postulante',
         url_foto: null,
         cargo: 'DIPUTADO',
+        estado_inscripcion: 'INSCRITA',
         numero_lista: 4,
         url_hoja_vida: 'https://example.test/cv',
         distrito_id: 2,
@@ -89,6 +90,7 @@ describe('CatalogRepository', () => {
       name: 'Postulante',
       photoUrl: null,
       cargo: 'DIPUTADO',
+      estadoInscripcion: 'INSCRITA',
       listNumber: 4,
       externalBiographyUrl: 'https://example.test/cv',
       district: { id: 2, name: 'Lima' },
@@ -96,6 +98,10 @@ describe('CatalogRepository', () => {
     expect(sql).toContain('FROM postulaciones po')
     expect(sql).toContain('po.cargo = ?')
     expect(sql).toContain('po.distrito_id = ?')
+    expect(sql).toContain("WHEN 'PRESIDENTE' THEN 1")
+    expect(sql).toContain("WHEN 'VICEPRESIDENTE_1' THEN 2")
+    expect(sql).toContain("WHEN 'VICEPRESIDENTE_2' THEN 3")
+    expect(sql).toContain('po.estado_inscripcion')
     expect(values).toEqual([5, 'DIPUTADO', 2])
     expect(JSON.stringify(result)).not.toContain('dni')
   })

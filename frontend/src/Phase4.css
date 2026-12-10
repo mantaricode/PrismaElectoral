@@ -103,6 +103,29 @@
   object-fit: cover;
 }
 
+.candidate-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #e9eef0;
+  color: #344b5b;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.candidate-status {
+  display: inline-block;
+  margin: 3px 0;
+  padding: 4px 8px;
+  border: 1px solid #8794a7;
+  border-radius: 4px;
+  color: #27364c;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
 .phase-card .eyebrow {
   margin-bottom: 7px;
 }
@@ -186,6 +209,22 @@
 .phase-profile-header .phase-card__portrait {
   flex: 0 0 72px;
   margin: 0;
+}
+
+.candidate-profile-header {
+  align-items: center;
+}
+
+.candidate-profile-header .candidate-profile-photo {
+  width: 104px;
+  height: 104px;
+  flex-basis: 104px;
+  margin: 0;
+  border-radius: 50%;
+}
+
+.candidate-profile-header .candidate-avatar-fallback {
+  border-radius: inherit;
 }
 
 .phase-tabs {
@@ -838,6 +877,10 @@
   }
 
   .phase-profile-header {
+    align-items: flex-start;
+  }
+
+  .candidate-profile-header {
     align-items: flex-start;
   }
 

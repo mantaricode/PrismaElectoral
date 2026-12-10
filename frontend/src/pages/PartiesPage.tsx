@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EmptyState } from '../components/atoms/EmptyState'
 import { Notice } from '../components/atoms/Notice'
+import { CandidatePhoto } from '../components/atoms/CandidatePhoto'
+import { CandidateStatusLabel } from '../components/atoms/CandidateStatusLabel'
 import { PlanProposalCard } from '../components/molecules/PlanProposalCard'
 import { PartyCardDescription } from '../components/molecules/PartyCardDescription'
 import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
@@ -335,11 +337,10 @@ export function PartyDetailPage() {
         {visibleMembers.length === 0
           ? <p>No hay candidatos ni integrantes de organización cargados para estos filtros.</p>
           : <div className="phase-card-grid">{visibleMembers.map((member) => <article className="phase-card" key={member.candidateId}>
-            <div className="phase-card__portrait">
-              {member.photoUrl ? <img src={member.photoUrl} alt="" /> : <span aria-hidden="true">Sin foto</span>}
-            </div>
+            <CandidatePhoto name={member.name} photoUrl={member.photoUrl} />
             <h3>{member.name}</h3>
             <p>{cargos.find((item) => item.value === member.cargo)?.label ?? member.cargo}</p>
+            <CandidateStatusLabel status={member.estadoInscripcion} />
             <p>Número de lista: {member.listNumber}</p>
             <p>Distrito: {member.district.name}</p>
             {member.externalBiographyUrl

@@ -7,6 +7,12 @@ export type PartyCargo =
   | 'SENADOR'
   | 'DIPUTADO'
   | 'PARLAMENTARIO_ANDINO'
+export type InscriptionStatus =
+  | 'INSCRITA'
+  | 'EN_TRAMITE'
+  | 'EXCLUIDA'
+  | 'RETIRADA'
+  | 'NO_VERIFICADA'
 
 export interface Topic {
   id: number
@@ -161,6 +167,7 @@ export interface OrganizationMember {
   name: string
   photoUrl: string | null
   cargo: PartyCargo | string
+  estadoInscripcion: InscriptionStatus
   listNumber: number
   externalBiographyUrl: string | null
   district: { id: number; name: string }
@@ -240,7 +247,7 @@ export interface CandidateSummary {
   name: string
   photoUrl: string | null
   cargo: PartyCargo
-  estadoInscripcion: string
+  estadoInscripcion: InscriptionStatus
   party: CandidatePartyCard
 }
 

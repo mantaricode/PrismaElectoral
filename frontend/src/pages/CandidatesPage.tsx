@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EmptyState } from '../components/atoms/EmptyState'
 import { Notice } from '../components/atoms/Notice'
+import { CandidatePhoto } from '../components/atoms/CandidatePhoto'
+import { CandidateStatusLabel } from '../components/atoms/CandidateStatusLabel'
 import { api } from '../services/api'
 import type { CandidateSummary } from '../types'
 
@@ -59,14 +61,11 @@ export function CandidatesPage() {
     />}
     {!loading && !error && candidates.length > 0 && <section className="phase-card-grid" aria-label="Catálogo de candidatos">
       {candidates.map((candidate) => <article className="phase-card" key={candidate.id}>
-        <div className="phase-card__portrait">
-          {candidate.photoUrl
-            ? <img src={candidate.photoUrl} alt="" />
-            : <span aria-hidden="true">Sin foto</span>}
-        </div>
+        <CandidatePhoto name={candidate.name} photoUrl={candidate.photoUrl} />
         <p className="eyebrow">{cargoLabels[candidate.cargo] ?? candidate.cargo}</p>
         <h2>{candidate.name}</h2>
         <p>{candidate.party.name}{candidate.party.siglas ? ` (${candidate.party.siglas})` : ''}</p>
+        <CandidateStatusLabel status={candidate.estadoInscripcion} />
         <Link className="phase-button phase-button--outline" to={`/candidatos/${candidate.id}`}>Consultar perfil</Link>
       </article>)}
     </section>}

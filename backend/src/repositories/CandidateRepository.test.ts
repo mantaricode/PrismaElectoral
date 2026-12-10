@@ -9,7 +9,7 @@ import { CandidateRepository } from './CandidateRepository.js'
 describe('CandidateRepository', () => {
   beforeEach(() => database.execute.mockReset())
 
-  it('lista exclusivamente la fórmula presidencial y ordena por partido y nombre', async () => {
+  it('lista la fórmula presidencial en orden de cargo dentro de cada partido', async () => {
     database.execute.mockResolvedValue([[
       {
         candidato_id: 14,
@@ -31,10 +31,12 @@ describe('CandidateRepository', () => {
       id: 14,
       name: 'Persona de prueba',
       cargo: 'PRESIDENTE',
+      estadoInscripcion: 'INSCRITA',
       party: { id: 3, name: 'Partido de prueba' },
     }])
     expect(sql).toContain("po.cargo IN ('PRESIDENTE', 'VICEPRESIDENTE_1', 'VICEPRESIDENTE_2')")
     expect(sql).toContain('ORDER BY p.nombre_oficial')
+    expect(sql).toContain("FIELD(po.cargo, 'PRESIDENTE', 'VICEPRESIDENTE_1', 'VICEPRESIDENTE_2')")
     expect(sql).toContain('c.nombres_completos LIKE ?')
     expect(sql).not.toContain('dni')
     expect(values).toEqual(["%x%' OR 1=1 --%"])

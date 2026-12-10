@@ -51,6 +51,7 @@ export class CandidateRepository {
        JOIN partidos p ON p.partido_id = po.partido_id
        WHERE po.cargo IN (${formulaRoleSql}) ${searchCondition}
        ORDER BY p.nombre_oficial COLLATE utf8mb4_unicode_ci,
+         FIELD(po.cargo, 'PRESIDENTE', 'VICEPRESIDENTE_1', 'VICEPRESIDENTE_2'),
          c.nombres_completos COLLATE utf8mb4_unicode_ci, c.candidato_id`,
       values,
     )

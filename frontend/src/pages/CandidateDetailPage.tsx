@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Notice } from '../components/atoms/Notice'
+import { CandidatePhoto } from '../components/atoms/CandidatePhoto'
+import { CandidateStatusLabel } from '../components/atoms/CandidateStatusLabel'
 import { SourceList } from '../components/molecules/SourceList'
 import { api } from '../services/api'
 import type { CandidateProfile } from '../types'
+import { trajectoryEndLabel } from '../utils/candidateHistory'
 
 type CandidateTab = 'resumen' | 'trayectoria' | 'antecedentes'
 const noInformation = 'Sin información registrada'
@@ -77,10 +80,18 @@ export function CandidateDetailPage() {
 
   return <main className="page-shell phase-page">
     <Link className="back-link" to="/candidatos">← Volver a candidatos</Link>
-    <header className="profile-header">
-      <p className="eyebrow">{candidate.party.name} · {candidate.cargo}</p>
-      <h1>{candidate.name}</h1>
-      <p>Información individual asociada a fuentes registradas.</p>
+    <header className="profile-header phase-profile-header candidate-profile-header">
+      <CandidatePhoto
+        name={candidate.name}
+        photoUrl={candidate.photoUrl}
+        className="candidate-profile-photo"
+      />
+      <div>
+        <p className="eyebrow">{candidate.party.name} · {candidate.cargo}</p>
+        <h1>{candidate.name}</h1>
+        <CandidateStatusLabel status={candidate.estadoInscripcion} />
+        <p>Información individual asociada a fuentes registradas.</p>
+      </div>
     </header>
     <section className="candidate-profile-layout">
       <aside className="candidate-party-card">
@@ -128,7 +139,7 @@ export function CandidateDetailPage() {
                 <p className="eyebrow">{entry.categoria}</p>
                 <h3>{entry.cargoOPuesto}</h3>
                 <p>{entry.institucion}</p>
-                <p>{entry.anioInicio ?? noInformation} – {entry.anioFin ?? noInformation}</p>
+                <p>{entry.anioInicio ?? noInformation} – {trajectoryEndLabel(entry.anioFin, entry.nota)}</p>
                 <p>{entry.nota ?? noInformation}</p>
               </article>)}</div>}
           </>}
