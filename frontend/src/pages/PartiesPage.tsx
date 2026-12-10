@@ -7,7 +7,6 @@ import { PlanProposalCard } from '../components/molecules/PlanProposalCard'
 import { PartyCardDescription } from '../components/molecules/PartyCardDescription'
 import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
 import { PartyHistorySection } from '../components/molecules/PartyHistorySection'
-import { PlanCoverageNotice } from '../components/molecules/PlanCoverageNotice'
 import { api } from '../services/api'
 import {
   getProposalPageCount,
@@ -52,8 +51,6 @@ export function PartiesPage() {
   const [totalPages, setTotalPages] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
-  const [coverageError, setCoverageError] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -73,23 +70,6 @@ export function PartiesPage() {
       })
     return () => controller.abort()
   }, [page, search])
-
-  useEffect(() => {
-    const controller = new AbortController()
-    api.partyPlanCoverage({ signal: controller.signal })
-      .then((planCoverage) => {
-        setCoverage({
-          loadedPlanCount: planCoverage.loadedPlanCount,
-          totalPartyCount: planCoverage.totalPartyCount,
-        })
-      })
-      .catch((cause: unknown) => {
-        if (!controller.signal.aborted) {
-          setCoverageError(cause instanceof Error ? cause.message : 'No fue posible cargar la cobertura de planes.')
-        }
-      })
-    return () => controller.abort()
-  }, [])
 
   return <main className="page-shell phase-page">
     <header className="page-heading">
@@ -112,9 +92,7 @@ export function PartiesPage() {
       />
     </label>
     <p className="phase-count" aria-live="polite">{loading ? 'Cargando catálogo…' : `${total} partidos`}</p>
-    {coverage && <PlanCoverageNotice {...coverage} />}
     {error && <Notice tone="error">{error}</Notice>}
-    {coverageError && <Notice tone="error">{coverageError}</Notice>}
     {loading && <p className="loading" role="status">Cargando partidos…</p>}
     {!loading && !error && parties.length === 0 && <EmptyState
       title={search ? 'No hay resultados para la búsqueda' : 'Aún no hay partidos cargados'}
