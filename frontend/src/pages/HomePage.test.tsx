@@ -22,27 +22,35 @@ describe('pantalla de inicio', () => {
     expect(markup).toContain('href="/fuentes"')
   })
 
-  it('muestra en la navegación de inicio el enlace para explorar candidatos', () => {
+  it('mantiene el logo y el contenido de navegación compartido en Inicio', () => {
     const markup = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/']}>
         <Header />
       </MemoryRouter>,
     )
 
-    expect(markup).toContain('Explorar candidatos')
-    expect(markup).toContain('¿Cómo funciona?')
-    expect(markup).not.toContain('Chat con IA')
+    expect(markup).toContain('<span class="brand-mark" aria-hidden="true">P</span>')
+    expect(markup).toContain('Inicio')
+    expect(markup).toContain('Candidatos')
+    expect(markup).toContain('Comparador')
+    expect(markup).toContain('Fuentes')
+    expect(markup).toContain('Partidos')
+    expect(markup).toContain('Chat con IA')
+    expect(markup).not.toContain('¿Cómo funciona?')
   })
 
-  it('conserva los enlaces de navegación en las demás páginas', () => {
+  it('usa la misma navegación dentro y fuera de Inicio', () => {
     const markup = renderToStaticMarkup(
       <MemoryRouter initialEntries={['/partidos']}>
         <Header />
       </MemoryRouter>,
     )
 
+    expect(markup).toContain('<span class="brand-mark" aria-hidden="true">P</span>')
+    expect(markup).toContain('Comparador')
+    expect(markup).toContain('Fuentes')
     expect(markup).toContain('Partidos')
     expect(markup).toContain('Chat con IA')
-    expect(markup).not.toContain('Explorar candidatos')
+    expect(markup).not.toContain('¿Cómo funciona?')
   })
 })
