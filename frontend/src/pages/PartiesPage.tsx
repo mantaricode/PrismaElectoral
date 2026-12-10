@@ -161,7 +161,6 @@ export function PartyDetailPage() {
   const [proposalPage, setProposalPage] = useState(1)
   const [cargo, setCargo] = useState<PartyCargo | ''>('')
   const [districtId, setDistrictId] = useState('')
-  const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
   const matchingResult = loadResult?.id === partyId ? loadResult : null
   const party = matchingResult?.party ?? null
   const planResult = matchingResult?.planResult ?? null
@@ -178,19 +177,14 @@ export function PartyDetailPage() {
       api.partyPlan(partyId, {}, { signal: controller.signal }),
       api.topics({ signal: controller.signal }),
       api.organization(partyId, {}, { signal: controller.signal }),
-      api.partyPlanCoverage({ signal: controller.signal }),
     ])
-      .then(([partyResult, plan, topicList, organization, planCoverage]) => {
+      .then(([partyResult, plan, topicList, organization]) => {
         setLoadResult({
           id: partyId,
           party: partyResult,
           planResult: plan,
           topics: topicList,
           members: organization,
-        })
-        setCoverage({
-          loadedPlanCount: planCoverage.loadedPlanCount,
-          totalPartyCount: planCoverage.totalPartyCount,
         })
       })
       .catch((cause: unknown) => {
@@ -241,7 +235,6 @@ export function PartyDetailPage() {
   return <main className="page-shell phase-page">
     <Link className="back-link" to="/partidos">← Volver a partidos</Link>
     <PartyDetailHeading party={party} />
-    {coverage && <PlanCoverageNotice {...coverage} />}
     <div className="phase-tabs" role="tablist" aria-label="Secciones de la ficha del partido">
       {([
         ['history', 'Historia e ideología'],
@@ -303,10 +296,25 @@ export function PartyDetailPage() {
                 </select>
               </label>
             </div>
-            <div className="phase-proposal-controls">
+            <div className="phase-proposal-toolbar">
               <p className="phase-count" aria-live="polite">
                 Mostrando {visibleProposals.length} de {orderedProposals.length} propuestas
               </p>
+              {proposalPageCount > 1 && <nav className="phase-pagination" aria-label="Paginación de propuestas">
+                <button
+                  className="phase-button phase-button--outline"
+                  type="button"
+                  disabled={proposalPage === 1}
+                  onClick={() => setProposalPage((current) => Math.max(1, current - 1))}
+                >Anterior</button>
+                <span>Página {proposalPage} de {proposalPageCount}</span>
+                <button
+                  className="phase-button phase-button--outline"
+                  type="button"
+                  disabled={proposalPage === proposalPageCount}
+                  onClick={() => setProposalPage((current) => Math.min(proposalPageCount, current + 1))}
+                >Siguiente</button>
+              </nav>}
             </div>
             {orderedProposals.length === 0
               ? <EmptyState title="No hay propuestas para estos filtros" description="Cambia la dimensión o el tema seleccionado." />
@@ -315,21 +323,6 @@ export function PartyDetailPage() {
                 proposal={proposal}
                 planId={plan.id}
               />)}</div>}
-            {proposalPageCount > 1 && <nav className="phase-pagination" aria-label="Paginación de propuestas">
-              <button
-                className="phase-button phase-button--outline"
-                type="button"
-                disabled={proposalPage === 1}
-                onClick={() => setProposalPage((current) => Math.max(1, current - 1))}
-              >Anterior</button>
-              <span>Página {proposalPage} de {proposalPageCount}</span>
-              <button
-                className="phase-button phase-button--outline"
-                type="button"
-                disabled={proposalPage === proposalPageCount}
-                onClick={() => setProposalPage((current) => Math.min(proposalPageCount, current + 1))}
-              >Siguiente</button>
-            </nav>}
           </>}
       </>}
       {activeTab === 'organization' && <>
