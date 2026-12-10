@@ -257,10 +257,10 @@
 
 .candidate-profile-header .candidate-profile-photo {
   width: 104px;
-  height: 104px;
+  height: 136px;
   flex-basis: 104px;
   margin: 0;
-  border-radius: 50%;
+  border-radius: 8px;
 }
 
 .candidate-profile-header .candidate-avatar-fallback {
@@ -1061,7 +1061,7 @@
 
   .candidate-profile-header .candidate-profile-photo {
     width: 82px;
-    height: 82px;
+    height: 108px;
     flex-basis: 82px;
   }
 
