@@ -3,7 +3,9 @@ import { readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/prom
 import { basename, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  collectionsForScope,
   collectionFiles,
+  type CorpusScope,
   type CollectionName,
 } from '../src/importer/v2Schemas.js'
 import {
@@ -22,25 +24,31 @@ function parseArgs(args: string[]) {
     const name = args[index]
     const value = args[index + 1]
     if (
-      !['--draft', '--legacy-draft', '--origin-draft'].includes(name ?? '') ||
+      !['--draft', '--legacy-draft', '--origin-draft', '--scope'].includes(name ?? '') ||
       !value ||
       options.has(name!)
     ) {
       throw new Error(
-        'Uso: npm run promote:plan -- --draft <borrador> [--legacy-draft <v1>] [--origin-draft <v2>]',
+        'Uso: npm run promote:plan -- --draft <borrador> [--legacy-draft <v1>] [--origin-draft <v2>] [--scope planes]',
       )
     }
     options.set(name!, value)
   }
   if (!options.has('--draft')) {
     throw new Error(
-      'Uso: npm run promote:plan -- --draft <borrador> [--legacy-draft <v1>] [--origin-draft <v2>]',
+      'Uso: npm run promote:plan -- --draft <borrador> [--legacy-draft <v1>] [--origin-draft <v2>] [--scope planes]',
     )
   }
+  const scopeValue = options.get('--scope') ?? 'all'
+  if (scopeValue !== 'all' && scopeValue !== 'planes') {
+    throw new Error('Alcance inválido. Usa --scope planes.')
+  }
+  const scope: CorpusScope = scopeValue
   return {
     draft: options.get('--draft')!,
     legacyDraft: options.get('--legacy-draft'),
     originDraft: options.get('--origin-draft'),
+    scope,
   }
 }
 
@@ -71,9 +79,11 @@ async function resolveDraftDirectory(input: string) {
   return realTarget
 }
 
-async function loadCorpus() {
+async function loadCorpus(scope: CorpusScope) {
   const data: Record<string, unknown> = {}
+  const selectedCollections = new Set(collectionsForScope(scope))
   for (const [name, file] of Object.entries(collectionFiles) as [CollectionName, string][]) {
+    if (!selectedCollections.has(name)) continue
     data[name] = await readJson(resolve(corpusDirectory, file))
   }
   return data
@@ -293,7 +303,7 @@ async function main() {
     ? await loadLegacyBlock(legacyDirectory)
     : undefined
   const result = promoteApprovedPlanDraft(
-    await loadCorpus(),
+    await loadCorpus(args.scope),
     await loadDraft(draftDirectory),
     await loadDraftPages(draftDirectory),
     await loadProposalPageScopes(draftDirectory),
@@ -301,6 +311,7 @@ async function main() {
       legacyProposals: legacyBlock?.proposals,
       legacyPages: legacyBlock?.pages,
       proposalOrigins: await loadProposalOrigins(draftDirectory, originDirectory),
+      scope: args.scope,
     },
   )
   await writeJson(

@@ -1,10 +1,11 @@
 import type { ExecuteValues } from 'mysql2'
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise'
 import {
-  importOrder,
+  collectionsForScope,
   tableSpecs,
   type CollectionName,
   type CorpusData,
+  type CorpusScope,
 } from './v2Schemas.js'
 
 type UniqueIndexRow = RowDataPacket & {
@@ -202,19 +203,35 @@ function identityFromExistingRow(
 export async function inspectExistingUniqueConflicts(
   connection: Pick<PoolConnection, 'execute'>,
   data: CorpusData,
+  scope: CorpusScope = 'all',
 ): Promise<UniqueConflictCheck> {
-  const [indexRows] = await connection.execute<UniqueIndexRow[]>(`
+  const collections = collectionsForScope(scope)
+  const tables = collections.map((collection) => tableSpecs[collection].table)
+  const tablePlaceholders = tables.map(() => '?').join(', ')
+  const [indexRows] = await connection.execute<UniqueIndexRow[]>(scope === 'all' ? `
     SELECT TABLE_NAME AS table_name, INDEX_NAME AS index_name,
            COLUMN_NAME AS column_name, SEQ_IN_INDEX AS sequence
       FROM information_schema.STATISTICS
      WHERE TABLE_SCHEMA = DATABASE()
        AND NON_UNIQUE = 0
      ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX
-  `)
-  const [mapRows] = await connection.execute<ImportMapRow[]>(`
+  ` : `
+    SELECT TABLE_NAME AS table_name, INDEX_NAME AS index_name,
+           COLUMN_NAME AS column_name, SEQ_IN_INDEX AS sequence
+      FROM information_schema.STATISTICS
+     WHERE TABLE_SCHEMA = DATABASE()
+       AND NON_UNIQUE = 0
+       AND TABLE_NAME IN (${tablePlaceholders})
+     ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX
+  `, tables)
+  const [mapRows] = await connection.execute<ImportMapRow[]>(scope === 'all' ? `
     SELECT table_name, external_id, internal_id, record_key_json
       FROM corpus_import_map
-  `)
+  ` : `
+    SELECT table_name, external_id, internal_id, record_key_json
+      FROM corpus_import_map
+     WHERE table_name IN (${tablePlaceholders})
+  `, scope === 'all' ? [] : tables)
 
   const collectionByTable = new Map(
     Object.entries(tableSpecs).map(([collection, spec]) =>
@@ -244,7 +261,7 @@ export async function inspectExistingUniqueConflicts(
 
   let uniqueConstraintsChecked = 0
   const uniqueConflicts: UniqueConflict[] = []
-  for (const collection of importOrder) {
+  for (const collection of collections) {
     const spec = tableSpecs[collection]
     const indexes = [...(indexGroups.get(spec.table)?.values() ?? [])]
     for (const item of data[collection]) {

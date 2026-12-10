@@ -47,6 +47,21 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(Object.keys(parsed.data)).toHaveLength(19)
   })
 
+  it('valida solo colecciones de planes cuando se selecciona ese alcance', () => {
+    const raw = emptyCorpus()
+    raw.candidatos = 'json de personas inválido'
+    raw.candidato_hoja_vida = [{ registro_malformado: true }]
+
+    const scoped = validateCorpusData(raw, 'planes')
+    const full = validateCorpusData(raw)
+
+    expect(scoped.errors).toEqual([])
+    expect(scoped.data.candidatos).toEqual([])
+    expect(scoped.data.candidato_hoja_vida).toEqual([])
+    expect(full.errors.some((error) => error.startsWith('candidatos.json'))).toBe(true)
+    expect(full.errors.some((error) => error.startsWith('candidato_hoja_vida.json'))).toBe(true)
+  })
+
   it('acepta URL HTTP(S), rutas locales de logo y null', () => {
     const partySchema = collectionSchemas.partidos
     for (const url_logo of [
@@ -166,6 +181,25 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(result.status).toBe('COMPLETED')
     expect(result.writesPerformed).toBe(true)
     expect(apply).toHaveBeenCalledTimes(1)
+  })
+
+  it('no bloquea ni cuenta candidatos cuando apply se limita a planes', async () => {
+    const raw = emptyCorpus()
+    raw.candidatos = 'json de personas inválido'
+    raw.postulaciones = [{ registro_malformado: true }]
+    const apply = vi.fn().mockResolvedValue({
+      mode: 'apply',
+      counts: { temas: topicCatalog.length },
+      total: topicCatalog.length,
+      status: 'COMPLETED',
+    })
+
+    const result = await runCorpusMode('apply', raw, { apply }, 'planes')
+
+    expect(result.status).toBe('COMPLETED')
+    expect(result.pendingCandidates).toEqual([])
+    expect(apply).toHaveBeenCalledOnce()
+    expect(apply.mock.calls[0]?.[1]).toBe('planes')
   })
 
   it.each(['SENADOR', 'DIPUTADO', 'PARLAMENTARIO_ANDINO'] as const)(

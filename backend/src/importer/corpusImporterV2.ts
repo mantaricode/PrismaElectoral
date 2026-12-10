@@ -3,12 +3,13 @@ import type { PoolConnection, RowDataPacket } from 'mysql2/promise'
 import {
   getPendingCandidates,
   pendingCandidateMessage,
+  collectionsForScope,
   type CorpusData,
   type CollectionName,
+  type CorpusScope,
 } from './v2Schemas.js'
 import {
   collectionFiles,
-  importOrder,
   tableSpecs,
 } from './v2Schemas.js'
 import {
@@ -16,7 +17,7 @@ import {
   type UniqueConflictCheck,
 } from './uniqueConflictCheck.js'
 
-type ImportCounts = Record<CollectionName, number>
+type ImportCounts = Partial<Record<CollectionName, number>>
 type ImportResult = {
   mode: 'dry-run' | 'apply'
   counts: ImportCounts
@@ -37,8 +38,8 @@ type MapKey = number | string
 const NATIONAL_DISTRICT_EXTERNAL_ID = 'distrito:nivel-nacional'
 const NATIONAL_DISTRICT_NAME = 'Nivel Nacional'
 
-function emptyCounts(): ImportCounts {
-  return Object.fromEntries(importOrder.map((name) => [name, 0])) as ImportCounts
+function emptyCounts(scope: CorpusScope): ImportCounts {
+  return Object.fromEntries(collectionsForScope(scope).map((name) => [name, 0]))
 }
 
 function quoteIdentifier(identifier: string) {
@@ -290,9 +291,12 @@ async function upsertRecord(
   await storeIdentity(connection, collection, String(item.externalId), insertedId, key)
 }
 
-export function simulateImport(data: CorpusData): ImportResult {
-  const counts = emptyCounts()
-  for (const collection of importOrder) counts[collection] = data[collection].length
+export function simulateImport(
+  data: CorpusData,
+  scope: CorpusScope = 'all',
+): ImportResult {
+  const counts = emptyCounts(scope)
+  for (const collection of collectionsForScope(scope)) counts[collection] = data[collection].length
   return {
     mode: 'dry-run',
     counts,
@@ -304,18 +308,24 @@ export function simulateImport(data: CorpusData): ImportResult {
 export class CorpusImporterV2 {
   constructor(private readonly provider: ConnectionProvider) {}
 
-  async dryRun(data: CorpusData): Promise<ImportResult & UniqueConflictCheck> {
+  async dryRun(
+    data: CorpusData,
+    scope: CorpusScope = 'all',
+  ): Promise<ImportResult & UniqueConflictCheck> {
     const connection = await this.provider.getConnection()
     try {
-      const uniqueCheck = await inspectExistingUniqueConflicts(connection, data)
-      return { ...simulateImport(data), ...uniqueCheck }
+      const uniqueCheck = await inspectExistingUniqueConflicts(connection, data, scope)
+      return { ...simulateImport(data, scope), ...uniqueCheck }
     } finally {
       connection.release()
     }
   }
 
-  async apply(data: CorpusData): Promise<ImportResult> {
-    const pendingCandidates = getPendingCandidates(data)
+  async apply(
+    data: CorpusData,
+    scope: CorpusScope = 'all',
+  ): Promise<ImportResult> {
+    const pendingCandidates = getPendingCandidates(data, scope)
     if (pendingCandidates.length > 0) {
       throw new Error(`BLOQUEO DE SEGURIDAD: ${pendingCandidateMessage(pendingCandidates)}`)
     }
@@ -328,11 +338,11 @@ export class CorpusImporterV2 {
       await connection.execute('SELECT 1 FROM corpus_import_map LIMIT 0')
       await ensureNationalDistrict(connection)
 
-      const counts = emptyCounts()
-      for (const collection of importOrder) {
+      const counts = emptyCounts(scope)
+      for (const collection of collectionsForScope(scope)) {
         for (const item of data[collection]) {
           await upsertRecord(connection, collection, item)
-          counts[collection] += 1
+          counts[collection] = (counts[collection] ?? 0) + 1
         }
       }
 

@@ -6,29 +6,57 @@ import { pool, closePool } from '../src/db/pool.js'
 import { CorpusImporterV2 } from '../src/importer/corpusImporterV2.js'
 import { runCorpusMode } from '../src/importer/runCorpusMode.js'
 import {
+  collectionsForScope,
   collectionFiles,
+  type CorpusScope,
   type CollectionName,
 } from '../src/importer/v2Schemas.js'
 
 type Mode = 'validate' | 'dry-run' | 'apply'
+type ImportOptions = { mode: Mode; scope: CorpusScope }
 const corpusDirectory = fileURLToPath(new URL('../../corpus/', import.meta.url))
 
-function parseMode(args: string[]): Mode {
-  if (args.length === 0) return 'validate'
-  if (args.length !== 2 || args[0] !== '--mode') {
-    throw new Error('Uso: npm run import:corpus -- --mode validate|dry-run|apply')
+function parseOptions(args: string[]): ImportOptions {
+  let mode: Mode = 'validate'
+  let scope: CorpusScope = 'all'
+  const seen = new Set<string>()
+
+  for (let index = 0; index < args.length; index += 2) {
+    const option = args[index]
+    const value = args[index + 1]
+    if (
+      !['--mode', '--scope'].includes(option ?? '') ||
+      !value ||
+      seen.has(option!)
+    ) {
+      throw new Error(
+        'Uso: npm run import:corpus -- [--mode validate|dry-run|apply] [--scope planes]',
+      )
+    }
+    seen.add(option!)
+
+    if (option === '--mode') {
+      if (value !== 'validate' && value !== 'dry-run' && value !== 'apply') {
+        throw new Error('Modo inválido. Usa validate, dry-run o apply.')
+      }
+      mode = value
+    } else {
+      if (value !== 'planes') {
+        throw new Error('Alcance inválido. Usa --scope planes.')
+      }
+      scope = value
+    }
   }
-  const mode = args[1]?.toLowerCase()
-  if (mode !== 'validate' && mode !== 'dry-run' && mode !== 'apply') {
-    throw new Error('Modo inválido. Usa validate, dry-run o apply.')
-  }
-  return mode
+
+  return { mode, scope }
 }
 
-async function loadCorpus() {
+async function loadCorpus(scope: CorpusScope) {
   const raw: Record<string, unknown> = {}
   const errors: string[] = []
+  const selectedCollections = new Set(collectionsForScope(scope))
   for (const [collection, file] of Object.entries(collectionFiles) as [CollectionName, string][]) {
+    if (!selectedCollections.has(collection)) continue
     try {
       raw[collection] = JSON.parse(await readFile(resolve(corpusDirectory, file), 'utf8')) as unknown
     } catch (error) {
@@ -40,19 +68,21 @@ async function loadCorpus() {
 }
 
 async function main() {
-  let mode: Mode
+  let options: ImportOptions
   try {
-    mode = parseMode(process.argv.slice(2))
+    options = parseOptions(process.argv.slice(2))
   } catch (error) {
     console.error(error instanceof Error ? error.message : 'Modo de importación inválido.')
     process.exitCode = 2
     return
   }
 
-  const loaded = await loadCorpus()
+  const { mode, scope } = options
+  const loaded = await loadCorpus(scope)
   if (loaded.errors.length > 0) {
     console.log(JSON.stringify({
       mode: mode.toUpperCase(),
+      scope: scope === 'all' ? undefined : scope,
       status: 'FAILED',
       writesPerformed: false,
       errors: loaded.errors,
@@ -63,24 +93,25 @@ async function main() {
 
   try {
     const result = await runCorpusMode(mode, loaded.raw, {
-      apply: async (data) => {
+      apply: async (data, importScope) => {
         if (config.DB_NAME !== 'prisma_electoral_bd') {
           throw new Error('DB_NAME debe ser prisma_electoral_bd para ejecutar el importador.')
         }
         if (!pool) throw new Error('La conexión a MariaDB no está configurada.')
-        return new CorpusImporterV2(pool).apply(data)
+        return new CorpusImporterV2(pool).apply(data, importScope)
       },
-      dryRun: async (data) => {
+      dryRun: async (data, importScope) => {
         if (config.DB_NAME !== 'prisma_electoral_bd') {
           throw new Error('DB_NAME debe ser prisma_electoral_bd para ejecutar el importador.')
         }
         if (!pool) throw new Error('La conexión a MariaDB no está configurada.')
-        return new CorpusImporterV2(pool).dryRun(data)
+        return new CorpusImporterV2(pool).dryRun(data, importScope)
       },
-    })
+    }, scope)
     if (result.status === 'FAILED') {
       console.log(JSON.stringify({
         mode: mode.toUpperCase(),
+        scope: scope === 'all' ? undefined : scope,
         status: result.status,
         writesPerformed: false,
         errors: result.errors,
@@ -95,6 +126,7 @@ async function main() {
       const counts = result.counts
       console.log(JSON.stringify({
         mode: 'VALIDATE',
+        scope: scope === 'all' ? undefined : scope,
         status: result.status,
         writesPerformed: false,
         counts,
@@ -107,6 +139,7 @@ async function main() {
     } else {
       const { validation: _validation, ...report } = result
       console.log(JSON.stringify({
+        scope: scope === 'all' ? undefined : scope,
         ...report,
         pendientesRevision: result.pendingCandidates,
         advertencias: result.pendingCandidates.length > 0

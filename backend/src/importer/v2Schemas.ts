@@ -312,6 +312,27 @@ export const importOrder: CollectionName[] = [
   'videos_cobertura',
 ]
 
+export type CorpusScope = 'all' | 'planes'
+
+export const planScopeCollections = [
+  'fuentes',
+  'partidos',
+  'partido_ideologia',
+  'partido_directivos',
+  'partido_fuente',
+  'temas',
+  'planes_gobierno',
+  'propuestas',
+  'propuesta_tema',
+  'propuesta_acciones',
+  'propuesta_indicadores',
+  'distritos_electorales',
+] as const satisfies readonly CollectionName[]
+
+export function collectionsForScope(scope: CorpusScope = 'all'): readonly CollectionName[] {
+  return scope === 'planes' ? planScopeCollections : importOrder
+}
+
 type TableSpec = {
   table: string
   columns: Record<string, string>
@@ -499,7 +520,9 @@ export const referenceTargets: Partial<Record<CollectionName, Record<string, Col
 
 const formulaRoles = new Set(['PRESIDENTE', 'VICEPRESIDENTE_1', 'VICEPRESIDENTE_2'])
 
-export function getPendingCandidates(data: CorpusData) {
+export function getPendingCandidates(data: CorpusData, scope: CorpusScope = 'all') {
+  if (scope === 'planes') return []
+
   const candidatesRequiringReview = new Set<string>()
   for (const application of data.postulaciones) {
     if (
@@ -529,11 +552,19 @@ export function pendingCandidateMessage(pendingCandidates: readonly string[]) {
   return `Candidatos pendientes de revisión manual: ${pendingCandidates.join('; ')}. Cambia verificado a true solo después de contrastar el PDF.`
 }
 
-export function validateCorpusData(raw: Record<string, unknown>) {
+export function validateCorpusData(
+  raw: Record<string, unknown>,
+  scope: CorpusScope = 'all',
+) {
   const errors: string[] = []
+  const selectedCollections = new Set(collectionsForScope(scope))
   const parsed = {} as CorpusData
+  for (const name of Object.keys(collectionSchemas) as CollectionName[]) {
+    parsed[name] = []
+  }
 
   for (const [name, schema] of Object.entries(collectionSchemas) as [CollectionName, z.ZodType][]) {
+    if (!selectedCollections.has(name)) continue
     const result = schema.safeParse(raw[name])
     if (!result.success) {
       for (const issue of result.error.issues) {
@@ -555,12 +586,15 @@ export function validateCorpusData(raw: Record<string, unknown>) {
   if (errors.length > 0) return { data: parsed, errors, pendingCandidates: [] as string[] }
 
   const ids = new Map<CollectionName, Set<string>>()
-  for (const name of Object.keys(collectionSchemas) as CollectionName[]) {
+  for (const name of selectedCollections) {
     ids.set(name, new Set(parsed[name].map((item) => item.externalId)))
   }
-  ids.get('distritos_electorales')?.add('distrito:nivel-nacional')
+  if (selectedCollections.has('distritos_electorales')) {
+    ids.get('distritos_electorales')?.add('distrito:nivel-nacional')
+  }
 
   for (const [source, fields] of Object.entries(referenceTargets) as [CollectionName, Record<string, CollectionName>][]) {
+    if (!selectedCollections.has(source)) continue
     for (const item of parsed[source]) {
       for (const [field, target] of Object.entries(fields)) {
         const externalRef = item[field]
@@ -594,7 +628,7 @@ export function validateCorpusData(raw: Record<string, unknown>) {
     }
   }
 
-  for (const item of parsed.postulaciones) {
+  for (const item of selectedCollections.has('postulaciones') ? parsed.postulaciones : []) {
     const nationalDistrict = item.distrito_ref === 'distrito:nivel-nacional'
     if (['PRESIDENTE', 'VICEPRESIDENTE_1', 'VICEPRESIDENTE_2'].includes(String(item.cargo))) {
       if (item.numero_lista !== 0 || !nationalDistrict) {
@@ -605,7 +639,7 @@ export function validateCorpusData(raw: Record<string, unknown>) {
     }
   }
 
-  const pendingCandidates = getPendingCandidates(parsed)
+  const pendingCandidates = getPendingCandidates(parsed, scope)
 
   return { data: parsed, errors, pendingCandidates }
 }

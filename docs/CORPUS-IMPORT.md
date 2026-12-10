@@ -2,7 +2,23 @@
 
 El contrato de datos, la matriz de correspondencia con las 19 tablas, los campos requeridos/opcionales y las reglas de integridad están documentados en [`../corpus/README.md`](../corpus/README.md).
 
-La validación y la simulación se ejecutan sin importar módulos de conexión MariaDB:
+## Alcance vigente: planes
+
+Sin `--scope`, el importador y el promotor conservan el comportamiento de corpus completo. Para trabajar solo con los planes, ambos admiten `--scope planes`:
+
+```powershell
+cd backend
+npm run import:corpus -- --scope planes --mode validate
+npm run import:corpus -- --scope planes --mode dry-run
+npm run import:corpus -- --scope planes --mode apply
+npm run promote:plan -- --scope planes --draft <borrador>
+```
+
+En este alcance se leen, validan y escriben únicamente `fuentes`, `partidos`, `partido_ideologia`, `partido_directivos`, `partido_fuente`, `temas`, `planes_gobierno`, `propuestas`, `propuesta_tema`, `propuesta_acciones`, `propuesta_indicadores` y `distritos_electorales`. Los archivos y las tablas de personas no forman parte del alcance y no se leen, validan ni modifican. El bloqueo por `verificado` se evalúa únicamente entre las colecciones seleccionadas.
+
+`dry-run` consulta MariaDB en modo de solo lectura para comprobar conflictos de claves únicas. `apply` ejecuta las escrituras del alcance seleccionado dentro de una transacción; no elimina filas ausentes del corpus. Las notas históricas de las fases 9.1 y 9.2 más abajo no describen estas capacidades actuales.
+
+`validate` no abre una conexión MariaDB. `dry-run` usa una conexión de solo lectura para comprobar restricciones UNIQUE:
 
 ```powershell
 cd backend

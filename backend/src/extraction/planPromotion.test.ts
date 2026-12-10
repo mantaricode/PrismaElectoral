@@ -125,6 +125,26 @@ describe('promoción de borradores de planes', () => {
     })
   })
 
+  it('limita la validación del corpus existente al alcance de planes', () => {
+    const corpus = emptyCorpus()
+    corpus.candidato_declaraciones = [{ registro_malformado: true }]
+
+    expect(() => promoteApprovedPlanDraft(corpus, planDraft(), pageEvidence))
+      .toThrow('candidato_declaraciones.json')
+
+    const result = promoteApprovedPlanDraft(
+      corpus,
+      planDraft(),
+      pageEvidence,
+      {},
+      { scope: 'planes' },
+    )
+
+    expect(result.data.propuestas.map(({ externalId }) => externalId))
+      .toEqual(['propuesta:aprobada'])
+    expect(result.data.candidato_declaraciones).toEqual([])
+  })
+
   it('rechaza propuestas cuya cifra no aparece en la cita ni en la página', () => {
     const draft = planDraft()
     draft.propuestas = draft.propuestas.map((proposal) => ({

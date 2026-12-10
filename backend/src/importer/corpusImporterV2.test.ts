@@ -71,10 +71,12 @@ function corpusWithUnverifiedFormulaCandidate() {
 function fakeProvider(
   failOnName?: string,
   initialTopics: Array<{ tema_id: number; dimension: string; nombre: string }> = [],
+  initialCandidates: Array<Record<string, unknown>> = [],
 ) {
   const identities = new Map<string, StoredIdentity>()
   const rows = new Map<string, Array<Record<string, unknown>>>()
   if (initialTopics.length > 0) rows.set('temas', initialTopics.map((topic) => ({ ...topic })))
+  if (initialCandidates.length > 0) rows.set('candidatos', initialCandidates.map((row) => ({ ...row })))
   let nextId = Math.max(0, ...initialTopics.map(({ tema_id }) => tema_id))
   let snapshot: {
     identities: Map<string, StoredIdentity>
@@ -307,5 +309,41 @@ describe('CorpusImporterV2', () => {
       .rejects.toThrow('BLOQUEO DE SEGURIDAD')
 
     expect(fake.provider.getConnection).not.toHaveBeenCalled()
+  })
+
+  it('apply con alcance de planes deja intactas las filas de personas', async () => {
+    const existingCandidate = {
+      candidato_id: 77,
+      nombres_completos: 'Registro existente',
+    }
+    const fake = fakeProvider(undefined, [], [existingCandidate])
+    const importer = new CorpusImporterV2(fake.provider)
+    const data = corpusWithSources([])
+    data.candidatos = [{
+      externalId: 'candidato:pendiente',
+      nombres_completos: 'Persona pendiente',
+      verificado: false,
+    }]
+    data.postulaciones = [{
+      externalId: 'postulacion:pendiente',
+      candidato_ref: 'candidato:pendiente',
+      partido_ref: 'partido:uno',
+      cargo: 'PRESIDENTE',
+      distrito_ref: 'distrito:nivel-nacional',
+      numero_lista: 0,
+    }]
+    data.candidato_hoja_vida = [{
+      externalId: 'hoja-vida:malformada',
+      candidato_ref: 'candidato:pendiente',
+    }]
+
+    const result = await importer.apply(data, 'planes')
+
+    expect(result.status).toBe('COMPLETED')
+    expect(result.counts.candidatos).toBeUndefined()
+    expect(fake.rows.get('candidatos')).toEqual([existingCandidate])
+    expect(fake.connection.execute.mock.calls.some(([sql]) =>
+      /(?:INSERT INTO|UPDATE) `(?:candidatos|postulaciones|candidato_hoja_vida)`/u.test(sql),
+    )).toBe(false)
   })
 })

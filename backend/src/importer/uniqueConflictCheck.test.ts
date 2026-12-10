@@ -84,4 +84,27 @@ describe('comprobación de claves únicas existentes', () => {
 
     expect(result.uniqueConflicts).toEqual([])
   })
+
+  it('limita la inspección de índices y mapas a las tablas del alcance de planes', async () => {
+    const fake = fakeReadConnection()
+
+    await inspectExistingUniqueConflicts(
+      fake.connection,
+      corpusWithSource('fuente:plan'),
+      'planes',
+    )
+
+    const indexQuery = fake.execute.mock.calls.find(([sql]) =>
+      sql.includes('information_schema.STATISTICS'),
+    )
+    const mapQuery = fake.execute.mock.calls.find(([sql]) =>
+      sql.includes('FROM corpus_import_map'),
+    )
+    expect(indexQuery?.[0]).toContain('TABLE_NAME IN')
+    expect(indexQuery?.[1]).toContain('fuentes')
+    expect(indexQuery?.[1]).not.toContain('candidatos')
+    expect(mapQuery?.[0]).toContain('WHERE table_name IN')
+    expect(mapQuery?.[1]).toContain('fuentes')
+    expect(mapQuery?.[1]).not.toContain('candidatos')
+  })
 })

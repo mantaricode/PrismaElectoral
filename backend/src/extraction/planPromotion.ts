@@ -5,6 +5,7 @@ import {
   validateCorpusData,
   type CollectionName,
   type CorpusRecord,
+  type CorpusScope,
 } from '../importer/v2Schemas.js'
 import { stableId } from './extractionSupport.js'
 import { citationAppearsOnPage, normalizeCitationText } from './pdfText.js'
@@ -223,9 +224,11 @@ export function promoteApprovedPlanDraft(
     legacyProposals?: readonly unknown[]
     legacyPages?: readonly number[]
     proposalOrigins?: Readonly<Record<string, ProposalOrigin>>
+    scope?: CorpusScope
   } = {},
 ) {
-  const existing = validateCorpusData(existingRaw)
+  const scope = options.scope ?? 'all'
+  const existing = validateCorpusData(existingRaw, scope)
   if (existing.errors.length > 0) {
     throw new Error(`El corpus actual no valida: ${existing.errors.join('; ')}`)
   }
@@ -562,7 +565,7 @@ export function promoteApprovedPlanDraft(
     addedCounts[name] = merged.added
   }
 
-  const validation = validateCorpusData(combined)
+  const validation = validateCorpusData(combined, scope)
   if (validation.errors.length > 0) {
     throw new Error(`La promoción produciría un corpus inválido: ${validation.errors.join('; ')}`)
   }
