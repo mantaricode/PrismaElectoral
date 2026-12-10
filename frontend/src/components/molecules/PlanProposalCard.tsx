@@ -1,5 +1,4 @@
 import type { PlanProposal } from '../../types'
-import { VerificationLabel } from '../atoms/VerificationLabel'
 import { PlanPdfLink } from './PlanPdfLink'
 
 export function PlanProposalCard({
@@ -15,7 +14,6 @@ export function PlanProposalCard({
         <p className="eyebrow">{proposal.topics.map((topic) => topic.name).join(' · ') || 'Tema no registrado'}</p>
         <h3>{proposal.title}</h3>
       </div>
-      <VerificationLabel method={proposal.verificacion} />
     </header>
     <p>{proposal.summary}</p>
     {proposal.metaText && <p><strong>Meta:</strong> {proposal.metaText}</p>}

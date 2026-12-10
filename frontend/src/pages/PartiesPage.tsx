@@ -9,9 +9,12 @@ import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
 import { PartyHistorySection } from '../components/molecules/PartyHistorySection'
 import { PartyWikipediaNotice } from '../components/molecules/PartyWikipediaNotice'
 import { PlanCoverageNotice } from '../components/molecules/PlanCoverageNotice'
-import { ProposalListControls } from '../components/molecules/ProposalListControls'
 import { api } from '../services/api'
-import { nextProposalLimit, PROPOSALS_PAGE_SIZE, sortProposalsByPdfPage } from '../utils/proposals'
+import {
+  getProposalPageCount,
+  getProposalsPage,
+  sortProposalsByPdfPage,
+} from '../utils/proposals'
 import type {
   OrganizationMember,
   PartyCargo,
@@ -155,7 +158,7 @@ export function PartyDetailPage() {
   const [activeTab, setActiveTab] = useState<PartyTab>('history')
   const [dimension, setDimension] = useState<TopicDimension | ''>('')
   const [topicId, setTopicId] = useState('')
-  const [visibleProposalCount, setVisibleProposalCount] = useState(PROPOSALS_PAGE_SIZE)
+  const [proposalPage, setProposalPage] = useState(1)
   const [cargo, setCargo] = useState<PartyCargo | ''>('')
   const [districtId, setDistrictId] = useState('')
   const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
@@ -214,7 +217,8 @@ export function PartyDetailPage() {
     () => sortProposalsByPdfPage(proposals),
     [proposals],
   )
-  const visibleProposals = orderedProposals.slice(0, visibleProposalCount)
+  const proposalPageCount = getProposalPageCount(orderedProposals.length)
+  const visibleProposals = getProposalsPage(orderedProposals, proposalPage)
   const districts = useMemo(() => {
     const seen = new Map<number, string>()
     for (const member of members) seen.set(member.district.id, member.district.name)
@@ -227,7 +231,7 @@ export function PartyDetailPage() {
   ))
 
   useEffect(() => {
-    setVisibleProposalCount(PROPOSALS_PAGE_SIZE)
+    setProposalPage(1)
   }, [partyId])
 
   if (partyId === undefined) return <main className="page-shell"><Notice tone="error">El identificador del partido no es válido.</Notice><Link to="/partidos">Volver a partidos</Link></main>
@@ -276,14 +280,13 @@ export function PartyDetailPage() {
           ? <p>Plan de gobierno aún no cargado</p>
           : <>
             <p><strong>Periodo:</strong> {plan.period}</p>
-            <p className="phase-plan-notice">Propuestas extraídas automáticamente del PDF; puede haber propuestas del plan que no estén incluidas.</p>
             <div className="phase-filters">
               <label>
                 <span>Filtrar por dimensión</span>
                 <select value={dimension} onChange={(event) => {
                   setDimension(event.target.value as TopicDimension | '')
                   setTopicId('')
-                  setVisibleProposalCount(PROPOSALS_PAGE_SIZE)
+                  setProposalPage(1)
                 }}>
                   <option value="">Todas las dimensiones</option>
                   {dimensions.map((item) => <option key={item} value={item}>{item}</option>)}
@@ -293,19 +296,18 @@ export function PartyDetailPage() {
                 <span>Filtrar por tema</span>
                 <select value={topicId} onChange={(event) => {
                   setTopicId(event.target.value)
-                  setVisibleProposalCount(PROPOSALS_PAGE_SIZE)
+                  setProposalPage(1)
                 }}>
                   <option value="">Todos los temas</option>
                   {availableTopics.map((topic) => <option key={topic.id} value={topic.id}>{topic.name}</option>)}
                 </select>
               </label>
             </div>
-            <ProposalListControls
-              visibleCount={visibleProposals.length}
-              totalCount={orderedProposals.length}
-              onShowMore={() => setVisibleProposalCount((current) =>
-                nextProposalLimit(current, orderedProposals.length))}
-            />
+            <div className="phase-proposal-controls">
+              <p className="phase-count" aria-live="polite">
+                Mostrando {visibleProposals.length} de {orderedProposals.length} propuestas
+              </p>
+            </div>
             {orderedProposals.length === 0
               ? <EmptyState title="No hay propuestas para estos filtros" description="Cambia la dimensión o el tema seleccionado." />
               : <div className="phase-proposal-list">{visibleProposals.map((proposal) => <PlanProposalCard
@@ -313,6 +315,21 @@ export function PartyDetailPage() {
                 proposal={proposal}
                 planId={plan.id}
               />)}</div>}
+            {proposalPageCount > 1 && <nav className="phase-pagination" aria-label="Paginación de propuestas">
+              <button
+                className="phase-button phase-button--outline"
+                type="button"
+                disabled={proposalPage === 1}
+                onClick={() => setProposalPage((current) => Math.max(1, current - 1))}
+              >Anterior</button>
+              <span>Página {proposalPage} de {proposalPageCount}</span>
+              <button
+                className="phase-button phase-button--outline"
+                type="button"
+                disabled={proposalPage === proposalPageCount}
+                onClick={() => setProposalPage((current) => Math.min(proposalPageCount, current + 1))}
+              >Siguiente</button>
+            </nav>}
           </>}
       </>}
       {activeTab === 'organization' && <>

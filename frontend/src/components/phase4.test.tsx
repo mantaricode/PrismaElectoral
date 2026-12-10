@@ -6,10 +6,17 @@ import { ComparisonAvailability } from './molecules/ComparisonAvailability'
 import { ComparisonMetrics } from './molecules/ComparisonMetrics'
 import { ComparisonMethodNotes } from './molecules/ComparisonMethodNotes'
 import { PlanPdfLink } from './molecules/PlanPdfLink'
+import { PlanProposalCard } from './molecules/PlanProposalCard'
 import { PlanCoverageNotice } from './molecules/PlanCoverageNotice'
 import { ProposalListControls } from './molecules/ProposalListControls'
 import { resolveApiBaseUrl } from '../services/api'
-import { nextProposalLimit, sortProposalsByPdfPage } from '../utils/proposals'
+import {
+  getProposalPageCount,
+  getProposalsPage,
+  nextProposalLimit,
+  sortProposalsByPdfPage,
+} from '../utils/proposals'
+import type { PlanProposal } from '../types'
 
 describe('componentes de la Fase 4', () => {
   it('muestra el estado vacío solicitado para candidatos', () => {
@@ -44,6 +51,30 @@ describe('componentes de la Fase 4', () => {
     )
 
     expect(markup).toContain('Planes de gobierno cargados: 2 de 26 partidos')
+  })
+
+  it('muestra la propuesta sin la etiqueta de verificación automática', () => {
+    const proposal: PlanProposal = {
+      id: 1,
+      title: 'Propuesta de prueba',
+      summary: 'Resumen',
+      citation: 'Cita, página 3',
+      section: null,
+      pdfStartPage: 3,
+      metaText: null,
+      hasMeta: false,
+      hasDeadline: false,
+      hasBudget: false,
+      hasResponsible: false,
+      verified: true,
+      verificacion: 'AUTOMATICA',
+      topics: [],
+      actions: [],
+      indicators: [],
+    }
+    const markup = renderToStaticMarkup(<PlanProposalCard proposal={proposal} planId={1} />)
+
+    expect(markup).not.toContain('Verificada automáticamente contra el PDF')
   })
 
   it('muestra el total de propuestas y ofrece cargar más cuando quedan propuestas disponibles', () => {
@@ -83,6 +114,15 @@ describe('componentes de la Fase 4', () => {
     expect(ordered.map(({ id }) => id)).toEqual([1, 2, 3])
     expect(nextProposalLimit(10, 55)).toBe(20)
     expect(nextProposalLimit(50, 55)).toBe(55)
+  })
+
+  it('divide las propuestas en páginas de diez y calcula el total de páginas', () => {
+    const proposals = Array.from({ length: 495 }, (_, index) => index + 1)
+
+    expect(getProposalPageCount(proposals.length)).toBe(50)
+    expect(getProposalsPage(proposals, 1)).toEqual(proposals.slice(0, 10))
+    expect(getProposalsPage(proposals, 2)).toEqual(proposals.slice(10, 20))
+    expect(getProposalsPage(proposals, 50)).toEqual(proposals.slice(490))
   })
 
   it('explica qué miden las métricas de concreción', () => {
