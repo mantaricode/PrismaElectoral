@@ -7,7 +7,9 @@ import { ComparisonMetrics } from './molecules/ComparisonMetrics'
 import { ComparisonMethodNotes } from './molecules/ComparisonMethodNotes'
 import { PlanPdfLink } from './molecules/PlanPdfLink'
 import { PlanCoverageNotice } from './molecules/PlanCoverageNotice'
+import { ProposalListControls } from './molecules/ProposalListControls'
 import { resolveApiBaseUrl } from '../services/api'
+import { nextProposalLimit, sortProposalsByPdfPage } from '../utils/proposals'
 
 describe('componentes de la Fase 4', () => {
   it('muestra el estado vacío solicitado para candidatos', () => {
@@ -42,6 +44,45 @@ describe('componentes de la Fase 4', () => {
     )
 
     expect(markup).toContain('Planes de gobierno cargados: 2 de 26 partidos')
+  })
+
+  it('muestra el total de propuestas y ofrece cargar más cuando quedan propuestas disponibles', () => {
+    const markup = renderToStaticMarkup(
+      <ProposalListControls
+        visibleCount={10}
+        totalCount={55}
+        onShowMore={() => undefined}
+      />,
+    )
+
+    expect(markup).toContain('Mostrando 10 de 55 propuestas')
+    expect(markup).toContain('Mostrar más')
+  })
+
+  it('oculta Mostrar más cuando ya se muestran todas las propuestas disponibles', () => {
+    const markup = renderToStaticMarkup(
+      <ProposalListControls
+        visibleCount={10}
+        totalCount={12}
+        availableCount={10}
+        onShowMore={() => undefined}
+      />,
+    )
+
+    expect(markup).toContain('Mostrando 10 de 12 propuestas')
+    expect(markup).not.toContain('Mostrar más')
+  })
+
+  it('ordena propuestas por página PDF y avanza en lotes de diez', () => {
+    const ordered = sortProposalsByPdfPage([
+      { id: 3, pdfStartPage: 8 },
+      { id: 2, pdfStartPage: 2 },
+      { id: 1, pdfStartPage: 2 },
+    ])
+
+    expect(ordered.map(({ id }) => id)).toEqual([1, 2, 3])
+    expect(nextProposalLimit(10, 55)).toBe(20)
+    expect(nextProposalLimit(50, 55)).toBe(55)
   })
 
   it('explica qué miden las métricas de concreción', () => {

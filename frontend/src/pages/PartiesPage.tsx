@@ -8,7 +8,9 @@ import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
 import { PartyHistorySection } from '../components/molecules/PartyHistorySection'
 import { PartyWikipediaNotice } from '../components/molecules/PartyWikipediaNotice'
 import { PlanCoverageNotice } from '../components/molecules/PlanCoverageNotice'
+import { ProposalListControls } from '../components/molecules/ProposalListControls'
 import { api } from '../services/api'
+import { nextProposalLimit, PROPOSALS_PAGE_SIZE, sortProposalsByPdfPage } from '../utils/proposals'
 import type {
   OrganizationMember,
   PartyCargo,
@@ -152,6 +154,7 @@ export function PartyDetailPage() {
   const [activeTab, setActiveTab] = useState<PartyTab>('history')
   const [dimension, setDimension] = useState<TopicDimension | ''>('')
   const [topicId, setTopicId] = useState('')
+  const [visibleProposalCount, setVisibleProposalCount] = useState(PROPOSALS_PAGE_SIZE)
   const [cargo, setCargo] = useState<PartyCargo | ''>('')
   const [districtId, setDistrictId] = useState('')
   const [coverage, setCoverage] = useState<{ loadedPlanCount: number; totalPartyCount: number } | null>(null)
@@ -206,6 +209,11 @@ export function PartyDetailPage() {
     (!dimension || proposal.topics.some((topic) => topic.dimension === dimension)) &&
     (!topicId || proposal.topics.some((topic) => topic.id === Number(topicId)))
   )) ?? [], [dimension, plan, topicId])
+  const orderedProposals = useMemo(
+    () => sortProposalsByPdfPage(proposals),
+    [proposals],
+  )
+  const visibleProposals = orderedProposals.slice(0, visibleProposalCount)
   const districts = useMemo(() => {
     const seen = new Map<number, string>()
     for (const member of members) seen.set(member.district.id, member.district.name)
@@ -216,6 +224,10 @@ export function PartyDetailPage() {
     (!cargo || member.cargo === cargo) &&
     (!districtId || member.district.id === Number(districtId))
   ))
+
+  useEffect(() => {
+    setVisibleProposalCount(PROPOSALS_PAGE_SIZE)
+  }, [partyId])
 
   if (partyId === undefined) return <main className="page-shell"><Notice tone="error">El identificador del partido no es válido.</Notice><Link to="/partidos">Volver a partidos</Link></main>
   if (loading) return <main className="page-shell"><p className="loading" role="status">Cargando partido…</p></main>
@@ -270,6 +282,7 @@ export function PartyDetailPage() {
                 <select value={dimension} onChange={(event) => {
                   setDimension(event.target.value as TopicDimension | '')
                   setTopicId('')
+                  setVisibleProposalCount(PROPOSALS_PAGE_SIZE)
                 }}>
                   <option value="">Todas las dimensiones</option>
                   {dimensions.map((item) => <option key={item} value={item}>{item}</option>)}
@@ -277,15 +290,24 @@ export function PartyDetailPage() {
               </label>
               <label>
                 <span>Filtrar por tema</span>
-                <select value={topicId} onChange={(event) => setTopicId(event.target.value)}>
+                <select value={topicId} onChange={(event) => {
+                  setTopicId(event.target.value)
+                  setVisibleProposalCount(PROPOSALS_PAGE_SIZE)
+                }}>
                   <option value="">Todos los temas</option>
                   {availableTopics.map((topic) => <option key={topic.id} value={topic.id}>{topic.name}</option>)}
                 </select>
               </label>
             </div>
-            {proposals.length === 0
+            <ProposalListControls
+              visibleCount={visibleProposals.length}
+              totalCount={orderedProposals.length}
+              onShowMore={() => setVisibleProposalCount((current) =>
+                nextProposalLimit(current, orderedProposals.length))}
+            />
+            {orderedProposals.length === 0
               ? <EmptyState title="No hay propuestas para estos filtros" description="Cambia la dimensión o el tema seleccionado." />
-              : <div className="phase-proposal-list">{proposals.map((proposal) => <PlanProposalCard
+              : <div className="phase-proposal-list">{visibleProposals.map((proposal) => <PlanProposalCard
                 key={proposal.id}
                 proposal={proposal}
                 planId={plan.id}

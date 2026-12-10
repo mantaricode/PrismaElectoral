@@ -6,7 +6,9 @@ import { VerificationLabel } from '../components/atoms/VerificationLabel'
 import { PlanPdfLink } from '../components/molecules/PlanPdfLink'
 import { ComparisonMetrics } from '../components/molecules/ComparisonMetrics'
 import { ComparisonMethodNotes } from '../components/molecules/ComparisonMethodNotes'
+import { ProposalListControls } from '../components/molecules/ProposalListControls'
 import { api } from '../services/api'
+import { nextProposalLimit, PROPOSALS_PAGE_SIZE, sortProposalsByPdfPage } from '../utils/proposals'
 import type {
   ComparisonResult,
   PartyComparisonProposal,
@@ -23,6 +25,7 @@ export function ComparePage() {
   const [selectedPartyIds, setSelectedPartyIds] = useState<number[]>([])
   const [selectedTopicIds, setSelectedTopicIds] = useState<number[]>([])
   const [result, setResult] = useState<ComparisonResult | null>(null)
+  const [visibleProposalCounts, setVisibleProposalCounts] = useState<Record<string, number>>({})
   const [loading, setLoading] = useState(true)
   const [comparing, setComparing] = useState(false)
   const [error, setError] = useState('')
@@ -59,6 +62,7 @@ export function ComparePage() {
   function toggleParty(partyId: number) {
     setError('')
     setResult(null)
+    setVisibleProposalCounts({})
     setSelectedPartyIds((current) => {
       if (current.includes(partyId)) return current.filter((id) => id !== partyId)
       return current.length < 3 ? [...current, partyId] : current
@@ -68,6 +72,7 @@ export function ComparePage() {
   function toggleTopic(topicId: number) {
     setError('')
     setResult(null)
+    setVisibleProposalCounts({})
     setSelectedTopicIds((current) => current.includes(topicId)
       ? current.filter((id) => id !== topicId)
       : [...current, topicId])
@@ -76,6 +81,7 @@ export function ComparePage() {
   async function compare() {
     setError('')
     setResult(null)
+    setVisibleProposalCounts({})
     if (selectedPartyIds.length < 2 || selectedPartyIds.length > 3) {
       setError('Selecciona 2 o 3 partidos con plan cargado.')
       return
@@ -149,20 +155,54 @@ export function ComparePage() {
       {result.topics.map((topic) => <section className="phase-comparison-topic" key={topic.id}>
         <h3>{topic.name}</h3>
         <div className="phase-comparison-grid">
-          {topic.parties.map((party) => <article className="phase-comparison-column" key={party.party.id}>
-            <h4>{party.party.name}</h4>
-            <ComparisonMetrics concretion={party.concretion} />
-            {party.excludedUnverifiedCount > 0 && <p>{party.excludedUnverifiedCount} propuestas no verificadas excluidas.</p>}
-            {party.proposals.length === 0
-              ? <p className="phase-empty-message">Sin propuestas verificadas cargadas con este tema principal</p>
-              : party.proposals.map((proposal) => <ComparisonProposal key={proposal.id} proposal={proposal} />)}
-            {party.relacionadas.length > 0 && <section className="comparison-related">
-              <h5>También relacionadas</h5>
-              {party.relacionadas.map((proposal) => (
-                <ComparisonRelatedProposal key={proposal.id} proposal={proposal} />
-              ))}
-            </section>}
-          </article>)}
+          {topic.parties.map((party) => {
+            const primaryProposals = sortProposalsByPdfPage(party.proposals)
+            const primaryKey = `${topic.id}:${party.party.id}:primary`
+            const primaryLimit = Math.min(
+              visibleProposalCounts[primaryKey] ?? PROPOSALS_PAGE_SIZE,
+              primaryProposals.length,
+            )
+            const relatedProposals = sortProposalsByPdfPage(party.relacionadas)
+            const relatedKey = `${topic.id}:${party.party.id}:related`
+            const relatedLimit = Math.min(
+              visibleProposalCounts[relatedKey] ?? PROPOSALS_PAGE_SIZE,
+              relatedProposals.length,
+            )
+            return <article className="phase-comparison-column" key={party.party.id}>
+              <h4>{party.party.name}</h4>
+              <ComparisonMetrics concretion={party.concretion} />
+              {party.excludedUnverifiedCount > 0 && <p>{party.excludedUnverifiedCount} propuestas no verificadas excluidas.</p>}
+              <ProposalListControls
+                visibleCount={primaryLimit}
+                totalCount={party.total}
+                availableCount={primaryProposals.length}
+                onShowMore={() => setVisibleProposalCounts((current) => ({
+                  ...current,
+                  [primaryKey]: nextProposalLimit(primaryLimit, primaryProposals.length),
+                }))}
+              />
+              {primaryProposals.length === 0
+                ? <p className="phase-empty-message">Sin propuestas verificadas cargadas con este tema principal</p>
+                : primaryProposals.slice(0, primaryLimit).map((proposal) => (
+                  <ComparisonProposal key={proposal.id} proposal={proposal} />
+                ))}
+              {relatedProposals.length > 0 && <section className="comparison-related">
+                <h5>También relacionadas</h5>
+                <ProposalListControls
+                  visibleCount={relatedLimit}
+                  totalCount={relatedProposals.length}
+                  label="propuestas relacionadas"
+                  onShowMore={() => setVisibleProposalCounts((current) => ({
+                    ...current,
+                    [relatedKey]: nextProposalLimit(relatedLimit, relatedProposals.length),
+                  }))}
+                />
+                {relatedProposals.slice(0, relatedLimit).map((proposal) => (
+                  <ComparisonRelatedProposal key={proposal.id} proposal={proposal} />
+                ))}
+              </section>}
+            </article>
+          })}
         </div>
       </section>)}
     </section>}
