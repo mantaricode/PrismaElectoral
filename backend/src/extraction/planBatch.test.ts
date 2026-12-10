@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   evaluatePlanQualityGate,
+  estimateBatchCallBudget,
   inspectBatchPartyIdentity,
   maxPlanCallLimit,
   matchPlanParty,
@@ -22,6 +23,38 @@ describe('helpers de lote de planes', () => {
     expect(maxPlanCallLimit(26)).toBe(52)
     expect(remainingPlanCallLimit(21, 15)).toBe(27)
     expect(remainingPlanCallLimit(21, 50)).toBe(0)
+  })
+
+  it('estima llamadas esperadas y el peor caso con tasas observadas, sin reservar topes', () => {
+    expect(estimateBatchCallBudget(6, [
+      { blocks: 10, calls: 10 },
+      { blocks: 2, calls: 3 },
+    ], 1)).toEqual({
+      observedRuns: 2,
+      observedBlocks: 12,
+      observedCalls: 13,
+      averageCallsPerBlock: 13 / 12,
+      maximumObservedCallsPerBlock: 1.5,
+      expectedCalls: 6.5,
+      worstCaseCalls: 9,
+      expectedExceedsRemaining: true,
+    })
+  })
+
+  it('no bloquea el presupuesto si no hay historial observado', () => {
+    expect(estimateBatchCallBudget(3, [], 0)).toMatchObject({
+      averageCallsPerBlock: null,
+      maximumObservedCallsPerBlock: null,
+      expectedCalls: null,
+      worstCaseCalls: null,
+      expectedExceedsRemaining: false,
+    })
+  })
+
+  it('rechaza métricas observadas mal formadas en vez de descartarlas', () => {
+    expect(() => estimateBatchCallBudget(1, [
+      { blocks: 0, calls: 1 },
+    ], 1)).toThrow('Cada ejecución observada debe tener un número positivo de bloques.')
   })
 
   it('respeta el orden autorizado del lote', () => {

@@ -19,6 +19,68 @@ export function remainingPlanCallLimit(blockCount: number, callsAlreadyUsed: num
   return Math.max(0, maxPlanCallLimit(blockCount) - callsAlreadyUsed)
 }
 
+export type ObservedPlanRun = {
+  blocks: number
+  calls: number
+}
+
+export function estimateBatchCallBudget(
+  pendingBlocks: number,
+  observedRuns: readonly ObservedPlanRun[],
+  remainingGlobalCalls: number | null,
+) {
+  if (!Number.isSafeInteger(pendingBlocks) || pendingBlocks < 0) {
+    throw new Error('Los bloques pendientes deben ser un entero no negativo.')
+  }
+  if (
+    remainingGlobalCalls !== null &&
+    (!Number.isSafeInteger(remainingGlobalCalls) || remainingGlobalCalls < 0)
+  ) {
+    throw new Error('Las llamadas globales restantes deben ser un entero no negativo.')
+  }
+  for (const { blocks, calls } of observedRuns) {
+    if (!Number.isSafeInteger(blocks) || blocks <= 0) {
+      throw new Error('Cada ejecución observada debe tener un número positivo de bloques.')
+    }
+    if (!Number.isSafeInteger(calls) || calls < 0) {
+      throw new Error('Cada ejecución observada debe tener un número no negativo de llamadas.')
+    }
+  }
+  const usableRuns = observedRuns.filter(({ calls }) => calls > 0)
+  const totalBlocks = usableRuns.reduce((sum, run) => sum + run.blocks, 0)
+  const totalCalls = usableRuns.reduce((sum, run) => sum + run.calls, 0)
+  if (totalBlocks === 0) {
+    return {
+      observedRuns: 0,
+      observedBlocks: 0,
+      observedCalls: 0,
+      averageCallsPerBlock: null,
+      maximumObservedCallsPerBlock: null,
+      expectedCalls: null,
+      worstCaseCalls: null,
+      expectedExceedsRemaining: false,
+    }
+  }
+  const averageCallsPerBlock = totalCalls / totalBlocks
+  const maximumObservedCallsPerBlock = usableRuns.reduce(
+    (maximum, { calls, blocks }) => Math.max(maximum, calls / blocks),
+    0,
+  )
+  const expectedCalls = pendingBlocks * averageCallsPerBlock
+  const worstCaseCalls = pendingBlocks * maximumObservedCallsPerBlock
+  return {
+    observedRuns: usableRuns.length,
+    observedBlocks: totalBlocks,
+    observedCalls: totalCalls,
+    averageCallsPerBlock,
+    maximumObservedCallsPerBlock,
+    expectedCalls,
+    worstCaseCalls,
+    expectedExceedsRemaining: remainingGlobalCalls !== null &&
+      expectedCalls > remainingGlobalCalls,
+  }
+}
+
 export function orderSelectedBatchPlans<T extends { partyId?: unknown; blocks?: unknown }>(
   plans: readonly T[],
   approvedPartyIds: readonly string[],

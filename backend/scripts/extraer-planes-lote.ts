@@ -21,11 +21,13 @@ import {
 import { readPlanBlockCache } from '../src/extraction/planResume.js'
 import {
   evaluatePlanQualityGate,
+  estimateBatchCallBudget,
   inspectBatchPartyIdentity,
   maxPlanCallLimit,
   matchPlanParty,
   orderSelectedBatchPlans,
   remainingPlanCallLimit,
+  type ObservedPlanRun,
   type BatchParty,
 } from '../src/extraction/planBatch.js'
 
@@ -101,6 +103,48 @@ async function countLoggedCalls(path: string) {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return 0
     throw error
   }
+}
+
+async function readObservedBatchRuns(): Promise<ObservedPlanRun[]> {
+  const observed: ObservedPlanRun[] = []
+  let partyDirectories
+  try {
+    partyDirectories = await readdir(draftsDirectory, { withFileTypes: true })
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return observed
+    throw error
+  }
+  for (const partyDirectory of partyDirectories) {
+    if (!partyDirectory.isDirectory()) continue
+    const partyPath = resolve(draftsDirectory, partyDirectory.name)
+    const runDirectories = await readdir(partyPath, { withFileTypes: true })
+    for (const runDirectory of runDirectories) {
+      if (!runDirectory.isDirectory()) continue
+      const batchPath = resolve(partyPath, runDirectory.name, 'batch-run.json')
+      let raw: string
+      try {
+        raw = await readFile(batchPath, 'utf8')
+      } catch (error) {
+        if (error instanceof Error && 'code' in error && error.code === 'ENOENT') continue
+        throw error
+      }
+      const run = z.object({
+        blocks: z.number().int().positive(),
+      }).passthrough().parse(JSON.parse(raw))
+      const logPath = resolve(partyPath, runDirectory.name, 'respuestas-ia.jsonl')
+      let log: string
+      try {
+        log = await readFile(logPath, 'utf8')
+      } catch (error) {
+        if (error instanceof Error && 'code' in error && error.code === 'ENOENT') continue
+        throw error
+      }
+      const entries = log.split(/\r?\n/u).filter(Boolean)
+      const parsedEntries: unknown[] = entries.map((entry) => JSON.parse(entry) as unknown)
+      observed.push({ blocks: run.blocks, calls: parsedEntries.length })
+    }
+  }
+  return observed
 }
 
 async function newLogHas503(path: string, previousCount: number) {
@@ -381,7 +425,15 @@ async function main() {
     selected,
     options.approvedPartyIds,
   )
-  const estimatedCalls = selected.reduce((sum, record) => sum + Number(record.maxCalls ?? 0), 0)
+  const pendingBlocks = selected.reduce(
+    (sum, record) => sum + Number(record.uncachedBlocks ?? 0),
+    0,
+  )
+  const budgetEstimate = estimateBatchCallBudget(
+    pendingBlocks,
+    await readObservedBatchRuns(),
+    options.maxCalls,
+  )
   if (!options.confirmed) {
     console.log(JSON.stringify({
       mode: 'PREFLIGHT_SIN_IA',
@@ -389,7 +441,19 @@ async function main() {
       pdfsEncontrados: inventory.records.length,
       planesCandidatos: candidates.length,
       planesSeleccionados: selected.length,
-      llamadasMaximasEstimadas: Math.min(estimatedCalls, options.maxCalls ?? estimatedCalls),
+      bloquesPendientes: pendingBlocks,
+      llamadasEsperadasEstimadas: budgetEstimate.expectedCalls,
+      llamadasPeorCasoEstimadas: budgetEstimate.worstCaseCalls,
+      mediaObservadaLlamadasPorBloque: budgetEstimate.averageCallsPerBlock,
+      maximoObservadoPorPlanLlamadasPorBloque: budgetEstimate.maximumObservedCallsPerBlock,
+      historialObservado: {
+        planes: budgetEstimate.observedRuns,
+        bloques: budgetEstimate.observedBlocks,
+        llamadas: budgetEstimate.observedCalls,
+      },
+      advertenciaPresupuesto: budgetEstimate.expectedExceedsRemaining
+        ? 'La estimación esperada supera el saldo global; el lote no se bloquea por esta estimación.'
+        : null,
       limiteGlobalSolicitado: options.maxCalls,
       topeLlamadasPorPlan: 'max(40, 2 × bloques)',
       desgloseReintentosPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
