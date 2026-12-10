@@ -7,6 +7,7 @@ export type PartyCargo =
   | 'SENADOR'
   | 'DIPUTADO'
   | 'PARLAMENTARIO_ANDINO'
+export type PresidentialCargo = Extract<PartyCargo, 'PRESIDENTE' | 'VICEPRESIDENTE_1' | 'VICEPRESIDENTE_2'>
 export type InscriptionStatus =
   | 'INSCRITA'
   | 'EN_TRAMITE'
@@ -246,7 +247,7 @@ export interface CandidateSummary {
   id: number
   name: string
   photoUrl: string | null
-  cargo: PartyCargo
+  cargo: PresidentialCargo
   estadoInscripcion: InscriptionStatus
   party: CandidatePartyCard
 }
