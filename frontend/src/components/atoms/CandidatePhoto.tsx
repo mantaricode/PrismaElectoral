@@ -17,7 +17,7 @@ function initials(name: string) {
 export function CandidatePhoto({ name, photoUrl, className = '' }: CandidatePhotoProps) {
   const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null)
   const imageUrl = photoUrl && photoUrl !== failedPhotoUrl ? photoUrl : null
-  const classes = ['phase-card__portrait', className].filter(Boolean).join(' ')
+  const classes = ['phase-card__portrait', 'candidate-photo', className].filter(Boolean).join(' ')
 
   return <div
     className={classes}
