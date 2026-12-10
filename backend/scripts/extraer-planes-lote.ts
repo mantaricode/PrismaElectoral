@@ -117,6 +117,20 @@ async function newLogHas503(path: string, previousCount: number) {
   }
 }
 
+async function newLogHas429(path: string, previousCount: number) {
+  try {
+    const lines = (await readFile(path, 'utf8')).split(/\r?\n/u).filter(Boolean)
+    return lines.slice(previousCount).some((line) => {
+      const entry: unknown = JSON.parse(line)
+      return typeof entry === 'object' && entry !== null && 'status' in entry &&
+        entry.status === 429
+    })
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false
+    throw error
+  }
+}
+
 function runExtractor(args: string[]) {
   const tsxCli = resolve(backendDirectory, 'node_modules', 'tsx', 'dist', 'cli.mjs')
   const script = resolve(backendDirectory, 'scripts', 'extraer-plan.ts')
@@ -390,6 +404,7 @@ async function main() {
   const results: Array<Record<string, unknown>> = []
   let consecutive503Failures = 0
   let pausedFor503 = false
+  let pausedFor429 = false
   let stoppedForGlobalBudget = false
   for (const [index, record] of orderedSelected.entries()) {
     const remaining = options.maxCalls! - globalCalls
@@ -425,6 +440,7 @@ async function main() {
     let callsUsed = 0
     let callsAccounted = false
     let failureDue503 = false
+    let failureDue429 = false
     try {
       const stable = await createStablePlanRunDirectory(
         String(record.partyId),
@@ -448,6 +464,7 @@ async function main() {
       callsAccounted = true
       failureDue503 = child.exitCode !== 0 &&
         await newLogHas503(logPath, beforeCalls)
+      failureDue429 = await newLogHas429(logPath, beforeCalls)
       const after = await generateQualityReport(record, options.model)
       if (!after) {
         const result = {
@@ -493,6 +510,7 @@ async function main() {
           globalCalls += callsUsed
         }
         failureDue503 = failureDue503 || await newLogHas503(logPath, beforeCalls)
+        failureDue429 = failureDue429 || await newLogHas429(logPath, beforeCalls)
       }
       const result = {
         partyId: record.partyId,
@@ -505,6 +523,10 @@ async function main() {
     }
     consecutive503Failures = failureDue503 ? consecutive503Failures + 1 : 0
     await refreshCoverageReport()
+    if (failureDue429) {
+      pausedFor429 = true
+      break
+    }
     if (consecutive503Failures >= 5) {
       pausedFor503 = true
       break
@@ -515,6 +537,7 @@ async function main() {
     llamadasRealizadas: globalCalls,
     limiteGlobal: options.maxCalls,
     pausadoPorCincoFallos503: pausedFor503,
+    pausadoPorCuota429: pausedFor429,
     presupuestoGlobalAgotado: stoppedForGlobalBudget,
     resultados: results,
   }, null, 2))
