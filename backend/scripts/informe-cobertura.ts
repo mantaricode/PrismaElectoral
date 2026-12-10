@@ -41,6 +41,7 @@ const batchRunSchema = z.object({
   partyId: z.string(),
   status: z.string(),
   callsUsed: z.number().optional(),
+  identityConfirmation: z.string().nullable().optional(),
   blocks: z.number().optional(),
   pageCount: z.number().optional(),
   pagesWithoutText: z.number().optional(),
@@ -196,6 +197,7 @@ async function main() {
         verificadas: draftReport?.report.propuestasVerificadasAutomaticamente ?? 0,
         estadoExtraccion: batch?.run.status ?? null,
         llamadas: batch?.run.callsUsed ?? 0,
+        identificacionPorUsuario: batch?.run.identityConfirmation ?? null,
         bloques: batch?.run.blocks ?? 0,
         omisionesPotenciales: (draftReport?.report.paginasSinTexto ?? batch?.run.pagesWithoutText ?? 0) +
           (draftReport?.report.paginasSinPropuestasDetalle
@@ -222,6 +224,7 @@ async function main() {
         verificadas: counts.verified,
         estadoExtraccion: batch?.run.status ?? null,
         llamadas: batch?.run.callsUsed ?? 0,
+        identificacionPorUsuario: batch?.run.identityConfirmation ?? null,
         bloques: batch?.run.blocks ?? 0,
         omisionesPotenciales: batch?.run.pagesWithoutText ?? 0,
         periodo: batch?.run.period ?? null,
@@ -244,6 +247,7 @@ async function main() {
       verificadas: counts.verified,
       estadoExtraccion: batchRun?.status ?? null,
       llamadas: batchRun?.callsUsed ?? 0,
+      identificacionPorUsuario: batchRun?.identityConfirmation ?? null,
       bloques: batchRun?.blocks ?? 0,
       omisionesPotenciales: (matchedReport.report.paginasSinTexto ?? batchRun?.pagesWithoutText ?? 0) +
         (matchedReport.report.paginasSinPropuestasDetalle

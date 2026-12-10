@@ -155,7 +155,7 @@ function identityVariants(partyName: string) {
     partyName.split(/\s+[-–—]\s+/u)[0] ?? partyName,
   )
   const core = normalized.replace(
-    /^(?:(?:partido|movimiento)\s+)?(?:(?:politico|nacional|del|de)\s+)*/u,
+    /^(?:(?:partido|movimiento)\s+)?(?:(?:politico|nacional)\s+)*/u,
     '',
   )
   const firstName = normalized.split(/\s+partido\s+/u)[0] ?? normalized
@@ -233,7 +233,8 @@ export function evaluatePlanQualityGate(report: PlanQualityInput) {
   const totalPages = report.totalPaginas ?? 0
   const noTextPages = report.paginasSinTexto ?? 0
   const pagesWithPossibleOmissions = report.paginasSinPropuestasDetalle
-    ?.filter(({ estado }) => estado === 'POSIBLE OMISIÓN').length ?? 0
+    ?.filter(({ estado }) =>
+      estado === 'POSIBLE OMISIÓN' || estado === 'NO PROCESADA').length ?? 0
   const possibleOmissions = pagesWithPossibleOmissions + noTextPages
   const rejectionRatio = extracted === 0 ? 1 : rejected / extracted
   const omissionRatio = totalPages === 0 ? 1 : possibleOmissions / totalPages

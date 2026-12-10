@@ -143,11 +143,41 @@ export async function writeJson(path: string, value: unknown) {
   await writeFile(path, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
 }
 
-export function groupPages(pages: readonly ExtractedPage[], size = 5) {
+export type PageGroupSplit = {
+  block: number
+  firstGroupSize: 2 | 3
+}
+
+export function planPageGroupSplit(partyId: string): PageGroupSplit | undefined {
+  return partyId === 'partido:progresemos'
+    ? { block: 12, firstGroupSize: 3 }
+    : undefined
+}
+
+export function groupPages(
+  pages: readonly ExtractedPage[],
+  size = 5,
+  split?: PageGroupSplit,
+) {
   const readable = pages.filter((page) => !page.possibleScan)
   const groups: ExtractedPage[][] = []
   for (let index = 0; index < readable.length; index += size) {
     groups.push(readable.slice(index, index + size))
+  }
+  if (split) {
+    if (!Number.isSafeInteger(split.block) || split.block < 1) {
+      throw new Error('El bloque que se dividirá debe ser un entero positivo.')
+    }
+    const target = groups[split.block - 1]
+    if (!target || split.firstGroupSize >= target.length) {
+      throw new Error(`No se puede dividir el bloque ${split.block} con la distribución solicitada.`)
+    }
+    const first = target.slice(0, split.firstGroupSize)
+    const second = target.slice(split.firstGroupSize)
+    if (first.length < 2 || first.length > 3 || second.length < 2 || second.length > 3) {
+      throw new Error('La división de bloques debe producir dos grupos de 2 o 3 páginas.')
+    }
+    groups.splice(split.block - 1, 1, first, second)
   }
   return groups
 }
@@ -173,9 +203,10 @@ export function planPreflight(
   fileName: string,
   maxAttempts: number,
   selectedBlockNumbers?: readonly number[],
+  split?: PageGroupSplit,
 ) {
   const report = scanReport(pages, fileName)
-  const groups = groupPages(pages)
+  const groups = groupPages(pages, 5, split)
   const selectedNumbers = selectedBlockNumbers ?? groups.map((_, index) => index + 1)
   const selectedGroups = selectedNumbers.map((block) => ({
     block,

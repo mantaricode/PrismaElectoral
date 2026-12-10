@@ -121,6 +121,22 @@ describe('helpers de lote de planes', () => {
     expect(inspection).toMatchObject({ targetMentions: 1, accepted: true })
   })
 
+  it('no confunde la frase genérica “buen gobierno” con otro partido', () => {
+    const inspection = inspectBatchPartyIdentity(
+      [
+        markPageText('Carátula con logotipo.', 1),
+        markPageText('Impulsar el buen gobierno de manera eficiente.', 2),
+      ],
+      'partido:renovacion-popular',
+      [
+        { externalId: 'partido:renovacion-popular', nombre_oficial: 'Renovación Popular' },
+        { externalId: 'partido:partido-del-buen-gobierno', nombre_oficial: 'Partido del Buen Gobierno' },
+      ],
+    )
+
+    expect(inspection.otherPartyMentions).toEqual([])
+  })
+
   it('aplica las cuatro condiciones de calidad del plan', () => {
     const report = {
       cantidadPropuestasRechazadas: 2,
@@ -157,5 +173,12 @@ describe('helpers de lote de planes', () => {
       ),
       periodoFuente: { periodo: '2026', periodoNoExplicito: true },
     }).status).toBe('PASSED')
+    expect(evaluatePlanQualityGate({
+      ...report,
+      paginasSinPropuestasDetalle: [{ estado: 'NO PROCESADA' }],
+    }).checks.possibleOmissionRatio).toMatchObject({
+      numerator: 1,
+      possibleOmissionPages: 1,
+    })
   })
 })

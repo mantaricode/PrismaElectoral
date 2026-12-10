@@ -10,6 +10,7 @@ import {
   groupPages,
   planPreflight,
   planBlockCachePath,
+  planPageGroupSplit,
   randomReviewSample,
   resolvePartyDocument,
   slug,
@@ -73,6 +74,9 @@ const EXPECTED_PLAN_RESPONSE_FORMAT = JSON.stringify({
 })
 
 const responseSchema = planProposalsResponseSchema
+const userConfirmedPartyId = 'partido:renovacion-popular'
+const userConfirmationNote =
+  'identificado por el usuario: la carátula muestra solo un logotipo sin el nombre del partido y el nombre no aparece en el texto; confirmación del usuario'
 const knownPartiesSchema = z.array(z.object({
   externalId: z.string(),
   nombre_oficial: z.string(),
@@ -159,6 +163,7 @@ function extractionSummary(
   proposalsVerified: number,
   callsMade: number,
   pagesSearched: number[],
+  pagesNotProcessed: number[],
   pagesWithoutProposals: number[],
   pagesWithoutProposalsDetails: Array<Record<string, unknown>>,
   outputGenerated: boolean,
@@ -186,9 +191,24 @@ function extractionSummary(
     rechazosDeBloque: rejectedBlocks,
     rechazosAdicionales: otherRejections,
     paginasBuscadasPeriodo: pagesSearched,
+    paginasNoProcesadas: pagesNotProcessed,
     paginasDeContenidoSinPropuestas: pagesWithoutProposals,
     paginasSinPropuestasDetalle: pagesWithoutProposalsDetails,
     jsonGenerado: outputGenerated,
+  }
+}
+
+async function newLogHasStatus(path: string, status: number, previousCount: number) {
+  try {
+    const lines = (await readFile(path, 'utf8')).split(/\r?\n/u).filter(Boolean)
+    return lines.slice(previousCount).some((line) => {
+      const entry: unknown = JSON.parse(line)
+      return typeof entry === 'object' && entry !== null && 'status' in entry &&
+        entry.status === status
+    })
+  } catch (error) {
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return false
+    throw error
   }
 }
 
@@ -221,13 +241,16 @@ async function loadBlockCache(
 async function main() {
   const { pdf, partyId, sourceId, model, blocks, maxCalls, confirmed, partyConfirmed, batchIdentity } =
     parseArgs(process.argv.slice(2))
+  if (partyConfirmed && partyId !== userConfirmedPartyId) {
+    throw new Error(`--confirm-party está autorizado únicamente para ${userConfirmedPartyId}.`)
+  }
   const document = await resolvePartyDocument('planes', partyId, pdf)
-  const pages = await extractPdfPages(document.path)
+  const extractedPages = await extractPdfPages(document.path)
   const knownParties = knownPartiesSchema.parse(
     JSON.parse(await readFile(resolve(corpusDirectory, 'partidos.json'), 'utf8')),
   )
   const batchIdentityInspection = batchIdentity
-    ? inspectBatchPartyIdentity(pages, partyId, knownParties)
+    ? inspectBatchPartyIdentity(extractedPages, partyId, knownParties)
     : null
   if (batchIdentityInspection && !batchIdentityInspection.accepted) {
     throw new Error(batchIdentityInspection.reason ?? 'La identidad textual del partido no pasó la revisión de lote.')
@@ -242,9 +265,23 @@ async function main() {
       })),
       nota: null,
     }
-    : validatePlanPartyIdentity(pages, partyId, knownParties, partyConfirmed)
-  const periodEvidence = findPlanPeriod(pages)
-  const pageGroups = groupPages(pages)
+    : validatePlanPartyIdentity(extractedPages, partyId, knownParties, partyConfirmed)
+  const finalPartyIdentity = partyConfirmed
+    ? { ...partyIdentity, nota: userConfirmationNote }
+    : partyIdentity
+  const periodEvidence = findPlanPeriod(extractedPages)
+  const pages = partyConfirmed
+    ? extractedPages.map((page) => page.page === 1
+      ? { ...page, text: '', characterCount: 0, possibleScan: true }
+      : page)
+    : extractedPages
+  const pageGroupSplit = planPageGroupSplit(partyId)
+  const pageGroups = groupPages(pages, 5, pageGroupSplit)
+  if (partyId === 'partido:progresemos' &&
+      (pageGroups[11]?.map(({ page }) => page).join(',') !== '59,60,61' ||
+       pageGroups[12]?.map(({ page }) => page).join(',') !== '62,63')) {
+    throw new Error('El bloque 12 de Progresemos no corresponde a las páginas 59-63 esperadas.')
+  }
   const selectedBlockNumbers = parseBlockSelection(blocks, pageGroups.length)
   const maxRequestsPerBlock = pageGroups.reduce(
     (maximum, group) => Math.max(
@@ -270,6 +307,7 @@ async function main() {
   const blockPromptVersions = new Map<number, string>()
   for (const [index, group] of pageGroups.entries()) {
     const blockNumber = index + 1
+    if (pageGroupSplit && blockNumber >= pageGroupSplit.block) continue
     const current = await loadBlockCache(
       runDirectory,
       blockNumber,
@@ -300,7 +338,13 @@ async function main() {
     }
   }
 
-  const report = planPreflight(pages, document.fileName, maxRequestsPerBlock, selectedBlockNumbers)
+  const report = planPreflight(
+    pages,
+    document.fileName,
+    maxRequestsPerBlock,
+    selectedBlockNumbers,
+    pageGroupSplit,
+  )
   const selectedBlocks = report.bloquesSeleccionados.map((block) => {
     const group = pageGroups[block.bloque - 1]!
     const prompts = buildPlanPrompts(group)
@@ -324,7 +368,7 @@ async function main() {
     fecha: new Date().toISOString(),
     versionPrompt: PLAN_PROMPT_VERSION,
     periodoFuente: periodEvidence,
-    identidadPartido: partyIdentity,
+    identidadPartido: finalPartyIdentity,
     limiteLlamadas: maxCalls ?? null,
     directorioBorrador: runDirectory,
     bloquesSeleccionados: selectedBlocks,
@@ -364,7 +408,7 @@ async function main() {
     llamadasRealizadasEnEstaEjecucion: 0,
     presupuestoMaximoPorSolicitud: PLAN_REQUEST_RETRY_BUDGET,
     periodoFuente: periodEvidence,
-    identidadPartido: partyIdentity,
+    identidadPartido: finalPartyIdentity,
   }
   await mkdir(runDirectory, { recursive: true })
   await writeJson(resolve(runDirectory, 'paginas-extraidas.json'), pages)
@@ -392,6 +436,16 @@ async function main() {
     for (const blockNumber of selectedBlockNumbers) {
       if (cachedResults.has(blockNumber)) continue
       const group = pageGroups[blockNumber - 1]!
+      if (maxCalls !== undefined && apiCallsStarted >= maxCalls) {
+        rejected.push({
+          bloque: blockNumber,
+          paginas: group.map(({ page }) => page),
+          motivo: `NO PROCESADA: se agotó el límite de ${maxCalls} llamadas.`,
+        })
+        blockFailed = true
+        continue
+      }
+      const previousBlockCalls = await countLoggedCalls(rawLog)
       try {
         let result = await requestPlanChunkWithSplitting(
           group,
@@ -451,12 +505,18 @@ async function main() {
           motivo: error instanceof Error ? error.message : 'Bloque rechazado.',
         })
         blockFailed = true
-        break
+        if (await newLogHasStatus(rawLog, 429, previousBlockCalls)) break
       }
     }
   }
 
   const completedBlocks = [...cachedResults.keys()].sort((left, right) => left - right)
+  const completedBlockSet = new Set(completedBlocks)
+  const unprocessedBlocks = pageGroups
+    .map((group, index) => ({ block: index + 1, pages: group }))
+    .filter(({ block }) => !completedBlockSet.has(block))
+  const pagesNotProcessed = unprocessedBlocks.flatMap(({ pages: group }) =>
+    group.map(({ page }) => page))
   const proposalMerges = completedBlocks.flatMap((blockNumber) => {
     const current = cachedResults.get(blockNumber)
     const previous = previousResults.get(blockNumber)
@@ -593,7 +653,8 @@ async function main() {
       ...group.filter(({ page }) => !proposedPages.has(page)).map(({ page }) => page),
     )
   }
-  const pagesWithoutProposalsDetails = pagesWithoutProposals.map((page) => {
+  const pagesWithoutProposalsDetails: Array<Record<string, unknown>> =
+    pagesWithoutProposals.map((page) => {
     const text = pageTextByNumber.get(page) ?? ''
     const hasMetasHeading = /metas\s*\(\s*2026\s*[-–—]\s*2031\s*\)/iu.test(text)
     const hasGovernmentProposalsPhrase = /propuestas\s+de\s+gobierno/iu.test(text)
@@ -604,7 +665,14 @@ async function main() {
       contieneFrasePropuestasDeGobierno: hasGovernmentProposalsPhrase,
       estado: possibleOmission ? 'POSIBLE OMISIÓN' : 'SIN INDICIO',
     }
-  })
+    })
+  pagesWithoutProposalsDetails.push(...unprocessedBlocks.flatMap(({ block, pages: group }) =>
+    group.map(({ page }) => ({
+      pagina: page,
+      bloque: block,
+      estado: 'NO PROCESADA',
+      posibleOmission: true,
+    }))))
 
   const partySlug = partyId.slice('partido:'.length)
   const topicRecords = new Map(
@@ -700,6 +768,11 @@ async function main() {
     llamadasRealizadasEnEstaEjecucion: apiCallsStarted,
     bloquesDivididosPorTruncamiento: blockSplits,
     bloquesProcesados: completedBlocks,
+    bloquesNoProcesados: unprocessedBlocks.map(({ block, pages: group }) => ({
+      bloque: block,
+      paginas: group.map(({ page }) => page),
+      estado: 'NO PROCESADA',
+    })),
     bloquesPendientes: pageGroups
       .map((_, index) => index + 1)
       .filter((block) => !completedBlocks.includes(block)),
@@ -745,6 +818,7 @@ async function main() {
     evaluatedProposals.filter(({ verified }) => verified).length,
     callsMade,
     pagesSearched,
+    pagesNotProcessed,
     pagesWithoutProposals,
     pagesWithoutProposalsDetails,
     shouldGenerateDrafts,

@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { pageEvidence, isPageEvidenceSupported } from './pageEvidence.js'
 import { citationAppearsOnPage, markPageText, shouldStopForPossibleScans } from './pdfText.js'
-import { groupPages, planPreflight, scanReport, verifyQuoteOnPage } from './extractionSupport.js'
+import {
+  groupPages,
+  planPageGroupSplit,
+  planPreflight,
+  scanReport,
+  verifyQuoteOnPage,
+} from './extractionSupport.js'
 import { parseBlockSelection } from './planResume.js'
 import { MAX_BLOCK_REQUESTS, PLAN_REQUEST_RETRY_BUDGET } from './aiJson.js'
 
@@ -56,6 +62,18 @@ describe('evidencia y texto extraído por página', () => {
 
     expect(groupPages([flagged, readable]).flat().map(({ page }) => page)).toEqual([2])
     expect(verifyQuoteOnPage('Texto corto', 1, [flagged, readable])).toBe(false)
+  })
+
+  it('divide solo el bloque autorizado de Progresemos en grupos de 3 y 2 páginas', () => {
+    const pages = Array.from({ length: 60 }, (_, index) =>
+      markPageText(`Page ${index + 1} ${'x'.repeat(100)}`, index + 1))
+    const split = planPageGroupSplit('partido:progresemos')
+    const groups = groupPages(pages, 5, split)
+
+    expect(groups).toHaveLength(13)
+    expect(groups[11]?.map(({ page }) => page)).toEqual([56, 57, 58])
+    expect(groups[12]?.map(({ page }) => page)).toEqual([59, 60])
+    expect(planPageGroupSplit('partido:apra')).toBeUndefined()
   })
 
   it('previsualiza bloques y llamadas máximas usando solo páginas legibles', () => {

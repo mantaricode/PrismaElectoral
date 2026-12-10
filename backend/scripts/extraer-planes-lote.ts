@@ -7,6 +7,7 @@ import { extractPdfPages } from '../src/extraction/pdfText.js'
 import {
   createStablePlanRunDirectory,
   groupPages,
+  planPageGroupSplit,
   planPreflight,
   planBlockCachePath,
   resolvePartyDocument,
@@ -36,6 +37,10 @@ const corpusDirectory = resolve(backendDirectory, '..', 'corpus')
 const plansDirectory = resolve(corpusDirectory, 'documents', 'planes')
 const draftsDirectory = resolve(backendDirectory, '.work', 'pdf-extraction', 'drafts')
 const excludedPartyIds = new Set(['partido:peru-libre', 'partido:sicreo'])
+const progresemosPartyId = 'partido:progresemos'
+const userConfirmedPartyId = 'partido:renovacion-popular'
+const userConfirmationNote =
+  'identificado por el usuario: la carátula muestra solo un logotipo sin el nombre del partido y el nombre no aparece en el texto; confirmación del usuario'
 const partySchema = z.array(z.object({
   externalId: z.string(),
   nombre_oficial: z.string(),
@@ -47,6 +52,7 @@ type Options = {
   maxCalls: number | null
   model: string
   confirmed: boolean
+  confirmedPartyId: string | null
 }
 
 function parseArgs(args: string[]): Options {
@@ -63,12 +69,12 @@ function parseArgs(args: string[]): Options {
     const value = args[index + 1]
     if (
       !key?.startsWith('--') ||
-      !['--party-ids', '--max-calls', '--model'].includes(key) ||
+      !['--party-ids', '--max-calls', '--model', '--confirm-party'].includes(key) ||
       !value ||
       value.startsWith('--') ||
       values.has(key)
     ) {
-      throw new Error('Uso: npm run extract:plans [--party-ids partido:uno,partido:dos --max-calls N --model nombre --yes]')
+      throw new Error('Uso: npm run extract:plans [--party-ids partido:uno,partido:dos --max-calls N --model nombre --confirm-party partido:renovacion-popular --yes]')
     }
     values.set(key, value)
     index += 2
@@ -85,9 +91,16 @@ function parseArgs(args: string[]): Options {
   if (confirmed && (approvedPartyIds.length === 0 || maxCalls === null)) {
     throw new Error('--yes requiere --party-ids explícitos y --max-calls.')
   }
+  const confirmedPartyId = values.get('--confirm-party') ?? null
+  if (confirmedPartyId && confirmedPartyId !== userConfirmedPartyId) {
+    throw new Error(`--confirm-party solo está autorizado para ${userConfirmedPartyId}.`)
+  }
+  if (confirmedPartyId && !approvedPartyIds.includes(confirmedPartyId)) {
+    throw new Error('--confirm-party debe estar incluido en --party-ids.')
+  }
   const model = values.get('--model')?.trim() || modelDefault
   if (!model) throw new Error('--model no puede estar vacío.')
-  return { approvedPartyIds, maxCalls, model, confirmed }
+  return { approvedPartyIds, maxCalls, model, confirmed, confirmedPartyId }
 }
 
 async function loadParties() {
@@ -223,7 +236,11 @@ async function refreshCoverageReport() {
   }
 }
 
-async function inspectDocuments(parties: readonly BatchParty[], model: string) {
+async function inspectDocuments(
+  parties: readonly BatchParty[],
+  model: string,
+  confirmedPartyId: string | null,
+) {
   const fileNames = (await readdir(plansDirectory, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && /\.pdf$/iu.test(entry.name))
     .map((entry) => entry.name)
@@ -260,12 +277,13 @@ async function inspectDocuments(parties: readonly BatchParty[], model: string) {
     try {
       const document = await resolvePartyDocument('planes', party.externalId, resolve(plansDirectory, fileName))
       const pages = await extractPdfPages(document.path)
-      const pageGroups = groupPages(pages)
+      const pageGroupSplit = planPageGroupSplit(party.externalId)
+      const pageGroups = groupPages(pages, 5, pageGroupSplit)
       const maxCallsPerBlock = pageGroups.reduce((max, group) => Math.max(
         max,
         (group.length * 2 - 1) * MAX_BLOCK_REQUESTS,
       ), 0)
-      const preflight = planPreflight(pages, fileName, maxCallsPerBlock)
+      const preflight = planPreflight(pages, fileName, maxCallsPerBlock, undefined, pageGroupSplit)
       const stable = await createStablePlanRunDirectory(
         party.externalId,
         document.path,
@@ -277,6 +295,7 @@ async function inspectDocuments(parties: readonly BatchParty[], model: string) {
       )
       let cachedBlocks = 0
       for (const [index, group] of pageGroups.entries()) {
+        if (pageGroupSplit && index + 1 >= pageGroupSplit.block) continue
         const cached = await readPlanBlockCache<unknown>(
           planBlockCachePath(stable.directory, index + 1),
           {
@@ -291,10 +310,18 @@ async function inspectDocuments(parties: readonly BatchParty[], model: string) {
       }
       const rawMaximum = (pageGroups.length - cachedBlocks) * maxCallsPerBlock
       const identity = inspectBatchPartyIdentity(pages, party.externalId, parties)
+      const explicitlyConfirmed = party.externalId === confirmedPartyId
+      const identityAccepted = identity.accepted ||
+        (explicitlyConfirmed && identity.otherPartyMentions.length === 0)
+      const identityConfirmation = identityAccepted && explicitlyConfirmed
+        ? userConfirmationNote
+        : null
       const periodEvidence = findPlanPeriod(pages)
       const noAi = excludedPartyIds.has(party.externalId)
-      const perPlanCallLimit = maxPlanCallLimit(pageGroups.length)
-      const remainingPlanCalls = remainingPlanCallLimit(pageGroups.length, previouslyUsedCalls)
+      const perPlanCallLimit = party.externalId === progresemosPartyId
+        ? previouslyUsedCalls + 40
+        : maxPlanCallLimit(pageGroups.length)
+      const remainingPlanCalls = Math.max(0, perPlanCallLimit - previouslyUsedCalls)
       const maxCalls = preflight.stopped ? 0 : Math.min(remainingPlanCalls, rawMaximum)
       records.push({
         fileName,
@@ -322,12 +349,13 @@ async function inspectDocuments(parties: readonly BatchParty[], model: string) {
         periodConflict: periodEvidence.conflicto,
         periodRanges: periodEvidence.rangosEnConflicto,
         identity,
+        identityConfirmation,
         excludedFromAdditionalBatch: noAi,
         status: noAi
           ? 'EXCLUIDO: plan de Perú Libre o SíCreo'
           : preflight.stopped
             ? 'APARTADO: más del 20 % de páginas sin texto'
-            : !identity.accepted
+            : !identityAccepted
               ? 'APARTADO: identidad textual no confirmada'
               : null,
       })
@@ -393,6 +421,8 @@ async function persistBatchRun(
     blocks: record.blocks,
     pageCount: record.pageCount,
     pagesWithoutText: record.lowTextPages,
+    identity: record.identity ?? null,
+    identityConfirmation: record.identityConfirmation ?? null,
     period: record.period,
     periodRule: record.periodRule,
     periodNoExplicit: record.periodNoExplicit,
@@ -405,7 +435,7 @@ async function persistBatchRun(
 async function main() {
   const options = parseArgs(process.argv.slice(2))
   const parties = await loadParties()
-  const inventory = await inspectDocuments(parties, options.model)
+  const inventory = await inspectDocuments(parties, options.model, options.confirmedPartyId)
   const candidates = inventory.records.filter((record) =>
     typeof record.partyId === 'string' &&
     !record.excludedFromAdditionalBatch &&
@@ -519,7 +549,9 @@ async function main() {
         '--pdf', String(record.path),
         '--model', options.model,
         '--max-calls', String(callLimit),
-        '--batch-identity',
+        String(record.partyId) === userConfirmedPartyId
+          ? '--confirm-party'
+          : '--batch-identity',
         '--yes',
       ])
       const callsAfter = await countLoggedCalls(logPath)
