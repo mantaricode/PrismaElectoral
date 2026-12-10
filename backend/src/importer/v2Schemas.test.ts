@@ -47,6 +47,30 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(Object.keys(parsed.data)).toHaveLength(19)
   })
 
+  it('acepta URL HTTP(S), rutas locales de logo y null', () => {
+    const partySchema = collectionSchemas.partidos
+    for (const url_logo of [
+      'http://example.test/logo.png',
+      'https://example.test/logo.png',
+      '/logos/partidos/sicreo.jpg',
+      null,
+    ]) {
+      expect(partySchema.safeParse([{
+        externalId: 'partido:prueba',
+        nombre_oficial: 'Partido de prueba',
+        url_logo,
+      }]).success).toBe(true)
+    }
+
+    for (const url_logo of ['logos/partidos/sicreo.jpg', '//example.test/logo.jpg', 'ftp://example.test/logo.png']) {
+      expect(partySchema.safeParse([{
+        externalId: 'partido:prueba',
+        nombre_oficial: 'Partido de prueba',
+        url_logo,
+      }]).success).toBe(false)
+    }
+  })
+
   it('solo acepta la lista completa y canónica de temas fijos', () => {
     expect(collectionSchemas.temas.safeParse(topicCatalog).success).toBe(true)
     expect(collectionSchemas.temas.safeParse([

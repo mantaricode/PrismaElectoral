@@ -11,6 +11,10 @@ const externalId = z.string()
 const requiredText = (max: number) => z.string().trim().min(1).max(max)
 const nullableText = (max: number) => z.string().max(max).nullable().optional()
 const nullableUrl = (max: number) => z.string().url().max(max).nullable().optional()
+const nullableLogoUrl = (max: number) => z.union([
+  z.string().url().max(max).refine((value) => /^https?:\/\//iu.test(value)),
+  z.string().max(max).regex(/^\/(?!\/)/u),
+]).nullable().optional()
 const positiveInt = z.number().int().min(1).max(4_294_967_295)
 const unsignedInt = z.number().int().min(0).max(4_294_967_295)
 const unsignedSmallInt = z.number().int().min(0).max(65_535)
@@ -33,7 +37,7 @@ const fuentes = record({
 const partidos = record({
   nombre_oficial: requiredText(150),
   siglas: nullableText(20),
-  url_logo: nullableUrl(300),
+  url_logo: nullableLogoUrl(300),
   fecha_fundacion: date,
   lider_presidente: nullableText(150),
   sede_principal: nullableText(200),
