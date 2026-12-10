@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "externalId": "distrito:nivel-nacional",
+    "nombre": "Nivel Nacional"
+  },
+  {
+    "externalId": "distrito:amazonas",
+    "nombre": "Amazonas"
+  },
+  {
+    "externalId": "distrito:apurimac",
+    "nombre": "Apurímac"
+  },
+  {
+    "externalId": "distrito:arequipa",
+    "nombre": "Arequipa"
+  },
+  {
+    "externalId": "distrito:ayacucho",
+    "nombre": "Ayacucho"
+  },
+  {
+    "externalId": "distrito:cajamarca",
+    "nombre": "Cajamarca"
+  },
+  {
+    "externalId": "distrito:callao",
+    "nombre": "Callao"
+  },
+  {
+    "externalId": "distrito:cusco",
+    "nombre": "Cusco"
+  },
+  {
+    "externalId": "distrito:extranjero",
+    "nombre": "Extranjero"
+  },
+  {
+    "externalId": "distrito:huancavelica",
+    "nombre": "Huancavelica"
+  },
+  {
+    "externalId": "distrito:huanuco",
+    "nombre": "Huánuco"
+  },
+  {
+    "externalId": "distrito:ica",
+    "nombre": "Ica"
+  },
+  {
+    "externalId": "distrito:junin",
+    "nombre": "Junín"
+  },
+  {
+    "externalId": "distrito:la-libertad",
+    "nombre": "La Libertad"
+  },
+  {
+    "externalId": "distrito:lambayeque",
+    "nombre": "Lambayeque"
+  },
+  {
+    "externalId": "distrito:lima-metropolitana",
+    "nombre": "Lima Metropolitana"
+  },
+  {
+    "externalId": "distrito:lima-provincias",
+    "nombre": "Lima Provincias"
+  },
+  {
+    "externalId": "distrito:loreto",
+    "nombre": "Loreto"
+  },
+  {
+    "externalId": "distrito:madre-de-dios",
+    "nombre": "Madre de Dios"
+  },
+  {
+    "externalId": "distrito:moquegua",
+    "nombre": "Moquegua"
+  },
+  {
+    "externalId": "distrito:pasco",
+    "nombre": "Pasco"
+  },
+  {
+    "externalId": "distrito:piura",
+    "nombre": "Piura"
+  },
+  {
+    "externalId": "distrito:puno",
+    "nombre": "Puno"
+  },
+  {
+    "externalId": "distrito:san-martin",
+    "nombre": "San Martín"
+  },
+  {
+    "externalId": "distrito:tacna",
+    "nombre": "Tacna"
+  },
+  {
+    "externalId": "distrito:tumbes",
+    "nombre": "Tumbes"
+  },
+  {
+    "externalId": "distrito:ucayali",
+    "nombre": "Ucayali"
+  },
+  {
+    "externalId": "distrito:ancash",
+    "nombre": "Áncash"
+  }
+]

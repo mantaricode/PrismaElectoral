@@ -14,5 +14,173 @@
     "url_pdf": "documents/planes/Plan de Gobierno - Perú Libre.pdf",
     "total_paginas": 66,
     "fuente_ref": "fuente:jne-plan-sicreo-2026"
+  },
+  {
+    "externalId": "plan:ahora-nacion:2026-2031",
+    "partido_ref": "partido:ahora-nacion",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Ahora Nacion.pdf",
+    "total_paginas": 146,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:alianza-para-el-progreso:2026-2027",
+    "partido_ref": "partido:alianza-para-el-progreso",
+    "periodo": "2026-2027",
+    "url_pdf": "documents/planes/Plan de Gobierno - Alianza para el progreso.pdf",
+    "total_paginas": 79,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:apra:2026-2031",
+    "partido_ref": "partido:apra",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Partido Aprista Peruano.pdf",
+    "total_paginas": 107,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:partido-civico-obras:2026-2031",
+    "partido_ref": "partido:partido-civico-obras",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - OBRAS.pdf",
+    "total_paginas": 27,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:frente-de-la-esperanza-2021:2019-2030",
+    "partido_ref": "partido:frente-de-la-esperanza-2021",
+    "periodo": "2019-2030",
+    "url_pdf": "documents/planes/Plan de Gobierno - Frente de la esperanza 2021.pdf",
+    "total_paginas": 52,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:fuerza-popular:2026-2031",
+    "partido_ref": "partido:fuerza-popular",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Fuerza Popular.pdf",
+    "total_paginas": 138,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:juntos-por-el-peru:2026-2031",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Juntos por el Peru.pdf",
+    "total_paginas": 74,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:libertad-popular:2026-2031",
+    "partido_ref": "partido:libertad-popular",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Libertad Popular.pdf",
+    "total_paginas": 87,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:pais-para-todos:2026-2031",
+    "partido_ref": "partido:pais-para-todos",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Pais para todos.pdf",
+    "total_paginas": 53,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:partido-patriotico-del-peru:2026-2031",
+    "partido_ref": "partido:partido-patriotico-del-peru",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Patriotico del Peru.pdf",
+    "total_paginas": 33,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:peru-accion:2026-2031",
+    "partido_ref": "partido:peru-accion",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Peru Accion.pdf",
+    "total_paginas": 25,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:peru-moderno:2026-2031",
+    "partido_ref": "partido:peru-moderno",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Peru Moderno.pdf",
+    "total_paginas": 45,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:podemos-peru:2026-2031",
+    "partido_ref": "partido:podemos-peru",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Podemos Peru.pdf",
+    "total_paginas": 77,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:primero-la-gente:2026-2031",
+    "partido_ref": "partido:primero-la-gente",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Primero La Gente.pdf",
+    "total_paginas": 45,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:salvemos-al-peru:2026-2031",
+    "partido_ref": "partido:salvemos-al-peru",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno- Salvemos Al Peru.pdf",
+    "total_paginas": 103,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:somos-peru:2024-2025",
+    "partido_ref": "partido:somos-peru",
+    "periodo": "2024-2025",
+    "url_pdf": "documents/planes/Plan de Gobierno - Somos Peru.pdf",
+    "total_paginas": 112,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:un-camino-diferente:2029-2030",
+    "partido_ref": "partido:un-camino-diferente",
+    "periodo": "2029-2030",
+    "url_pdf": "documents/planes/Plan de Gobierno - Un camino diferente.pdf",
+    "total_paginas": 30,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:progresemos:2026-2031",
+    "partido_ref": "partido:progresemos",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Progresemos.pdf",
+    "total_paginas": 88,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:renovacion-popular:2026-2031",
+    "partido_ref": "partido:renovacion-popular",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Renovacion Popular.pdf",
+    "total_paginas": 25,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:avanza-pais:2026-2031",
+    "partido_ref": "partido:avanza-pais",
+    "periodo": "2026-2031",
+    "url_pdf": "documents/planes/Plan de Gobierno - Avanza Pais.pdf",
+    "total_paginas": 156,
+    "fuente_ref": null
+  },
+  {
+    "externalId": "plan:peru-primero:2026-2030",
+    "partido_ref": "partido:peru-primero",
+    "periodo": "2026-2030",
+    "url_pdf": "documents/planes/Plan de Gobierno - Peru Primero.pdf",
+    "total_paginas": 179,
+    "fuente_ref": null
   }
 ]

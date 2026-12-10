@@ -1,1 +1,4573 @@
-[]
+[ 
+  {
+    "externalId": "trayectoria:pablo-alfonso-lopez-chau-nava-1",
+    "candidato_ref": "candidato:pablo-alfonso-lopez-chau-nava",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "RECTOR",
+    "institucion": "UNIVERSIDAD NACIONAL DE INGENIERÍA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pablo-alfonso-lopez-chau-nava-2",
+    "candidato_ref": "candidato:pablo-alfonso-lopez-chau-nava",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "DIRECTOR DE LA ESCUELA DE INGENIERÍA ECONÓMICA",
+    "institucion": "UNIVERSIDAD NACIONAL DE INGENIERÍA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pablo-alfonso-lopez-chau-nava-3",
+    "candidato_ref": "candidato:pablo-alfonso-lopez-chau-nava",
+    "categoria": "LABORAL",
+    "anio_inicio": 1990,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PROFESOR PRINCIPAL",
+    "institucion": "UNIVERSIDAD NACIONAL DE INGENIERÍA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pablo-alfonso-lopez-chau-nava-4",
+    "candidato_ref": "candidato:pablo-alfonso-lopez-chau-nava",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "AHORA NACION - AN",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:pablo-alfonso-lopez-chau-nava-5",
+    "candidato_ref": "candidato:pablo-alfonso-lopez-chau-nava",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "ALIANZA ELECTORAL AHORA NACION",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pablo-alfonso-lopez-chau-nava-6",
+    "candidato_ref": "candidato:pablo-alfonso-lopez-chau-nava",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2010,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "UNION POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-alberto-villanueva-carbajal-1",
+    "candidato_ref": "candidato:luis-alberto-villanueva-carbajal",
+    "categoria": "LABORAL",
+    "anio_inicio": 2002,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTOR EJECUTIVO",
+    "institucion": "FEDERACIÓN DE TRABAJADORES EN CONSTRUCCIÓN CIVIL",
+    "nota": "Consigna además haber sido consejero en EsSalud y director en CONAFOVICER"
+  },
+  {
+    "externalId": "trayectoria:luis-alberto-villanueva-carbajal-2",
+    "candidato_ref": "candidato:luis-alberto-villanueva-carbajal",
+    "categoria": "LABORAL",
+    "anio_inicio": 2002,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTOR",
+    "institucion": "CONAFOVICER",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-alberto-villanueva-carbajal-3",
+    "candidato_ref": "candidato:luis-alberto-villanueva-carbajal",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "DIRECTOR",
+    "institucion": "ESSALUD",
+    "nota": "Elegido nuevamente como director para el periodo 2025-2027"
+  },
+  {
+    "externalId": "trayectoria:luis-alberto-villanueva-carbajal-4",
+    "candidato_ref": "candidato:luis-alberto-villanueva-carbajal",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTOR",
+    "institucion": "EPS GRANDIA",
+    "nota": "Actualmente ya no es director"
+  },
+  {
+    "externalId": "trayectoria:luis-alberto-villanueva-carbajal-5",
+    "candidato_ref": "candidato:luis-alberto-villanueva-carbajal",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "ASOCIACIÓN PARA EL TRABAJO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-1",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "DIRIGENTE NACIONAL",
+    "institucion": "ASOCIACIÓN INTERÉTNICA DE DESARROLLO DE LA SELVA PERUANA",
+    "nota": "Presidencia de la Central Asháninka de Río Ene - CARE"
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-2",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "TRADUCTORA OFICIAL",
+    "institucion": "CERTITRAP TRADUCIONES EIRL",
+    "nota": "Enero - noviembre 2025, trabajo virtual"
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-3",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "COORDINADORA PROYECTO",
+    "institucion": "FUNDACIÓN RUTH BUENDÍA MESTOQUIARI-RUZBUMET",
+    "nota": "Enero - julio 2024"
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-4",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "COORDINADORA PROYECTO",
+    "institucion": "FUNDACIÓN RUTH BUENDIA MESTOQUIARI-RUZBUMET",
+    "nota": "Enero - diciembre 2023"
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-5",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "CONSULTORIA",
+    "institucion": "WORLD WILDLIFE FUND. INC.",
+    "nota": "Junio - noviembre 2022"
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-6",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "MIEMBRO DEL COMITÉ DEL DEPARTAMENTO DE JUNIN",
+    "institucion": "PARTIDO POLÍTICO AHORA NACION - AN",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-7",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "RENOVACION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:ruth-zenaida-buendia-mestoquiari-8",
+    "candidato_ref": "candidato:ruth-zenaida-buendia-mestoquiari",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-1",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "UNIVERSIDAD CESAR VALLEJO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-2",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "GOBIERNO REGIONAL DE LA LIBERTAD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-3",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "LABORAL",
+    "anio_inicio": 1999,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "PRESIDENTE DEL DIRECTORIO",
+    "institucion": "UNIVERSIDAD CESAR VALLEJO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-4",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "GOBIERNO REGIONAL DE LA LIBERTAD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-5",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "LABORAL",
+    "anio_inicio": 2007,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "ALCALDE",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE TRUJILLO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-6",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "DIRECCIÓN EJECUTIVA NACIONAL",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-7",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-8",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2015,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-9",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2022,
+    "anio_fin": 2026,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-10",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "RENUNCIA",
+    "anio_inicio": 2015,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "PRESIDENTE / COMITÉ DIRECTIVO (AFILIACIÓN CANCELADA)",
+    "institucion": "ALIANZA PARA EL PROGRESO DEL PERÚ",
+    "nota": "Consignado en Sección IX (Fuente: ROP)"
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-11",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "RENUNCIA",
+    "anio_inicio": 2010,
+    "anio_fin": 2011,
+    "cargo_o_puesto": "MIEMBRO DEL PLENARIO ELECTORAL NACIONAL / VOCAL (AFILIACIÓN CANCELADA)",
+    "institucion": "ALIANZA POR EL GRAN CAMBIO",
+    "nota": "Consignado en Sección IX (Fuente: ROP)"
+  },
+  {
+    "externalId": "trayectoria:cesar-acuna-peralta-12",
+    "candidato_ref": "candidato:cesar-acuna-peralta",
+    "categoria": "RENUNCIA",
+    "anio_inicio": 2004,
+    "anio_fin": 2007,
+    "cargo_o_puesto": "FUNDADOR / PRESIDENTE FUNDADOR / REPRESENTANTE LEGAL (AFILIACIÓN CANCELADA)",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": "Consignado en Sección IX (Fuente: ROP)"
+  },
+  {
+    "externalId": "trayectoria:jessica-milagros-tumi-rivas-1",
+    "candidato_ref": "candidato:jessica-milagros-tumi-rivas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTORA EJECUTIVA",
+    "institucion": "PROGRAMA DE EMPLEO TEMPORAL LLAMKASUN PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jessica-milagros-tumi-rivas-2",
+    "candidato_ref": "candidato:jessica-milagros-tumi-rivas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "GERENTE DE DESARROLLO HUMANO",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE PACHACAMAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jessica-milagros-tumi-rivas-3",
+    "candidato_ref": "candidato:jessica-milagros-tumi-rivas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "ASESORA DE VICERRECTORADO DE BIENESTAR Y RESPONSABILIDAD SOCIAL UNIVERSITARIA",
+    "institucion": "UNIVERSIDAD CESAR VALLEJO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jessica-milagros-tumi-rivas-4",
+    "candidato_ref": "candidato:jessica-milagros-tumi-rivas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jessica-milagros-tumi-rivas-5",
+    "candidato_ref": "candidato:jessica-milagros-tumi-rivas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-soto-reyes-1",
+    "candidato_ref": "candidato:alejandro-soto-reyes",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-soto-reyes-2",
+    "candidato_ref": "candidato:alejandro-soto-reyes",
+    "categoria": "LABORAL",
+    "anio_inicio": 2010,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "ABOGADO",
+    "institucion": "ESTUDIO JURIDICO SOTO & REYES",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-soto-reyes-3",
+    "candidato_ref": "candidato:alejandro-soto-reyes",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2007,
+    "anio_fin": 2010,
+    "cargo_o_puesto": "REGIDOR PROVINCIAL",
+    "institucion": "MOVIMIENTO POLITICO INDEPENDIENTE CUSCO EN ACCION",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-soto-reyes-4",
+    "candidato_ref": "candidato:alejandro-soto-reyes",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jose-daniel-williams-zapata-1",
+    "candidato_ref": "candidato:jose-daniel-williams-zapata",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jose-daniel-williams-zapata-2",
+    "candidato_ref": "candidato:jose-daniel-williams-zapata",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "AVANZA PAIS - PARTIDO DE INTEGRACION SOCIAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:fernan-romano-altuve-febres-lores-1",
+    "candidato_ref": "candidato:fernan-romano-altuve-febres-lores",
+    "categoria": "LABORAL",
+    "anio_inicio": 2013,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ABOGADO",
+    "institucion": "ONTIER PERÚ S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:fernan-romano-altuve-febres-lores-2",
+    "candidato_ref": "candidato:fernan-romano-altuve-febres-lores",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2000,
+    "anio_fin": 2001,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "ALIANZA ELECTORAL PERU 2000",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:fernan-romano-altuve-febres-lores-3",
+    "candidato_ref": "candidato:fernan-romano-altuve-febres-lores",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "REGIDOR PROVINCIAL",
+    "institucion": "CAMBIO RADICAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:fernan-romano-altuve-febres-lores-4",
+    "candidato_ref": "candidato:fernan-romano-altuve-febres-lores",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2010,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "CAMBIO RADICAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:adriana-josefina-tudela-gutierrez-1",
+    "candidato_ref": "candidato:adriana-josefina-tudela-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "El periodo parlamentario es hasta julio del 2026"
+  },
+  {
+    "externalId": "trayectoria:adriana-josefina-tudela-gutierrez-2",
+    "candidato_ref": "candidato:adriana-josefina-tudela-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD DE LIMA",
+    "nota": "Semestres 2022-1, 2023-1, 2024-1"
+  },
+  {
+    "externalId": "trayectoria:adriana-josefina-tudela-gutierrez-3",
+    "candidato_ref": "candidato:adriana-josefina-tudela-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "ASESORA - PRESIDENCIA DEL CONGRESO DE LA REPÚBLICA",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "De agosto 2019 a marzo 2020"
+  },
+  {
+    "externalId": "trayectoria:adriana-josefina-tudela-gutierrez-4",
+    "candidato_ref": "candidato:adriana-josefina-tudela-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "ASESORA - BANCADA ACCIÓN REPUBLICANA",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "De junio 2019 a agosto 2019"
+  },
+  {
+    "externalId": "trayectoria:adriana-josefina-tudela-gutierrez-5",
+    "candidato_ref": "candidato:adriana-josefina-tudela-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "ASESORA - DESPACHO DE CONGRESISTA PEDRO OLAECHEA",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "De julio 2018 a junio 2019"
+  },
+  {
+    "externalId": "trayectoria:adriana-josefina-tudela-gutierrez-6",
+    "candidato_ref": "candidato:adriana-josefina-tudela-gutierrez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "AVANZA PAIS - PARTIDO DE INTEGRACION SOCIAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-olivera-vega-1",
+    "candidato_ref": "candidato:luis-fernando-olivera-vega",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTOR DE ECONOMIA Y COOPERACION INTERNACIONAL",
+    "institucion": "ASOCIACION AKUY UKUKU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-olivera-vega-2",
+    "candidato_ref": "candidato:luis-fernando-olivera-vega",
+    "categoria": "LABORAL",
+    "anio_inicio": 2008,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "CONSEJO EMPRESARIAL DEL PERU EN ESPAÑA",
+    "nota": "Realizado en España"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-olivera-vega-3",
+    "candidato_ref": "candidato:luis-fernando-olivera-vega",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE DEL PARTIDO",
+    "institucion": "PARTIDO FRENTE DE LA ESPERANZA 2021",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-olivera-vega-4",
+    "candidato_ref": "candidato:luis-fernando-olivera-vega",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2020,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO FRENTE DE LA ESPERANZA 2021",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-olivera-vega-5",
+    "candidato_ref": "candidato:luis-fernando-olivera-vega",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": null,
+    "anio_fin": null,
+    "cargo_o_puesto": "CARGO DE ELECCIÓN POPULAR (NO ESPECIFICADO EN FORMATO)",
+    "institucion": "FRENTE INDEPENDIENTE MORALIZADOR",
+    "nota": "Registro 4 sin casilla de cargo ni periodo consignado en el formato"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-olivera-vega-6",
+    "candidato_ref": "candidato:luis-fernando-olivera-vega",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2000,
+    "anio_fin": 2001,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "FRENTE INDEPENDIENTE MORALIZADOR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:elizabeth-maria-del-rosario-leon-chinchay-1",
+    "candidato_ref": "candidato:elizabeth-maria-del-rosario-leon-chinchay",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "INGENIERA CIVIL",
+    "institucion": "E.L. ASESORES Y CONSULTORES",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:elizabeth-maria-del-rosario-leon-chinchay-2",
+    "candidato_ref": "candidato:elizabeth-maria-del-rosario-leon-chinchay",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARIO NACIONAL DE ECONOMÍA",
+    "institucion": "PARTIDO FRENTE DE LA ESPERANZA 2021",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:elizabeth-maria-del-rosario-leon-chinchay-3",
+    "candidato_ref": "candidato:elizabeth-maria-del-rosario-leon-chinchay",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2020,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO FRENTE DE LA ESPERANZA 2021",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:carlos-ricardo-cuaresma-sanchez-1",
+    "candidato_ref": "candidato:carlos-ricardo-cuaresma-sanchez",
+    "categoria": "LABORAL",
+    "anio_inicio": 1995,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PERIODISTA-EMPRESARIO",
+    "institucion": "EMPRESA RADIODIFUSORA COM. PRENSA AL DÍA SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ricardo-cuaresma-sanchez-2",
+    "candidato_ref": "candidato:carlos-ricardo-cuaresma-sanchez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "REPRESENTANTE LEGAL",
+    "institucion": "PARTIDO FRENTE DE LA ESPERANZA 2021",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:carlos-ricardo-cuaresma-sanchez-3",
+    "candidato_ref": "candidato:carlos-ricardo-cuaresma-sanchez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARIO GENERAL NACIONAL",
+    "institucion": "PARTIDO FRENTE DE LA ESPERANZA 2021",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:carlos-ricardo-cuaresma-sanchez-4",
+    "candidato_ref": "candidato:carlos-ricardo-cuaresma-sanchez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": null,
+    "anio_fin": null,
+    "cargo_o_puesto": "CARGO DE ELECCIÓN POPULAR (NO ESPECIFICADO EN FORMATO)",
+    "institucion": "FRENTE INDEPENDIENTE MORALIZADOR",
+    "nota": "Registro 1 sin casilla de cargo ni periodo consignado en el formato"
+  },
+  {
+    "externalId": "trayectoria:carlos-ricardo-cuaresma-sanchez-5",
+    "candidato_ref": "candidato:carlos-ricardo-cuaresma-sanchez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2003,
+    "anio_fin": 2006,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "FRENTE INDEPENDIENTE MORALIZADOR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ricardo-cuaresma-sanchez-6",
+    "candidato_ref": "candidato:carlos-ricardo-cuaresma-sanchez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ricardo-cuaresma-sanchez-7",
+    "candidato_ref": "candidato:carlos-ricardo-cuaresma-sanchez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2013,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:keiko-sofia-fujimori-higuchi-1",
+    "candidato_ref": "candidato:keiko-sofia-fujimori-higuchi",
+    "categoria": "LABORAL",
+    "anio_inicio": 2013,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTA",
+    "institucion": "PARTIDO POLÍTICO FUERZA POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:keiko-sofia-fujimori-higuchi-2",
+    "candidato_ref": "candidato:keiko-sofia-fujimori-higuchi",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2009,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "FUERZA POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:keiko-sofia-fujimori-higuchi-3",
+    "candidato_ref": "candidato:keiko-sofia-fujimori-higuchi",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTA",
+    "institucion": "FUERZA POPULAR",
+    "nota": "Consigna en información complementaria ser presidenta del partido desde 2010 hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:keiko-sofia-fujimori-higuchi-4",
+    "candidato_ref": "candidato:keiko-sofia-fujimori-higuchi",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2006,
+    "anio_fin": 2011,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "ALIANZA POR EL FUTURO",
+    "nota": "Postuló como invitada"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-1",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PARLAMENTARIO ANDINO",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-2",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-3",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESORÍA INDEPENDIENTE",
+    "institucion": "UNIVERSIDAD CESAR VALLEJO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-4",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "UNIVERSIDAD SEÑOR DE SIPAN",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-5",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESORÍA INDEPENDIENTE",
+    "institucion": "OFICINA ECONÓMICA Y CULTURAL DE TAIPEI",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-6",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2019,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "SECRETARIO GENERAL NACIONAL (E)",
+    "institucion": "FUERZA POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-7",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2020,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "SECRETARÍA GENERAL",
+    "institucion": "FUERZA POPULAR",
+    "nota": "Precisa ocupar el cargo de Secretario General Nacional desde el 13/02/2024"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-8",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2016,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "FUERZA POPULAR",
+    "nota": "Por el cierre del Congreso, este periodo concluyó en 2020"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-9",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2006,
+    "anio_fin": 2011,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "UNIDAD NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-10",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "ALIANZA PARA EL GRAN CAMBIO",
+    "nota": "Consignado en Sección IX (Información Adicional)"
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-11",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO POPULAR CRISTIANO - PPC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:luis-fernando-galarreta-velarde-12",
+    "candidato_ref": "candidato:luis-fernando-galarreta-velarde",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2009,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "RENOVACION NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-1",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD SAN IGNACIO DE LOYOLA",
+    "nota": "Docente a tiempo parcial"
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-2",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "DIRECTOR ACADÉMICO DE ESCUELA DIGITAL",
+    "institucion": "TRES PUNTAS PRODUCCIONES E.I.R.L",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-3",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2006,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD DE LIMA",
+    "nota": "Docente tiempo parcial, hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-4",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESOR - JEFE DE GABINETE",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-5",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD ESAN",
+    "nota": "Docente tiempo parcial, hasta la actualidad; consultoría externa de 2010 a 2018"
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-6",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "APODERADO",
+    "institucion": "FUERZA POPULAR",
+    "nota": "Hasta la actualidad; precisa además ocupar el cargo de Sub Secretario General Nacional desde el 13/02/2024"
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-7",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2018,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "SECRETARÍA NACIONAL DE EDUCACIÓN, ARTE, CULTURA, INNOVACIÓN Y TECNOLOGÍA",
+    "institucion": "FUERZA POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:miguel-angel-torres-morales-8",
+    "candidato_ref": "candidato:miguel-angel-torres-morales",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2016,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "FUERZA POPULAR",
+    "nota": "El periodo parlamentario se dio del 2016 al 2020"
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-1",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-2",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "MINISTRO",
+    "institucion": "MINISTERIO DE COMERCIO EXTERIOR Y TURISMO - MINCETUR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-3",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "GERENTE DE DESARROLLO SOCIAL",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE HUARAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-4",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "GERENTE DE LA CAPITAL HUMANO",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE SAN BORJA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-5",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "GERENTE DE ADMINISTRACIÓN Y FINANZAS",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE HUAURA - HUACHO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-6",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": null,
+    "cargo_o_puesto": "APODERADO",
+    "institucion": "JUNTOS POR EL PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-7",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": null,
+    "cargo_o_puesto": "REPRESENTANTE LEGAL",
+    "institucion": "JUNTOS POR EL PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:roberto-helbert-sanchez-palomino-8",
+    "candidato_ref": "candidato:roberto-helbert-sanchez-palomino",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "JUNTOS POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:anali-marquez-huanca-1",
+    "candidato_ref": "candidato:anali-marquez-huanca",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ABOGADO",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE LURIGANCHO",
+    "nota": "Locación de servicio"
+  },
+  {
+    "externalId": "trayectoria:anali-marquez-huanca-2",
+    "candidato_ref": "candidato:anali-marquez-huanca",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "ESPECIALISTA EN PROMOCIÓN PRODUCTIVO, AMBIENTAL, SOCIAL",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE MEGANTONI",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:anali-marquez-huanca-3",
+    "candidato_ref": "candidato:anali-marquez-huanca",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "JEFE DE OFICINA DEMUNA",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE QUIÑOTA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:anali-marquez-huanca-4",
+    "candidato_ref": "candidato:anali-marquez-huanca",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "JEFE DE OFICINA DEMUNA",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE LLUSCO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:anali-marquez-huanca-5",
+    "candidato_ref": "candidato:anali-marquez-huanca",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "ASISTENTE ADMINISTRATIVO II DE LA GERENCIA MUNICIPAL",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE CHUMBIVILCAS",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:brigida-curo-bustincio-1",
+    "candidato_ref": "candidato:brigida-curo-bustincio",
+    "categoria": "LABORAL",
+    "anio_inicio": 2006,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "LABORES AGROPECUARIAS",
+    "institucion": "COMUNIDAD CAMPESINA CHILLORA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:brigida-curo-bustincio-2",
+    "candidato_ref": "candidato:brigida-curo-bustincio",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 1999,
+    "anio_fin": 2002,
+    "cargo_o_puesto": "REGIDOR DISTRITAL",
+    "institucion": "MOVIMIENTO INDEPENDIENTE SOMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-jorge-belaunde-llosa-1",
+    "candidato_ref": "candidato:rafael-jorge-belaunde-llosa",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "INMOBILIARIA FERYMAR SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-jorge-belaunde-llosa-2",
+    "candidato_ref": "candidato:rafael-jorge-belaunde-llosa",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "MINISTRO",
+    "institucion": "MINITERIO DE ENERGIA Y MINAS",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-jorge-belaunde-llosa-3",
+    "candidato_ref": "candidato:rafael-jorge-belaunde-llosa",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "REMEDIADORA AMBIENTAL SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-jorge-belaunde-llosa-4",
+    "candidato_ref": "candidato:rafael-jorge-belaunde-llosa",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "LIBERTAD POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:rafael-jorge-belaunde-llosa-5",
+    "candidato_ref": "candidato:rafael-jorge-belaunde-llosa",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "LIBERTAD POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:rafael-jorge-belaunde-llosa-6",
+    "candidato_ref": "candidato:rafael-jorge-belaunde-llosa",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "TODOS POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-jorge-belaunde-llosa-7",
+    "candidato_ref": "candidato:rafael-jorge-belaunde-llosa",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2012,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO POLITICO ADELANTE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pedro-alvaro-cateriano-bellido-1",
+    "candidato_ref": "candidato:pedro-alvaro-cateriano-bellido",
+    "categoria": "LABORAL",
+    "anio_inicio": 2001,
+    "anio_fin": 2002,
+    "cargo_o_puesto": "VICEMINISTRO DE JUSTICIA",
+    "institucion": "MINISTERIO DE JUSTICIA DEL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pedro-alvaro-cateriano-bellido-2",
+    "candidato_ref": "candidato:pedro-alvaro-cateriano-bellido",
+    "categoria": "LABORAL",
+    "anio_inicio": 2000,
+    "anio_fin": 2012,
+    "cargo_o_puesto": "DIRECTOR DE COOPERACION EXTERNA",
+    "institucion": "UNIVERSIDAD DE LIMA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pedro-alvaro-cateriano-bellido-3",
+    "candidato_ref": "candidato:pedro-alvaro-cateriano-bellido",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "PRESIDENCIA DEL CONSEJO DE MINISTROS DEL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pedro-alvaro-cateriano-bellido-4",
+    "candidato_ref": "candidato:pedro-alvaro-cateriano-bellido",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "LIBERTAD POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:pedro-alvaro-cateriano-bellido-5",
+    "candidato_ref": "candidato:pedro-alvaro-cateriano-bellido",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARIO NACIONAL DE POLÍTICA, DOCTRINA Y PLAN DE GOBIERNO",
+    "institucion": "LIBERTAD POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:pedro-alvaro-cateriano-bellido-6",
+    "candidato_ref": "candidato:pedro-alvaro-cateriano-bellido",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 1990,
+    "anio_fin": 1992,
+    "cargo_o_puesto": "DIPUTADO",
+    "institucion": "FREDEMO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pedro-alvaro-cateriano-bellido-7",
+    "candidato_ref": "candidato:pedro-alvaro-cateriano-bellido",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "TODOS POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:tania-ulrika-porles-bazalar-1",
+    "candidato_ref": "candidato:tania-ulrika-porles-bazalar",
+    "categoria": "LABORAL",
+    "anio_inicio": 2006,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "INSTITUTO PERUANO DE GOBIERNO SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:tania-ulrika-porles-bazalar-2",
+    "candidato_ref": "candidato:tania-ulrika-porles-bazalar",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONSULTOR",
+    "institucion": "AUTORIDAD NACIONAL DEL SERVICIO CIVIL - SERVIR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:tania-ulrika-porles-bazalar-3",
+    "candidato_ref": "candidato:tania-ulrika-porles-bazalar",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "JEFE DE LA OFICINA GENERAL DE PLANEAMIENTO, MODERNIZACION Y PRESUPUESTO",
+    "institucion": "FONDE METROPOLITANO DE INVERSIONES - INVERMET",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:tania-ulrika-porles-bazalar-4",
+    "candidato_ref": "candidato:tania-ulrika-porles-bazalar",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "JEFE DE LA OFICINA DE PLANEAMIENTO, PRESUPUESTO Y MODERNIZACION",
+    "institucion": "PROYECTO ESPECIAL JUEGOS PANAMERICANOS - PEJP",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:tania-ulrika-porles-bazalar-5",
+    "candidato_ref": "candidato:tania-ulrika-porles-bazalar",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "CONSULTORA",
+    "institucion": "MINISTERIO DEL INTERIOR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-gonsalo-alvarez-loayza-1",
+    "candidato_ref": "candidato:carlos-gonsalo-alvarez-loayza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "COMEDIANTE",
+    "institucion": "INDEPENDIENTE",
+    "nota": "Realizo show artístico de forma independiente"
+  },
+  {
+    "externalId": "trayectoria:carlos-gonsalo-alvarez-loayza-2",
+    "candidato_ref": "candidato:carlos-gonsalo-alvarez-loayza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "COMEDIANTE",
+    "institucion": "ANDINA DE RADIO DIFUSIÓN",
+    "nota": "Programa de televisión"
+  },
+  {
+    "externalId": "trayectoria:carlos-gonsalo-alvarez-loayza-3",
+    "candidato_ref": "candidato:carlos-gonsalo-alvarez-loayza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "COMEDIANTE",
+    "institucion": "WILLAX SAC",
+    "nota": "Programa de televisión"
+  },
+  {
+    "externalId": "trayectoria:carlos-gonsalo-alvarez-loayza-4",
+    "candidato_ref": "candidato:carlos-gonsalo-alvarez-loayza",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "VAMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-cristina-chambizea-reyes-1",
+    "candidato_ref": "candidato:maria-cristina-chambizea-reyes",
+    "categoria": "LABORAL",
+    "anio_inicio": 2004,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIA EJECUTIVA NACIONAL (2023-2025) / SECRETARIA TÉCNICA REGIONAL DE CAJAMARCA (2004-2022)",
+    "institucion": "RED DE MUNICIPALIDADES URBANAS Y RURALES DEL PERÚ - REMURPE",
+    "nota": "Dos fases en REMURPE: Secretaria Ejecutiva Nacional (con 1200 municipalidades en todo el Perú) y Secretaria Técnica Regional en la Región Cajamarca"
+  },
+  {
+    "externalId": "trayectoria:maria-cristina-chambizea-reyes-2",
+    "candidato_ref": "candidato:maria-cristina-chambizea-reyes",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ASESORA DE ALTA DIRECCIÓN DEL DESPACHO MINISTERIAL DEL MIDAGRI",
+    "institucion": "MINISTERIO DE AGRICULTURA Y RIEGO - MIDAGRI",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-cristina-chambizea-reyes-3",
+    "candidato_ref": "candidato:maria-cristina-chambizea-reyes",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "SUB GERENTE DE PLANEAMIENTO",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE CAJAMARCA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-cristina-chambizea-reyes-4",
+    "candidato_ref": "candidato:maria-cristina-chambizea-reyes",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2012,
+    "cargo_o_puesto": "ASESORA A GOBIERNOS LOCALES Y REGIONALES EN PLANEAMIENTO ESTRATÉGICO",
+    "institucion": "COOPERACION ALEMANA AL DESARROLLO - AGENCIA DE LA GIZ EN EL PERU",
+    "nota": "La intervención involucraba dos departamentos: La Libertad y Cajamarca"
+  },
+  {
+    "externalId": "trayectoria:maria-cristina-chambizea-reyes-5",
+    "candidato_ref": "candidato:maria-cristina-chambizea-reyes",
+    "categoria": "LABORAL",
+    "anio_inicio": 2000,
+    "anio_fin": 2004,
+    "cargo_o_puesto": "ASESORA DE CAMPO",
+    "institucion": "CEDEPAS NORTE",
+    "nota": "La intervención comprendía la microcuenca Payac (distritos Unión Agua Blanca y El Prado)"
+  },
+  {
+    "externalId": "trayectoria:maria-cristina-chambizea-reyes-6",
+    "candidato_ref": "candidato:maria-cristina-chambizea-reyes",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "CONSEJERO REGIONAL",
+    "institucion": "FRENTE REGIONAL DE CAJAMARCA",
+    "nota": "Presidenta de Consejeros Regionales de la Mancomunidad Regional Macro Región Nor Oriente del Perú"
+  },
+  {
+    "externalId": "trayectoria:maria-cristina-chambizea-reyes-7",
+    "candidato_ref": "candidato:maria-cristina-chambizea-reyes",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "FRENTE REGIONAL DE CAJAMARCA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-1",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "CONSULTOR EMPRESARIAL",
+    "institucion": "LIMA ODONTOLOGAS",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-2",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "CONSULTOR",
+    "institucion": "AUTORIDAD NACIONAL DEL AGUA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-3",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "GERENTE DE ADMINISTRACION Y FINANZAS",
+    "institucion": "PARTIDO POLITICO CONTIGO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-4",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "CONSULTOR FAG",
+    "institucion": "MINISTERIO DE EDUCACION",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-5",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "CONSULTOR",
+    "institucion": "PRESIDENCIA DEL CONSEJO DE MINISTROS",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-6",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "TESORERO TITULAR",
+    "institucion": "PARTIDO POLITICO FUERZA MODERNA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-7",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2020,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "GERENTE DE ADMINISTRACION Y FINANZAS",
+    "institucion": "PARTIDO POLITICO CONTIGO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-8",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO POLITICO FUERZA MODERNA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:diego-edgar-guevara-vivanco-9",
+    "candidato_ref": "candidato:diego-edgar-guevara-vivanco",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO POLITICO CONTIGO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pitter-enrique-valderrama-pena-1",
+    "candidato_ref": "candidato:pitter-enrique-valderrama-pena",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ANALISTA LEGAL",
+    "institucion": "GLOBAL SECURITY LAW S.A.C",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pitter-enrique-valderrama-pena-2",
+    "candidato_ref": "candidato:pitter-enrique-valderrama-pena",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "SUB GERENTE",
+    "institucion": "PS INNOVA SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pitter-enrique-valderrama-pena-3",
+    "candidato_ref": "candidato:pitter-enrique-valderrama-pena",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "SUB GERENTE",
+    "institucion": "CONTRATISTAS GENERALES SAALINO S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:pitter-enrique-valderrama-pena-4",
+    "candidato_ref": "candidato:pitter-enrique-valderrama-pena",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "MIEMBRO DE LA COMISIÓN POLÍTICA",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:pitter-enrique-valderrama-pena-5",
+    "candidato_ref": "candidato:pitter-enrique-valderrama-pena",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:pitter-enrique-valderrama-pena-6",
+    "candidato_ref": "candidato:pitter-enrique-valderrama-pena",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-ines-valdivia-acuna-1",
+    "candidato_ref": "candidato:maria-ines-valdivia-acuna",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD DE SAN MARTÍN DE PORRES (FACULTAD DE DERECHO)",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-ines-valdivia-acuna-2",
+    "candidato_ref": "candidato:maria-ines-valdivia-acuna",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-ines-valdivia-acuna-3",
+    "candidato_ref": "candidato:maria-ines-valdivia-acuna",
+    "categoria": "LABORAL",
+    "anio_inicio": 2002,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD NACIONAL FEDERICO VILLARREAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-ines-valdivia-acuna-4",
+    "candidato_ref": "candidato:maria-ines-valdivia-acuna",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIA GENERAL DISTRITAL",
+    "institucion": "PARTIDO POLÍTICO PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-ines-valdivia-acuna-5",
+    "candidato_ref": "candidato:maria-ines-valdivia-acuna",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2000,
+    "anio_fin": 2001,
+    "cargo_o_puesto": "COORDINADORA PERÚ JOVEN (LIMA)",
+    "institucion": "PARTIDO POLÍTICO PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:lucio-antonio-vasquez-sanchez-1",
+    "candidato_ref": "candidato:lucio-antonio-vasquez-sanchez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 1993,
+    "anio_fin": 1994,
+    "cargo_o_puesto": "SECRETARIO NACIONAL DE ORGANIZACIONES AGRARIAS",
+    "institucion": "PARTIDO POLÍTICO PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:lucio-antonio-vasquez-sanchez-2",
+    "candidato_ref": "candidato:lucio-antonio-vasquez-sanchez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2003,
+    "anio_fin": 2006,
+    "cargo_o_puesto": "REGIDOR DISTRITAL",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:ricardo-pablo-belmont-cassinelli-1",
+    "candidato_ref": "candidato:ricardo-pablo-belmont-cassinelli",
+    "categoria": "LABORAL",
+    "anio_inicio": 1986,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "EMPRESARIO",
+    "institucion": "RED BICOLOR DE COMUNICACIONES S.A.A",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:ricardo-pablo-belmont-cassinelli-2",
+    "candidato_ref": "candidato:ricardo-pablo-belmont-cassinelli",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO CIVICO OBRAS",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:ricardo-pablo-belmont-cassinelli-3",
+    "candidato_ref": "candidato:ricardo-pablo-belmont-cassinelli",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "PARTIDO CIVICO OBRAS",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:ricardo-pablo-belmont-cassinelli-4",
+    "candidato_ref": "candidato:ricardo-pablo-belmont-cassinelli",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 1990,
+    "anio_fin": 1995,
+    "cargo_o_puesto": "ALCALDE PROVINCIAL",
+    "institucion": "PARTIDO POLÍTICO PARTIDO CIVICO OBRAS",
+    "nota": "Fui Alcalde de Lima"
+  },
+  {
+    "externalId": "trayectoria:ricardo-pablo-belmont-cassinelli-5",
+    "candidato_ref": "candidato:ricardo-pablo-belmont-cassinelli",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2009,
+    "anio_fin": 2011,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "ALIANZA ELECTORAL FRENTE DE CENTRO",
+    "nota": "Fui congresista accesitario"
+  },
+  {
+    "externalId": "trayectoria:ricardo-pablo-belmont-cassinelli-6",
+    "candidato_ref": "candidato:ricardo-pablo-belmont-cassinelli",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "UNION POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-1",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "ASESOR Y COORDINADOR PARLAMENTARIO",
+    "institucion": "CONGRESO DE LA REPUBLICA DEL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-2",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "SEGUIMIENTO Y SUPERVISION DE LA GESTION TERRITORIAL EN LA MACRO REGION 1",
+    "institucion": "MINISTERIO DE DESARROLLO E INCLUSION SOCIAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-3",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "MINISTRO DE DEFENSA",
+    "institucion": "MINISTERIO DEFENSA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-4",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ASESOR DEL DESPACHO MINISTERIAL",
+    "institucion": "COMERCIO EXTERIOR Y TURISMO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-5",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTE DEL TRIBUNAL DE HONOR NACIONAL",
+    "institucion": "COLEGIO DE LICENCIADO EN ADMINISTRACION",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-6",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "APODERADO",
+    "institucion": "PARTIDO CIVICO OBRAS",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-7",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARÍA GENERAL NACIONAL",
+    "institucion": "PARTIDO CIVICO OBRAS",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-8",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "PRIMER VICEPRESIDENTE",
+    "institucion": "PARTIDO POLÍTICO UNION POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:daniel-hugo-barragan-coloma-9",
+    "candidato_ref": "candidato:daniel-hugo-barragan-coloma",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "UNION POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:dina-irene-hancco-hancco-1",
+    "candidato_ref": "candidato:dina-irene-hancco-hancco",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "INSTITUCIÓN EDUCATIVA PRIMARIA 72581 JULIACA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:dina-irene-hancco-hancco-2",
+    "candidato_ref": "candidato:dina-irene-hancco-hancco",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "UNION POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:dina-irene-hancco-hancco-3",
+    "candidato_ref": "candidato:dina-irene-hancco-hancco",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jorge-nieto-montesinos-1",
+    "candidato_ref": "candidato:jorge-nieto-montesinos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "MINISTRO",
+    "institucion": "MINISTERIO DE DEFENSA",
+    "nota": "Designación: Resolución Suprema N° 174-2016-PCM. Cese: Resolución Suprema N° 003-2018-PCM"
+  },
+  {
+    "externalId": "trayectoria:jorge-nieto-montesinos-2",
+    "candidato_ref": "candidato:jorge-nieto-montesinos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "MINISTRO",
+    "institucion": "MINISTERIO DE CULTURA",
+    "nota": "Designación: Resolución Suprema N° 309-2016-PCM. Cese: Resolución Suprema N° 308-2016-PCM"
+  },
+  {
+    "externalId": "trayectoria:jorge-nieto-montesinos-3",
+    "candidato_ref": "candidato:jorge-nieto-montesinos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "INSTITUTO INTERNACIONAL PARA LA CULTURA DEMOCRÁTICA SAC",
+    "nota": "Condición: Baja de oficio (31/05/14)"
+  },
+  {
+    "externalId": "trayectoria:jorge-nieto-montesinos-4",
+    "candidato_ref": "candidato:jorge-nieto-montesinos",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "PARTIDO POLÍTICO PARTIDO DEL BUEN GOBIERNO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:susana-flor-de-maria-matute-charun-1",
+    "candidato_ref": "candidato:susana-flor-de-maria-matute-charun",
+    "categoria": "LABORAL",
+    "anio_inicio": 2014,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "ESPECIALISTA EN EDUCACIÓN INTERCULTURAL Y CULTURA AFROPERUANA",
+    "institucion": "MINISTERIO DE EDUCACIÓN",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:susana-flor-de-maria-matute-charun-2",
+    "candidato_ref": "candidato:susana-flor-de-maria-matute-charun",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTORA DE POLÍTICAS PARA POBLACIÓN AFROPERUANA",
+    "institucion": "MINISTERIO DE CULTURA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:susana-flor-de-maria-matute-charun-3",
+    "candidato_ref": "candidato:susana-flor-de-maria-matute-charun",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTORA GENERAL DE CIUDADANIA INTERCULTURAL",
+    "institucion": "MINISTERIO DE CULTURA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-david-caballero-leon-1",
+    "candidato_ref": "candidato:carlos-david-caballero-leon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE",
+    "institucion": "CP CONSULT S.R.L.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-david-caballero-leon-2",
+    "candidato_ref": "candidato:carlos-david-caballero-leon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "JEFE INSTITUCIONAL DE CONIDA",
+    "institucion": "COMISIÓN NACIONAL DE INVESTIGACIÓN Y DESARROLLO AEROESPACIAL (CONIDA)",
+    "nota": "Cargo desempeñado cuando ostentaba el grado de Mayor General FAP en actividad"
+  },
+  {
+    "externalId": "trayectoria:carlos-david-caballero-leon-3",
+    "candidato_ref": "candidato:carlos-david-caballero-leon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "DIRECTOR DE TELEMÁTICA DE LA FAP",
+    "institucion": "FUERZA AÉREA DEL PERÚ (FAP)",
+    "nota": "Cargo desempeñado cuando ostentaba el grado de Mayor General FAP en actividad"
+  },
+  {
+    "externalId": "trayectoria:carlos-david-caballero-leon-4",
+    "candidato_ref": "candidato:carlos-david-caballero-leon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "JEFE DE LA AGENCIA DE COMPRAS DE LAS FUERZAS ARMADAS",
+    "institucion": "AGENCIA DE COMPRAS DE LAS FUERZAS ARMADAS (ACFFAA)",
+    "nota": "Cargo desempeñado cuando ostentaba el grado de Mayor General FAP en actividad"
+  },
+  {
+    "externalId": "trayectoria:carlos-david-caballero-leon-5",
+    "candidato_ref": "candidato:carlos-david-caballero-leon",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTE DEL TRIBUNAL NACIONAL DE ÉTICA Y DISCIPLINA",
+    "institucion": "PARTIDO DEL BUEN GOBIERNO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-1",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "INSTITUTO DE ECOLOGIA POLITICA \"ALTERNATIVA VERDE\"",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-2",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "INSTITUTO DE ESTUDIOS JURIDICOS DERECTUM",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-3",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ALCALDE DISTRITAL",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE SAN JUAN DE LURIGANCHO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-4",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "INSTITUTO DE ESTUDIOS JURIDICOS DERECTUM",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-5",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "FUNDADOR Y PRESIDENTE DEL COMITE EJECUTIVO NACIONAL",
+    "institucion": "PARTIDO DEMOCRATA VERDE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-6",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "MIEMBRO DEL CONSEJO DIRECTIVO",
+    "institucion": "INVERMET - FONDO METROPOLITANO DE INVERSIONES",
+    "nota": "Consignado en Sección IX (Información Adicional)"
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-7",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2001,
+    "anio_fin": 2007,
+    "cargo_o_puesto": "MIEMBRO DEL CONSEJO DIRECTIVO",
+    "institucion": "CONSEJO NACIONAL DEL AMBIENTE",
+    "nota": "Consignado en Sección IX (Información Adicional)"
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-8",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO DEMOCRATA VERDE",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-9",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "PARTIDO DEMOCRATA VERDE",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-10",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ALCALDE DISTRITAL",
+    "institucion": "PODEMOS POR EL PROGRESO DEL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alex-gonzales-castillo-11",
+    "candidato_ref": "candidato:alex-gonzales-castillo",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2011,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "MOVIMIENTO REGIONAL VOZ VERDE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maritza-del-carmen-rosario-milagros-sanchez-perales-1",
+    "candidato_ref": "candidato:maritza-del-carmen-rosario-milagros-sanchez-perales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "PROFESORA NOMBRADA",
+    "institucion": "IEE MERCEDES CABELLO DE CARBONERA",
+    "nota": "Cese a solicitud el 31 de marzo de 2024"
+  },
+  {
+    "externalId": "trayectoria:maritza-del-carmen-rosario-milagros-sanchez-perales-2",
+    "candidato_ref": "candidato:maritza-del-carmen-rosario-milagros-sanchez-perales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "COORDINADORA DEL CAPITULO PERU",
+    "institucion": "ONG NATIONAL HUMAN RIGHTS NETWORK",
+    "nota": "Trabajo bajo la modalidad virtual. Con licencia del 12 de setiembre de 2025 al 12 de abril de 2026"
+  },
+  {
+    "externalId": "trayectoria:maritza-del-carmen-rosario-milagros-sanchez-perales-3",
+    "candidato_ref": "candidato:maritza-del-carmen-rosario-milagros-sanchez-perales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "ESCUELA DE POSGRADO",
+    "institucion": "UNIVERSIDAD NACIONAL DE INGENIERIA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maritza-del-carmen-rosario-milagros-sanchez-perales-4",
+    "candidato_ref": "candidato:maritza-del-carmen-rosario-milagros-sanchez-perales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "DIRECTORA DE LA DRELM",
+    "institucion": "DIRECCION REGIONAL DE EDUCACION DE LIMA METROPOLITANA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maritza-del-carmen-rosario-milagros-sanchez-perales-5",
+    "candidato_ref": "candidato:maritza-del-carmen-rosario-milagros-sanchez-perales",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "SUBDIRECTORA DE GEST. DE MAT. EDUCATIVO",
+    "institucion": "INSTITUTO NACIONAL DE DEFENSA CIVIL",
+    "nota": "Felicitación por los importantes aportes profesionales y personales realizados durante la atención de la emergencia nacional a consecuencia del COVID-19 (R.J. N° 240-2020-INDECI)"
+  },
+  {
+    "externalId": "trayectoria:maritza-del-carmen-rosario-milagros-sanchez-perales-6",
+    "candidato_ref": "candidato:maritza-del-carmen-rosario-milagros-sanchez-perales",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "AHORA NACION - AN",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maritza-del-carmen-rosario-milagros-sanchez-perales-7",
+    "candidato_ref": "candidato:maritza-del-carmen-rosario-milagros-sanchez-perales",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-1",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "ALHAMBRA INVERSIONES S.R.L",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-2",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "ALCALDE DISTRITAL",
+    "institucion": "MUNICIPALIDAD DE LA VICTORIA",
+    "nota": "Desempeñó labores como alcalde hasta el 12 de octubre del 2020"
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-3",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "LABORAL",
+    "anio_inicio": 2012,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "REPRESENTANTE DE CREDITO FISCAL",
+    "institucion": "CLUB ALIANZA LIMA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-4",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "LOS M SAC",
+    "nota": "En Sección IX indica que se encuentra en la actualidad con Baja de Oficio"
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-5",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "LABORAL",
+    "anio_inicio": 2008,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "FUTBOLISTA PROFESIONAL",
+    "institucion": "CLUB ALIANZA LIMA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-6",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "REGIDOR DISTRITAL",
+    "institucion": "PARTIDO POPULAR CRISTIANO - PPC - UNIDAD NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-7",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ALCALDE DISTRITAL",
+    "institucion": "PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": "Ocupó el cargo hasta el año 2020"
+  },
+  {
+    "externalId": "trayectoria:george-patrick-forsyth-sommer-8",
+    "candidato_ref": "candidato:george-patrick-forsyth-sommer",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "VICTORIA NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:johanna-gabriela-lozada-baldwin-1",
+    "candidato_ref": "candidato:johanna-gabriela-lozada-baldwin",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESORA INDEPENDIENTE",
+    "institucion": "ASESORA EN MATERIA ADMINISTRATIVA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:johanna-gabriela-lozada-baldwin-2",
+    "candidato_ref": "candidato:johanna-gabriela-lozada-baldwin",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DIRECTOR Y GERENTE DE OPERACIONES",
+    "institucion": "WHY NOT EVENTOS Y PRODUCCIONES S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:johanna-gabriela-lozada-baldwin-3",
+    "candidato_ref": "candidato:johanna-gabriela-lozada-baldwin",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "ASISTENTE ADMINISTRATIVO",
+    "institucion": "JM AUDITORES & CONSULTORES SOCIEDAD CIVIL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:johanna-gabriela-lozada-baldwin-4",
+    "candidato_ref": "candidato:johanna-gabriela-lozada-baldwin",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2013,
+    "cargo_o_puesto": "ADMINISTRADORA",
+    "institucion": "POLLERIA MR CAPITAN CHICKEN GRILL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:johanna-gabriela-lozada-baldwin-5",
+    "candidato_ref": "candidato:johanna-gabriela-lozada-baldwin",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIA NACIONAL DE LA MUJER Y DESARROLLO",
+    "institucion": "PARTIDO POLÍTICO PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:johanna-gabriela-lozada-baldwin-6",
+    "candidato_ref": "candidato:johanna-gabriela-lozada-baldwin",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIA NACIONAL DE DESCENTRALIZACIÓN DE GOBIERNOS REGIONALES Y LOCALES",
+    "institucion": "PARTIDO POLITICO PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": "Del 2025 al 2029"
+  },
+  {
+    "externalId": "trayectoria:johanna-gabriela-lozada-baldwin-7",
+    "candidato_ref": "candidato:johanna-gabriela-lozada-baldwin",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": 2028,
+    "cargo_o_puesto": "SECRETARIA GENERAL REGIONAL DE LA LIBERTAD",
+    "institucion": "PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": "Consignado en Sección IX (Información Adicional)"
+  },
+  {
+    "externalId": "trayectoria:herbe-olave-ugarte-1",
+    "candidato_ref": "candidato:herbe-olave-ugarte",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONSEJERO REGIONAL",
+    "institucion": "GOBIERNO REGIONAL DE CUSCO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:herbe-olave-ugarte-2",
+    "candidato_ref": "candidato:herbe-olave-ugarte",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "SAN ISIDRO LABRADOR - UGEL URUBAMBA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:herbe-olave-ugarte-3",
+    "candidato_ref": "candidato:herbe-olave-ugarte",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "DOCENTE FORMADOR ASESOR",
+    "institucion": "UNIVERSIDAD ANTONIO RUIZ MONTOYA",
+    "nota": "Programa de Segunda Especialidad en Gestión Educativa y Liderazgo Pedagógico dirigido a directores de instituciones educativas de la provincia de La Convención, región Cusco"
+  },
+  {
+    "externalId": "trayectoria:herbe-olave-ugarte-4",
+    "candidato_ref": "candidato:herbe-olave-ugarte",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "DOCENTE FORMADOR ASESOR",
+    "institucion": "UNIVERSIDAD SAN ANTONIO DE ABAD DEL CUSCO",
+    "nota": "Programa de Especialización / Diplomado en Gestión Educativa y Liderazgo Pedagógico dirigido a directores de instituciones educativas de la provincia de La Convención, región Cusco"
+  },
+  {
+    "externalId": "trayectoria:herbe-olave-ugarte-5",
+    "candidato_ref": "candidato:herbe-olave-ugarte",
+    "categoria": "LABORAL",
+    "anio_inicio": 2013,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "DIRECTOR",
+    "institucion": "UGEL-CARAVELI AREQUIPA",
+    "nota": "Director de Programa Sectorial 2"
+  },
+  {
+    "externalId": "trayectoria:herbe-olave-ugarte-6",
+    "candidato_ref": "candidato:herbe-olave-ugarte",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "CONSEJERO REGIONAL",
+    "institucion": "FUERZA AREQUIPEÑA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:herbe-olave-ugarte-7",
+    "candidato_ref": "candidato:herbe-olave-ugarte",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2022,
+    "anio_fin": 2026,
+    "cargo_o_puesto": "CONSEJERO REGIONAL",
+    "institucion": "PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-1",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-2",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "GOBIERNO REGIONAL DE CAJAMARCA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-3",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "MIEMBRO DEL CONSEJO DIRECTIVO",
+    "institucion": "CENTRO NACIONAL DE PLANEAMIENTO ESTRATEGICO-CEPLAN",
+    "nota": "Designado con Resolución Suprema N.° 222-2019-PCM (30/12/2019)"
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-4",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONSULTOR INDEPENDIENTE",
+    "institucion": "CONSULTOR INDEPENDIENTE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-5",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "LOCADOR FAG",
+    "institucion": "GOBIERNO REGIONAL ANCASH",
+    "nota": "Servicios profesionales al Gobierno Regional de Ancash Contrato N.° 018-2025-GRA/GGR (vence el 31 de diciembre de 2025)"
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-6",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2014,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "ACCION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-7",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2011,
+    "anio_fin": 2013,
+    "cargo_o_puesto": "REPRESENTANTE LEGAL",
+    "institucion": "ACCION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-8",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "PERÚ POSIBLE",
+    "nota": "Alianza Perú Posible"
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-9",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "ACCION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mesias-antonio-guevara-amasifuen-10",
+    "candidato_ref": "candidato:mesias-antonio-guevara-amasifuen",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ACCION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:heber-diomedes-cueva-escobedo-1",
+    "candidato_ref": "candidato:heber-diomedes-cueva-escobedo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2007,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "MEDICO CIRUJANO",
+    "institucion": "CESMEDIC E.I.R.L",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:heber-diomedes-cueva-escobedo-2",
+    "candidato_ref": "candidato:heber-diomedes-cueva-escobedo",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "REGIDOR PROVINCIAL",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE AREQUIPA",
+    "nota": "Remuneración dieta mensual"
+  },
+  {
+    "externalId": "trayectoria:heber-diomedes-cueva-escobedo-3",
+    "candidato_ref": "candidato:heber-diomedes-cueva-escobedo",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIO GENERAL REGIONAL DE AREQUIPA",
+    "institucion": "PARTIDO POLÍTICO PARTIDO MORADO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:heber-diomedes-cueva-escobedo-4",
+    "candidato_ref": "candidato:heber-diomedes-cueva-escobedo",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "SECRETARIO REGIONAL DE ORGANIZACION AREQUIPA",
+    "institucion": "PARTIDO POLÍTICO PARTIDO MORADO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:heber-diomedes-cueva-escobedo-5",
+    "candidato_ref": "candidato:heber-diomedes-cueva-escobedo",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "REGIDOR PROVINCIAL",
+    "institucion": "AREQUIPA RENACE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:heber-diomedes-cueva-escobedo-6",
+    "candidato_ref": "candidato:heber-diomedes-cueva-escobedo",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "AREQUIPA RENACE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:heber-diomedes-cueva-escobedo-7",
+    "candidato_ref": "candidato:heber-diomedes-cueva-escobedo",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2007,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "FUERZA DEMOCRATICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:marisol-yolanda-linan-solis-1",
+    "candidato_ref": "candidato:marisol-yolanda-linan-solis",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ESPECIALISTA",
+    "institucion": "PROGRAMA NACIONAL DE APOYO DIRECTO A LOS MAS POBRES \"JUNTOS\"",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:marisol-yolanda-linan-solis-2",
+    "candidato_ref": "candidato:marisol-yolanda-linan-solis",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ESPECIALISTA",
+    "institucion": "PROGRAMA NACIONAL DE ENTREGA DE LA PENSIÓN NO CONTRIBUTIVA A PERSONAS CON DISCAPACIDAD SEVERA EN SITUACIÓN DE POBREZA (CONTIGO)",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:marisol-yolanda-linan-solis-3",
+    "candidato_ref": "candidato:marisol-yolanda-linan-solis",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ESPECIALISTA",
+    "institucion": "MINISTERIO DE SALUD - DESPACHO VICEMINISTERIAL DE PRESTACIONES Y ASEGURAMIENTO EN SALUD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:marisol-yolanda-linan-solis-4",
+    "candidato_ref": "candidato:marisol-yolanda-linan-solis",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GESTORA TERRITORIAL",
+    "institucion": "MINISTERIO DE SALUD - DIRECCION DE PROMOCION DE LA SALUD DE LA DIRECCION GENERAL DE INTERVENCIONES",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:marisol-yolanda-linan-solis-5",
+    "candidato_ref": "candidato:marisol-yolanda-linan-solis",
+    "categoria": "LABORAL",
+    "anio_inicio": 2013,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "ENFERMERA",
+    "institucion": "SEGURO SOCIAL DE SALUD - ESSALUD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:herbert-caller-gutierrez-1",
+    "candidato_ref": "candidato:herbert-caller-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "EMPRESARIO",
+    "institucion": "CALLER LANGUAGE CENTER SAC",
+    "nota": "Fundador, Gerente General y Director General de Caller Language Center SAC"
+  },
+  {
+    "externalId": "trayectoria:herbert-caller-gutierrez-2",
+    "candidato_ref": "candidato:herbert-caller-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "EMPRESARIO",
+    "institucion": "CALLER COLEGIO INTERNACIONAL DE SUPER APRENDIZAJE SAC",
+    "nota": "Fundador, Gerente General y Director General de Caller Colegio Internacional de Super Aprendizaje SAC"
+  },
+  {
+    "externalId": "trayectoria:herbert-caller-gutierrez-3",
+    "candidato_ref": "candidato:herbert-caller-gutierrez",
+    "categoria": "LABORAL",
+    "anio_inicio": 1996,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "OFICIAL SUPERIOR",
+    "institucion": "MARINA DE GUERRA DEL PERU",
+    "nota": "Sirvió en la Marina de Guerra del Perú desde 1996, pasando a la situación de retiro el año 2017"
+  },
+  {
+    "externalId": "trayectoria:herbert-caller-gutierrez-4",
+    "candidato_ref": "candidato:herbert-caller-gutierrez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE FUNDADOR",
+    "institucion": "PARTIDO PATRIOTICO DEL PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:herbert-caller-gutierrez-5",
+    "candidato_ref": "candidato:herbert-caller-gutierrez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2020,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO PATRIOTICO DEL PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:rossana-elena-montes-tello-1",
+    "candidato_ref": "candidato:rossana-elena-montes-tello",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CATEDRÁTICA",
+    "institucion": "UNIVERSIDAD SAN MARTÍN DE PORRES",
+    "nota": "Facultad de Derecho"
+  },
+  {
+    "externalId": "trayectoria:rossana-elena-montes-tello-2",
+    "candidato_ref": "candidato:rossana-elena-montes-tello",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "DIRECTORA",
+    "institucion": "INSTITUCIÓN EDUCATIVA Nº 1230 - SULPICIO GARCÍA PEÑALOZA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rossana-elena-montes-tello-3",
+    "candidato_ref": "candidato:rossana-elena-montes-tello",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jorge-aquiles-carcovich-cortelezzi-1",
+    "candidato_ref": "candidato:jorge-aquiles-carcovich-cortelezzi",
+    "categoria": "LABORAL",
+    "anio_inicio": 2012,
+    "anio_fin": 2012,
+    "cargo_o_puesto": "DIRECTOR GENERAL",
+    "institucion": "OFECOD - OFICINA EJECUTIVA DE CONTROL DE DROGAS",
+    "nota": "Control de incineración de drogas incautadas y de bienes decomisados"
+  },
+  {
+    "externalId": "trayectoria:jorge-aquiles-carcovich-cortelezzi-2",
+    "candidato_ref": "candidato:jorge-aquiles-carcovich-cortelezzi",
+    "categoria": "LABORAL",
+    "anio_inicio": 2012,
+    "anio_fin": 2013,
+    "cargo_o_puesto": "DIRECTOR GENERAL",
+    "institucion": "DIRECCIÓN GENERAL DE CONTROL DE SEGURIDAD PRIVADA - DICSCAMEC",
+    "nota": "Control, autorización y regulación de las empresas privadas de seguridad, armas y explosivos de uso civil"
+  },
+  {
+    "externalId": "trayectoria:jorge-aquiles-carcovich-cortelezzi-3",
+    "candidato_ref": "candidato:jorge-aquiles-carcovich-cortelezzi",
+    "categoria": "LABORAL",
+    "anio_inicio": 2014,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "DOCENCIA UNIVERSITARIA",
+    "institucion": "UNIVERSIDAD NACIONAL FEDERICO VILLARREAL",
+    "nota": "Docente del programa de post grado para magísteres en los cursos de Gestión de Recursos Humanos en la Seguridad Industrial y Estrategias de Marketing"
+  },
+  {
+    "externalId": "trayectoria:jorge-aquiles-carcovich-cortelezzi-4",
+    "candidato_ref": "candidato:jorge-aquiles-carcovich-cortelezzi",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "DOCENCIA UNIVERSITARIA",
+    "institucion": "UNIVERSIDAD CIENTIFICA DEL SUR",
+    "nota": "Docente de pre grado y CEPE de la Facultad de Ciencias Empresariales en los cursos de Planeamiento Estratégico Empresarial y Análisis Competitivo Empresarial, Gestión de Producto, Gestión de la Cadena de Suministros, Sistema de Información e Inteligencia Digital y jurado de tesis"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-1",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIO GENERAL NACIONAL",
+    "institucion": "PARTIDO POLITICO NACIONAL PERÚ LIBRE",
+    "nota": "Desde la inscripción del Partido Político Nacional Perú Libre en 2019 hasta la actualidad ha sido reelecto en periodos continuos"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-2",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "GOBIERNO REGIONAL JUNÍN",
+    "nota": "Según Resolución N.º 4165-2022-JNE (03/12/2022) se dejó sin efecto de modo definitivo la credencial otorgada"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-3",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2003,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "MEDICO NEUROCIRUJANO ASISTENTE",
+    "institucion": "HOSPITAL NACIONAL ESSALUD HUANCAYO",
+    "nota": "Pendiente de reincorporación en razón de la Resolución de Gerencia de la Red Asistencial Junín N° 204-GRAJ-ESSALUD-2022 del 22 de abril de 2022"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-4",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "DOCENTE AUXILIAR NOMBRADO",
+    "institucion": "UNVERSIDAD NACIONAL DEL CENTRO DEL PERÚ",
+    "nota": "Pendiente de reincorporación por haberse anulado sentencia dolosa por la cual fue separado, en mérito a ser fundada la demanda de habeas corpus del 3 de diciembre de 2024 (Pleno. Sentencia 90/2025)"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-5",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "PRESIDENTE REGIONAL",
+    "institucion": "GOBIERNO REGIONAL JUNIN",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-6",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "DIRECTOR DEL CONSEJO DIRECTIVO",
+    "institucion": "SUPERINTENDENCIA DE SALUD (SUSALUD)",
+    "nota": "En representación de la Asamblea Nacional de Gobiernos Regionales; designado por R.S. N° 013-2019-SA y cesado por R.S. N° 018-2019-SA (consignado en Sección IX)"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-7",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARÍA GENERAL NACIONAL",
+    "institucion": "PARTIDO POLITICO NACIONAL PERU LIBRE",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-8",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "REPRESENTANTE LEGAL",
+    "institucion": "PARTIDO POLITICO NACIONAL PERU LIBRE",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-9",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "MOVIMIENTO POLITICO REGIONAL PERU LIBRE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-10",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GOBERNADOR REGIONAL",
+    "institucion": "MOVIMIENTO POLITICO REGIONAL PERU LIBRE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-11",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2013,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "MOVIMIENTO POLITICO REGIONAL PERU LIBRE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-12",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2007,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "FRENTE PATRIOTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:vladimir-roy-cerron-rojas-13",
+    "candidato_ref": "candidato:vladimir-roy-cerron-rojas",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2006,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO NACIONALISTA PERUANO",
+    "nota": "Renuncia efectuada el 10 de julio de 2006 (consignado en Sección IX)"
+  },
+  {
+    "externalId": "trayectoria:flavio-cruz-mamani-1",
+    "candidato_ref": "candidato:flavio-cruz-mamani",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:flavio-cruz-mamani-2",
+    "candidato_ref": "candidato:flavio-cruz-mamani",
+    "categoria": "LABORAL",
+    "anio_inicio": 2012,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "ABOGADO (DOCENTE)",
+    "institucion": "FACULTAD DE CIENCIAS JURÍDICAS Y POLÍTICAS UNA PUNO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:flavio-cruz-mamani-3",
+    "candidato_ref": "candidato:flavio-cruz-mamani",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "ABOGADO (JEFE DE ASESORIA JURÍDICA)",
+    "institucion": "UNIDAD DE GESTIÓN EDUCATIVA LOCAL DE PUNO",
+    "nota": "Jefatura asumida en calidad de destacado de la plaza de origen CETPRO Puno"
+  },
+  {
+    "externalId": "trayectoria:flavio-cruz-mamani-4",
+    "candidato_ref": "candidato:flavio-cruz-mamani",
+    "categoria": "LABORAL",
+    "anio_inicio": 2012,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "PROFESOR (COORDINADOR ACADÉMICO)",
+    "institucion": "CENTRO DE EDUCACIÓN TÉCNICO PRODUCTIVA PUNO",
+    "nota": "Centro de trabajo en condición de nombrado; destacado del 2016 al 2019 a la UGEL Puno a ocupar el cargo de Jefe de Asesoría Jurídica"
+  },
+  {
+    "externalId": "trayectoria:flavio-cruz-mamani-5",
+    "candidato_ref": "candidato:flavio-cruz-mamani",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "PARTIDO POLITICO NACIONAL PERU LIBRE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:bertha-rojas-lopez-1",
+    "candidato_ref": "candidato:bertha-rojas-lopez",
+    "categoria": "LABORAL",
+    "anio_inicio": 1993,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "DOCENTE UNIVERSITARIO - CESANTE",
+    "institucion": "UNIVERSIDAD NACIONAL DEL CENTRO DEL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:bertha-rojas-lopez-2",
+    "candidato_ref": "candidato:bertha-rojas-lopez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIA DE ASUNTOS INTERCULTURALES",
+    "institucion": "PARTIDO POLÍTICO PARTIDO POLITICO NACIONAL PERU LIBRE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:bertha-rojas-lopez-3",
+    "candidato_ref": "candidato:bertha-rojas-lopez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2007,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO SOCIALISTA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alfonso-carlos-espa-y-garces-alvear-1",
+    "candidato_ref": "candidato:alfonso-carlos-espa-y-garces-alvear",
+    "categoria": "LABORAL",
+    "anio_inicio": 2008,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "DIRECTOR DE COMUNICACIONES",
+    "institucion": "PRENSA Y CULTURA EMBAJADA DE ESTADOS UNIDOS",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alfonso-carlos-espa-y-garces-alvear-2",
+    "candidato_ref": "candidato:alfonso-carlos-espa-y-garces-alvear",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "APODERADO",
+    "institucion": "PARTIDO SICREO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:alfonso-carlos-espa-y-garces-alvear-3",
+    "candidato_ref": "candidato:alfonso-carlos-espa-y-garces-alvear",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO SICREO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:alejandro-agustin-santa-maria-silva-1",
+    "candidato_ref": "candidato:alejandro-agustin-santa-maria-silva",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "INGENIERO INDUSTRIAL",
+    "institucion": "CONSULTOR INDEPENDIENTE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-agustin-santa-maria-silva-2",
+    "candidato_ref": "candidato:alejandro-agustin-santa-maria-silva",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "COMISIÓN BRANDT",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-agustin-santa-maria-silva-3",
+    "candidato_ref": "candidato:alejandro-agustin-santa-maria-silva",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "MOVIMIENTO REGIONAL BICENTENARIO - LA LIBERTAD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-agustin-santa-maria-silva-4",
+    "candidato_ref": "candidato:alejandro-agustin-santa-maria-silva",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "MOVIMIENTO REGIONAL BICENTENARIO - LA LIBERTAD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-agustin-santa-maria-silva-5",
+    "candidato_ref": "candidato:alejandro-agustin-santa-maria-silva",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 1995,
+    "anio_fin": 2000,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-agustin-santa-maria-silva-6",
+    "candidato_ref": "candidato:alejandro-agustin-santa-maria-silva",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "MOVIMIENTO REGIONAL BICENTENARIO - LA LIBERTAD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:alejandro-agustin-santa-maria-silva-7",
+    "candidato_ref": "candidato:alejandro-agustin-santa-maria-silva",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "TODOS POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:melitza-melania-yanzich-villagarcia-1",
+    "candidato_ref": "candidato:melitza-melania-yanzich-villagarcia",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "GERENTE DE INNOVACIÓN Y DESARROLLO",
+    "institucion": "INSTITUTO PERUANO DE FOMENTO EDUCATIVO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:melitza-melania-yanzich-villagarcia-2",
+    "candidato_ref": "candidato:melitza-melania-yanzich-villagarcia",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "INSTITUTO PERUANO DE FOMENTO EDUCATIVO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:melitza-melania-yanzich-villagarcia-3",
+    "candidato_ref": "candidato:melitza-melania-yanzich-villagarcia",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PARTIDO SICREO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:melitza-melania-yanzich-villagarcia-4",
+    "candidato_ref": "candidato:melitza-melania-yanzich-villagarcia",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "MIEMBRO DEL COMITÉ EJECUTIVO NACIONAL",
+    "institucion": "PARTIDO SICREO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:francisco-ernesto-diez-canseco-tavara-1",
+    "candidato_ref": "candidato:francisco-ernesto-diez-canseco-tavara",
+    "categoria": "LABORAL",
+    "anio_inicio": 1981,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ABOGADO",
+    "institucion": "INDEPENDIENTE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:francisco-ernesto-diez-canseco-tavara-2",
+    "candidato_ref": "candidato:francisco-ernesto-diez-canseco-tavara",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE FUNDADOR",
+    "institucion": "PARTIDO POLITICO PERU ACCION",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:francisco-ernesto-diez-canseco-tavara-3",
+    "candidato_ref": "candidato:francisco-ernesto-diez-canseco-tavara",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2020,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "PERU NACION",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:francisco-ernesto-diez-canseco-tavara-4",
+    "candidato_ref": "candidato:francisco-ernesto-diez-canseco-tavara",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 1985,
+    "anio_fin": 1990,
+    "cargo_o_puesto": "DIPUTADO(A)",
+    "institucion": "CONVERGENCIA DEMOCRATICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-diego-koster-jauregui-1",
+    "candidato_ref": "candidato:roberto-diego-koster-jauregui",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ECONOMISTA CONSULTOR EXTERNO",
+    "institucion": "COMPAÑÍA NAVIERA NATALIA SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-diego-koster-jauregui-2",
+    "candidato_ref": "candidato:roberto-diego-koster-jauregui",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "CONSULTOR EXTERNO FINANCIERO ADMINISTRATIVO Y CONTABLE",
+    "institucion": "IMI DEL PERÚ",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-diego-koster-jauregui-3",
+    "candidato_ref": "candidato:roberto-diego-koster-jauregui",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "GERENTE DE ADMINISTRACIÓN",
+    "institucion": "CAC SANTO DOMINGO SA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-diego-koster-jauregui-4",
+    "candidato_ref": "candidato:roberto-diego-koster-jauregui",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "JEFE DE PLANIFICACIÓN Y PRESUPUESTO",
+    "institucion": "EPS EMUSAP SA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-diego-koster-jauregui-5",
+    "candidato_ref": "candidato:roberto-diego-koster-jauregui",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "JEFE DE NEGOCIOS",
+    "institucion": "CREDINKA SA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:roberto-diego-koster-jauregui-6",
+    "candidato_ref": "candidato:roberto-diego-koster-jauregui",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE: COMISIÓN NACIONAL DE PLAN DE GOBIERNO",
+    "institucion": "PARTIDO POLITICO PERU ACCION",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:roberto-diego-koster-jauregui-7",
+    "candidato_ref": "candidato:roberto-diego-koster-jauregui",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARIA NACIONAL GENERAL COLEGIADA",
+    "institucion": "PARTIDO POLITICO PERU ACCION",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:clara-amelia-quispe-torres-1",
+    "candidato_ref": "candidato:clara-amelia-quispe-torres",
+    "categoria": "LABORAL",
+    "anio_inicio": 1998,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "IEE FAUSTINO MALDONADO - UGEL CORONEL PORTILLO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:clara-amelia-quispe-torres-2",
+    "candidato_ref": "candidato:clara-amelia-quispe-torres",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "MOVIMIENTO VERDE DE UCAYALI",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:clara-amelia-quispe-torres-3",
+    "candidato_ref": "candidato:clara-amelia-quispe-torres",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "MOVIMIENTO VERDE DE UCAYALI",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:clara-amelia-quispe-torres-4",
+    "candidato_ref": "candidato:clara-amelia-quispe-torres",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2012,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "MOVIMIENTO NUEVA IZQUIERDA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ernesto-jaico-carranza-1",
+    "candidato_ref": "candidato:carlos-ernesto-jaico-carranza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "ALPAXOR S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ernesto-jaico-carranza-2",
+    "candidato_ref": "candidato:carlos-ernesto-jaico-carranza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ABOGADO INDEPENDIENTE",
+    "institucion": "CARLOS ERNESTO JAICO CARRANZA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ernesto-jaico-carranza-3",
+    "candidato_ref": "candidato:carlos-ernesto-jaico-carranza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "SECRETARIO GENERAL",
+    "institucion": "DESPACHO PRESIDENCIAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ernesto-jaico-carranza-4",
+    "candidato_ref": "candidato:carlos-ernesto-jaico-carranza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "ASESOR PARLAMENTARIO",
+    "institucion": "CONGRESO DE LA REPUBLICA DEL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ernesto-jaico-carranza-5",
+    "candidato_ref": "candidato:carlos-ernesto-jaico-carranza",
+    "categoria": "LABORAL",
+    "anio_inicio": 2014,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "PROFESOR DE CATEDRA",
+    "institucion": "UNIVERSIDAD TECMILENIO",
+    "nota": "Durango, México"
+  },
+  {
+    "externalId": "trayectoria:carlos-ernesto-jaico-carranza-6",
+    "candidato_ref": "candidato:carlos-ernesto-jaico-carranza",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-ernesto-jaico-carranza-7",
+    "candidato_ref": "candidato:carlos-ernesto-jaico-carranza",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "TODOS POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:miguel-elias-almenara-huayta-1",
+    "candidato_ref": "candidato:miguel-elias-almenara-huayta",
+    "categoria": "LABORAL",
+    "anio_inicio": 1991,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "CASAL INGENIEROS S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:miguel-elias-almenara-huayta-2",
+    "candidato_ref": "candidato:miguel-elias-almenara-huayta",
+    "categoria": "LABORAL",
+    "anio_inicio": 2004,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "SERSANIS S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:miguel-elias-almenara-huayta-3",
+    "candidato_ref": "candidato:miguel-elias-almenara-huayta",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO FRENTE DE LA ESPERANZA 2021",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:miguel-elias-almenara-huayta-4",
+    "candidato_ref": "candidato:miguel-elias-almenara-huayta",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PERU POSIBLE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:liz-veronica-quispe-santos-1",
+    "candidato_ref": "candidato:liz-veronica-quispe-santos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "EXPOSITORA ESPECIALIZADA",
+    "institucion": "UNIVERSIDAD PERUANA DE CIENCIAS APLICADAS S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:liz-veronica-quispe-santos-2",
+    "candidato_ref": "candidato:liz-veronica-quispe-santos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE DE POSGRADO",
+    "institucion": "UNIVERSIDAD CESAR VALLEJO S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:liz-veronica-quispe-santos-3",
+    "candidato_ref": "candidato:liz-veronica-quispe-santos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "DIRECTORA GENERAL DE LOS CENTROS ACADÉMICOS",
+    "institucion": "ASOCIACION DE EXPORTADORES",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:liz-veronica-quispe-santos-4",
+    "candidato_ref": "candidato:liz-veronica-quispe-santos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "MDE ENTERPRISES S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:liz-veronica-quispe-santos-5",
+    "candidato_ref": "candidato:liz-veronica-quispe-santos",
+    "categoria": "LABORAL",
+    "anio_inicio": 2010,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "COORDINADORA GENERAL Y DOCENTE DEL INSTITUTO DE DESARROLLO ECONÓMICO DE ESAN",
+    "institucion": "UNIVERSIDAD ESAN",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:liz-veronica-quispe-santos-6",
+    "candidato_ref": "candidato:liz-veronica-quispe-santos",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "TODOS POR EL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mario-enrique-vizcarra-cornejo-1",
+    "candidato_ref": "candidato:mario-enrique-vizcarra-cornejo",
+    "categoria": "LABORAL",
+    "anio_inicio": 1998,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE ADMINISTRATIVO",
+    "institucion": "AGROTECNICA ESTUQUIÑA SA.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mario-enrique-vizcarra-cornejo-2",
+    "candidato_ref": "candidato:mario-enrique-vizcarra-cornejo",
+    "categoria": "LABORAL",
+    "anio_inicio": 1993,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "GERENTE ADMINISTRATIVO",
+    "institucion": "CYM VIZCARRA SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:mario-enrique-vizcarra-cornejo-3",
+    "candidato_ref": "candidato:mario-enrique-vizcarra-cornejo",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "MIEMBRO DE LA COMISIÓN POLÍTICA NACIONAL",
+    "institucion": "PARTIDO POLITICO PERU PRIMERO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:carlos-hernan-illanes-calderon-1",
+    "candidato_ref": "candidato:carlos-hernan-illanes-calderon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "PARTIDO POLITICO PERU PRIMERO",
+    "nota": "Trabajo ad honorem y valorizado en especie por la organización política"
+  },
+  {
+    "externalId": "trayectoria:carlos-hernan-illanes-calderon-2",
+    "candidato_ref": "candidato:carlos-hernan-illanes-calderon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2018,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "DIRECTOR NACIONAL",
+    "institucion": "DIRECCIÓN DE INTELIGENCIA NACIONAL - DINI",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-hernan-illanes-calderon-3",
+    "candidato_ref": "candidato:carlos-hernan-illanes-calderon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "COMISIÓN DE INVESTIGACIÓN DE ACCIDENTES DE AVIACIÓN (CIAA)",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-hernan-illanes-calderon-4",
+    "candidato_ref": "candidato:carlos-hernan-illanes-calderon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "COORDINADOR",
+    "institucion": "CENTRO DE OPERACIONES DE EMERGENCIA SECTORIAL (COES) - MTC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-hernan-illanes-calderon-5",
+    "candidato_ref": "candidato:carlos-hernan-illanes-calderon",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "DIRECCIÓN GENERAL DE EDUCACIÓN Y DOCTRINA (DIGED-FAP)",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-hernan-illanes-calderon-6",
+    "candidato_ref": "candidato:carlos-hernan-illanes-calderon",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "REPRESENTANTE LEGAL",
+    "institucion": "PARTIDO POLITICO PERU PRIMERO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:carlos-hernan-illanes-calderon-7",
+    "candidato_ref": "candidato:carlos-hernan-illanes-calderon",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "APODERADO",
+    "institucion": "PARTIDO POLITICO PERU PRIMERO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:judith-carla-mendoza-diaz-1",
+    "candidato_ref": "candidato:judith-carla-mendoza-diaz",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "COORDINADORA DE PROYECTOS",
+    "institucion": "GMK INNVERSIONES INMOBILIARIAS SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:judith-carla-mendoza-diaz-2",
+    "candidato_ref": "candidato:judith-carla-mendoza-diaz",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "PERSONAL DE APOYO PARA LA OFICINA DE ENLACE",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE SATIPO",
+    "nota": "ORDEN DE SERVICIO 002190-2019"
+  },
+  {
+    "externalId": "trayectoria:judith-carla-mendoza-diaz-3",
+    "candidato_ref": "candidato:judith-carla-mendoza-diaz",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "SERVICIO DE GESTION EN PLANES DE ARTICULACION COMERCIAL",
+    "institucion": "SIERRA Y SELVA EXPORTADORA",
+    "nota": "ORDEN DE SERVICIO 0000076"
+  },
+  {
+    "externalId": "trayectoria:judith-carla-mendoza-diaz-4",
+    "candidato_ref": "candidato:judith-carla-mendoza-diaz",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "PERSONAL DE APOYO PARA LA OFICINA DE ENLACE",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE SATIPO",
+    "nota": "ORDEN DE SERVICIO 000048-2020"
+  },
+  {
+    "externalId": "trayectoria:judith-carla-mendoza-diaz-5",
+    "candidato_ref": "candidato:judith-carla-mendoza-diaz",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "PERSONAL DE APOYO PARA LA OFICINA DE ENLACE",
+    "institucion": "MUNICIPALIDAD PROVINCIAL DE SATIPO",
+    "nota": "ORDEN DE SERVICIO 000634-2020"
+  },
+  {
+    "externalId": "trayectoria:judith-carla-mendoza-diaz-6",
+    "candidato_ref": "candidato:judith-carla-mendoza-diaz",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ACCION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:judith-carla-mendoza-diaz-7",
+    "candidato_ref": "candidato:judith-carla-mendoza-diaz",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2007,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO RENACIMIENTO ANDINO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-1",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-2",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "INSTITUTO SUPERIOR TECNOLOGICO PRIVADO INTUR PERU INSTITUTO INTERNACIONAL DE TURISMO E.I.R.L",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-3",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "SABIO ANTUNEZ DE MAYOLO E.I.R.L.",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-4",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESOR",
+    "institucion": "UNIVERSIDAD PRIVADA TELESUP S.A.C.",
+    "nota": "Actualmente ya no labora en la empresa, cesó 28/02/2025"
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-5",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2017,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PODEMOS PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-6",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE FUNDADOR",
+    "institucion": "PODEMOS PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-7",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "ALIANZA SOLIDARIDAD NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-8",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "PODEMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-9",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "RENOVACION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jose-leon-luna-galvez-10",
+    "candidato_ref": "candidato:jose-leon-luna-galvez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ALIANZA ELECTORAL SOLIDARIDAD NACIONAL - UPP",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jaqueline-cecilia-garcia-rodriguez-1",
+    "candidato_ref": "candidato:jaqueline-cecilia-garcia-rodriguez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE",
+    "institucion": "MOLICAS SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jaqueline-cecilia-garcia-rodriguez-2",
+    "candidato_ref": "candidato:jaqueline-cecilia-garcia-rodriguez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARÍA NACIONAL DE COOPERACIÓN NACIONAL E INTERNACIONAL",
+    "institucion": "PODEMOS PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:jaqueline-cecilia-garcia-rodriguez-3",
+    "candidato_ref": "candidato:jaqueline-cecilia-garcia-rodriguez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2020,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "PODEMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jaqueline-cecilia-garcia-rodriguez-4",
+    "candidato_ref": "candidato:jaqueline-cecilia-garcia-rodriguez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2019,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO POLITICO TODOS POR EL PERÚ",
+    "nota": "Consignada en Información Adicional: renuncia presentada el 18/10/2019"
+  },
+  {
+    "externalId": "trayectoria:raul-martin-noblecilla-olaechea-1",
+    "candidato_ref": "candidato:raul-martin-noblecilla-olaechea",
+    "categoria": "LABORAL",
+    "anio_inicio": 2006,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ABOGADO",
+    "institucion": "EJERCICIO INDEPENDIENTE DE ABOGACIA",
+    "nota": "Brinda servicios de asesoría legal como abogado"
+  },
+  {
+    "externalId": "trayectoria:raul-martin-noblecilla-olaechea-2",
+    "candidato_ref": "candidato:raul-martin-noblecilla-olaechea",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "VICEMINISTRO DE GOBERNANZA TERRITORIAL",
+    "institucion": "PRESIDENCIA DEL CONSEJO DE MINISTROS",
+    "nota": "Periodo designado del 04 al 12 de diciembre de 2022"
+  },
+  {
+    "externalId": "trayectoria:raul-martin-noblecilla-olaechea-3",
+    "candidato_ref": "candidato:raul-martin-noblecilla-olaechea",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ASESOR NIVEL SP-8",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": "Asesor en el despacho del congresista Guillermo Bermejo Rojas (27/07/2021 al 13/10/2021 y 28/01/2022 al 02/12/2022)"
+  },
+  {
+    "externalId": "trayectoria:raul-martin-noblecilla-olaechea-4",
+    "candidato_ref": "candidato:raul-martin-noblecilla-olaechea",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ASESOR LEGAL",
+    "institucion": "INDECOPI",
+    "nota": "Asesoramiento legal en materia de gestión administrativa y gestión de procesos gubernamentales bajo locación de servicios"
+  },
+  {
+    "externalId": "trayectoria:raul-martin-noblecilla-olaechea-5",
+    "candidato_ref": "candidato:raul-martin-noblecilla-olaechea",
+    "categoria": "LABORAL",
+    "anio_inicio": 2012,
+    "anio_fin": 2013,
+    "cargo_o_puesto": "ASESOR LEGAL",
+    "institucion": "MINISTERIO DE LA PRODUCCIÓN",
+    "nota": "Asesoramiento para las gestiones administrativas de la Dirección General de la Pesca Artesanal"
+  },
+  {
+    "externalId": "trayectoria:maria-soledad-perez-tello-de-rodriguez-1",
+    "candidato_ref": "candidato:maria-soledad-perez-tello-de-rodriguez",
+    "categoria": "LABORAL",
+    "anio_inicio": 1999,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "NOTARIA",
+    "institucion": "NOTARIA PEREZ TELLO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-soledad-perez-tello-de-rodriguez-2",
+    "candidato_ref": "candidato:maria-soledad-perez-tello-de-rodriguez",
+    "categoria": "LABORAL",
+    "anio_inicio": 1996,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "DOCENTE FACULTAD DE DERECHO",
+    "institucion": "UNIVERSIDAD SAN MARTIN DE PORRES",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-soledad-perez-tello-de-rodriguez-3",
+    "candidato_ref": "candidato:maria-soledad-perez-tello-de-rodriguez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "MINISTRA DE JUSTICIA",
+    "institucion": "MINISTERIO DE JUSTICIA Y DERECHOS HUMANOS",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-soledad-perez-tello-de-rodriguez-4",
+    "candidato_ref": "candidato:maria-soledad-perez-tello-de-rodriguez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPUBLICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-soledad-perez-tello-de-rodriguez-5",
+    "candidato_ref": "candidato:maria-soledad-perez-tello-de-rodriguez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2017,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "SECRETARIO GENERAL NACIONAL",
+    "institucion": "PARTIDO POPULAR CRISTIANO - PPC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-soledad-perez-tello-de-rodriguez-6",
+    "candidato_ref": "candidato:maria-soledad-perez-tello-de-rodriguez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2007,
+    "anio_fin": 2011,
+    "cargo_o_puesto": "SECRETARÍA NACIONAL ESTRUCTURAL-FORMACIÓN Y CAPACITACIÓN",
+    "institucion": "PARTIDO POPULAR CRISTIANO - PPC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:maria-soledad-perez-tello-de-rodriguez-7",
+    "candidato_ref": "candidato:maria-soledad-perez-tello-de-rodriguez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "ALIANZA POR EL GRAN CAMBIO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:raul-alberto-molina-martinez-1",
+    "candidato_ref": "candidato:raul-alberto-molina-martinez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONSULTOR",
+    "institucion": "INSUCO PERU SAC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:raul-alberto-molina-martinez-2",
+    "candidato_ref": "candidato:raul-alberto-molina-martinez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONSULTOR",
+    "institucion": "BANCO INTERAMERICANO DE DESARROLLO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:raul-alberto-molina-martinez-3",
+    "candidato_ref": "candidato:raul-alberto-molina-martinez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONSULTOR PARA EL PROYECTO PRO AMBIENTE PERU, GIZ",
+    "institucion": "GITEC IGIP GMBH ALEMANIA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:raul-alberto-molina-martinez-4",
+    "candidato_ref": "candidato:raul-alberto-molina-martinez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONSULTOR",
+    "institucion": "GOBIERNO REGIONAL DE UCAYALI",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:raul-alberto-molina-martinez-5",
+    "candidato_ref": "candidato:raul-alberto-molina-martinez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "CONSULTOR",
+    "institucion": "THE NATURE CONSERVANCY",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:manuel-antonio-ato-del-avellanal-carrera-1",
+    "candidato_ref": "candidato:manuel-antonio-ato-del-avellanal-carrera",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "UNIVERSIDAD DEL PACÍFICO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:manuel-antonio-ato-del-avellanal-carrera-2",
+    "candidato_ref": "candidato:manuel-antonio-ato-del-avellanal-carrera",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "PONTIFICIA UNIVERSIDAD CATOLICA DEL PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:manuel-antonio-ato-del-avellanal-carrera-3",
+    "candidato_ref": "candidato:manuel-antonio-ato-del-avellanal-carrera",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2023,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARÍA DE IDEOLOGÍA Y FORMACIÓN",
+    "institucion": "PRIMERO LA GENTE - COMUNIDAD, ECOLOGIA, LIBERTAD Y PROGRESO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:manuel-antonio-ato-del-avellanal-carrera-4",
+    "candidato_ref": "candidato:manuel-antonio-ato-del-avellanal-carrera",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "APODERADO",
+    "institucion": "PRIMERO LA GENTE - COMUNIDAD, ECOLOGIA, LIBERTAD Y PROGRESO",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:manuel-antonio-ato-del-avellanal-carrera-5",
+    "candidato_ref": "candidato:manuel-antonio-ato-del-avellanal-carrera",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2011,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "REGIDOR DISTRITAL",
+    "institucion": "PARTIDO DESCENTRALISTA FUERZA SOCIAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:manuel-antonio-ato-del-avellanal-carrera-6",
+    "candidato_ref": "candidato:manuel-antonio-ato-del-avellanal-carrera",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO MORADO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:manuel-antonio-ato-del-avellanal-carrera-7",
+    "candidato_ref": "candidato:manuel-antonio-ato-del-avellanal-carrera",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "DIALOGO VECINAL",
+    "nota": "La organización política de alcance provincial dejó de existir por mandato de la Ley de Organizaciones Políticas"
+  },
+  {
+    "externalId": "trayectoria:paul-davis-jaimes-blanco-1",
+    "candidato_ref": "candidato:paul-davis-jaimes-blanco",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ASESOR I",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "Despacho de Organización Parlamentaria Congresista Óscar Zea"
+  },
+  {
+    "externalId": "trayectoria:paul-davis-jaimes-blanco-2",
+    "candidato_ref": "candidato:paul-davis-jaimes-blanco",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "PROGRESEMOS",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:paul-davis-jaimes-blanco-3",
+    "candidato_ref": "candidato:paul-davis-jaimes-blanco",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "PROGRESEMOS",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:paul-davis-jaimes-blanco-4",
+    "candidato_ref": "candidato:paul-davis-jaimes-blanco",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "AVANZA PAIS - PARTIDO DE INTEGRACION SOCIAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:paul-davis-jaimes-blanco-5",
+    "candidato_ref": "candidato:paul-davis-jaimes-blanco",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2010,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO APRISTA PERUANO",
+    "nota": "Periodo de registro de afiliación 23/01/2008 - 31/03/2010 conforme consulta ROP"
+  },
+  {
+    "externalId": "trayectoria:monica-margot-guillen-tuanama-1",
+    "candidato_ref": "candidato:monica-margot-guillen-tuanama",
+    "categoria": "LABORAL",
+    "anio_inicio": 2011,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE",
+    "institucion": "JLJ CONTRATISTAS EIRL",
+    "nota": "RUC 20495154131"
+  },
+  {
+    "externalId": "trayectoria:monica-margot-guillen-tuanama-2",
+    "candidato_ref": "candidato:monica-margot-guillen-tuanama",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2012,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "MOVIMIENTO REGIONAL OBRAS POR LA MODERNIDAD",
+    "nota": "Movimiento Regional o Departamental"
+  },
+  {
+    "externalId": "trayectoria:monica-margot-guillen-tuanama-3",
+    "candidato_ref": "candidato:monica-margot-guillen-tuanama",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2012,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "REPRESENTANTE LEGAL",
+    "institucion": "MOVIMIENTO REGIONAL OBRAS POR LA MODERNIDAD",
+    "nota": "Movimiento Regional o Departamental"
+  },
+  {
+    "externalId": "trayectoria:monica-margot-guillen-tuanama-4",
+    "candidato_ref": "candidato:monica-margot-guillen-tuanama",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "MOVIMIENTO REGIONAL OBRAS POR LA MODERNIDAD",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:monica-margot-guillen-tuanama-5",
+    "candidato_ref": "candidato:monica-margot-guillen-tuanama",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2013,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO POPULAR CRISTIANO - PPC",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jorge-luis-caloggero-encina-1",
+    "candidato_ref": "candidato:jorge-luis-caloggero-encina",
+    "categoria": "LABORAL",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE POSGRADO",
+    "institucion": "UNIVERSIDAD JAIME BAUSATE Y MEZA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jorge-luis-caloggero-encina-2",
+    "candidato_ref": "candidato:jorge-luis-caloggero-encina",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "LOCACIONES DE SERVICIO",
+    "institucion": "INSTITUTO NACIONAL DE ESTADISTICA E INFORMATICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jorge-luis-caloggero-encina-3",
+    "candidato_ref": "candidato:jorge-luis-caloggero-encina",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "ASESOR DEL DESPACHO",
+    "institucion": "MINISTERIO PÚBLICO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jorge-luis-caloggero-encina-4",
+    "candidato_ref": "candidato:jorge-luis-caloggero-encina",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "DIRECTOR DE MONITOREO Y CONTROL",
+    "institucion": "UNIVERSIDAD PRIVADA SAN JUAN BAUTISTA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jorge-luis-caloggero-encina-5",
+    "candidato_ref": "candidato:jorge-luis-caloggero-encina",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "LOCACIONES DE SERVICIOS",
+    "institucion": "INSTITUTO NACIONAL DE ESTADISTICA E INFORMATICA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-1",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ALCALDE",
+    "institucion": "MUNICIPALIDAD METROPOLITANA DE LIMA",
+    "nota": "Presentó su renuncia al cargo de Alcalde Metropolitano de Lima el día 13 de octubre del 2025"
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-2",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "LABORAL",
+    "anio_inicio": 2017,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "CATEDRÁTICO",
+    "institucion": "UNIVERSIDAD NACIONAL DE INGENIERÍA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-3",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "LABORAL",
+    "anio_inicio": 1999,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "DIRECTOR",
+    "institucion": "PERURAIL S.A",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-4",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "LABORAL",
+    "anio_inicio": 1990,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "DIRECTOR",
+    "institucion": "PERU BELMOND HOTELS S.A.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-5",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "LABORAL",
+    "anio_inicio": 1999,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "DIRECTOR",
+    "institucion": "FERROCARRIL TRASANDINO S.A.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-6",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "PRESIDENTE",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Hasta la actualidad; antes Partido Solidaridad Nacional"
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-7",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "REPRESENTANTE LEGAL",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Antes Partido Solidaridad Nacional"
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-8",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2007,
+    "anio_fin": 2010,
+    "cargo_o_puesto": "REGIDOR PROVINCIAL",
+    "institucion": "ALIANZA ELECTORAL UNIDAD NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rafael-bernardo-lopez-aliaga-cazorla-9",
+    "candidato_ref": "candidato:rafael-bernardo-lopez-aliaga-cazorla",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2022,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ALCALDE PROVINCIAL",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Presentó su renuncia al cargo de Alcalde Metropolitano de Lima el día 13 de octubre del 2025"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-1",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "LABORAL",
+    "anio_inicio": 2021,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "CONGRESISTA",
+    "institucion": "CONGRESO DE LA REPÚBLICA",
+    "nota": "Concluirá el periodo congresal en julio de 2026"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-2",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "REGIDORA METROPOLITANA",
+    "institucion": "MUNICIPALIDAD METROPOLITANA DE LIMA",
+    "nota": "Dejó la institución en el año 2021 para postular al Congreso"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-3",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2018,
+    "cargo_o_puesto": "ASESORA",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE BREÑA",
+    "nota": "Prestó servicios en la Municipalidad de Breña bajo la modalidad de locación de servicios"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-4",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "LABORAL",
+    "anio_inicio": 2015,
+    "anio_fin": 2015,
+    "cargo_o_puesto": "GERENTA DE DESARROLLO URBANO Y AMBIENTAL",
+    "institucion": "MUNICIPALIDAD DE JESUS MARÍA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-5",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2007,
+    "anio_fin": 2011,
+    "cargo_o_puesto": "SECRETARIO NACIONAL DE ORGANIZACIÓN",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Antes Solidaridad Nacional"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-6",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARÍA GENERAL NACIONAL",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-7",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2003,
+    "anio_fin": 2006,
+    "cargo_o_puesto": "REGIDOR(A) PROVINCIAL",
+    "institucion": "ALIANZA ELECTORAL UNIDAD NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-8",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2007,
+    "anio_fin": 2010,
+    "cargo_o_puesto": "REGIDOR(A) PROVINCIAL",
+    "institucion": "ALIANZA ELECTORAL UNIDAD NACIONAL",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-9",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "REGIDORA DE LIMA METROPOLITANA",
+    "institucion": "PARTIDO PERÚ PATRIA SEGURA",
+    "nota": "Consignado en Información Adicional: periodo de 2019 a junio de 2021"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-10",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2021,
+    "anio_fin": 2026,
+    "cargo_o_puesto": "CONGRESISTA DE LA REPÚBLICA",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Consignado en Información Adicional: periodo de 2021 al 2026"
+  },
+  {
+    "externalId": "trayectoria:norma-martina-yarrow-lumbreras-11",
+    "candidato_ref": "candidato:norma-martina-yarrow-lumbreras",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2014,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO SOLIDARIDAD NACIONAL",
+    "nota": "Ahora Renovación Popular"
+  },
+  {
+    "externalId": "trayectoria:jhon-ivan-ramos-malpica-1",
+    "candidato_ref": "candidato:jhon-ivan-ramos-malpica",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE",
+    "institucion": "INVERSIONES RAZUHUILLCA S.A.C.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jhon-ivan-ramos-malpica-2",
+    "candidato_ref": "candidato:jhon-ivan-ramos-malpica",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "INGENIERO DE TRANSPORTE Y MOVILIDAD",
+    "institucion": "CPS INFRAESTRUCTURAS MOVILIDAD Y MEDIO AMBIENTE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jhon-ivan-ramos-malpica-3",
+    "candidato_ref": "candidato:jhon-ivan-ramos-malpica",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "COORDINADOR MACRO REGIONAL DEL SUR",
+    "institucion": "PARTIDO POLITICO RENOVACION POPULAR",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jhon-ivan-ramos-malpica-4",
+    "candidato_ref": "candidato:jhon-ivan-ramos-malpica",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "PROFESOR",
+    "institucion": "UNIVERSIDAD NACIONAL AUTONOMA DE HUANTA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jhon-ivan-ramos-malpica-5",
+    "candidato_ref": "candidato:jhon-ivan-ramos-malpica",
+    "categoria": "LABORAL",
+    "anio_inicio": 2013,
+    "anio_fin": 2016,
+    "cargo_o_puesto": "JEFE DE ALMACEN Y DISTRIBUCION",
+    "institucion": "ILENDER PERU S.A.",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:jhon-ivan-ramos-malpica-6",
+    "candidato_ref": "candidato:jhon-ivan-ramos-malpica",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2021,
+    "anio_fin": null,
+    "cargo_o_puesto": "SECRETARIO NACIONAL DE POLÍTICA",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:antonio-ortiz-villano-1",
+    "candidato_ref": "candidato:antonio-ortiz-villano",
+    "categoria": "LABORAL",
+    "anio_inicio": 1999,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "IMPORTADORA Y DISTRIBUIDORA DE RETENES RODAMIENTOS Y AFINES (IDRE) S.A",
+    "nota": "RUC 20432420834; fecha de creación 1999 y empezó actividades comerciales el 2001 - hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:antonio-ortiz-villano-2",
+    "candidato_ref": "candidato:antonio-ortiz-villano",
+    "categoria": "LABORAL",
+    "anio_inicio": 2005,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "KMK HIDRAULICA Y SERVICIOS S.A",
+    "nota": "RUC 20510024665"
+  },
+  {
+    "externalId": "trayectoria:antonio-ortiz-villano-3",
+    "candidato_ref": "candidato:antonio-ortiz-villano",
+    "categoria": "LABORAL",
+    "anio_inicio": 2010,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "GERENTE GENERAL",
+    "institucion": "TONSAN DEL PERU S.A.",
+    "nota": "RUC 20537481804"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-1",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "LABORAL",
+    "anio_inicio": 1982,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "AUTOR SISTEMAS",
+    "institucion": "INDEPENDIENTE",
+    "nota": "RUC 10082231655; autor de sistemas SIGAD - Sistema Integral de Gestión Aduanera y otros"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-2",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "ASESOR DE LA PRESIDENCIA",
+    "institucion": "INDECOPI",
+    "nota": "RUC 20133840533; Resolución N.° 000057-2022-GEG/INDECOPI, del 25 de marzo de 2022 al 30 de abril de 2023"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-3",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "LABORAL",
+    "anio_inicio": 1987,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GERENTE GENERAL Y APODERADO GENERAL",
+    "institucion": "ASESORES CORPORATIVOS INTEGRALES S.A.C. (ASCINSA)",
+    "nota": "RUC 20110687231; titular de los derechos de los programas de ordenador creados por Jaime Freundt López"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-4",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2005,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "GERENTE Y APODERADO GENERAL",
+    "institucion": "ASCINSA SISTEMAS S.A.C.",
+    "nota": "RUC 20510809395; hasta el 25 de febrero de 2022"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-5",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "LABORAL",
+    "anio_inicio": 2001,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "DIRECTOR ADMINISTRATIVO",
+    "institucion": "ASOCIACIÓN CULTURAL JULIE FREUNDT",
+    "nota": "RUC 20502585488; 30 de abril de 2001 al 19 de diciembre de 2021, miembro del Consejo Directivo"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-6",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2017,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "MIEMBRO COMISION POLITICA",
+    "institucion": "PARTIDO POLÍTICO TODOS POR EL PERU",
+    "nota": "Sustento registral DNROP-JNE Tomo I, Partida 11, Asiento 42, del 30/09/2017 al 07/09/2021"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-7",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2007,
+    "anio_fin": 2010,
+    "cargo_o_puesto": "REGIDOR(A) DISTRITAL",
+    "institucion": "ALIANZA ELECTORAL UNIDAD NACIONAL",
+    "nota": "Como miembro del Partido Político Solidaridad Nacional (hoy Renovación Popular), afiliado del 28/08/2006 al 30/03/2012"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-8",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "TODOS POR EL PERU",
+    "nota": "Inicio de afiliación 31/03/2017, término 07/09/2021 por cancelación del partido por el JNE"
+  },
+  {
+    "externalId": "trayectoria:jaime-jose-eduardo-freundt-lopez-9",
+    "candidato_ref": "candidato:jaime-jose-eduardo-freundt-lopez",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2012,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "RENOVACION POPULAR",
+    "nota": "Inicio de afiliación 28/08/2006, término de afiliación 30/03/2012"
+  },
+  {
+    "externalId": "trayectoria:giovanna-angela-demurtas-moya-1",
+    "candidato_ref": "candidato:giovanna-angela-demurtas-moya",
+    "categoria": "LABORAL",
+    "anio_inicio": 2023,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "ASESORÍA",
+    "institucion": "GRUPO MINERO CISNEROS PERÚ SAC",
+    "nota": "RUC 20512507965; desde 01/03/2023 hasta 30/09/2024"
+  },
+  {
+    "externalId": "trayectoria:giovanna-angela-demurtas-moya-2",
+    "candidato_ref": "candidato:giovanna-angela-demurtas-moya",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ASESORÍA",
+    "institucion": "GRUPO MINERO CISNEROS PERÚ SAC",
+    "nota": "RUC 20512507965; desde 01/09/2022 hasta 31/12/2022"
+  },
+  {
+    "externalId": "trayectoria:giovanna-angela-demurtas-moya-3",
+    "candidato_ref": "candidato:giovanna-angela-demurtas-moya",
+    "categoria": "LABORAL",
+    "anio_inicio": 2022,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ASESORÍA",
+    "institucion": "GRUPO MINERO CISNEROS PERÚ SAC",
+    "nota": "RUC 20512507965; desde 01/03/2022 hasta 30/06/2022"
+  },
+  {
+    "externalId": "trayectoria:giovanna-angela-demurtas-moya-4",
+    "candidato_ref": "candidato:giovanna-angela-demurtas-moya",
+    "categoria": "LABORAL",
+    "anio_inicio": 2020,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "ASESORÍA",
+    "institucion": "GRUPO MINERO CISNEROS PERÚ SAC",
+    "nota": "RUC 20512507965; desde 01/07/2020 hasta 31/12/2020"
+  },
+  {
+    "externalId": "trayectoria:giovanna-angela-demurtas-moya-5",
+    "candidato_ref": "candidato:giovanna-angela-demurtas-moya",
+    "categoria": "LABORAL",
+    "anio_inicio": 2016,
+    "anio_fin": 2020,
+    "cargo_o_puesto": "ASESORÍA",
+    "institucion": "GRUPO MINERO CISNEROS PERÚ SAC",
+    "nota": "RUC 20512507965; desde 02/04/2016 hasta 29/02/2020"
+  },
+  {
+    "externalId": "trayectoria:giovanna-angela-demurtas-moya-6",
+    "candidato_ref": "candidato:giovanna-angela-demurtas-moya",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2007,
+    "anio_fin": 2017,
+    "cargo_o_puesto": "MILITANTE",
+    "institucion": "PARTIDO POLÍTICO PERU POSIBLE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:rosario-del-pilar-fernandez-bazan-1",
+    "candidato_ref": "candidato:rosario-del-pilar-fernandez-bazan",
+    "categoria": "LABORAL",
+    "anio_inicio": 2005,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "DOCENTE",
+    "institucion": "IEP JAN KOMESKY",
+    "nota": "RUC 20481261890"
+  },
+  {
+    "externalId": "trayectoria:rosario-del-pilar-fernandez-bazan-2",
+    "candidato_ref": "candidato:rosario-del-pilar-fernandez-bazan",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": null,
+    "cargo_o_puesto": "FUNDADOR",
+    "institucion": "UN CAMINO DIFERENTE",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:rosario-del-pilar-fernandez-bazan-3",
+    "candidato_ref": "candidato:rosario-del-pilar-fernandez-bazan",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "PERSONERO LEGAL ALTERNO",
+    "institucion": "UN CAMINO DIFERENTE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-arturo-fernandez-bazan-1",
+    "candidato_ref": "candidato:cesar-arturo-fernandez-bazan",
+    "categoria": "LABORAL",
+    "anio_inicio": 2024,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "MÉDICO ASISTENCIAL",
+    "institucion": "I.E.P. JAN KOMENSKY",
+    "nota": "RUC 20481261890"
+  },
+  {
+    "externalId": "trayectoria:cesar-arturo-fernandez-bazan-2",
+    "candidato_ref": "candidato:cesar-arturo-fernandez-bazan",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "ALCALDE(SA) DISTRITAL",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-arturo-fernandez-bazan-3",
+    "candidato_ref": "candidato:cesar-arturo-fernandez-bazan",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2022,
+    "anio_fin": null,
+    "cargo_o_puesto": "ALCALDE(SA) PROVINCIAL",
+    "institucion": "PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": "Hasta la actualidad"
+  },
+  {
+    "externalId": "trayectoria:cesar-arturo-fernandez-bazan-4",
+    "candidato_ref": "candidato:cesar-arturo-fernandez-bazan",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2023,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "PARTIDO DEMOCRATICO SOMOS PERU",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:cesar-arturo-fernandez-bazan-5",
+    "candidato_ref": "candidato:cesar-arturo-fernandez-bazan",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2021,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "ALIANZA PARA EL PROGRESO",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-danilo-pinillos-vinces-1",
+    "candidato_ref": "candidato:carlos-danilo-pinillos-vinces",
+    "categoria": "LABORAL",
+    "anio_inicio": 1993,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "ADMINISTRADOR",
+    "institucion": "AGERSA S.R.L",
+    "nota": "RUC 20131708191"
+  },
+  {
+    "externalId": "trayectoria:carlos-danilo-pinillos-vinces-2",
+    "candidato_ref": "candidato:carlos-danilo-pinillos-vinces",
+    "categoria": "LABORAL",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "REGIDOR",
+    "institucion": "MUNICIPALIDAD DISTRITAL DE SANTIAGO DE SURCO",
+    "nota": "RUC 20131892192"
+  },
+  {
+    "externalId": "trayectoria:carlos-danilo-pinillos-vinces-3",
+    "candidato_ref": "candidato:carlos-danilo-pinillos-vinces",
+    "categoria": "PARTIDARIO",
+    "anio_inicio": 2025,
+    "anio_fin": 2025,
+    "cargo_o_puesto": "SECRETARIO GENERAL",
+    "institucion": "PARTIDO POLÍTICO UN CAMINO DIFERENTE",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-danilo-pinillos-vinces-4",
+    "candidato_ref": "candidato:carlos-danilo-pinillos-vinces",
+    "categoria": "ELECCION_POPULAR",
+    "anio_inicio": 2019,
+    "anio_fin": 2022,
+    "cargo_o_puesto": "REGIDOR(A) DISTRITAL",
+    "institucion": "DEMOCRACIA DIRECTA",
+    "nota": null
+  },
+  {
+    "externalId": "trayectoria:carlos-danilo-pinillos-vinces-5",
+    "candidato_ref": "candidato:carlos-danilo-pinillos-vinces",
+    "categoria": "RENUNCIA",
+    "anio_inicio": null,
+    "anio_fin": 2024,
+    "cargo_o_puesto": "RENUNCIA",
+    "institucion": "FE EN EL PERU",
+    "nota": null
+  }
+]
+
