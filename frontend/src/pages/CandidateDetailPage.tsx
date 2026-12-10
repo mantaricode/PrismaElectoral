@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Notice } from '../components/atoms/Notice'
 import { CandidatePhoto } from '../components/atoms/CandidatePhoto'
-import { CandidateStatusLabel } from '../components/atoms/CandidateStatusLabel'
 import { SourceList } from '../components/molecules/SourceList'
 import { api } from '../services/api'
 import type { CandidateProfile } from '../types'
@@ -18,6 +17,12 @@ const caseStatusLabels: Record<string, string> = {
   SENTENCIA: 'Sentencia',
   ARCHIVO: 'Archivo',
   OTRO: 'Otro',
+}
+
+const cargoLabels: Record<CandidateProfile['cargo'], string> = {
+  PRESIDENTE: 'Presidente',
+  VICEPRESIDENTE_1: 'Primera vicepresidencia',
+  VICEPRESIDENTE_2: 'Segunda vicepresidencia',
 }
 
 function CandidateField({ label, value }: { label: string; value: string | number | null }) {
@@ -87,10 +92,8 @@ export function CandidateDetailPage() {
         className="candidate-profile-photo"
       />
       <div>
-        <p className="eyebrow">{candidate.party.name} · {candidate.cargo}</p>
+        <p className="candidate-profile-role">{candidate.party.name} · {cargoLabels[candidate.cargo]}</p>
         <h1>{candidate.name}</h1>
-        <CandidateStatusLabel status={candidate.estadoInscripcion} />
-        <p>Información individual asociada a fuentes registradas.</p>
       </div>
     </header>
     <section className="candidate-profile-layout">
@@ -107,7 +110,7 @@ export function CandidateDetailPage() {
         <Link className="phase-text-link" to={`/partidos/${candidate.party.id}`}>Consultar partido</Link>
       </aside>
       <div className="candidate-profile-content">
-        <div className="phase-tabs" role="tablist" aria-label="Secciones del perfil del candidato">
+        <div className="phase-tabs candidate-profile-tabs" role="tablist" aria-label="Secciones del perfil del candidato">
           {([
             ['resumen', 'Resumen / Hoja de vida'],
             ['trayectoria', 'Trayectoria'],
@@ -123,7 +126,7 @@ export function CandidateDetailPage() {
             onClick={() => setActiveTab(tab)}
           >{label}</button>)}
         </div>
-        <section id="candidate-tab-panel" className="phase-panel" role="tabpanel" aria-labelledby={`candidate-tab-${activeTab}`}>
+        <section id="candidate-tab-panel" className="phase-panel candidate-profile-panel" role="tabpanel" aria-labelledby={`candidate-tab-${activeTab}`}>
           {activeTab === 'resumen' && <>
             <h2>Hoja de vida</h2>
             <dl className="candidate-fields">
@@ -139,7 +142,7 @@ export function CandidateDetailPage() {
                 <p className="eyebrow">{entry.categoria}</p>
                 <h3>{entry.cargoOPuesto}</h3>
                 <p>{entry.institucion}</p>
-                <p>{entry.anioInicio ?? noInformation} – {trajectoryEndLabel(entry.anioFin, entry.nota)}</p>
+                <p className="candidate-record-period">{entry.anioInicio ?? noInformation} – {trajectoryEndLabel(entry.anioFin, entry.nota)}</p>
                 <p>{entry.nota ?? noInformation}</p>
               </article>)}</div>}
           </>}

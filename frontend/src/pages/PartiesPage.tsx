@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom'
 import { EmptyState } from '../components/atoms/EmptyState'
 import { Notice } from '../components/atoms/Notice'
 import { CandidatePhoto } from '../components/atoms/CandidatePhoto'
-import { CandidateStatusLabel } from '../components/atoms/CandidateStatusLabel'
 import { PlanProposalCard } from '../components/molecules/PlanProposalCard'
 import { PartyCardDescription } from '../components/molecules/PartyCardDescription'
 import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
@@ -340,7 +339,6 @@ export function PartyDetailPage() {
             <CandidatePhoto name={member.name} photoUrl={member.photoUrl} />
             <h3>{member.name}</h3>
             <p>{cargos.find((item) => item.value === member.cargo)?.label ?? member.cargo}</p>
-            <CandidateStatusLabel status={member.estadoInscripcion} />
             <p>Número de lista: {member.listNumber}</p>
             <p>Distrito: {member.district.name}</p>
             {member.externalBiographyUrl
