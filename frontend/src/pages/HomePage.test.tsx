@@ -13,11 +13,14 @@ describe('pantalla de inicio', () => {
       </MemoryRouter>,
     )
 
-    expect(markup).toContain('Información electoral para una ciudadanía')
-    expect(markup).toContain('Comparar candidatos')
+    expect(markup).toContain('Candidatos, partidos y planes de gobierno')
+    expect(markup).toContain('Partidos políticos')
+    expect(markup).toContain('Planes de gobierno')
+    expect(markup).toContain('exactamente dos partidos')
+    expect(markup).toContain('documento y página, o al medio y fecha')
     expect(markup).toContain('Prisma Electoral es una plataforma educativa y neutral.')
     expect(markup).toContain('No recomienda por quién votar')
-    expect(markup).toContain('Verifica las fuentes')
+    expect(markup).toContain('Fuentes documentales')
     expect(markup).toContain('href="/como-funciona"')
     expect(markup).toContain('href="/fuentes"')
   })

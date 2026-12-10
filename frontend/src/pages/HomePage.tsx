@@ -3,26 +3,38 @@ import { Link } from 'react-router-dom'
 
 const features = [
   {
-    title: 'Conoce candidatos',
-    description: 'Explora sus perfiles, trayectoria y propuestas.',
+    title: 'Fórmulas presidenciales',
+    description: 'Consulta los perfiles de candidatos a la presidencia y vicepresidencias.',
     href: '/candidatos',
     icon: 'people',
   },
   {
-    title: 'Compara propuestas',
-    description: 'Revisa propuestas de dos partidos por tema.',
-    href: '/comparar',
+    title: 'Partidos políticos',
+    description: 'Revisa información de los partidos y su organización.',
+    href: '/partidos',
+    icon: 'people',
+  },
+  {
+    title: 'Planes de gobierno',
+    description: 'Explora propuestas disponibles por tema y consulta las citas y páginas del PDF.',
+    href: '/partidos',
     icon: 'document',
   },
   {
-    title: 'Haz preguntas',
-    description: 'Consulta con IA sobre la información disponible.',
+    title: 'Comparación de propuestas',
+    description: 'Compara por tema las propuestas de exactamente dos partidos, sin puntajes ni rankings.',
+    href: '/comparar',
+    icon: 'search',
+  },
+  {
+    title: 'Consulta con IA',
+    description: 'Pregunta sobre las fuentes disponibles y revisa las citas al documento y página, o al medio y fecha.',
     href: '/consultas',
     icon: 'chat',
   },
   {
-    title: 'Revisa las fuentes',
-    description: 'Accede a documentos y verifica la información.',
+    title: 'Fuentes documentales',
+    description: 'Accede a los documentos originales incorporados en la plataforma.',
     href: '/fuentes',
     icon: 'source',
   },
@@ -30,24 +42,24 @@ const features = [
 
 const steps = [
   {
-    title: 'Explora candidatos',
-    description: 'Revisa perfiles y propuestas de las organizaciones políticas.',
+    title: 'Explora candidatos y partidos',
+    description: 'Consulta perfiles de fórmulas presidenciales e información de las organizaciones.',
     icon: 'people',
   },
   {
-    title: 'Selecciona y compara',
-    description: 'Elige dos partidos y uno o más temas de interés.',
+    title: 'Revisa los planes',
+    description: 'Consulta propuestas por tema y abre las citas con su página en el documento disponible.',
+    icon: 'document',
+  },
+  {
+    title: 'Compara dos partidos',
+    description: 'Selecciona dos organizaciones y los temas que deseas revisar.',
     icon: 'search',
   },
   {
-    title: 'Consulta información',
-    description: 'La IA ayuda a encontrar y explicar datos documentados.',
+    title: 'Consulta y verifica',
+    description: 'Revisa las citas al documento y página, o al medio y fecha de los casos.',
     icon: 'spark',
-  },
-  {
-    title: 'Verifica las fuentes',
-    description: 'Consulta los documentos originales y sus citas.',
-    icon: 'source',
   },
 ] as const
 
@@ -93,24 +105,24 @@ export function HomePage() {
     <section className="home-hero" aria-labelledby="home-title">
       <div className="hero-copy">
         <p className="eyebrow">SIMULACIÓN ACADÉMICA · ELECCIONES GENERALES DEL PERÚ 2026</p>
-        <h1 id="home-title">Información electoral para una ciudadanía <em>más informada</em></h1>
+        <h1 id="home-title">Candidatos, partidos y planes de gobierno <em>en un solo lugar</em></h1>
         <p className="hero-description">
-          Prisma Electoral permite explorar candidatos, comparar propuestas y consultar planes de gobierno con apoyo de inteligencia artificial basada en fuentes.
+          Prisma Electoral reúne perfiles de fórmulas presidenciales, información de partidos y planes de gobierno disponibles. Permite consultar fuentes y comparar propuestas de dos partidos; la IA apoya la consulta documental y no recomienda el voto.
         </p>
         <div className="hero-actions">
           <Link className="button button--primary" to="/candidatos">
             Explorar candidatos <span aria-hidden="true">→</span>
           </Link>
-          <Link className="button button--secondary" to="/comparar">
-            <span aria-hidden="true">⚖</span> Comparar candidatos
+          <Link className="button button--secondary" to="/partidos">
+            Explorar partidos
           </Link>
         </div>
       </div>
       <aside className="ai-support-card">
         <span className="ai-support-icon"><HomeIcon name="spark" /></span>
         <div>
-          <h2>Con el apoyo de inteligencia artificial</h2>
-          <p>Ayuda a consultar propuestas y comprender la información electoral de forma clara y neutral.</p>
+          <h2>Asistencia documental con IA</h2>
+          <p>Revisa las citas al documento y página, o al medio y fecha de los casos.</p>
         </div>
       </aside>
     </section>
@@ -129,7 +141,7 @@ export function HomePage() {
       <span className="trust-icon" aria-hidden="true">✓</span>
       <div>
         <h2>Prisma Electoral es una plataforma educativa y neutral.</h2>
-        <p>No recomienda por quién votar, no calcula afinidades ni declara ganadores. Facilita el acceso a información pública documentada.</p>
+        <p>No recomienda por quién votar, no calcula afinidades ni declara ganadores. Organiza información para que cada persona revise las fuentes y tome su propia decisión.</p>
       </div>
       <Link className="text-link" to="/como-funciona">Conoce más <span aria-hidden="true">→</span></Link>
     </aside>
@@ -137,7 +149,7 @@ export function HomePage() {
     <section className="steps-section" aria-labelledby="how-it-works-title">
       <header className="section-heading">
         <h2 id="how-it-works-title">¿Cómo <em>funciona</em>?</h2>
-        <p>En pocos pasos puedes explorar información, comparar propuestas y consultar sus fuentes.</p>
+        <p>Conoce qué información reúne el sistema y cómo consultar sus documentos.</p>
       </header>
       <div className="steps-grid">
         {steps.map((step, index) => <article className="step-card" key={step.title}>
@@ -153,10 +165,10 @@ export function HomePage() {
 
     <section className="values-banner">
       <div className="values-heading">
-        <p className="eyebrow">INFORMACIÓN PARA TODAS LAS PERSONAS</p>
-        <h2>Un espacio para fortalecer<br />la educación cívica</h2>
+        <p className="eyebrow">¿QUÉ OFRECE PRISMA ELECTORAL?</p>
+        <h2>Información electoral<br />para consulta y análisis</h2>
       </div>
-      <p>Prisma Electoral promueve una ciudadanía informada y consciente mediante el acceso a información pública confiable y al análisis descriptivo de propuestas para los principales temas del país.</p>
+      <p>Una simulación académica que organiza perfiles presidenciales, información de partidos y planes disponibles. Permite comparar propuestas de dos partidos y consultar documentos con apoyo de IA. La decisión de voto siempre es personal.</p>
     </section>
   </main>
 }
