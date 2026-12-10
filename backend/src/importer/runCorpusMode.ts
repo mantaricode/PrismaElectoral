@@ -52,6 +52,8 @@ export async function runCorpusMode(
       validation,
       pendingCandidates,
       counts,
+      truncations: validation.truncations,
+      normalizations: validation.normalizations,
     }
   }
   if (mode === 'dry-run') {
@@ -66,6 +68,8 @@ export async function runCorpusMode(
         validation,
         pendingCandidates,
         uniqueConflicts: simulation.uniqueConflicts,
+        truncations: validation.truncations,
+        normalizations: validation.normalizations,
         errors: simulation.uniqueConflicts.map(({ table, index, externalId }) =>
           `Choque de clave única en ${table}.${index} para ${externalId}.`),
       }
@@ -75,9 +79,18 @@ export async function runCorpusMode(
       writesPerformed: false,
       validation,
       pendingCandidates,
+      truncations: validation.truncations,
+      normalizations: validation.normalizations,
     }
   }
 
   const result = await importer.apply(validation.data as CorpusData, scope)
-  return { ...result, writesPerformed: true, validation, pendingCandidates }
+  return {
+    ...result,
+    writesPerformed: true,
+    validation,
+    pendingCandidates,
+    truncations: validation.truncations,
+    normalizations: validation.normalizations,
+  }
 }

@@ -7,6 +7,8 @@ import {
   type CorpusData,
   type CollectionName,
   type CorpusScope,
+  partyExternalRefMatchKey,
+  partyNameMatchKey,
 } from './v2Schemas.js'
 import {
   collectionFiles,
@@ -28,6 +30,10 @@ type ImportResult = {
 type IdentityRow = RowDataPacket & {
   internal_id: number | null
   record_key_json: string | Record<string, number>
+}
+type PartyNameRow = RowDataPacket & {
+  partido_id: number
+  nombre_oficial: string
 }
 
 type ConnectionProvider = {
@@ -109,7 +115,10 @@ function buildRow(
           `SELECT internal_id FROM corpus_import_map WHERE table_name = ? AND external_id = ?`,
           [tableSpecs[target].table, externalRef],
         )
-        const internalId = matches[0]?.internal_id
+        let internalId = matches[0]?.internal_id
+        if (typeof internalId !== 'number' && target === 'partidos') {
+          internalId = await resolvePartyReferenceByName(connection, externalRef)
+        }
         if (typeof internalId !== 'number') {
           throw new Error(
             `${collectionFiles[collection]}[externalId=${String(item.externalId)}].${field}: no se encontró el identificador interno de ${String(externalRef)}.`,
@@ -155,7 +164,63 @@ async function storeIdentity(
   )
 }
 
-async function ensureNationalDistrict(connection: PoolConnection) {
+async function resolvePartyReferenceByName(
+  connection: PoolConnection,
+  externalId: string,
+) {
+  const [rows] = await connection.execute<PartyNameRow[]>(
+    `SELECT partido_id, nombre_oficial FROM partidos`,
+  )
+  const expectedKey = partyExternalRefMatchKey(externalId)
+  const matches = rows.filter((row) =>
+    partyNameMatchKey(row.nombre_oficial) === expectedKey)
+  if (matches.length !== 1) {
+    throw new Error(
+      `No existe el mapeo de partidos[externalId=${externalId}] en corpus_import_map ni una coincidencia única por nombre_oficial.`,
+    )
+  }
+  const partyId = Number(matches[0]!.partido_id)
+  if (!Number.isInteger(partyId) || partyId < 1) {
+    throw new Error(`El partido con nombre_oficial coincidente para ${externalId} no tiene partido_id válido.`)
+  }
+  await storeIdentity(
+    connection,
+    'partidos',
+    externalId,
+    partyId,
+    { partido_id: partyId },
+  )
+  return partyId
+}
+
+async function ensureNationalDistrict(
+  connection: PoolConnection,
+  requireExistingMapping = false,
+) {
+  if (requireExistingMapping) {
+    const identity = await findIdentity(
+      connection,
+      'distritos_electorales',
+      NATIONAL_DISTRICT_EXTERNAL_ID,
+    )
+    if (!identity) {
+      throw new Error('No existe el mapeo requerido de distrito:nivel-nacional en corpus_import_map.')
+    }
+    const key = parseRecordKey(identity.record_key_json)
+    const districtId = identity.internal_id ?? key.distrito_id
+    if (Number(districtId) !== 1 || Number(key.distrito_id) !== 1) {
+      throw new Error('El mapeo distrito:nivel-nacional no apunta a distrito_id=1.')
+    }
+    const [rows] = await connection.execute<RowDataPacket[]>(
+      `SELECT distrito_id, nombre FROM distritos_electorales WHERE distrito_id = ?`,
+      [1],
+    )
+    if (Number(rows[0]?.distrito_id) !== 1 || rows[0]?.nombre !== NATIONAL_DISTRICT_NAME) {
+      throw new Error('distrito_id=1 debe existir con el nombre Nivel Nacional.')
+    }
+    return
+  }
+
   const [rows] = await connection.execute<RowDataPacket[]>(
     `SELECT distrito_id FROM distritos_electorales WHERE nombre = ?`,
     [NATIONAL_DISTRICT_NAME],
@@ -336,7 +401,7 @@ export class CorpusImporterV2 {
       await connection.beginTransaction()
       started = true
       await connection.execute('SELECT 1 FROM corpus_import_map LIMIT 0')
-      await ensureNationalDistrict(connection)
+      await ensureNationalDistrict(connection, scope === 'candidatos')
 
       const counts = emptyCounts(scope)
       for (const collection of collectionsForScope(scope)) {

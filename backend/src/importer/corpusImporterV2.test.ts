@@ -72,6 +72,7 @@ function fakeProvider(
   failOnName?: string,
   initialTopics: Array<{ tema_id: number; dimension: string; nombre: string }> = [],
   initialCandidates: Array<Record<string, unknown>> = [],
+  existingParties: Array<{ partido_id: number; nombre_oficial: string }> = [],
 ) {
   const identities = new Map<string, StoredIdentity>()
   const rows = new Map<string, Array<Record<string, unknown>>>()
@@ -109,6 +110,12 @@ function fakeProvider(
       if (statement.startsWith('SELECT 1 FROM corpus_import_map')) return [[], []]
       if (statement.startsWith('SELECT distrito_id FROM distritos_electorales')) {
         return [[{ distrito_id: 1 }], []]
+      }
+      if (statement.startsWith('SELECT distrito_id, nombre FROM distritos_electorales')) {
+        return [[{ distrito_id: 1, nombre: 'Nivel Nacional' }], []]
+      }
+      if (statement.startsWith('SELECT partido_id, nombre_oficial FROM partidos')) {
+        return [existingParties, []]
       }
       if (statement.startsWith('SELECT tema_id FROM temas WHERE dimension = ? AND nombre = ?')) {
         const [dimension, name] = values
@@ -344,6 +351,67 @@ describe('CorpusImporterV2', () => {
     expect(fake.rows.get('candidatos')).toEqual([existingCandidate])
     expect(fake.connection.execute.mock.calls.some(([sql]) =>
       /(?:INSERT INTO|UPDATE) `(?:candidatos|postulaciones|candidato_hoja_vida)`/u.test(sql),
+    )).toBe(false)
+  })
+
+  it('el alcance candidatos resuelve el distrito existente sin reescribir su mapeo', async () => {
+    const fake = fakeProvider()
+    fake.identities.set('distritos_electorales:distrito:nivel-nacional', {
+      internal_id: 1,
+      record_key_json: JSON.stringify({ distrito_id: 1 }),
+    })
+    const importer = new CorpusImporterV2(fake.provider)
+
+    const result = await importer.apply(corpusWithCandidate(), 'candidatos')
+
+    expect(result.counts).toEqual({
+      candidatos: 1,
+      postulaciones: 0,
+      candidato_hoja_vida: 0,
+      candidato_trayectoria: 0,
+      candidato_declaraciones: 0,
+    })
+    expect(fake.connection.execute.mock.calls.some(([sql, values]) =>
+      sql.startsWith('SELECT internal_id, record_key_json') &&
+      values?.[0] === 'distritos_electorales' &&
+      values?.[1] === 'distrito:nivel-nacional',
+    )).toBe(true)
+    expect(fake.connection.execute.mock.calls.some(([sql, values]) =>
+      sql.startsWith('INSERT INTO corpus_import_map') &&
+      values?.[0] === 'distritos_electorales',
+    )).toBe(false)
+  })
+
+  it('resuelve un alias de partido por nombre y registra el externalId en el mapa', async () => {
+    const fake = fakeProvider(undefined, [], [], [{
+      partido_id: 10,
+      nombre_oficial: 'Partido Político SíCreo',
+    }])
+    fake.identities.set('distritos_electorales:distrito:nivel-nacional', {
+      internal_id: 1,
+      record_key_json: JSON.stringify({ distrito_id: 1 }),
+    })
+    const importer = new CorpusImporterV2(fake.provider)
+    const data = corpusWithCandidate()
+    data.postulaciones = [{
+      externalId: 'postulacion:uno',
+      candidato_ref: 'candidato:sin-documento',
+      partido_ref: 'partido:partido-sicreo',
+      cargo: 'PRESIDENTE',
+      distrito_ref: 'distrito:nivel-nacional',
+      numero_lista: 0,
+      estado_inscripcion: 'INSCRITA',
+      url_hoja_vida: null,
+    }]
+
+    await importer.apply(data, 'candidatos')
+
+    expect(fake.identities.get('partidos:partido:partido-sicreo')).toMatchObject({
+      internal_id: 10,
+      record_key_json: JSON.stringify({ partido_id: 10 }),
+    })
+    expect(fake.connection.execute.mock.calls.some(([sql]) =>
+      sql.startsWith('INSERT INTO `partidos`'),
     )).toBe(false)
   })
 })

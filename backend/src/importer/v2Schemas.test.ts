@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { runCorpusMode } from './runCorpusMode.js'
 import { simulateImport } from './corpusImporterV2.js'
-import { collectionSchemas, validateCorpusData, type CollectionName } from './v2Schemas.js'
+import {
+  collectionSchemas,
+  collectionsForScope,
+  validateCorpusData,
+  type CollectionName,
+} from './v2Schemas.js'
 import { topicCatalog } from './topicCatalog.js'
 
 function emptyCorpus() {
@@ -60,6 +65,131 @@ describe('esquemas e importación del corpus nuevo', () => {
     expect(scoped.data.candidato_hoja_vida).toEqual([])
     expect(full.errors.some((error) => error.startsWith('candidatos.json'))).toBe(true)
     expect(full.errors.some((error) => error.startsWith('candidato_hoja_vida.json'))).toBe(true)
+  })
+
+  it('limita el alcance candidatos exactamente a sus cinco colecciones', () => {
+    const raw = emptyCorpus()
+    raw.fuentes = 'no cargar esta colección'
+    raw.partidos = [{ registro_malformado: true }]
+    raw.candidatos = [{
+      externalId: 'candidato:uno',
+      nombres_completos: 'Persona de prueba',
+      verificado: true,
+    }]
+
+    const result = validateCorpusData(raw, 'candidatos')
+
+    expect(collectionsForScope('candidatos')).toEqual([
+      'candidatos',
+      'postulaciones',
+      'candidato_hoja_vida',
+      'candidato_trayectoria',
+      'candidato_declaraciones',
+    ])
+    expect(result.errors).toEqual([])
+    expect(result.data.partidos).toEqual([])
+  })
+
+  it('trunca campos VARCHAR antes de validar y convierte RENUNCIA en RETIRADA', () => {
+    const raw = emptyCorpus()
+    const longUrl = `https://example.test/${'x'.repeat(600)}`
+    raw.candidatos = [{
+      externalId: 'candidato:truncado',
+      nombres_completos: 'N'.repeat(190),
+      url_foto: longUrl,
+      verificado: true,
+    }]
+    raw.postulaciones = [{
+      externalId: 'postulacion:truncada',
+      candidato_ref: 'candidato:truncado',
+      partido_ref: 'partido:uno',
+      cargo: 'PRESIDENTE',
+      distrito_ref: 'distrito:nivel-nacional',
+      numero_lista: 0,
+      estado_inscripcion: 'RENUNCIA',
+      url_hoja_vida: longUrl,
+    }]
+    raw.candidato_hoja_vida = [{
+      externalId: 'hoja-vida:truncada',
+      candidato_ref: 'candidato:truncado',
+      lugar_nacimiento: 'L'.repeat(130),
+      grado_academico_maximo: 'G'.repeat(210),
+      educacion_tecnica: 'T'.repeat(210),
+      estudios_posgrado: 'P'.repeat(210),
+      acciones_empresas: 'A'.repeat(260),
+    }]
+    raw.candidato_trayectoria = [{
+      externalId: 'trayectoria:truncada',
+      candidato_ref: 'candidato:truncado',
+      categoria: 'LABORAL',
+      cargo_o_puesto: 'C'.repeat(190),
+      institucion: 'I'.repeat(190),
+      nota: 'O'.repeat(210),
+    }]
+    raw.candidato_declaraciones = [{
+      externalId: 'declaraciones:truncadas',
+      candidato_ref: 'candidato:truncado',
+      sentencias_penales: 'SI_DECLARA',
+      obligaciones_familiares: 'SI_DECLARA',
+      detalle_sentencias: 'S'.repeat(260),
+      detalle_obligaciones: 'D'.repeat(260),
+      anotaciones_jee: 'J'.repeat(260),
+      observaciones_patrimonio: 'R'.repeat(260),
+    }]
+
+    const result = validateCorpusData(raw, 'candidatos')
+    const records = result.data
+    const truncated = [
+      [records.candidatos[0]?.nombres_completos, 180],
+      [records.candidatos[0]?.url_foto, 300],
+      [records.postulaciones[0]?.url_hoja_vida, 500],
+      [records.candidato_hoja_vida[0]?.lugar_nacimiento, 120],
+      [records.candidato_hoja_vida[0]?.grado_academico_maximo, 200],
+      [records.candidato_hoja_vida[0]?.educacion_tecnica, 200],
+      [records.candidato_hoja_vida[0]?.estudios_posgrado, 200],
+      [records.candidato_hoja_vida[0]?.acciones_empresas, 250],
+      [records.candidato_trayectoria[0]?.cargo_o_puesto, 180],
+      [records.candidato_trayectoria[0]?.institucion, 180],
+      [records.candidato_trayectoria[0]?.nota, 200],
+      [records.candidato_declaraciones[0]?.detalle_sentencias, 250],
+      [records.candidato_declaraciones[0]?.detalle_obligaciones, 250],
+      [records.candidato_declaraciones[0]?.anotaciones_jee, 250],
+      [records.candidato_declaraciones[0]?.observaciones_patrimonio, 250],
+    ] as const
+
+    expect(result.errors).toEqual([])
+    expect(truncated).toHaveLength(15)
+    for (const [value, maxLength] of truncated) {
+      expect(Array.from(String(value))).toHaveLength(maxLength)
+      expect(value).toMatch(/\.\.\.$/u)
+    }
+    expect(records.postulaciones[0]?.estado_inscripcion).toBe('RETIRADA')
+    expect(records.candidato_declaraciones[0]?.sentencias_penales).toBe('DECLARA')
+    expect(records.candidato_declaraciones[0]?.obligaciones_familiares).toBe('DECLARA')
+    expect(result.truncations).toHaveLength(15)
+    expect(result.normalizations).toEqual([
+      {
+        collection: 'postulaciones',
+        recordIndex: 1,
+        field: 'estado_inscripcion',
+        from: 'RENUNCIA',
+        to: 'RETIRADA',
+      },
+      {
+        collection: 'candidato_declaraciones',
+        recordIndex: 1,
+        field: 'sentencias_penales',
+        from: 'SI_DECLARA',
+        to: 'DECLARA',
+      },
+      {
+        collection: 'candidato_declaraciones',
+        recordIndex: 1,
+        field: 'obligaciones_familiares',
+        from: 'SI_DECLARA',
+        to: 'DECLARA',
+      },
+    ])
   })
 
   it('acepta URL HTTP(S), rutas locales de logo y null', () => {

@@ -11,6 +11,23 @@ const externalId = z.string()
 const requiredText = (max: number) => z.string().trim().min(1).max(max)
 const nullableText = (max: number) => z.string().max(max).nullable().optional()
 const nullableUrl = (max: number) => z.string().url().max(max).nullable().optional()
+export function partyNameMatchKey(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLocaleLowerCase('es')
+    .replace(/[^a-z0-9]+/gu, '-')
+    .replace(/^-|-$/gu, '')
+    .replace(/^partido-(?:(?:politico|politica|nacional)-)*/u, '')
+}
+
+export function partyExternalRefMatchKey(externalId: string) {
+  const namePart = externalId.startsWith('partido:')
+    ? externalId.slice('partido:'.length)
+    : externalId
+  return partyNameMatchKey(namePart)
+}
+
 const nullableLogoUrl = (max: number) => z.union([
   z.string().url().max(max).refine((value) => /^https?:\/\//iu.test(value)),
   z.string().max(max).regex(/^\/(?!\/)/u),
@@ -267,6 +284,20 @@ export const collectionSchemas = {
 export type CollectionName = keyof typeof collectionSchemas
 export type CorpusRecord = Record<string, unknown> & { externalId: string }
 export type CorpusData = Record<CollectionName, CorpusRecord[]>
+export type CorpusTruncation = {
+  collection: CollectionName
+  recordIndex: number
+  field: string
+  originalLength: number
+  maxLength: number
+}
+export type CorpusNormalization = {
+  collection: CollectionName
+  recordIndex: number
+  field: string
+  from: string
+  to: string
+}
 
 export const collectionFiles: Record<CollectionName, string> = {
   fuentes: 'fuentes.json',
@@ -312,7 +343,7 @@ export const importOrder: CollectionName[] = [
   'videos_cobertura',
 ]
 
-export type CorpusScope = 'all' | 'planes'
+export type CorpusScope = 'all' | 'planes' | 'candidatos'
 
 export const planScopeCollections = [
   'fuentes',
@@ -329,8 +360,18 @@ export const planScopeCollections = [
   'distritos_electorales',
 ] as const satisfies readonly CollectionName[]
 
+export const candidateScopeCollections = [
+  'candidatos',
+  'postulaciones',
+  'candidato_hoja_vida',
+  'candidato_trayectoria',
+  'candidato_declaraciones',
+] as const satisfies readonly CollectionName[]
+
 export function collectionsForScope(scope: CorpusScope = 'all'): readonly CollectionName[] {
-  return scope === 'planes' ? planScopeCollections : importOrder
+  if (scope === 'planes') return planScopeCollections
+  if (scope === 'candidatos') return candidateScopeCollections
+  return importOrder
 }
 
 type TableSpec = {
@@ -518,6 +559,97 @@ export const referenceTargets: Partial<Record<CollectionName, Record<string, Col
       .map(([name, spec]) => [name, spec.references]),
   ) as Partial<Record<CollectionName, Record<string, CollectionName>>>
 
+const varcharLimits: Partial<Record<CollectionName, Record<string, number>>> = {
+  candidatos: { nombres_completos: 180, url_foto: 300 },
+  postulaciones: { url_hoja_vida: 500 },
+  candidato_hoja_vida: {
+    lugar_nacimiento: 120,
+    grado_academico_maximo: 200,
+    educacion_tecnica: 200,
+    estudios_posgrado: 200,
+    acciones_empresas: 250,
+  },
+  candidato_trayectoria: {
+    cargo_o_puesto: 180,
+    institucion: 180,
+    nota: 200,
+  },
+  candidato_declaraciones: {
+    detalle_sentencias: 250,
+    detalle_obligaciones: 250,
+    anotaciones_jee: 250,
+    observaciones_patrimonio: 250,
+  },
+}
+
+function truncateWithEllipsis(value: string, maxLength: number) {
+  const characters = Array.from(value)
+  if (characters.length <= maxLength) return value
+  if (maxLength <= 3) return characters.slice(0, maxLength).join('')
+  return `${characters.slice(0, maxLength - 3).join('')}...`
+}
+
+function normalizeCollectionRecords(
+  collection: CollectionName,
+  value: unknown,
+  truncations: CorpusTruncation[],
+  normalizations: CorpusNormalization[],
+) {
+  if (!Array.isArray(value)) return value
+
+  const limits = varcharLimits[collection] ?? {}
+  return value.map((item, index) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return item
+    const record = item as Record<string, unknown>
+    const normalized = { ...record }
+
+    for (const [field, maxLength] of Object.entries(limits)) {
+      const fieldValue = normalized[field]
+      if (typeof fieldValue !== 'string') continue
+      const originalLength = Array.from(fieldValue).length
+      if (originalLength <= maxLength) continue
+      normalized[field] = truncateWithEllipsis(fieldValue, maxLength)
+      truncations.push({
+        collection,
+        recordIndex: index + 1,
+        field,
+        originalLength,
+        maxLength,
+      })
+    }
+
+    if (
+      collection === 'postulaciones' &&
+      normalized.estado_inscripcion === 'RENUNCIA'
+    ) {
+      normalized.estado_inscripcion = 'RETIRADA'
+      normalizations.push({
+        collection,
+        recordIndex: index + 1,
+        field: 'estado_inscripcion',
+        from: 'RENUNCIA',
+        to: 'RETIRADA',
+      })
+    }
+
+    if (collection === 'candidato_declaraciones') {
+      for (const field of ['sentencias_penales', 'obligaciones_familiares']) {
+        if (normalized[field] !== 'SI_DECLARA') continue
+        normalized[field] = 'DECLARA'
+        normalizations.push({
+          collection,
+          recordIndex: index + 1,
+          field,
+          from: 'SI_DECLARA',
+          to: 'DECLARA',
+        })
+      }
+    }
+
+    return normalized
+  })
+}
+
 const formulaRoles = new Set(['PRESIDENTE', 'VICEPRESIDENTE_1', 'VICEPRESIDENTE_2'])
 
 export function getPendingCandidates(data: CorpusData, scope: CorpusScope = 'all') {
@@ -557,6 +689,8 @@ export function validateCorpusData(
   scope: CorpusScope = 'all',
 ) {
   const errors: string[] = []
+  const truncations: CorpusTruncation[] = []
+  const normalizations: CorpusNormalization[] = []
   const selectedCollections = new Set(collectionsForScope(scope))
   const parsed = {} as CorpusData
   for (const name of Object.keys(collectionSchemas) as CollectionName[]) {
@@ -565,7 +699,13 @@ export function validateCorpusData(
 
   for (const [name, schema] of Object.entries(collectionSchemas) as [CollectionName, z.ZodType][]) {
     if (!selectedCollections.has(name)) continue
-    const result = schema.safeParse(raw[name])
+    const normalizedInput = normalizeCollectionRecords(
+      name,
+      raw[name],
+      truncations,
+      normalizations,
+    )
+    const result = schema.safeParse(normalizedInput)
     if (!result.success) {
       for (const issue of result.error.issues) {
         errors.push(`${collectionFiles[name]}[${issue.path.join('.') || 'raíz'}]: ${issue.message}`)
@@ -583,7 +723,15 @@ export function validateCorpusData(
     parsed[name] = records
   }
 
-  if (errors.length > 0) return { data: parsed, errors, pendingCandidates: [] as string[] }
+  if (errors.length > 0) {
+    return {
+      data: parsed,
+      errors,
+      pendingCandidates: [] as string[],
+      truncations,
+      normalizations,
+    }
+  }
 
   const ids = new Map<CollectionName, Set<string>>()
   for (const name of selectedCollections) {
@@ -599,7 +747,9 @@ export function validateCorpusData(
       for (const [field, target] of Object.entries(fields)) {
         const externalRef = item[field]
         if (externalRef === null || externalRef === undefined) continue
-        if (typeof externalRef === 'string' && !ids.get(target)?.has(externalRef)) {
+        const targetIds = ids.get(target)
+        if (!targetIds) continue
+        if (typeof externalRef === 'string' && !targetIds.has(externalRef)) {
           errors.push(`${collectionFiles[source]}[externalId=${item.externalId}].${field}: no existe ${collectionFiles[target]}[externalId=${externalRef}].`)
         }
       }
@@ -641,5 +791,5 @@ export function validateCorpusData(
 
   const pendingCandidates = getPendingCandidates(parsed, scope)
 
-  return { data: parsed, errors, pendingCandidates }
+  return { data: parsed, errors, pendingCandidates, truncations, normalizations }
 }

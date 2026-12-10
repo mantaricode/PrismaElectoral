@@ -3,6 +3,8 @@ import type { PoolConnection, RowDataPacket } from 'mysql2/promise'
 import {
   collectionsForScope,
   tableSpecs,
+  partyExternalRefMatchKey,
+  partyNameMatchKey,
   type CollectionName,
   type CorpusData,
   type CorpusScope,
@@ -20,6 +22,10 @@ type ImportMapRow = RowDataPacket & {
   external_id: string
   internal_id: number | null
   record_key_json: string | Record<string, number | string>
+}
+type PartyNameRow = RowDataPacket & {
+  partido_id: number
+  nombre_oficial: string
 }
 
 type Identity = {
@@ -154,11 +160,21 @@ function buildRow(
     }
     const targetSpec = tableSpecs[target]
     const identity = identities.get(mappedKey(targetSpec.table, externalRef))
+    if (!identity) {
+      throw new Error(
+        `${collection}[externalId=${String(item.externalId)}].${field}: no existe el mapeo de ${targetSpec.table}[externalId=${externalRef}] en corpus_import_map.`,
+      )
+    }
     const targetPrimary = targetSpec.primary[0]!
     row[column] = identity?.plannedNew
       ? undefined
       : identity?.key[targetPrimary] ??
         (targetPrimary === targetSpec.autoIncrement ? identity?.internalId : undefined)
+    if (!identity.plannedNew && row[column] === undefined) {
+      throw new Error(
+        `${collection}[externalId=${String(item.externalId)}].${field}: el mapeo de ${targetSpec.table}[externalId=${externalRef}] no contiene una clave interna válida.`,
+      )
+    }
   }
   return row
 }
@@ -200,6 +216,42 @@ function identityFromExistingRow(
   return { key, internalId, plannedNew: false }
 }
 
+async function addPartyReferenceAliases(
+  connection: Pick<PoolConnection, 'execute'>,
+  data: CorpusData,
+  identities: Map<string, Identity>,
+) {
+  const externalIds = [...new Set(data.postulaciones
+    .map((item) => item.partido_ref)
+    .filter((value): value is string => typeof value === 'string'))]
+  const missing = externalIds.filter((externalId) =>
+    !identities.has(mappedKey(tableSpecs.partidos.table, externalId)))
+  if (missing.length === 0) return
+
+  const [partyRows] = await connection.execute<PartyNameRow[]>(
+    'SELECT partido_id, nombre_oficial FROM partidos',
+  )
+  for (const externalId of missing) {
+    const expectedKey = partyExternalRefMatchKey(externalId)
+    const matches = partyRows.filter((row) =>
+      partyNameMatchKey(row.nombre_oficial) === expectedKey)
+    if (matches.length !== 1) {
+      throw new Error(
+        `No existe el mapeo de partidos[externalId=${externalId}] en corpus_import_map ni una coincidencia única por nombre_oficial.`,
+      )
+    }
+    const partyId = Number(matches[0]!.partido_id)
+    if (!Number.isInteger(partyId) || partyId < 1) {
+      throw new Error(`El partido con nombre_oficial coincidente para ${externalId} no tiene partido_id válido.`)
+    }
+    identities.set(mappedKey(tableSpecs.partidos.table, externalId), {
+      key: { partido_id: partyId },
+      internalId: partyId,
+      plannedNew: false,
+    })
+  }
+}
+
 export async function inspectExistingUniqueConflicts(
   connection: Pick<PoolConnection, 'execute'>,
   data: CorpusData,
@@ -207,7 +259,14 @@ export async function inspectExistingUniqueConflicts(
 ): Promise<UniqueConflictCheck> {
   const collections = collectionsForScope(scope)
   const tables = collections.map((collection) => tableSpecs[collection].table)
+  const mapTables = [...new Set([
+    ...tables,
+    ...collections.flatMap((collection) =>
+      Object.values(tableSpecs[collection].references ?? {})
+        .map((target) => tableSpecs[target].table)),
+  ])]
   const tablePlaceholders = tables.map(() => '?').join(', ')
+  const mapTablePlaceholders = mapTables.map(() => '?').join(', ')
   const [indexRows] = await connection.execute<UniqueIndexRow[]>(scope === 'all' ? `
     SELECT TABLE_NAME AS table_name, INDEX_NAME AS index_name,
            COLUMN_NAME AS column_name, SEQ_IN_INDEX AS sequence
@@ -230,8 +289,8 @@ export async function inspectExistingUniqueConflicts(
   ` : `
     SELECT table_name, external_id, internal_id, record_key_json
       FROM corpus_import_map
-     WHERE table_name IN (${tablePlaceholders})
-  `, scope === 'all' ? [] : tables)
+     WHERE table_name IN (${mapTablePlaceholders})
+  `, scope === 'all' ? [] : mapTables)
 
   const collectionByTable = new Map(
     Object.entries(tableSpecs).map(([collection, spec]) =>
@@ -257,6 +316,9 @@ export async function inspectExistingUniqueConflicts(
       internalId: row.internal_id,
       plannedNew: false,
     })
+  }
+  if (scope === 'candidatos') {
+    await addPartyReferenceAliases(connection, data, identities)
   }
 
   let uniqueConstraintsChecked = 0

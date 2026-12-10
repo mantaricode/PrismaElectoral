@@ -30,7 +30,7 @@ function parseOptions(args: string[]): ImportOptions {
       seen.has(option!)
     ) {
       throw new Error(
-        'Uso: npm run import:corpus -- [--mode validate|dry-run|apply] [--scope planes]',
+        'Uso: npm run import:corpus -- [--mode validate|dry-run|apply] [--scope planes|candidatos]',
       )
     }
     seen.add(option!)
@@ -41,8 +41,8 @@ function parseOptions(args: string[]): ImportOptions {
       }
       mode = value
     } else {
-      if (value !== 'planes') {
-        throw new Error('Alcance inválido. Usa --scope planes.')
+      if (value !== 'planes' && value !== 'candidatos') {
+        throw new Error('Alcance inválido. Usa --scope planes o --scope candidatos.')
       }
       scope = value
     }
@@ -117,6 +117,8 @@ async function main() {
         errors: result.errors,
         uniqueConflicts: 'uniqueConflicts' in result ? result.uniqueConflicts : [],
         pendientesRevision: result.validation.pendingCandidates,
+        truncaciones: result.validation.truncations,
+        normalizaciones: result.validation.normalizations,
       }, null, 2))
       process.exitCode = 1
       return
@@ -132,6 +134,8 @@ async function main() {
         counts,
         total: Object.values(counts).reduce((sum, count) => sum + Number(count), 0),
         pendientesRevision: result.pendingCandidates,
+        truncaciones: result.truncations,
+        normalizaciones: result.normalizations,
         advertencias: result.pendingCandidates.length > 0
           ? [pendingCandidateWarning(result.pendingCandidates)]
           : [],
@@ -142,6 +146,8 @@ async function main() {
         scope: scope === 'all' ? undefined : scope,
         ...report,
         pendientesRevision: result.pendingCandidates,
+        truncaciones: result.truncations,
+        normalizaciones: result.normalizations,
         advertencias: result.pendingCandidates.length > 0
           ? [pendingCandidateWarning(result.pendingCandidates)]
           : [],
