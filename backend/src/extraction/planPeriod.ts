@@ -55,9 +55,11 @@ export function findPlanPeriod(pages: readonly ExtractedPage[]): PlanPeriodEvide
     }
   }
 
-  if (foundRanges.length > 0) {
+  const eligibleRanges = foundRanges.filter(({ canonical }) => canonical.startsWith('2026-'))
+
+  if (eligibleRanges.length > 0) {
     const groups = new Map<string, typeof foundRanges>()
-    for (const range of foundRanges) {
+    for (const range of eligibleRanges) {
       const group = groups.get(range.canonical) ?? []
       group.push(range)
       groups.set(range.canonical, group)
@@ -117,6 +119,10 @@ export function findPlanPeriod(pages: readonly ExtractedPage[]): PlanPeriodEvide
     periodoNoExplicito: true,
     conflicto: false,
     rangosEnConflicto: [],
-    otrasReferenciasDeRango: [],
+    otrasReferenciasDeRango: foundRanges.map(({ page, literal, text, index, length }) => ({
+      pagina: page,
+      periodo: literal,
+      contexto: quoteContext(text, index, length),
+    })),
   }
 }
