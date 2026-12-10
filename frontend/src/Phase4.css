@@ -124,6 +124,25 @@
   border-radius: 9px;
 }
 
+.candidate-role-label {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px;
+  margin: 0 0 12px;
+  padding: 5px 10px;
+  border: 1px solid #d7dfe9;
+  border-left: 3px solid #ed101a;
+  border-radius: 5px;
+  background: #f5f8fc;
+  color: #12243a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.35;
+}
+
 .candidate-card__party {
   margin-bottom: 12px;
 }

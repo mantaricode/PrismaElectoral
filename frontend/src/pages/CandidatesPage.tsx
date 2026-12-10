@@ -107,7 +107,7 @@ export function CandidatesPage() {
     {!loading && !error && visibleCandidates.length > 0 && <section className="phase-card-grid candidate-card-grid" aria-label="Catálogo de candidatos">
       {visibleCandidates.map((candidate) => <article className="phase-card candidate-card" key={candidate.id}>
         <CandidatePhoto name={candidate.name} photoUrl={candidate.photoUrl} />
-        <p className="eyebrow">{cargoLabels[candidate.cargo] ?? candidate.cargo}</p>
+        <p className="candidate-role-label">{cargoLabels[candidate.cargo] ?? candidate.cargo}</p>
         <h2>{candidate.name}</h2>
         <p className="candidate-card__party">{candidate.party.name}{candidate.party.siglas ? ` (${candidate.party.siglas})` : ''}</p>
         <Link className="phase-button phase-button--outline" to={`/candidatos/${candidate.id}`}>Consultar perfil</Link>
