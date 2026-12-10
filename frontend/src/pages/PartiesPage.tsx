@@ -7,7 +7,6 @@ import { PlanProposalCard } from '../components/molecules/PlanProposalCard'
 import { PartyCardDescription } from '../components/molecules/PartyCardDescription'
 import { PartyDetailHeading } from '../components/molecules/PartyDetailHeading'
 import { PartyHistorySection } from '../components/molecules/PartyHistorySection'
-import { PartyWikipediaNotice } from '../components/molecules/PartyWikipediaNotice'
 import { PlanCoverageNotice } from '../components/molecules/PlanCoverageNotice'
 import { api } from '../services/api'
 import {
@@ -254,7 +253,6 @@ export function PartyDetailPage() {
     <section id="party-tab-panel" className="phase-panel" role="tabpanel" aria-labelledby={`party-tab-${activeTab}`}>
       {activeTab === 'history' && <>
         <h2>Historia e ideología</h2>
-        <PartyWikipediaNotice />
         <PartyHistorySection party={party} />
         {party.ideology.source && <p>
           Fuente: {party.ideology.source.name}{' '}
