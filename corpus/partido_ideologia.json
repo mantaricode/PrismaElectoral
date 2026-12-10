@@ -22,5 +22,581 @@
     "partido_ref": "partido:sicreo",
     "orden": 4,
     "etiqueta": "Populismo de derecha"
+  },
+  {
+    "externalId": "partido-ideologia:peru-libre:antineoliberalismo",
+    "partido_ref": "partido:peru-libre",
+    "orden": 1,
+    "etiqueta": "Antineoliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-libre:mariateguismo",
+    "partido_ref": "partido:peru-libre",
+    "orden": 2,
+    "etiqueta": "Mariateguismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-libre:marxismo-leninismo",
+    "partido_ref": "partido:peru-libre",
+    "orden": 3,
+    "etiqueta": "Marxismo-Leninismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-libre:socialismo-del-siglo-xxi",
+    "partido_ref": "partido:peru-libre",
+    "orden": 4,
+    "etiqueta": "Socialismo del siglo XXI"
+  },
+  {
+    "externalId": "partido-ideologia:ahora-nacion:socialdemocracia",
+    "partido_ref": "partido:ahora-nacion",
+    "orden": 1,
+    "etiqueta": "Socialdemocracia"
+  },
+  {
+    "externalId": "partido-ideologia:ahora-nacion:progresismo",
+    "partido_ref": "partido:ahora-nacion",
+    "orden": 2,
+    "etiqueta": "Progresismo"
+  },
+  {
+    "externalId": "partido-ideologia:ahora-nacion:nacionalismo-de-izquierda",
+    "partido_ref": "partido:ahora-nacion",
+    "orden": 3,
+    "etiqueta": "Nacionalismo de izquierda"
+  },
+  {
+    "externalId": "partido-ideologia:ahora-nacion:reformismo",
+    "partido_ref": "partido:ahora-nacion",
+    "orden": 4,
+    "etiqueta": "Reformismo"
+  },
+  {
+    "externalId": "partido-ideologia:alianza-para-el-progreso:conservadurismo-liberal",
+    "partido_ref": "partido:alianza-para-el-progreso",
+    "orden": 1,
+    "etiqueta": "Conservadurismo liberal"
+  },
+  {
+    "externalId": "partido-ideologia:alianza-para-el-progreso:liberalismo-economico",
+    "partido_ref": "partido:alianza-para-el-progreso",
+    "orden": 2,
+    "etiqueta": "Liberalismo económico"
+  },
+  {
+    "externalId": "partido-ideologia:alianza-para-el-progreso:neoliberalismo",
+    "partido_ref": "partido:alianza-para-el-progreso",
+    "orden": 3,
+    "etiqueta": "Neoliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:alianza-para-el-progreso:populismo",
+    "partido_ref": "partido:alianza-para-el-progreso",
+    "orden": 4,
+    "etiqueta": "Populismo"
+  },
+  {
+    "externalId": "partido-ideologia:apra:conservadurismo-social",
+    "partido_ref": "partido:apra",
+    "orden": 1,
+    "etiqueta": "Conservadurismo social"
+  },
+  {
+    "externalId": "partido-ideologia:apra:neoliberalismo",
+    "partido_ref": "partido:apra",
+    "orden": 2,
+    "etiqueta": "Neoliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:apra:populismo-de-derecha",
+    "partido_ref": "partido:apra",
+    "orden": 3,
+    "etiqueta": "Populismo de derecha"
+  },
+  {
+    "externalId": "partido-ideologia:apra:anticomunismo",
+    "partido_ref": "partido:apra",
+    "orden": 4,
+    "etiqueta": "Anticomunismo"
+  },
+  {
+    "externalId": "partido-ideologia:avanza-pais:neoliberalismo",
+    "partido_ref": "partido:avanza-pais",
+    "orden": 1,
+    "etiqueta": "Neoliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:avanza-pais:anticomunismo",
+    "partido_ref": "partido:avanza-pais",
+    "orden": 2,
+    "etiqueta": "Anticomunismo"
+  },
+  {
+    "externalId": "partido-ideologia:avanza-pais:neoconservadurismo",
+    "partido_ref": "partido:avanza-pais",
+    "orden": 3,
+    "etiqueta": "Neoconservadurismo"
+  },
+  {
+    "externalId": "partido-ideologia:avanza-pais:proteccionismo-de-derecha",
+    "partido_ref": "partido:avanza-pais",
+    "orden": 4,
+    "etiqueta": "Proteccionismo de derecha"
+  },
+  {
+    "externalId": "partido-ideologia:partido-del-buen-gobierno:socioliberalismo",
+    "partido_ref": "partido:partido-del-buen-gobierno",
+    "orden": 1,
+    "etiqueta": "Socioliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-del-buen-gobierno:antifujimorismo",
+    "partido_ref": "partido:partido-del-buen-gobierno",
+    "orden": 2,
+    "etiqueta": "Antifujimorismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-del-buen-gobierno:reformismo",
+    "partido_ref": "partido:partido-del-buen-gobierno",
+    "orden": 3,
+    "etiqueta": "Reformismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-del-buen-gobierno:humanismo",
+    "partido_ref": "partido:partido-del-buen-gobierno",
+    "orden": 4,
+    "etiqueta": "Humanismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-civico-obras:humanismo",
+    "partido_ref": "partido:partido-civico-obras",
+    "orden": 1,
+    "etiqueta": "Humanismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-civico-obras:nacionalismo",
+    "partido_ref": "partido:partido-civico-obras",
+    "orden": 2,
+    "etiqueta": "Nacionalismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-civico-obras:desarrollismo",
+    "partido_ref": "partido:partido-civico-obras",
+    "orden": 3,
+    "etiqueta": "Desarrollismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-civico-obras:reformismo",
+    "partido_ref": "partido:partido-civico-obras",
+    "orden": 4,
+    "etiqueta": "Reformismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-democrata-verde:ecologismo",
+    "partido_ref": "partido:partido-democrata-verde",
+    "orden": 1,
+    "etiqueta": "Ecologismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-democrata-verde:ecoliberalismo",
+    "partido_ref": "partido:partido-democrata-verde",
+    "orden": 2,
+    "etiqueta": "Ecoliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-democrata-verde:socialdemocracia",
+    "partido_ref": "partido:partido-democrata-verde",
+    "orden": 3,
+    "etiqueta": "Socialdemocracia"
+  },
+  {
+    "externalId": "partido-ideologia:partido-democrata-verde:indigenismo",
+    "partido_ref": "partido:partido-democrata-verde",
+    "orden": 4,
+    "etiqueta": "Indigenismo"
+  },
+  {
+    "externalId": "partido-ideologia:frente-de-la-esperanza-2021:reformismo",
+    "partido_ref": "partido:frente-de-la-esperanza-2021",
+    "orden": 1,
+    "etiqueta": "Reformismo"
+  },
+  {
+    "externalId": "partido-ideologia:frente-de-la-esperanza-2021:anticorrupcion",
+    "partido_ref": "partido:frente-de-la-esperanza-2021",
+    "orden": 2,
+    "etiqueta": "Anticorrupción"
+  },
+  {
+    "externalId": "partido-ideologia:frente-de-la-esperanza-2021:antifujimorismo",
+    "partido_ref": "partido:frente-de-la-esperanza-2021",
+    "orden": 3,
+    "etiqueta": "Antifujimorismo"
+  },
+  {
+    "externalId": "partido-ideologia:fuerza-popular:fujimorismo",
+    "partido_ref": "partido:fuerza-popular",
+    "orden": 1,
+    "etiqueta": "Fujimorismo"
+  },
+  {
+    "externalId": "partido-ideologia:fuerza-popular:conservadurismo",
+    "partido_ref": "partido:fuerza-popular",
+    "orden": 2,
+    "etiqueta": "Conservadurismo"
+  },
+  {
+    "externalId": "partido-ideologia:fuerza-popular:conservadurismo-social",
+    "partido_ref": "partido:fuerza-popular",
+    "orden": 3,
+    "etiqueta": "Conservadurismo social"
+  },
+  {
+    "externalId": "partido-ideologia:fuerza-popular:neoliberalismo",
+    "partido_ref": "partido:fuerza-popular",
+    "orden": 4,
+    "etiqueta": "Neoliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:juntos-por-el-peru:progresismo",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "orden": 1,
+    "etiqueta": "Progresismo"
+  },
+  {
+    "externalId": "partido-ideologia:juntos-por-el-peru:socialismo-democratico",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "orden": 2,
+    "etiqueta": "Socialismo democrático"
+  },
+  {
+    "externalId": "partido-ideologia:juntos-por-el-peru:indigenismo",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "orden": 3,
+    "etiqueta": "Indigenismo"
+  },
+  {
+    "externalId": "partido-ideologia:juntos-por-el-peru:plurinacionalismo",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "orden": 4,
+    "etiqueta": "Plurinacionalismo"
+  },
+  {
+    "externalId": "partido-ideologia:libertad-popular:liberalismo-economico",
+    "partido_ref": "partido:libertad-popular",
+    "orden": 1,
+    "etiqueta": "Liberalismo económico"
+  },
+  {
+    "externalId": "partido-ideologia:libertad-popular:republicanismo",
+    "partido_ref": "partido:libertad-popular",
+    "orden": 2,
+    "etiqueta": "Republicanismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-morado:republicanismo",
+    "partido_ref": "partido:partido-morado",
+    "orden": 1,
+    "etiqueta": "Republicanismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-morado:centrismo",
+    "partido_ref": "partido:partido-morado",
+    "orden": 2,
+    "etiqueta": "Centrismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-morado:socioliberalismo",
+    "partido_ref": "partido:partido-morado",
+    "orden": 3,
+    "etiqueta": "Socioliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-morado:socialdemocracia",
+    "partido_ref": "partido:partido-morado",
+    "orden": 4,
+    "etiqueta": "Socialdemocracia"
+  },
+  {
+    "externalId": "partido-ideologia:pais-para-todos:populismo",
+    "partido_ref": "partido:pais-para-todos",
+    "orden": 1,
+    "etiqueta": "Populismo"
+  },
+  {
+    "externalId": "partido-ideologia:pais-para-todos:liberalismo-conservador",
+    "partido_ref": "partido:pais-para-todos",
+    "orden": 2,
+    "etiqueta": "Liberalismo conservador"
+  },
+  {
+    "externalId": "partido-ideologia:pais-para-todos:conservadurismo-liberal",
+    "partido_ref": "partido:pais-para-todos",
+    "orden": 3,
+    "etiqueta": "Conservadurismo liberal"
+  },
+  {
+    "externalId": "partido-ideologia:pais-para-todos:antisistema",
+    "partido_ref": "partido:pais-para-todos",
+    "orden": 4,
+    "etiqueta": "Antisistema"
+  },
+  {
+    "externalId": "partido-ideologia:partido-patriotico-del-peru:nacionalpopulismo",
+    "partido_ref": "partido:partido-patriotico-del-peru",
+    "orden": 1,
+    "etiqueta": "Nacionalpopulismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-patriotico-del-peru:antiglobalismo",
+    "partido_ref": "partido:partido-patriotico-del-peru",
+    "orden": 2,
+    "etiqueta": "Antiglobalismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-patriotico-del-peru:nativismo",
+    "partido_ref": "partido:partido-patriotico-del-peru",
+    "orden": 3,
+    "etiqueta": "Nativismo"
+  },
+  {
+    "externalId": "partido-ideologia:partido-patriotico-del-peru:populismo-de-derecha",
+    "partido_ref": "partido:partido-patriotico-del-peru",
+    "orden": 4,
+    "etiqueta": "Populismo de derecha"
+  },
+  {
+    "externalId": "partido-ideologia:peru-accion:conservadurismo-social",
+    "partido_ref": "partido:peru-accion",
+    "orden": 1,
+    "etiqueta": "Conservadurismo social"
+  },
+  {
+    "externalId": "partido-ideologia:peru-accion:conservadurismo-liberal",
+    "partido_ref": "partido:peru-accion",
+    "orden": 2,
+    "etiqueta": "Conservadurismo liberal"
+  },
+  {
+    "externalId": "partido-ideologia:peru-accion:liberalismo-economico",
+    "partido_ref": "partido:peru-accion",
+    "orden": 3,
+    "etiqueta": "Liberalismo económico"
+  },
+  {
+    "externalId": "partido-ideologia:peru-accion:tolerancia-cero",
+    "partido_ref": "partido:peru-accion",
+    "orden": 4,
+    "etiqueta": "Tolerancia cero"
+  },
+  {
+    "externalId": "partido-ideologia:peru-moderno:liberalismo",
+    "partido_ref": "partido:peru-moderno",
+    "orden": 1,
+    "etiqueta": "Liberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-moderno:nacionalismo-civico",
+    "partido_ref": "partido:peru-moderno",
+    "orden": 2,
+    "etiqueta": "Nacionalismo cívico"
+  },
+  {
+    "externalId": "partido-ideologia:peru-moderno:descentralismo",
+    "partido_ref": "partido:peru-moderno",
+    "orden": 3,
+    "etiqueta": "Descentralismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-moderno:humanismo",
+    "partido_ref": "partido:peru-moderno",
+    "orden": 4,
+    "etiqueta": "Humanismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-primero:socioliberalismo",
+    "partido_ref": "partido:peru-primero",
+    "orden": 1,
+    "etiqueta": "Socioliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-primero:reformismo",
+    "partido_ref": "partido:peru-primero",
+    "orden": 2,
+    "etiqueta": "Reformismo"
+  },
+  {
+    "externalId": "partido-ideologia:peru-primero:descentralizacion",
+    "partido_ref": "partido:peru-primero",
+    "orden": 3,
+    "etiqueta": "Descentralización"
+  },
+  {
+    "externalId": "partido-ideologia:peru-primero:antifujimorismo",
+    "partido_ref": "partido:peru-primero",
+    "orden": 4,
+    "etiqueta": "Antifujimorismo"
+  },
+  {
+    "externalId": "partido-ideologia:podemos-peru:conservadurismo",
+    "partido_ref": "partido:podemos-peru",
+    "orden": 1,
+    "etiqueta": "Conservadurismo"
+  },
+  {
+    "externalId": "partido-ideologia:podemos-peru:conservadurismo-social",
+    "partido_ref": "partido:podemos-peru",
+    "orden": 2,
+    "etiqueta": "Conservadurismo social"
+  },
+  {
+    "externalId": "partido-ideologia:podemos-peru:populismo",
+    "partido_ref": "partido:podemos-peru",
+    "orden": 3,
+    "etiqueta": "Populismo"
+  },
+  {
+    "externalId": "partido-ideologia:podemos-peru:atrapalotodo",
+    "partido_ref": "partido:podemos-peru",
+    "orden": 4,
+    "etiqueta": "Atrapalotodo"
+  },
+  {
+    "externalId": "partido-ideologia:primero-la-gente:socioliberalismo",
+    "partido_ref": "partido:primero-la-gente",
+    "orden": 1,
+    "etiqueta": "Socioliberalismo"
+  },
+  {
+    "externalId": "partido-ideologia:primero-la-gente:reformismo",
+    "partido_ref": "partido:primero-la-gente",
+    "orden": 2,
+    "etiqueta": "Reformismo"
+  },
+  {
+    "externalId": "partido-ideologia:primero-la-gente:humanismo",
+    "partido_ref": "partido:primero-la-gente",
+    "orden": 3,
+    "etiqueta": "Humanismo"
+  },
+  {
+    "externalId": "partido-ideologia:primero-la-gente:progresismo",
+    "partido_ref": "partido:primero-la-gente",
+    "orden": 4,
+    "etiqueta": "Progresismo"
+  },
+  {
+    "externalId": "partido-ideologia:progresemos:democracia-representativa",
+    "partido_ref": "partido:progresemos",
+    "orden": 1,
+    "etiqueta": "Democracia representativa"
+  },
+  {
+    "externalId": "partido-ideologia:progresemos:humanismo",
+    "partido_ref": "partido:progresemos",
+    "orden": 2,
+    "etiqueta": "Humanismo"
+  },
+  {
+    "externalId": "partido-ideologia:progresemos:ecologismo",
+    "partido_ref": "partido:progresemos",
+    "orden": 3,
+    "etiqueta": "Ecologismo"
+  },
+  {
+    "externalId": "partido-ideologia:progresemos:bienestar-animal",
+    "partido_ref": "partido:progresemos",
+    "orden": 4,
+    "etiqueta": "Bienestar animal"
+  },
+  {
+    "externalId": "partido-ideologia:renovacion-popular:ultraconservadurismo",
+    "partido_ref": "partido:renovacion-popular",
+    "orden": 1,
+    "etiqueta": "Ultraconservadurismo"
+  },
+  {
+    "externalId": "partido-ideologia:renovacion-popular:fundamentalismo-cristiano",
+    "partido_ref": "partido:renovacion-popular",
+    "orden": 2,
+    "etiqueta": "Fundamentalismo cristiano"
+  },
+  {
+    "externalId": "partido-ideologia:renovacion-popular:anticomunismo",
+    "partido_ref": "partido:renovacion-popular",
+    "orden": 3,
+    "etiqueta": "Anticomunismo"
+  },
+  {
+    "externalId": "partido-ideologia:renovacion-popular:antiinmigracion",
+    "partido_ref": "partido:renovacion-popular",
+    "orden": 4,
+    "etiqueta": "Antiinmigración"
+  },
+  {
+    "externalId": "partido-ideologia:salvemos-al-peru:centrismo",
+    "partido_ref": "partido:salvemos-al-peru",
+    "orden": 1,
+    "etiqueta": "Centrismo"
+  },
+  {
+    "externalId": "partido-ideologia:salvemos-al-peru:republicanismo",
+    "partido_ref": "partido:salvemos-al-peru",
+    "orden": 2,
+    "etiqueta": "Republicanismo"
+  },
+  {
+    "externalId": "partido-ideologia:salvemos-al-peru:nacionalismo-civico",
+    "partido_ref": "partido:salvemos-al-peru",
+    "orden": 3,
+    "etiqueta": "Nacionalismo cívico"
+  },
+  {
+    "externalId": "partido-ideologia:salvemos-al-peru:reformismo",
+    "partido_ref": "partido:salvemos-al-peru",
+    "orden": 4,
+    "etiqueta": "Reformismo"
+  },
+  {
+    "externalId": "partido-ideologia:somos-peru:conservadurismo-peruano",
+    "partido_ref": "partido:somos-peru",
+    "orden": 1,
+    "etiqueta": "Conservadurismo peruano"
+  },
+  {
+    "externalId": "partido-ideologia:somos-peru:democracia-cristiana",
+    "partido_ref": "partido:somos-peru",
+    "orden": 2,
+    "etiqueta": "Democracia cristiana"
+  },
+  {
+    "externalId": "partido-ideologia:somos-peru:municipalismo",
+    "partido_ref": "partido:somos-peru",
+    "orden": 3,
+    "etiqueta": "Municipalismo"
+  },
+  {
+    "externalId": "partido-ideologia:un-camino-diferente:populismo",
+    "partido_ref": "partido:un-camino-diferente",
+    "orden": 1,
+    "etiqueta": "Populismo"
+  },
+  {
+    "externalId": "partido-ideologia:un-camino-diferente:estatismo",
+    "partido_ref": "partido:un-camino-diferente",
+    "orden": 2,
+    "etiqueta": "Estatismo"
+  },
+  {
+    "externalId": "partido-ideologia:un-camino-diferente:autoritarismo",
+    "partido_ref": "partido:un-camino-diferente",
+    "orden": 3,
+    "etiqueta": "Autoritarismo"
+  },
+  {
+    "externalId": "partido-ideologia:un-camino-diferente:economia-mixta",
+    "partido_ref": "partido:un-camino-diferente",
+    "orden": 4,
+    "etiqueta": "Economía mixta"
   }
 ]

@@ -18,5 +18,15 @@
     "url_principal": "https://es.wikipedia.org",
     "url_icono": null,
     "en_directorio": true
-  }
+  },
+  {
+  "externalId": "fuente:jne-hoja-de-vida-2026",
+  "nombre": "Jurado Nacional de Elecciones (JNE) - Plataforma Electoral",
+  "categoria": "OFICIAL",
+  "subtipo": "HOJA DE VIDA",
+  "descripcion_uso": "Declaraciones Juradas de Hoja de Vida publicadas en la Plataforma Electoral del JNE para las Elecciones Generales 2026.",
+  "url_principal": "https://plataformaelectoral.jne.gob.pe/",
+  "url_icono": null,
+  "en_directorio": true
+}
 ]

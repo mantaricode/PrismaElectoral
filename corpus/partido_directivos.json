@@ -33,5 +33,425 @@
     "cargo": "Secretario/a general",
     "nombre": "Waldemar Cerrón",
     "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:peru-libre:2:vladimir-cerron",
+    "partido_ref": "partido:peru-libre",
+    "cargo": "Líder",
+    "nombre": "Vladimir Cerrón",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:ahora-nacion:1:alfonso-lopez-chau",
+    "partido_ref": "partido:ahora-nacion",
+    "cargo": "Líder",
+    "nombre": "Alfonso López-Chau",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:ahora-nacion:2:luis-lopez-chau-pastor",
+    "partido_ref": "partido:ahora-nacion",
+    "cargo": "Presidente",
+    "nombre": "Luis López-Chau Pastor",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:ahora-nacion:3:nicoly-araujo-gamboa",
+    "partido_ref": "partido:ahora-nacion",
+    "cargo": "Vicepresidente",
+    "nombre": "Nicoly Araujo Gamboa",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:ahora-nacion:4:nestor-villegas-alarcon",
+    "partido_ref": "partido:ahora-nacion",
+    "cargo": "Secretario general",
+    "nombre": "Néstor Villegas Alarcón",
+    "orden": 4
+  },
+  {
+    "externalId": "partido-directivo:alianza-para-el-progreso:1:cesar-acuna",
+    "partido_ref": "partido:alianza-para-el-progreso",
+    "cargo": "Presidente",
+    "nombre": "César Acuña",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:alianza-para-el-progreso:2:luis-valdez-farias",
+    "partido_ref": "partido:alianza-para-el-progreso",
+    "cargo": "Secretario general",
+    "nombre": "Luis Valdez Farías",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:apra:1:monica-yaya",
+    "partido_ref": "partido:apra",
+    "cargo": "Presidente",
+    "nombre": "Mónica Yaya",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:apra:2:enrique-melgar-moscoso",
+    "partido_ref": "partido:apra",
+    "cargo": "Secretario General Institucional",
+    "nombre": "Enrique Melgar Moscoso",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:apra:3:luciano-ponce-lancho",
+    "partido_ref": "partido:apra",
+    "cargo": "Secretario General Política",
+    "nombre": "Luciano Ponce Lancho",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:avanza-pais:1:aldo-borrero",
+    "partido_ref": "partido:avanza-pais",
+    "cargo": "Presidente",
+    "nombre": "Aldo Borrero",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:avanza-pais:2:francis-allison",
+    "partido_ref": "partido:avanza-pais",
+    "cargo": "Líder",
+    "nombre": "Francis Allison",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:partido-del-buen-gobierno:1:jorge-nieto",
+    "partido_ref": "partido:partido-del-buen-gobierno",
+    "cargo": "Líder",
+    "nombre": "Jorge Nieto",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:partido-del-buen-gobierno:2:flavio-figallo",
+    "partido_ref": "partido:partido-del-buen-gobierno",
+    "cargo": "Portavoz parlamentario (Senado)",
+    "nombre": "Flavio Figallo",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:partido-del-buen-gobierno:3:nery-fernandez-nina",
+    "partido_ref": "partido:partido-del-buen-gobierno",
+    "cargo": "Portavoz parlamentario (Diputados)",
+    "nombre": "Nery Fernández Nina",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:partido-civico-obras:1:ricardo-belmont",
+    "partido_ref": "partido:partido-civico-obras",
+    "cargo": "Presidente",
+    "nombre": "Ricardo Belmont",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:partido-civico-obras:2:daniel-barragan",
+    "partido_ref": "partido:partido-civico-obras",
+    "cargo": "Secretario general",
+    "nombre": "Daniel Barragán",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:partido-civico-obras:3:daniel-barragan-senado",
+    "partido_ref": "partido:partido-civico-obras",
+    "cargo": "Portavoz parlamentario (Senado)",
+    "nombre": "Daniel Barragán",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:partido-civico-obras:4:eduardo-pinan",
+    "partido_ref": "partido:partido-civico-obras",
+    "cargo": "Portavoz parlamentario (Diputados)",
+    "nombre": "Eduardo Piñan",
+    "orden": 4
+  },
+  {
+    "externalId": "partido-directivo:partido-democrata-verde:1:alex-gonzales",
+    "partido_ref": "partido:partido-democrata-verde",
+    "cargo": "Presidente",
+    "nombre": "Álex Gonzáles",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:partido-democrata-verde:2:flor-de-maria-hurtado",
+    "partido_ref": "partido:partido-democrata-verde",
+    "cargo": "Secretaria general",
+    "nombre": "Flor de María Hurtado",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:frente-de-la-esperanza-2021:1:fernando-olivera",
+    "partido_ref": "partido:frente-de-la-esperanza-2021",
+    "cargo": "Presidente",
+    "nombre": "Fernando Olivera",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:frente-de-la-esperanza-2021:2:carlos-cuaresma",
+    "partido_ref": "partido:frente-de-la-esperanza-2021",
+    "cargo": "Secretario general",
+    "nombre": "Carlos Cuaresma",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:fuerza-popular:1:keiko-fujimori",
+    "partido_ref": "partido:fuerza-popular",
+    "cargo": "Presidente",
+    "nombre": "Keiko Fujimori",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:fuerza-popular:2:luis-galarreta",
+    "partido_ref": "partido:fuerza-popular",
+    "cargo": "Secretario general",
+    "nombre": "Luis Galarreta",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:fuerza-popular:3:patricia-juarez",
+    "partido_ref": "partido:fuerza-popular",
+    "cargo": "Portavoz parlamentario (Senado)",
+    "nombre": "Patricia Juárez",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:fuerza-popular:4:cecilia-chacon",
+    "partido_ref": "partido:fuerza-popular",
+    "cargo": "Portavoz parlamentario (Diputados)",
+    "nombre": "Cecilia Chacón",
+    "orden": 4
+  },
+  {
+    "externalId": "partido-directivo:juntos-por-el-peru:1:roberto-sanchez",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "cargo": "Presidente",
+    "nombre": "Roberto Sánchez",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:juntos-por-el-peru:2:ernesto-zunini",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "cargo": "Secretario general nacional",
+    "nombre": "Ernesto Zunini",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:juntos-por-el-peru:3:mercedes-castillo",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "cargo": "Portavoz parlamentario (Senado)",
+    "nombre": "Mercedes Castillo",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:juntos-por-el-peru:4:ernesto-zunini-diputados",
+    "partido_ref": "partido:juntos-por-el-peru",
+    "cargo": "Portavoz parlamentario (Diputados)",
+    "nombre": "Ernesto Zunini",
+    "orden": 4
+  },
+  {
+    "externalId": "partido-directivo:libertad-popular:1:rafael-belaunde-llosa",
+    "partido_ref": "partido:libertad-popular",
+    "cargo": "Presidente",
+    "nombre": "Rafael Belaúnde Llosa",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:partido-morado:1:lilia-salcedo",
+    "partido_ref": "partido:partido-morado",
+    "cargo": "Presidente",
+    "nombre": "Lilia Salcedo",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:partido-morado:2:alberto-rodriguez",
+    "partido_ref": "partido:partido-morado",
+    "cargo": "Secretario general",
+    "nombre": "Alberto Rodríguez",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:partido-morado:3:francisco-sagasti",
+    "partido_ref": "partido:partido-morado",
+    "cargo": "Líder",
+    "nombre": "Francisco Sagasti",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:pais-para-todos:1:vladimir-meza-villarreal",
+    "partido_ref": "partido:pais-para-todos",
+    "cargo": "Líder",
+    "nombre": "Vladimir Meza Villarreal",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:pais-para-todos:2:delsy-romero-alvarez",
+    "partido_ref": "partido:pais-para-todos",
+    "cargo": "Secretaria general",
+    "nombre": "Delsy Romero Álvarez",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:partido-patriotico-del-peru:1:herbert-caller",
+    "partido_ref": "partido:partido-patriotico-del-peru",
+    "cargo": "Presidente",
+    "nombre": "Herbert Caller",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:partido-patriotico-del-peru:2:julio-lingan",
+    "partido_ref": "partido:partido-patriotico-del-peru",
+    "cargo": "Secretario general",
+    "nombre": "Julio Lingán",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:peru-accion:1:francisco-diez-canseco",
+    "partido_ref": "partido:peru-accion",
+    "cargo": "Presidente",
+    "nombre": "Francisco Diez Canseco",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:peru-accion:2:carlos-manuel-ponce-goicochea",
+    "partido_ref": "partido:peru-accion",
+    "cargo": "Secretario general",
+    "nombre": "Carlos Manuel Ponce Goicochea",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:peru-moderno:1:wilson-aragon",
+    "partido_ref": "partido:peru-moderno",
+    "cargo": "Presidente",
+    "nombre": "Wilson Aragón",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:peru-primero:1:cesar-roberto-figueredo-munoz",
+    "partido_ref": "partido:peru-primero",
+    "cargo": "Secretario general",
+    "nombre": "César Roberto Figueredo Muñoz",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:peru-primero:2:martin-vizcarra",
+    "partido_ref": "partido:peru-primero",
+    "cargo": "Fundador",
+    "nombre": "Martín Vizcarra",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:podemos-peru:1:jose-luna-galvez",
+    "partido_ref": "partido:podemos-peru",
+    "cargo": "Presidente",
+    "nombre": "José Luna Gálvez",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:podemos-peru:2:jose-luna-morales",
+    "partido_ref": "partido:podemos-peru",
+    "cargo": "Secretario general",
+    "nombre": "José Luna Morales",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:primero-la-gente:1:marisol-perez-tello",
+    "partido_ref": "partido:primero-la-gente",
+    "cargo": "Líder",
+    "nombre": "Marisol Pérez Tello",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:progresemos:1:paul-jaimes",
+    "partido_ref": "partido:progresemos",
+    "cargo": "Presidente",
+    "nombre": "Paul Jaimes",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:renovacion-popular:1:rafael-lopez-aliaga",
+    "partido_ref": "partido:renovacion-popular",
+    "cargo": "Presidente",
+    "nombre": "Rafael López Aliaga",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:renovacion-popular:2:fabiola-morales-castillo",
+    "partido_ref": "partido:renovacion-popular",
+    "cargo": "Secretaria general",
+    "nombre": "Fabiola Morales Castillo",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:renovacion-popular:3:lourdes-alcorta",
+    "partido_ref": "partido:renovacion-popular",
+    "cargo": "Portavoz parlamentario (Senado)",
+    "nombre": "Lourdes Alcorta",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:renovacion-popular:4:roxana-rocha",
+    "partido_ref": "partido:renovacion-popular",
+    "cargo": "Portavoz parlamentario (Diputados)",
+    "nombre": "Roxana Rocha",
+    "orden": 4
+  },
+  {
+    "externalId": "partido-directivo:salvemos-al-peru:1:carlos-morales-andrade",
+    "partido_ref": "partido:salvemos-al-peru",
+    "cargo": "Presidente",
+    "nombre": "Carlos Morales Andrade",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:salvemos-al-peru:2:cesar-gamboa",
+    "partido_ref": "partido:salvemos-al-peru",
+    "cargo": "Secretario general",
+    "nombre": "César Gamboa",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:somos-peru:1:patricia-li-sotelo",
+    "partido_ref": "partido:somos-peru",
+    "cargo": "Presidente",
+    "nombre": "Patricia Li Sotelo",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:somos-peru:2:alejandro-fernandez-garibay",
+    "partido_ref": "partido:somos-peru",
+    "cargo": "Secretario general",
+    "nombre": "Alejandro Fernández Garibay",
+    "orden": 2
+  },
+  {
+    "externalId": "partido-directivo:somos-peru:3:carlos-bruce",
+    "partido_ref": "partido:somos-peru",
+    "cargo": "Líder",
+    "nombre": "Carlos Bruce",
+    "orden": 3
+  },
+  {
+    "externalId": "partido-directivo:somos-peru:4:alberto-andrade",
+    "partido_ref": "partido:somos-peru",
+    "cargo": "Fundador",
+    "nombre": "Alberto Andrade",
+    "orden": 4
+  },
+  {
+    "externalId": "partido-directivo:un-camino-diferente:1:cesar-arturo-fernandez-bazan",
+    "partido_ref": "partido:un-camino-diferente",
+    "cargo": "Presidente ejecutivo",
+    "nombre": "César Arturo Fernández Bazán",
+    "orden": 1
+  },
+  {
+    "externalId": "partido-directivo:un-camino-diferente:2:rocio-del-pilar-fernandez-bazan",
+    "partido_ref": "partido:un-camino-diferente",
+    "cargo": "Presidenta fundadora",
+    "nombre": "Rocío del Pilar Fernández Bazán",
+    "orden": 2
   }
 ]
