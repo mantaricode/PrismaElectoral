@@ -118,8 +118,8 @@ export function PartiesPage() {
       title={search ? 'No hay resultados para la búsqueda' : 'Aún no hay partidos cargados'}
       description={search ? 'Prueba con otro nombre o sigla.' : 'Las organizaciones aparecerán aquí cuando se incorpore información al catálogo.'}
     />}
-    {!loading && !error && parties.length > 0 && <section className="phase-card-grid" aria-label="Catálogo de partidos">
-      {parties.map((party) => <article className="phase-card" key={party.id}>
+    {!loading && !error && parties.length > 0 && <section className="phase-card-grid party-catalog-grid" aria-label="Catálogo de partidos">
+      {parties.map((party) => <article className="phase-card party-catalog-card" key={party.id}>
         <div className="phase-card__portrait">
           {party.logoUrl ? <img src={party.logoUrl} alt={`Logo de ${party.name}`} /> : <span aria-hidden="true">Sin logo</span>}
         </div>

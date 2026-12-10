@@ -57,6 +57,40 @@
   gap: 14px;
 }
 
+.party-catalog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  align-items: stretch;
+}
+
+.party-catalog-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.party-catalog-card .phase-card__portrait {
+  flex: 0 0 72px;
+}
+
+.party-catalog-card .phase-card__portrait img {
+  object-fit: contain;
+}
+
+.party-catalog-card h2 {
+  min-height: 3.75em;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.party-catalog-card .phase-acronym {
+  min-height: 1.5em;
+  margin: 0 0 8px;
+}
+
+.phase-card.party-catalog-card .phase-button {
+  margin-top: auto;
+}
+
 .phase-card,
 .phase-panel,
 .phase-comparison-column {
