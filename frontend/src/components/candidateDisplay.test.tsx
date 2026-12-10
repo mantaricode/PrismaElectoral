@@ -2,9 +2,21 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { CandidatePhoto } from './atoms/CandidatePhoto'
 import { CandidateStatusLabel } from './atoms/CandidateStatusLabel'
+import { OrganizationMemberCard } from '../pages/PartiesPage'
 import { trajectoryEndLabel } from '../utils/candidateHistory'
 import { filterCandidates, paginateItems } from '../utils/candidateCatalog'
-import type { CandidateSummary } from '../types'
+import type { CandidateSummary, OrganizationMember } from '../types'
+
+const organizationMember: OrganizationMember = {
+  candidateId: 7,
+  name: 'Persona de prueba',
+  photoUrl: 'https://example.test/persona.jpg',
+  cargo: 'SENADOR',
+  estadoInscripcion: 'INSCRITA',
+  listNumber: 1,
+  externalBiographyUrl: 'https://example.test/hoja-de-vida',
+  district: { id: 2, name: 'Amazonas' },
+}
 
 function candidate(
   id: number,
@@ -24,6 +36,33 @@ function candidate(
 }
 
 describe('candidate display components', () => {
+  it('shows only the photo, name, role, district, and external biography link on party organization cards', () => {
+    const markup = renderToStaticMarkup(
+      <OrganizationMemberCard member={organizationMember} cargoLabel="Senador" />,
+    )
+
+    expect(markup).toContain('Foto de Persona de prueba')
+    expect(markup).toContain('>Persona de prueba</h3>')
+    expect(markup).toContain('>Senador</p>')
+    expect(markup).toContain('Distrito: Amazonas')
+    expect(markup).toContain('href="https://example.test/hoja-de-vida"')
+    expect(markup).toContain('Hoja de vida externa')
+    expect(markup).not.toContain('Número de lista')
+    expect(markup).not.toContain('Sin información registrada')
+  })
+
+  it('does not show a placeholder when no external biography URL is recorded', () => {
+    const markup = renderToStaticMarkup(
+      <OrganizationMemberCard
+        member={{ ...organizationMember, externalBiographyUrl: null }}
+        cargoLabel="Senador"
+      />,
+    )
+
+    expect(markup).not.toContain('<a ')
+    expect(markup).not.toContain('Sin información registrada')
+  })
+
   it('uses a no-referrer policy for candidate photos and initials when no photo is available', () => {
     const withPhoto = renderToStaticMarkup(
       <CandidatePhoto name="César Arturo Fernández Bazán" photoUrl="https://mpesije.jne.gob.pe/foto.jpg" />,

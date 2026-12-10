@@ -43,6 +43,27 @@ function partyListUrl(page: number, search: string) {
   return { page, limit: pageSize, search: search.trim() || undefined }
 }
 
+export function OrganizationMemberCard({
+  member,
+  cargoLabel,
+}: {
+  member: OrganizationMember
+  cargoLabel: string
+}) {
+  return <article className="phase-card">
+    <CandidatePhoto name={member.name} photoUrl={member.photoUrl} />
+    <h3>{member.name}</h3>
+    <p>{cargoLabel}</p>
+    <p>Distrito: {member.district.name}</p>
+    {member.externalBiographyUrl && <a
+      className="phase-text-link"
+      href={member.externalBiographyUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >Hoja de vida externa ↗</a>}
+  </article>
+}
+
 export function PartiesPage() {
   const [parties, setParties] = useState<PartySummary[]>([])
   const [search, setSearch] = useState('')
@@ -321,16 +342,11 @@ export function PartyDetailPage() {
         </div>
         {visibleMembers.length === 0
           ? <p>No hay candidatos ni integrantes de organización cargados para estos filtros.</p>
-          : <div className="phase-card-grid">{visibleMembers.map((member) => <article className="phase-card" key={member.candidateId}>
-            <CandidatePhoto name={member.name} photoUrl={member.photoUrl} />
-            <h3>{member.name}</h3>
-            <p>{cargos.find((item) => item.value === member.cargo)?.label ?? member.cargo}</p>
-            <p>Número de lista: {member.listNumber}</p>
-            <p>Distrito: {member.district.name}</p>
-            {member.externalBiographyUrl
-              ? <a href={member.externalBiographyUrl} target="_blank" rel="noopener noreferrer">Consultar hoja de vida externa ↗</a>
-              : <p>{noInformation}</p>}
-          </article>)}</div>}
+          : <div className="phase-card-grid">{visibleMembers.map((member) => <OrganizationMemberCard
+            key={member.candidateId}
+            member={member}
+            cargoLabel={cargos.find((item) => item.value === member.cargo)?.label ?? member.cargo}
+          />)}</div>}
       </>}
     </section>
   </main>
