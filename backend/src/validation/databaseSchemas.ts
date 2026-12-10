@@ -46,7 +46,7 @@ export const organizationQuerySchema = z.object({
 }).strict()
 
 export const comparisonRequestSchema = z.object({
-  partyIds: z.array(z.number().int().positive()).min(2).max(3),
+  partyIds: z.array(z.number().int().positive()).length(2),
   topicIds: z.array(z.number().int().positive()).min(1).max(20),
 }).strict().superRefine(({ partyIds, topicIds }, context) => {
   if (new Set(partyIds).size !== partyIds.length) {

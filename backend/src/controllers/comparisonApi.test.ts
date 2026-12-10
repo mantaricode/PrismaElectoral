@@ -50,6 +50,7 @@ describe('comparador público de propuestas', () => {
   it('rechaza entrada inválida antes de consultar el servicio', async () => {
     for (const body of [
       { partyIds: [1], topicIds: [3] },
+      { partyIds: [1, 2, 3], topicIds: [3] },
       { partyIds: [1, 2, 3, 4], topicIds: [3] },
       { partyIds: [1, 1], topicIds: [3] },
       { partyIds: [1, 2], topicIds: [] },

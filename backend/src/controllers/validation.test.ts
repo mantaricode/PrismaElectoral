@@ -3,10 +3,14 @@ import request from 'supertest'
 import { app } from '../app.js'
 
 describe('validación de entradas públicas', () => {
-  it('rechaza comparaciones sin partidos suficientes o sin temas', async () => {
+  it('rechaza comparaciones que no tienen exactamente dos partidos o no incluyen temas', async () => {
     const oneParty = await request(app).post('/api/comparisons').send({ partyIds: [1], topicIds: [1] })
     expect(oneParty.status).toBe(400)
     expect(oneParty.body.error.code).toBe('VALIDATION_ERROR')
+
+    const threeParties = await request(app).post('/api/comparisons').send({ partyIds: [1, 2, 3], topicIds: [1] })
+    expect(threeParties.status).toBe(400)
+    expect(threeParties.body.error.code).toBe('VALIDATION_ERROR')
 
     const noTopics = await request(app).post('/api/comparisons').send({ partyIds: [1, 2], topicIds: [] })
     expect(noTopics.status).toBe(400)

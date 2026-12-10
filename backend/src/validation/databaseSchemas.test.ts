@@ -40,9 +40,10 @@ describe('esquemas de validación de la API de lectura', () => {
     expect(sourceCatalogQuerySchema.safeParse({ category: 'INTERNA' }).success).toBe(false)
   })
 
-  it('exige entre dos y tres partidos, temas únicos y al menos un tema', () => {
+  it('exige exactamente dos partidos, temas únicos y al menos un tema', () => {
     expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2], topicIds: [3] }).success).toBe(true)
     expect(comparisonRequestSchema.safeParse({ partyIds: [1], topicIds: [3] }).success).toBe(false)
+    expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2, 3], topicIds: [3] }).success).toBe(false)
     expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2, 3, 4], topicIds: [3] }).success).toBe(false)
     expect(comparisonRequestSchema.safeParse({ partyIds: [1, 1], topicIds: [3] }).success).toBe(false)
     expect(comparisonRequestSchema.safeParse({ partyIds: [1, 2], topicIds: [] }).success).toBe(false)

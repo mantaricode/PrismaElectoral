@@ -59,7 +59,7 @@ export function ComparePage() {
     setVisibleProposalCounts({})
     setSelectedPartyIds((current) => {
       if (current.includes(partyId)) return current.filter((id) => id !== partyId)
-      return current.length < 3 ? [...current, partyId] : current
+      return current.length < 2 ? [...current, partyId] : current
     })
   }
 
@@ -76,8 +76,8 @@ export function ComparePage() {
     setError('')
     setResult(null)
     setVisibleProposalCounts({})
-    if (selectedPartyIds.length < 2 || selectedPartyIds.length > 3) {
-      setError('Selecciona 2 o 3 partidos con plan cargado.')
+    if (selectedPartyIds.length !== 2) {
+      setError('Selecciona exactamente 2 partidos con plan cargado.')
       return
     }
     if (selectedTopicIds.length === 0) {
@@ -107,13 +107,13 @@ export function ComparePage() {
         <ComparisonAvailability loadedPlanCount={eligibleParties.length}>
         <section className="comparison-selector">
           <fieldset>
-            <legend>Selecciona 2 o 3 partidos con plan cargado</legend>
+            <legend>Selecciona 2 partidos con plan cargado</legend>
             <div className="phase-check-grid">
               {eligibleParties.map((party) => <label className="phase-check-card" key={party.id}>
                 <input
                   type="checkbox"
                   checked={selectedPartyIds.includes(party.id)}
-                  disabled={!selectedPartyIds.includes(party.id) && selectedPartyIds.length === 3}
+                  disabled={!selectedPartyIds.includes(party.id) && selectedPartyIds.length === 2}
                   onChange={() => toggleParty(party.id)}
                 />
                 {party.logoUrl
@@ -139,7 +139,7 @@ export function ComparePage() {
           <button
             className="phase-button phase-button--primary"
             type="button"
-            disabled={comparing || selectedPartyIds.length < 2 || selectedTopicIds.length < 1}
+            disabled={comparing || selectedPartyIds.length !== 2 || selectedTopicIds.length < 1}
             onClick={() => void compare()}
           >{comparing ? 'Cargando comparación…' : 'Comparar propuestas'}</button>
         </section>
